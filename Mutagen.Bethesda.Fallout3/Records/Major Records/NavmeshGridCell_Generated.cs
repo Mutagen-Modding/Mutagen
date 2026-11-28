@@ -873,7 +873,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGridCell_FieldIndex.Triangles) ?? true))
             {
-                if (!lhs.Triangles.SequenceEqualNullable(rhs.Triangles)) return false;
+                if (!lhs.Triangles.SequenceEqual(rhs.Triangles, (l, r) => l == r)) return false;
             }
             return true;
         }

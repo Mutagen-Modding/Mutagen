@@ -1729,7 +1729,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Landscape_FieldIndex.Textures) ?? true))
             {
-                if (!lhs.Textures.SequenceEqualNullable(rhs.Textures)) return false;
+                if (!lhs.Textures.SequenceEqualNullable(rhs.Textures, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Landscape_FieldIndex.MPCDs) ?? true))
             {

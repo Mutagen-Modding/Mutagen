@@ -5600,7 +5600,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ActorEffect) ?? true))
             {
-                if (!lhs.ActorEffect.SequenceEqualNullable(rhs.ActorEffect)) return false;
+                if (!lhs.ActorEffect.SequenceEqualNullable(rhs.ActorEffect, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Skin) ?? true))
             {
@@ -5616,7 +5616,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.SkillBoost0) ?? true))
             {
@@ -5776,7 +5776,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MovementTypeNames) ?? true))
             {
-                if (!lhs.MovementTypeNames.SequenceEqualNullable(rhs.MovementTypeNames)) return false;
+                if (!lhs.MovementTypeNames.SequenceEqual(rhs.MovementTypeNames, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
@@ -5816,11 +5816,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Hairs) ?? true))
             {
-                if (!lhs.Hairs.SequenceEqualNullable(rhs.Hairs)) return false;
+                if (!lhs.Hairs.SequenceEqualNullable(rhs.Hairs, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Eyes) ?? true))
             {
-                if (!lhs.Eyes.SequenceEqualNullable(rhs.Eyes)) return false;
+                if (!lhs.Eyes.SequenceEqualNullable(rhs.Eyes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyPartData) ?? true))
             {
@@ -5864,7 +5864,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.EquipmentSlots) ?? true))
             {
-                if (!lhs.EquipmentSlots.SequenceEqualNullable(rhs.EquipmentSlots)) return false;
+                if (!lhs.EquipmentSlots.SequenceEqual(rhs.EquipmentSlots, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.UnarmedEquipSlot) ?? true))
             {

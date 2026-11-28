@@ -1769,7 +1769,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadPart_FieldIndex.ExtraParts) ?? true))
             {
-                if (!lhs.ExtraParts.SequenceEqualNullable(rhs.ExtraParts)) return false;
+                if (!lhs.ExtraParts.SequenceEqual(rhs.ExtraParts, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadPart_FieldIndex.Parts) ?? true))
             {

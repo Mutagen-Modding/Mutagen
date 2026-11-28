@@ -1718,7 +1718,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Ragdoll_FieldIndex.FeedbackDynamicBones) ?? true))
             {
-                if (!lhs.FeedbackDynamicBones.SequenceEqualNullable(rhs.FeedbackDynamicBones)) return false;
+                if (!lhs.FeedbackDynamicBones.SequenceEqualNullable(rhs.FeedbackDynamicBones, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Ragdoll_FieldIndex.PoseMatchingData) ?? true))
             {

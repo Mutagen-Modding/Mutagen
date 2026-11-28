@@ -937,7 +937,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionArea_FieldIndex.RegionPoints) ?? true))
             {
-                if (!lhs.RegionPoints.SequenceEqualNullable(rhs.RegionPoints)) return false;
+                if (!lhs.RegionPoints.SequenceEqualNullable(rhs.RegionPoints, (l, r) => l.Equals(r))) return false;
             }
             return true;
         }

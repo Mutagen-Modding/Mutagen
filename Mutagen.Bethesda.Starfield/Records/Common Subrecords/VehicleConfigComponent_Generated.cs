@@ -1189,7 +1189,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)VehicleConfigComponent_FieldIndex.SuspensionBoneModifiers) ?? true))
             {
-                if (!lhs.SuspensionBoneModifiers.SequenceEqualNullable(rhs.SuspensionBoneModifiers)) return false;
+                if (!lhs.SuspensionBoneModifiers.SequenceEqualNullable(rhs.SuspensionBoneModifiers, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)VehicleConfigComponent_FieldIndex.Config) ?? true))
             {

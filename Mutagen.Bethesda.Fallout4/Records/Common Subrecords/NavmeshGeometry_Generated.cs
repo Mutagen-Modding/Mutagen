@@ -2057,7 +2057,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Vertices) ?? true))
             {
-                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices)) return false;
+                if (!lhs.Vertices.SequenceEqual(rhs.Vertices, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Triangles) ?? true))
             {

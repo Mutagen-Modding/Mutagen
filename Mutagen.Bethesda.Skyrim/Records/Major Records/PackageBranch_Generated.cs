@@ -1510,7 +1510,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.DataInputIndices) ?? true))
             {
-                if (!lhs.DataInputIndices.SequenceEqualNullable(rhs.DataInputIndices)) return false;
+                if (!lhs.DataInputIndices.SequenceEqual(rhs.DataInputIndices, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.FlagsOverride) ?? true))
             {
@@ -1530,7 +1530,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.Unknown.SequenceEqualNullable(rhs.Unknown)) return false;
+                if (!lhs.Unknown.SequenceEqual(rhs.Unknown, (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span))) return false;
             }
             return true;
         }

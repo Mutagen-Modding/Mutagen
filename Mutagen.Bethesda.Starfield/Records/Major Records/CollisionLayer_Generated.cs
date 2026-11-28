@@ -1448,7 +1448,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)CollisionLayer_FieldIndex.CollidesWith) ?? true))
             {
-                if (!lhs.CollidesWith.SequenceEqualNullable(rhs.CollidesWith)) return false;
+                if (!lhs.CollidesWith.SequenceEqualNullable(rhs.CollidesWith, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

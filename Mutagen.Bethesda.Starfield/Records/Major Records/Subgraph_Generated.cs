@@ -1351,7 +1351,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Subgraph_FieldIndex.ActorKeywords) ?? true))
             {
-                if (!lhs.ActorKeywords.SequenceEqualNullable(rhs.ActorKeywords)) return false;
+                if (!lhs.ActorKeywords.SequenceEqual(rhs.ActorKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Subgraph_FieldIndex.BehaviorGraph) ?? true))
             {
@@ -1359,11 +1359,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Subgraph_FieldIndex.AnimationPaths) ?? true))
             {
-                if (!lhs.AnimationPaths.SequenceEqualNullable(rhs.AnimationPaths)) return false;
+                if (!lhs.AnimationPaths.SequenceEqual(rhs.AnimationPaths, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Subgraph_FieldIndex.TargetKeywords) ?? true))
             {
-                if (!lhs.TargetKeywords.SequenceEqualNullable(rhs.TargetKeywords)) return false;
+                if (!lhs.TargetKeywords.SequenceEqual(rhs.TargetKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Subgraph_FieldIndex.Role) ?? true))
             {

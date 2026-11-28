@@ -1638,7 +1638,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.CuePoints) ?? true))
             {
-                if (!lhs.CuePoints.SequenceEqualNullable(rhs.CuePoints)) return false;
+                if (!lhs.CuePoints.SequenceEqualNullable(rhs.CuePoints, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.Conditions) ?? true))
             {
@@ -1646,7 +1646,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.Tracks) ?? true))
             {
-                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks)) return false;
+                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

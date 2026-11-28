@@ -1861,7 +1861,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.SpeedTreeSeeds) ?? true))
             {
-                if (!lhs.SpeedTreeSeeds.SequenceEqualNullable(rhs.SpeedTreeSeeds)) return false;
+                if (!lhs.SpeedTreeSeeds.SequenceEqual(rhs.SpeedTreeSeeds, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.LeafCurvature) ?? true))
             {

@@ -938,7 +938,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionArea_FieldIndex.RegionPointListData) ?? true))
             {
-                if (!lhs.RegionPointListData.SequenceEqualNullable(rhs.RegionPointListData)) return false;
+                if (!lhs.RegionPointListData.SequenceEqualNullable(rhs.RegionPointListData, (l, r) => l.Equals(r))) return false;
             }
             return true;
         }

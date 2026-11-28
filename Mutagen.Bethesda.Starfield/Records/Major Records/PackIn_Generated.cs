@@ -2613,7 +2613,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.NativeTerminal) ?? true))
             {
@@ -2621,7 +2621,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.ForcedLocations) ?? true))
             {
-                if (!lhs.ForcedLocations.SequenceEqualNullable(rhs.ForcedLocations)) return false;
+                if (!lhs.ForcedLocations.SequenceEqualNullable(rhs.ForcedLocations, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.Properties) ?? true))
             {
@@ -2629,7 +2629,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.MaterialSwaps) ?? true))
             {
-                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps)) return false;
+                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.Name) ?? true))
             {

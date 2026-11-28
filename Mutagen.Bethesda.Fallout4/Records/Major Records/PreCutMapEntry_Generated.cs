@@ -941,7 +941,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)PreCutMapEntry_FieldIndex.Triangles) ?? true))
             {
-                if (!lhs.Triangles.SequenceEqualNullable(rhs.Triangles)) return false;
+                if (!lhs.Triangles.SequenceEqual(rhs.Triangles, (l, r) => l == r)) return false;
             }
             return true;
         }

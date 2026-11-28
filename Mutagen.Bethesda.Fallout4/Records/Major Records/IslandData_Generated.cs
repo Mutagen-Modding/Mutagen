@@ -1104,11 +1104,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)IslandData_FieldIndex.Triangles) ?? true))
             {
-                if (!lhs.Triangles.SequenceEqualNullable(rhs.Triangles)) return false;
+                if (!lhs.Triangles.SequenceEqual(rhs.Triangles, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)IslandData_FieldIndex.Vertices) ?? true))
             {
-                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices)) return false;
+                if (!lhs.Vertices.SequenceEqual(rhs.Vertices, (l, r) => l.Equals(r))) return false;
             }
             return true;
         }

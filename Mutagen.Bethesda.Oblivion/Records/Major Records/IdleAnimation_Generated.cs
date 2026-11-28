@@ -1303,7 +1303,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.RelatedIdleAnimations) ?? true))
             {
-                if (!lhs.RelatedIdleAnimations.SequenceEqualNullable(rhs.RelatedIdleAnimations)) return false;
+                if (!lhs.RelatedIdleAnimations.SequenceEqualNullable(rhs.RelatedIdleAnimations, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

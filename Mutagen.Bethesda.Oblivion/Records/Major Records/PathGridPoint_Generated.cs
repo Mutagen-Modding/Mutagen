@@ -1025,7 +1025,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)PathGridPoint_FieldIndex.Connections) ?? true))
             {
-                if (!lhs.Connections.SequenceEqualNullable(rhs.Connections)) return false;
+                if (!lhs.Connections.SequenceEqual(rhs.Connections, (l, r) => l == r)) return false;
             }
             return true;
         }

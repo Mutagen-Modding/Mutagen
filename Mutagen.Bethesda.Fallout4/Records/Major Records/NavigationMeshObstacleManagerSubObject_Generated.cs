@@ -1034,7 +1034,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs) ?? true))
             {
-                if (!lhs.DATAs.SequenceEqualNullable(rhs.DATAs)) return false;
+                if (!lhs.DATAs.SequenceEqual(rhs.DATAs, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV) ?? true))
             {

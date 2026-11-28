@@ -1833,7 +1833,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.BackgroundSkills) ?? true))
             {
-                if (!lhs.BackgroundSkills.SequenceEqualNullable(rhs.BackgroundSkills)) return false;
+                if (!lhs.BackgroundSkills.SequenceEqual(rhs.BackgroundSkills, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

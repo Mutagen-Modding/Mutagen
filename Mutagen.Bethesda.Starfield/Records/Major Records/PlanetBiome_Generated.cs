@@ -1520,11 +1520,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.Fauna) ?? true))
             {
-                if (!lhs.Fauna.SequenceEqualNullable(rhs.Fauna)) return false;
+                if (!lhs.Fauna.SequenceEqual(rhs.Fauna, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqual(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.Flora) ?? true))
             {

@@ -4249,15 +4249,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.LandscapeTextures) ?? true))
             {
-                if (!lhs.LandscapeTextures.SequenceEqualNullable(rhs.LandscapeTextures)) return false;
+                if (!lhs.LandscapeTextures.SequenceEqual(rhs.LandscapeTextures, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.CellWaterHeightLocations) ?? true))
             {
-                if (!lhs.CellWaterHeightLocations.SequenceEqualNullable(rhs.CellWaterHeightLocations)) return false;
+                if (!lhs.CellWaterHeightLocations.SequenceEqualNullable(rhs.CellWaterHeightLocations, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.WaterHeights) ?? true))
             {
-                if (!lhs.WaterHeights.SequenceEqualNullable(rhs.WaterHeights)) return false;
+                if (!lhs.WaterHeights.SequenceEqualNullable(rhs.WaterHeights, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.HNAM) ?? true))
             {

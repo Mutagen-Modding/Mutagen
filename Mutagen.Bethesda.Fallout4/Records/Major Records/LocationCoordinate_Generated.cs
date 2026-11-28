@@ -941,7 +941,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)LocationCoordinate_FieldIndex.Coordinates) ?? true))
             {
-                if (!lhs.Coordinates.SequenceEqualNullable(rhs.Coordinates)) return false;
+                if (!lhs.Coordinates.SequenceEqual(rhs.Coordinates, (l, r) => l.Equals(r))) return false;
             }
             return true;
         }

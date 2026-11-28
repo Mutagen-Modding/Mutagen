@@ -1310,7 +1310,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)ActorValuePerkNode_FieldIndex.ConnectionLineToIndices) ?? true))
             {
-                if (!lhs.ConnectionLineToIndices.SequenceEqualNullable(rhs.ConnectionLineToIndices)) return false;
+                if (!lhs.ConnectionLineToIndices.SequenceEqual(rhs.ConnectionLineToIndices, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ActorValuePerkNode_FieldIndex.Index) ?? true))
             {

@@ -1043,7 +1043,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)GenericBaseFormTemplate_FieldIndex.Components) ?? true))
             {
-                if (!lhs.Components.SequenceEqualNullable(rhs.Components)) return false;
+                if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => string.Equals(l, r))) return false;
             }
             return true;
         }

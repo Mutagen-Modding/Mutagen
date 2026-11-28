@@ -1183,7 +1183,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)CaravanDeck_FieldIndex.Cards) ?? true))
             {
-                if (!lhs.Cards.SequenceEqualNullable(rhs.Cards)) return false;
+                if (!lhs.Cards.SequenceEqual(rhs.Cards, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CaravanDeck_FieldIndex.Count) ?? true))
             {

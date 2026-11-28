@@ -6596,11 +6596,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationRefTypes) ?? true))
             {
-                if (!lhs.LocationRefTypes.SequenceEqualNullable(rhs.LocationRefTypes)) return false;
+                if (!lhs.LocationRefTypes.SequenceEqualNullable(rhs.LocationRefTypes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LayeredMaterialSwaps) ?? true))
             {
-                if (!lhs.LayeredMaterialSwaps.SequenceEqualNullable(rhs.LayeredMaterialSwaps)) return false;
+                if (!lhs.LayeredMaterialSwaps.SequenceEqualNullable(rhs.LayeredMaterialSwaps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XPCK) ?? true))
             {
@@ -6624,7 +6624,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.ProjectedDecalReferences) ?? true))
             {
-                if (!lhs.ProjectedDecalReferences.SequenceEqualNullable(rhs.ProjectedDecalReferences)) return false;
+                if (!lhs.ProjectedDecalReferences.SequenceEqualNullable(rhs.ProjectedDecalReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.ConstrainedDecal) ?? true))
             {

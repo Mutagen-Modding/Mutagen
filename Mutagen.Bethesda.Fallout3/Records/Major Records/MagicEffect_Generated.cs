@@ -2110,7 +2110,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.CounterEffects) ?? true))
             {
-                if (!lhs.CounterEffects.SequenceEqualNullable(rhs.CounterEffects)) return false;
+                if (!lhs.CounterEffects.SequenceEqualNullable(rhs.CounterEffects, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

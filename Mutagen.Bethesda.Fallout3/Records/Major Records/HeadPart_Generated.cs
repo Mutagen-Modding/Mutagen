@@ -1275,7 +1275,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadPart_FieldIndex.ExtraParts) ?? true))
             {
-                if (!lhs.ExtraParts.SequenceEqualNullable(rhs.ExtraParts)) return false;
+                if (!lhs.ExtraParts.SequenceEqual(rhs.ExtraParts, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

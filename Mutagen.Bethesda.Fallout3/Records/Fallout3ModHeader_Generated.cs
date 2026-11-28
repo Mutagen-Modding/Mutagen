@@ -1601,7 +1601,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Fallout3ModHeader_FieldIndex.OverriddenForms) ?? true))
             {
-                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms)) return false;
+                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

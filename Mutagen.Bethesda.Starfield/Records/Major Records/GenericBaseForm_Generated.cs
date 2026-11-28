@@ -1823,7 +1823,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)GenericBaseForm_FieldIndex.ObjectTemplateInstanceData) ?? true))
             {
-                if (!lhs.ObjectTemplateInstanceData.SequenceEqualNullable(rhs.ObjectTemplateInstanceData)) return false;
+                if (!lhs.ObjectTemplateInstanceData.SequenceEqual(rhs.ObjectTemplateInstanceData, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)GenericBaseForm_FieldIndex.ObjectTemplates) ?? true))
             {

@@ -1147,7 +1147,7 @@ namespace Mutagen.Bethesda.Fallout4
             if (!base.Equals((IFallout4MajorRecordGetter)lhs, (IFallout4MajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)EquipType_FieldIndex.SlotParents) ?? true))
             {
-                if (!lhs.SlotParents.SequenceEqualNullable(rhs.SlotParents)) return false;
+                if (!lhs.SlotParents.SequenceEqualNullable(rhs.SlotParents, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)EquipType_FieldIndex.Flag) ?? true))
             {

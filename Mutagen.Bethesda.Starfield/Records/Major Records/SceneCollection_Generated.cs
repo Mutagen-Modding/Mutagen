@@ -1335,7 +1335,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.XNAMs) ?? true))
             {
-                if (!lhs.XNAMs.SequenceEqualNullable(rhs.XNAMs)) return false;
+                if (!lhs.XNAMs.SequenceEqual(rhs.XNAMs, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.VNAM2) ?? true))
             {

@@ -2650,7 +2650,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.ExtraLightLayers) ?? true))
             {
-                if (!lhs.ExtraLightLayers.SequenceEqualNullable(rhs.ExtraLightLayers)) return false;
+                if (!lhs.ExtraLightLayers.SequenceEqual(rhs.ExtraLightLayers, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.SkinTexture) ?? true))
             {
@@ -2662,7 +2662,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AdditionalRaces) ?? true))
             {
-                if (!lhs.AdditionalRaces.SequenceEqualNullable(rhs.AdditionalRaces)) return false;
+                if (!lhs.AdditionalRaces.SequenceEqual(rhs.AdditionalRaces, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FootstepSound) ?? true))
             {

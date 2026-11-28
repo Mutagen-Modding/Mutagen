@@ -885,7 +885,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)AttachParentArrayComponent_FieldIndex.Slots) ?? true))
             {
-                if (!lhs.Slots.SequenceEqualNullable(rhs.Slots)) return false;
+                if (!lhs.Slots.SequenceEqualNullable(rhs.Slots, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

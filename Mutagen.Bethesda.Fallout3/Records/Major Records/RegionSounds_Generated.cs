@@ -1196,7 +1196,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.BattleMediaSets) ?? true))
             {
-                if (!lhs.BattleMediaSets.SequenceEqualNullable(rhs.BattleMediaSets)) return false;
+                if (!lhs.BattleMediaSets.SequenceEqual(rhs.BattleMediaSets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.Sounds) ?? true))
             {

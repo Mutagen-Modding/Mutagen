@@ -873,7 +873,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGridArray_FieldIndex.GridCell) ?? true))
             {
-                if (!lhs.GridCell.SequenceEqualNullable(rhs.GridCell)) return false;
+                if (!lhs.GridCell.SequenceEqual(rhs.GridCell, (l, r) => l == r)) return false;
             }
             return true;
         }

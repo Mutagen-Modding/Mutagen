@@ -2136,7 +2136,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.LinkTo) ?? true))
             {
-                if (!lhs.LinkTo.SequenceEqualNullable(rhs.LinkTo)) return false;
+                if (!lhs.LinkTo.SequenceEqual(rhs.LinkTo, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.ResponseData) ?? true))
             {

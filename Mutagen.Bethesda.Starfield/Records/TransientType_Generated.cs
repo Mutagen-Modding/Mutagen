@@ -945,7 +945,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)TransientType_FieldIndex.Links) ?? true))
             {
-                if (!lhs.Links.SequenceEqualNullable(rhs.Links)) return false;
+                if (!lhs.Links.SequenceEqual(rhs.Links, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

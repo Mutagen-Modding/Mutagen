@@ -1677,15 +1677,15 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadData_FieldIndex.RacePresets) ?? true))
             {
-                if (!lhs.RacePresets.SequenceEqualNullable(rhs.RacePresets)) return false;
+                if (!lhs.RacePresets.SequenceEqual(rhs.RacePresets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadData_FieldIndex.AvailableHairColors) ?? true))
             {
-                if (!lhs.AvailableHairColors.SequenceEqualNullable(rhs.AvailableHairColors)) return false;
+                if (!lhs.AvailableHairColors.SequenceEqual(rhs.AvailableHairColors, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadData_FieldIndex.FaceDetails) ?? true))
             {
-                if (!lhs.FaceDetails.SequenceEqualNullable(rhs.FaceDetails)) return false;
+                if (!lhs.FaceDetails.SequenceEqual(rhs.FaceDetails, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadData_FieldIndex.DefaultFaceTexture) ?? true))
             {

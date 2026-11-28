@@ -1353,7 +1353,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.Nodes) ?? true))
             {
-                if (!lhs.Nodes.SequenceEqualNullable(rhs.Nodes)) return false;
+                if (!lhs.Nodes.SequenceEqual(rhs.Nodes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.Conditions) ?? true))
             {

@@ -1460,7 +1460,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Door_FieldIndex.RandomTeleportDestinations) ?? true))
             {
-                if (!lhs.RandomTeleportDestinations.SequenceEqualNullable(rhs.RandomTeleportDestinations)) return false;
+                if (!lhs.RandomTeleportDestinations.SequenceEqual(rhs.RandomTeleportDestinations, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

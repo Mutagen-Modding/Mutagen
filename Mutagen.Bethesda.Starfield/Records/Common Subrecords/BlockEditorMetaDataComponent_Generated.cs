@@ -1284,7 +1284,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInts) ?? true))
             {
-                if (!lhs.UnknownInts.SequenceEqualNullable(rhs.UnknownInts)) return false;
+                if (!lhs.UnknownInts.SequenceEqual(rhs.UnknownInts, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt1) ?? true))
             {

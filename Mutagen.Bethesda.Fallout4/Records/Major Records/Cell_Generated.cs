@@ -4251,7 +4251,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Regions) ?? true))
             {
-                if (!lhs.Regions.SequenceEqualNullable(rhs.Regions)) return false;
+                if (!lhs.Regions.SequenceEqualNullable(rhs.Regions, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Location) ?? true))
             {
@@ -4327,11 +4327,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PhysicsReferences) ?? true))
             {
-                if (!lhs.PhysicsReferences.SequenceEqualNullable(rhs.PhysicsReferences)) return false;
+                if (!lhs.PhysicsReferences.SequenceEqualNullable(rhs.PhysicsReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.CombinedMeshes) ?? true))
             {
-                if (!lhs.CombinedMeshes.SequenceEqualNullable(rhs.CombinedMeshes)) return false;
+                if (!lhs.CombinedMeshes.SequenceEqualNullable(rhs.CombinedMeshes, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.CombinedMeshReferences) ?? true))
             {

@@ -1421,7 +1421,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicType_FieldIndex.Tracks) ?? true))
             {
-                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks)) return false;
+                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

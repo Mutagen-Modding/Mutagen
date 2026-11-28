@@ -1927,7 +1927,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ResearchProject_FieldIndex.RequiredProjects) ?? true))
             {
-                if (!lhs.RequiredProjects.SequenceEqualNullable(rhs.RequiredProjects)) return false;
+                if (!lhs.RequiredProjects.SequenceEqual(rhs.RequiredProjects, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

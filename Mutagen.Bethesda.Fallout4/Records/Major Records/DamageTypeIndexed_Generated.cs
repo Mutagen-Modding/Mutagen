@@ -1083,7 +1083,7 @@ namespace Mutagen.Bethesda.Fallout4
             if (!base.Equals((IADamageTypeGetter)lhs, (IADamageTypeGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)DamageTypeIndexed_FieldIndex.DamageTypes) ?? true))
             {
-                if (!lhs.DamageTypes.SequenceEqualNullable(rhs.DamageTypes)) return false;
+                if (!lhs.DamageTypes.SequenceEqualNullable(rhs.DamageTypes, (l, r) => l == r)) return false;
             }
             return true;
         }
