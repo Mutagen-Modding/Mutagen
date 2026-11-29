@@ -952,7 +952,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)PointToReferenceMapping_FieldIndex.Points) ?? true))
             {
-                if (!lhs.Points.SequenceEqualNullable(rhs.Points)) return false;
+                if (!lhs.Points.SequenceEqual(rhs.Points, (l, r) => l == r)) return false;
             }
             return true;
         }

@@ -1598,11 +1598,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Scenes) ?? true))
             {
-                if (!lhs.Scenes.SequenceEqualNullable(rhs.Scenes)) return false;
+                if (!lhs.Scenes.SequenceEqualNullable(rhs.Scenes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.DIFF) ?? true))
             {

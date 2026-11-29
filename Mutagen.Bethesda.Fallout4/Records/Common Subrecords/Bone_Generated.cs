@@ -1015,7 +1015,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Bone_FieldIndex.Values) ?? true))
             {
-                if (!lhs.Values.SequenceEqualNullable(rhs.Values)) return false;
+                if (!lhs.Values.SequenceEqualNullable(rhs.Values, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Bone_FieldIndex.BMMP) ?? true))
             {

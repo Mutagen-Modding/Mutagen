@@ -981,7 +981,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)HeadTracking_FieldIndex.Aliases) ?? true))
             {
-                if (!lhs.Aliases.SequenceEqualNullable(rhs.Aliases)) return false;
+                if (!lhs.Aliases.SequenceEqualNullable(rhs.Aliases, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadTracking_FieldIndex.ForceRotate) ?? true))
             {

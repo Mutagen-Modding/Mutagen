@@ -1983,7 +1983,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfacePattern_FieldIndex.Worldspaces) ?? true))
             {
-                if (!lhs.Worldspaces.SequenceEqualNullable(rhs.Worldspaces)) return false;
+                if (!lhs.Worldspaces.SequenceEqualNullable(rhs.Worldspaces, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

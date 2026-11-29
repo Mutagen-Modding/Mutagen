@@ -2787,7 +2787,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.TopicInfoList) ?? true))
             {
-                if (!lhs.TopicInfoList.SequenceEqualNullable(rhs.TopicInfoList)) return false;
+                if (!lhs.TopicInfoList.SequenceEqualNullable(rhs.TopicInfoList, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Timestamp) ?? true))
             {

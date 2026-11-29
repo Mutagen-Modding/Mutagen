@@ -2352,7 +2352,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.RemovedQuests) ?? true))
             {
-                if (!lhs.RemovedQuests.SequenceEqualNullable(rhs.RemovedQuests)) return false;
+                if (!lhs.RemovedQuests.SequenceEqual(rhs.RemovedQuests, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Name) ?? true))
             {
@@ -2376,11 +2376,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.InfoOrderMastersOnly) ?? true))
             {
-                if (!lhs.InfoOrderMastersOnly.SequenceEqualNullable(rhs.InfoOrderMastersOnly)) return false;
+                if (!lhs.InfoOrderMastersOnly.SequenceEqualNullable(rhs.InfoOrderMastersOnly, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.InfoOrderAllPreviousModules) ?? true))
             {
-                if (!lhs.InfoOrderAllPreviousModules.SequenceEqualNullable(rhs.InfoOrderAllPreviousModules)) return false;
+                if (!lhs.InfoOrderAllPreviousModules.SequenceEqualNullable(rhs.InfoOrderAllPreviousModules, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Timestamp) ?? true))
             {

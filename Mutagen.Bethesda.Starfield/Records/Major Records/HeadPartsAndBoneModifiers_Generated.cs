@@ -1039,7 +1039,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadPartsAndBoneModifiers_FieldIndex.BoneModifiers) ?? true))
             {
-                if (!lhs.BoneModifiers.SequenceEqualNullable(rhs.BoneModifiers)) return false;
+                if (!lhs.BoneModifiers.SequenceEqual(rhs.BoneModifiers, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

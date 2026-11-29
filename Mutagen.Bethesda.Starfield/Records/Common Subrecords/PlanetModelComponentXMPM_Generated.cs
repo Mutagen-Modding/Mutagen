@@ -1022,7 +1022,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.UnknownStrings) ?? true))
             {
-                if (!lhs.UnknownStrings.SequenceEqualNullable(rhs.UnknownStrings)) return false;
+                if (!lhs.UnknownStrings.SequenceEqual(rhs.UnknownStrings, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.UnknownSubItems) ?? true))
             {

@@ -1216,7 +1216,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps) ?? true))
             {
-                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps)) return false;
+                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.LightLayer) ?? true))
             {

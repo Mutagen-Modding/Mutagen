@@ -1706,7 +1706,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.Vertices) ?? true))
             {
-                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices)) return false;
+                if (!lhs.Vertices.SequenceEqual(rhs.Vertices, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.Triangles) ?? true))
             {

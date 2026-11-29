@@ -1768,7 +1768,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.Vertices) ?? true))
             {
-                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices)) return false;
+                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.Triangles) ?? true))
             {
@@ -1776,7 +1776,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.CoverTriangles) ?? true))
             {
-                if (!lhs.CoverTriangles.SequenceEqualNullable(rhs.CoverTriangles)) return false;
+                if (!lhs.CoverTriangles.SequenceEqualNullable(rhs.CoverTriangles, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.DoorLinks) ?? true))
             {

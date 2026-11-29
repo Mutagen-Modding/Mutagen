@@ -2678,7 +2678,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Spells) ?? true))
             {
-                if (!lhs.Spells.SequenceEqualNullable(rhs.Spells)) return false;
+                if (!lhs.Spells.SequenceEqual(rhs.Spells, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Script) ?? true))
             {
@@ -2698,11 +2698,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.AIPackages) ?? true))
             {
-                if (!lhs.AIPackages.SequenceEqualNullable(rhs.AIPackages)) return false;
+                if (!lhs.AIPackages.SequenceEqual(rhs.AIPackages, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Animations) ?? true))
             {
-                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations)) return false;
+                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Class) ?? true))
             {
@@ -2726,7 +2726,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Eyes) ?? true))
             {
-                if (!lhs.Eyes.SequenceEqualNullable(rhs.Eyes)) return false;
+                if (!lhs.Eyes.SequenceEqualNullable(rhs.Eyes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.HairColor) ?? true))
             {

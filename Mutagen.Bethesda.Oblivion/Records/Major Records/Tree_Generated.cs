@@ -1282,7 +1282,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.SpeedTreeSeeds) ?? true))
             {
-                if (!lhs.SpeedTreeSeeds.SequenceEqualNullable(rhs.SpeedTreeSeeds)) return false;
+                if (!lhs.SpeedTreeSeeds.SequenceEqualNullable(rhs.SpeedTreeSeeds, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Data) ?? true))
             {

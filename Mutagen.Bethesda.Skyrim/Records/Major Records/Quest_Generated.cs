@@ -2402,7 +2402,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.TextDisplayGlobals) ?? true))
             {
-                if (!lhs.TextDisplayGlobals.SequenceEqualNullable(rhs.TextDisplayGlobals)) return false;
+                if (!lhs.TextDisplayGlobals.SequenceEqual(rhs.TextDisplayGlobals, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.Filter) ?? true))
             {

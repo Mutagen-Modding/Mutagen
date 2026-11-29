@@ -3224,11 +3224,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPMA) ?? true))
             {
-                if (!lhs.SPMA.SequenceEqualNullable(rhs.SPMA)) return false;
+                if (!lhs.SPMA.SequenceEqualNullable(rhs.SPMA, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPEX) ?? true))
             {
-                if (!lhs.SPEX.SequenceEqualNullable(rhs.SPEX)) return false;
+                if (!lhs.SPEX.SequenceEqualNullable(rhs.SPEX, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPRK) ?? true))
             {
@@ -3252,15 +3252,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPKW) ?? true))
             {
-                if (!lhs.SPKW.SequenceEqualNullable(rhs.SPKW)) return false;
+                if (!lhs.SPKW.SequenceEqualNullable(rhs.SPKW, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPPK) ?? true))
             {
-                if (!lhs.SPPK.SequenceEqualNullable(rhs.SPPK)) return false;
+                if (!lhs.SPPK.SequenceEqualNullable(rhs.SPPK, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPKY) ?? true))
             {
-                if (!lhs.SPKY.SequenceEqualNullable(rhs.SPKY)) return false;
+                if (!lhs.SPKY.SequenceEqualNullable(rhs.SPKY, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.DEVT) ?? true))
             {

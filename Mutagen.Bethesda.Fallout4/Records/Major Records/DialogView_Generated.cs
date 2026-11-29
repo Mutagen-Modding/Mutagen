@@ -1342,11 +1342,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogView_FieldIndex.Branches) ?? true))
             {
-                if (!lhs.Branches.SequenceEqualNullable(rhs.Branches)) return false;
+                if (!lhs.Branches.SequenceEqual(rhs.Branches, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogView_FieldIndex.TNAMs) ?? true))
             {
-                if (!lhs.TNAMs.SequenceEqualNullable(rhs.TNAMs)) return false;
+                if (!lhs.TNAMs.SequenceEqual(rhs.TNAMs, (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogView_FieldIndex.ENAM) ?? true))
             {

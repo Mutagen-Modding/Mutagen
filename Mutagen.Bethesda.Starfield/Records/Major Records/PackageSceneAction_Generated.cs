@@ -929,7 +929,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IASceneActionGetter)lhs, (IASceneActionGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)PackageSceneAction_FieldIndex.Packages) ?? true))
             {
-                if (!lhs.Packages.SequenceEqualNullable(rhs.Packages)) return false;
+                if (!lhs.Packages.SequenceEqual(rhs.Packages, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

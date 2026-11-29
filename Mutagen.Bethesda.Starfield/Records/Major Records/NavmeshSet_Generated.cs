@@ -882,7 +882,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)NavmeshSet_FieldIndex.Navmeshes) ?? true))
             {
-                if (!lhs.Navmeshes.SequenceEqualNullable(rhs.Navmeshes)) return false;
+                if (!lhs.Navmeshes.SequenceEqual(rhs.Navmeshes, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

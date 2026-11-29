@@ -1360,7 +1360,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Chargen_FieldIndex.RacePresets) ?? true))
             {
-                if (!lhs.RacePresets.SequenceEqualNullable(rhs.RacePresets)) return false;
+                if (!lhs.RacePresets.SequenceEqual(rhs.RacePresets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Chargen_FieldIndex.MorphGroups) ?? true))
             {

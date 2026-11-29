@@ -2166,11 +2166,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.ProjectedDecals) ?? true))
             {
-                if (!lhs.ProjectedDecals.SequenceEqualNullable(rhs.ProjectedDecals)) return false;
+                if (!lhs.ProjectedDecals.SequenceEqualNullable(rhs.ProjectedDecals, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.ScatterProjectedDecals) ?? true))
             {
-                if (!lhs.ScatterProjectedDecals.SequenceEqualNullable(rhs.ScatterProjectedDecals)) return false;
+                if (!lhs.ScatterProjectedDecals.SequenceEqualNullable(rhs.ScatterProjectedDecals, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.Decal) ?? true))
             {

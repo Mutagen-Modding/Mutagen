@@ -1651,7 +1651,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Note_FieldIndex.Quests) ?? true))
             {
-                if (!lhs.Quests.SequenceEqualNullable(rhs.Quests)) return false;
+                if (!lhs.Quests.SequenceEqual(rhs.Quests, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Note_FieldIndex.Texture) ?? true))
             {

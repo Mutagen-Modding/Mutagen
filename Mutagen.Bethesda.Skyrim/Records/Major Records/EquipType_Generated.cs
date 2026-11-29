@@ -1096,7 +1096,7 @@ namespace Mutagen.Bethesda.Skyrim
             if (!base.Equals((ISkyrimMajorRecordGetter)lhs, (ISkyrimMajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)EquipType_FieldIndex.SlotParents) ?? true))
             {
-                if (!lhs.SlotParents.SequenceEqualNullable(rhs.SlotParents)) return false;
+                if (!lhs.SlotParents.SequenceEqualNullable(rhs.SlotParents, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)EquipType_FieldIndex.UseAllParents) ?? true))
             {

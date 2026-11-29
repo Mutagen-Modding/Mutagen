@@ -1350,11 +1350,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.WeatherKeywords) ?? true))
             {
-                if (!lhs.WeatherKeywords.SequenceEqualNullable(rhs.WeatherKeywords)) return false;
+                if (!lhs.WeatherKeywords.SequenceEqual(rhs.WeatherKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.MarkerKeywords) ?? true))
             {
-                if (!lhs.MarkerKeywords.SequenceEqualNullable(rhs.MarkerKeywords)) return false;
+                if (!lhs.MarkerKeywords.SequenceEqual(rhs.MarkerKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.SwitchGroup) ?? true))
             {

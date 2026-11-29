@@ -4378,7 +4378,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.RemovedPersistLocationReferences) ?? true))
             {
-                if (!lhs.RemovedPersistLocationReferences.SequenceEqualNullable(rhs.RemovedPersistLocationReferences)) return false;
+                if (!lhs.RemovedPersistLocationReferences.SequenceEqualNullable(rhs.RemovedPersistLocationReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.AddedUniqueBaseForms) ?? true))
             {
@@ -4390,7 +4390,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.RemovedUniqueBaseForms) ?? true))
             {
-                if (!lhs.RemovedUniqueBaseForms.SequenceEqualNullable(rhs.RemovedUniqueBaseForms)) return false;
+                if (!lhs.RemovedUniqueBaseForms.SequenceEqualNullable(rhs.RemovedUniqueBaseForms, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.AddedUniqueNpcs) ?? true))
             {
@@ -4402,7 +4402,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.RemovedUniqueNpcs) ?? true))
             {
-                if (!lhs.RemovedUniqueNpcs.SequenceEqualNullable(rhs.RemovedUniqueNpcs)) return false;
+                if (!lhs.RemovedUniqueNpcs.SequenceEqualNullable(rhs.RemovedUniqueNpcs, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.AddedSpecialReferences) ?? true))
             {
@@ -4414,7 +4414,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.RemovedSpecialReferences) ?? true))
             {
-                if (!lhs.RemovedSpecialReferences.SequenceEqualNullable(rhs.RemovedSpecialReferences)) return false;
+                if (!lhs.RemovedSpecialReferences.SequenceEqualNullable(rhs.RemovedSpecialReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.MasterWorldspaceCells) ?? true))
             {
@@ -4422,11 +4422,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.AddedInitiallyDisabledReferences) ?? true))
             {
-                if (!lhs.AddedInitiallyDisabledReferences.SequenceEqualNullable(rhs.AddedInitiallyDisabledReferences)) return false;
+                if (!lhs.AddedInitiallyDisabledReferences.SequenceEqualNullable(rhs.AddedInitiallyDisabledReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.MasterInitiallyDisabledReferences) ?? true))
             {
-                if (!lhs.MasterInitiallyDisabledReferences.SequenceEqualNullable(rhs.MasterInitiallyDisabledReferences)) return false;
+                if (!lhs.MasterInitiallyDisabledReferences.SequenceEqualNullable(rhs.MasterInitiallyDisabledReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.AddedEnablePointReferences) ?? true))
             {
@@ -4442,7 +4442,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.Properties2) ?? true))
             {

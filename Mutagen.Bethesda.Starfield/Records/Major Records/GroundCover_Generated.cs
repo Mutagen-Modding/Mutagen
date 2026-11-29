@@ -1496,7 +1496,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)GroundCover_FieldIndex.LandscapeTextures) ?? true))
             {
-                if (!lhs.LandscapeTextures.SequenceEqualNullable(rhs.LandscapeTextures)) return false;
+                if (!lhs.LandscapeTextures.SequenceEqual(rhs.LandscapeTextures, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)GroundCover_FieldIndex.PaintedMaterialThreshold) ?? true))
             {

@@ -4309,7 +4309,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LitWater) ?? true))
             {
-                if (!lhs.LitWater.SequenceEqualNullable(rhs.LitWater)) return false;
+                if (!lhs.LitWater.SequenceEqual(rhs.LitWater, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LinkedDecals) ?? true))
             {
@@ -4397,7 +4397,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LinkedRooms) ?? true))
             {
-                if (!lhs.LinkedRooms.SequenceEqualNullable(rhs.LinkedRooms)) return false;
+                if (!lhs.LinkedRooms.SequenceEqual(rhs.LinkedRooms, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.OcclusionPlane) ?? true))
             {
@@ -4417,7 +4417,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.DistantLodData) ?? true))
             {
-                if (!lhs.DistantLodData.SequenceEqualNullable(rhs.DistantLodData)) return false;
+                if (!lhs.DistantLodData.SequenceEqualNullable(rhs.DistantLodData, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {

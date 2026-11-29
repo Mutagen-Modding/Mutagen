@@ -903,7 +903,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (!base.Equals((IRegionDataGetter)lhs, (IRegionDataGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)RegionGrasses_FieldIndex.Grasses) ?? true))
             {
-                if (!lhs.Grasses.SequenceEqualNullable(rhs.Grasses)) return false;
+                if (!lhs.Grasses.SequenceEqualNullable(rhs.Grasses, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

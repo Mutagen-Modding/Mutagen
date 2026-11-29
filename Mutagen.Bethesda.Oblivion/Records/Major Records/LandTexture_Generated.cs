@@ -1197,7 +1197,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)LandTexture_FieldIndex.PotentialGrass) ?? true))
             {
-                if (!lhs.PotentialGrass.SequenceEqualNullable(rhs.PotentialGrass)) return false;
+                if (!lhs.PotentialGrass.SequenceEqual(rhs.PotentialGrass, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

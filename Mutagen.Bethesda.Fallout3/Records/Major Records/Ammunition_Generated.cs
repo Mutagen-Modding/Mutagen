@@ -2015,7 +2015,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.AmmoEffects) ?? true))
             {
-                if (!lhs.AmmoEffects.SequenceEqualNullable(rhs.AmmoEffects)) return false;
+                if (!lhs.AmmoEffects.SequenceEqual(rhs.AmmoEffects, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

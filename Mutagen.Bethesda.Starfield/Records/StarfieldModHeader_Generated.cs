@@ -1920,7 +1920,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)StarfieldModHeader_FieldIndex.OverriddenForms) ?? true))
             {
-                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms)) return false;
+                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarfieldModHeader_FieldIndex.Screenshot) ?? true))
             {

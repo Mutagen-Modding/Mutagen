@@ -1510,11 +1510,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.MergedTo) ?? true))
             {
-                if (!lhs.MergedTo.SequenceEqualNullable(rhs.MergedTo)) return false;
+                if (!lhs.MergedTo.SequenceEqual(rhs.MergedTo, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PreferredMerges) ?? true))
             {
-                if (!lhs.PreferredMerges.SequenceEqualNullable(rhs.PreferredMerges)) return false;
+                if (!lhs.PreferredMerges.SequenceEqual(rhs.PreferredMerges, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.LinkedDoors) ?? true))
             {

@@ -4203,7 +4203,7 @@ namespace Mutagen.Bethesda.Skyrim
             if (!base.Equals((ISkyrimMajorRecordGetter)lhs, (ISkyrimMajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.CloudTextures) ?? true))
             {
-                if (!lhs.CloudTextures.SequenceEqualNullable(rhs.CloudTextures)) return false;
+                if (!lhs.CloudTextures.SequenceEqual(rhs.CloudTextures, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.DNAM) ?? true))
             {
@@ -4479,7 +4479,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyStatics) ?? true))
             {
-                if (!lhs.SkyStatics.SequenceEqualNullable(rhs.SkyStatics)) return false;
+                if (!lhs.SkyStatics.SequenceEqual(rhs.SkyStatics, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.ImageSpaces) ?? true))
             {

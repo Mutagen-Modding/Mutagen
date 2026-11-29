@@ -994,7 +994,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageIdles_FieldIndex.Animations) ?? true))
             {
-                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations)) return false;
+                if (!lhs.Animations.SequenceEqual(rhs.Animations, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

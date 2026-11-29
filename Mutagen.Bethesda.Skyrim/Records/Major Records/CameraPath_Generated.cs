@@ -1408,7 +1408,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraPath_FieldIndex.RelatedPaths) ?? true))
             {
-                if (!lhs.RelatedPaths.SequenceEqualNullable(rhs.RelatedPaths)) return false;
+                if (!lhs.RelatedPaths.SequenceEqual(rhs.RelatedPaths, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraPath_FieldIndex.Zoom) ?? true))
             {
@@ -1420,7 +1420,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraPath_FieldIndex.Shots) ?? true))
             {
-                if (!lhs.Shots.SequenceEqualNullable(rhs.Shots)) return false;
+                if (!lhs.Shots.SequenceEqual(rhs.Shots, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

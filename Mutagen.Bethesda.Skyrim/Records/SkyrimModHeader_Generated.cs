@@ -1637,7 +1637,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)SkyrimModHeader_FieldIndex.OverriddenForms) ?? true))
             {
-                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms)) return false;
+                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SkyrimModHeader_FieldIndex.INTV) ?? true))
             {

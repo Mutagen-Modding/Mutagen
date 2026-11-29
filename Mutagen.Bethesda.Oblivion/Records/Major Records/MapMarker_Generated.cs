@@ -1013,7 +1013,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)MapMarker_FieldIndex.Types) ?? true))
             {
-                if (!lhs.Types.SequenceEqualNullable(rhs.Types)) return false;
+                if (!lhs.Types.SequenceEqualNullable(rhs.Types, (l, r) => l == r)) return false;
             }
             return true;
         }

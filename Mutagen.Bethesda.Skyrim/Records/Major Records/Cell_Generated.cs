@@ -3621,7 +3621,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Regions) ?? true))
             {
-                if (!lhs.Regions.SequenceEqualNullable(rhs.Regions)) return false;
+                if (!lhs.Regions.SequenceEqualNullable(rhs.Regions, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Location) ?? true))
             {

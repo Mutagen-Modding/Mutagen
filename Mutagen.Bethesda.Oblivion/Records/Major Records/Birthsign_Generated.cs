@@ -1204,7 +1204,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Birthsign_FieldIndex.Spells) ?? true))
             {
-                if (!lhs.Spells.SequenceEqualNullable(rhs.Spells)) return false;
+                if (!lhs.Spells.SequenceEqual(rhs.Spells, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

@@ -1129,7 +1129,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.EXASs) ?? true))
             {
-                if (!lhs.EXASs.SequenceEqualNullable(rhs.EXASs)) return false;
+                if (!lhs.EXASs.SequenceEqualNullable(rhs.EXASs, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.EXBS) ?? true))
             {

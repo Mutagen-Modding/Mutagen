@@ -903,7 +903,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (!base.Equals((IRegionDataGetter)lhs, (IRegionDataGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)RegionImposters_FieldIndex.Imposters) ?? true))
             {
-                if (!lhs.Imposters.SequenceEqualNullable(rhs.Imposters)) return false;
+                if (!lhs.Imposters.SequenceEqualNullable(rhs.Imposters, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

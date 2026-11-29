@@ -879,7 +879,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAGameplayOptionsNodeGetter)lhs, (IAGameplayOptionsNodeGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)GameplayOptionsGroupLeaf_FieldIndex.GameplayOptions) ?? true))
             {
-                if (!lhs.GameplayOptions.SequenceEqualNullable(rhs.GameplayOptions)) return false;
+                if (!lhs.GameplayOptions.SequenceEqual(rhs.GameplayOptions, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

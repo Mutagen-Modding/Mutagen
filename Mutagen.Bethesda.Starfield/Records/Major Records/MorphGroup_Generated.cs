@@ -962,7 +962,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)MorphGroup_FieldIndex.Morphs) ?? true))
             {
-                if (!lhs.Morphs.SequenceEqualNullable(rhs.Morphs)) return false;
+                if (!lhs.Morphs.SequenceEqual(rhs.Morphs, (l, r) => string.Equals(l, r))) return false;
             }
             return true;
         }

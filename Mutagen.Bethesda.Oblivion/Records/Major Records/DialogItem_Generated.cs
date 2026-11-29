@@ -1853,7 +1853,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogItem_FieldIndex.Topics) ?? true))
             {
-                if (!lhs.Topics.SequenceEqualNullable(rhs.Topics)) return false;
+                if (!lhs.Topics.SequenceEqual(rhs.Topics, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogItem_FieldIndex.Responses) ?? true))
             {
@@ -1865,11 +1865,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogItem_FieldIndex.Choices) ?? true))
             {
-                if (!lhs.Choices.SequenceEqualNullable(rhs.Choices)) return false;
+                if (!lhs.Choices.SequenceEqual(rhs.Choices, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogItem_FieldIndex.LinkFrom) ?? true))
             {
-                if (!lhs.LinkFrom.SequenceEqualNullable(rhs.LinkFrom)) return false;
+                if (!lhs.LinkFrom.SequenceEqual(rhs.LinkFrom, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogItem_FieldIndex.Script) ?? true))
             {

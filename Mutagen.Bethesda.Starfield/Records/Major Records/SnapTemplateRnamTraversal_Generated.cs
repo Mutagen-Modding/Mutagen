@@ -949,7 +949,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateRnamTraversal_FieldIndex.NodeIDs) ?? true))
             {
-                if (!lhs.NodeIDs.SequenceEqualNullable(rhs.NodeIDs)) return false;
+                if (!lhs.NodeIDs.SequenceEqual(rhs.NodeIDs, (l, r) => l == r)) return false;
             }
             return true;
         }

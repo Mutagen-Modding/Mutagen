@@ -4099,7 +4099,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNoisemaps) ?? true))
             {
-                if (!lhs.UnusedNoisemaps.SequenceEqualNullable(rhs.UnusedNoisemaps)) return false;
+                if (!lhs.UnusedNoisemaps.SequenceEqual(rhs.UnusedNoisemaps, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Opacity) ?? true))
             {

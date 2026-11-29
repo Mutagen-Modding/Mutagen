@@ -1426,7 +1426,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.DataInputIndices) ?? true))
             {
-                if (!lhs.DataInputIndices.SequenceEqualNullable(rhs.DataInputIndices)) return false;
+                if (!lhs.DataInputIndices.SequenceEqual(rhs.DataInputIndices, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.FlagsOverride) ?? true))
             {

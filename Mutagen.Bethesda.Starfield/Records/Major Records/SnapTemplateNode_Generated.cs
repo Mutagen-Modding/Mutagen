@@ -2021,7 +2021,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.CNAM) ?? true))
             {
@@ -2037,11 +2037,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.AdjacentSnapNodes) ?? true))
             {
-                if (!lhs.AdjacentSnapNodes.SequenceEqualNullable(rhs.AdjacentSnapNodes)) return false;
+                if (!lhs.AdjacentSnapNodes.SequenceEqual(rhs.AdjacentSnapNodes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.SnapAngles) ?? true))
             {
-                if (!lhs.SnapAngles.SequenceEqualNullable(rhs.SnapAngles)) return false;
+                if (!lhs.SnapAngles.SequenceEqual(rhs.SnapAngles, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.ArtObject) ?? true))
             {

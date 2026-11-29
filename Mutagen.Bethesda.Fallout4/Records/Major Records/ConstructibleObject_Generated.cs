@@ -1962,7 +1962,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)ConstructibleObject_FieldIndex.Categories) ?? true))
             {
-                if (!lhs.Categories.SequenceEqualNullable(rhs.Categories)) return false;
+                if (!lhs.Categories.SequenceEqualNullable(rhs.Categories, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ConstructibleObject_FieldIndex.CreatedObjectCounts) ?? true))
             {

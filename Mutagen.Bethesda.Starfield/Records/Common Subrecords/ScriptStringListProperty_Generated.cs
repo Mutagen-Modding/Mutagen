@@ -883,7 +883,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IScriptPropertyGetter)lhs, (IScriptPropertyGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)ScriptStringListProperty_FieldIndex.Data) ?? true))
             {
-                if (!lhs.Data.SequenceEqualNullable(rhs.Data)) return false;
+                if (!lhs.Data.SequenceEqual(rhs.Data, (l, r) => string.Equals(l, r))) return false;
             }
             return true;
         }

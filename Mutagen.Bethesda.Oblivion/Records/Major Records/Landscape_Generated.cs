@@ -1393,7 +1393,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Landscape_FieldIndex.Textures) ?? true))
             {
-                if (!lhs.Textures.SequenceEqualNullable(rhs.Textures)) return false;
+                if (!lhs.Textures.SequenceEqualNullable(rhs.Textures, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
