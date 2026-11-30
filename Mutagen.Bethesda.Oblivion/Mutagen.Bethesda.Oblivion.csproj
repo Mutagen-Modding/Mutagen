@@ -922,6 +922,7 @@
     </Compile>
     <Compile Include="OblivionMultiModOverlay_Generated.cs" />
     <Compile Include="OblivionGameModule_Generated.cs" />
+    <Compile Include="OblivionRegistrationCapabilities_Generated.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />
