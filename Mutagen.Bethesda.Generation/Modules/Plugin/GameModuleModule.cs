@@ -71,6 +71,8 @@ public class GameModuleModule : GenerationModule
                 sb.AppendLine($"public {nameof(IMod)} ImportMod({nameof(ModPath)} path, {nameof(GameRelease)} release, {nameof(BinaryReadParameters)}? param) => {mod.Name}.CreateFromBinary(path{release}, param);");
                 sb.AppendLine();
                 sb.AppendLine($"public {nameof(IModDisposeGetter)} ImportModOverlay({nameof(ModPath)} path, {nameof(GameRelease)} release, {nameof(BinaryReadParameters)}? param) => {mod.Name}.CreateFromBinaryOverlay(path{release}, param);");
+                sb.AppendLine();
+                sb.AppendLine($"public {nameof(IModDisposeGetter)} CreateMultiModOverlay({nameof(ModKey)} modKey, IReadOnlyList<{nameof(IModDisposeGetter)}> overlays, IReadOnlyList<{nameof(IMasterReferenceGetter)}> mergedMasters) => new {ModModule.ModName(mod)}MultiModOverlay(modKey, overlays.Cast<{mod.Interface(getter: true)}>(), mergedMasters);");
             }
         }
 
