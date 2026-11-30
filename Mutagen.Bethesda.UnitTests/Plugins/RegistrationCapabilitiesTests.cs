@@ -39,6 +39,19 @@ public class RegistrationCapabilitiesTests
         classes.Where(t => LoquiRegistration.GetRegister(t) is not IGrupRecordRegistration).ShouldBeEmpty();
     }
 
+    [Theory]
+    [MemberData(nameof(Games))]
+    public void InstantiableMajorRecordsHaveRegistrationsThatImplementTheCapability(GameCategory category)
+    {
+        var records = TypesOf(category)
+            .Where(t => !t.IsAbstract
+                        && t.GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic, [typeof(FormKey), typeof(GameRelease)]) != null)
+            .ToArray();
+
+        records.ShouldNotBeEmpty();
+        records.Where(t => LoquiRegistration.GetRegister(t) is not IMajorRecordInstantiator).ShouldBeEmpty();
+    }
+
     private static Type[] TypesOf(GameCategory category)
     {
         return GameRuntime.Modules.Single(m => m.Category == category).GetType().Assembly.GetTypes();
