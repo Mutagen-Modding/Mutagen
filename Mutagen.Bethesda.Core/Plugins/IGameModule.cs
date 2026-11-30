@@ -39,4 +39,10 @@ internal interface IGameModule
     IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param);
 
     IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param);
+
+    /// <summary>Presents overlays of a mod's split files as one mod.</summary>
+    IModDisposeGetter CreateMultiModOverlay(
+        ModKey modKey,
+        IReadOnlyList<IModDisposeGetter> overlays,
+        IReadOnlyList<IMasterReferenceGetter> mergedMasters);
 }

@@ -307,7 +307,8 @@ namespace Mutagen.Bethesda.Plugins.Records
             var mergedMasters = MergeMasters(overlays, loadOrder, splitModKeys);
 
             // Create multi-file overlay that presents all the split files as one unified mod
-            return CreateMultiFileOverlay(targetModKey, release, overlays, mergedMasters);
+            var module = GetGameModule(release);
+            return InvokeFactory(() => module.CreateMultiModOverlay(targetModKey, overlays, mergedMasters));
         }
 
         private static IReadOnlyList<IMasterReferenceGetter> MergeMasters(
@@ -350,75 +351,6 @@ namespace Mutagen.Bethesda.Plugins.Records
             }
 
             return result.AsReadOnly();
-        }
-
-        private static IModDisposeGetter CreateMultiFileOverlay(
-            ModKey modKey,
-            GameRelease gameRelease,
-            List<IModDisposeGetter> overlays,
-            IReadOnlyList<IMasterReferenceGetter> mergedMasters)
-        {
-            // Determine which multi-file overlay class to instantiate based on game release
-            var (typeName, assemblyName) = gameRelease.ToCategory().GetMultiFileOverlayTypeInfo();
-
-            // Load the overlay type with assembly-qualified name
-            var assemblyQualifiedName = $"{typeName}, {assemblyName}";
-            var overlayType = Type.GetType(assemblyQualifiedName);
-            if (overlayType == null)
-            {
-                throw new InvalidOperationException($"Could not find multi-file overlay type: {assemblyQualifiedName}");
-            }
-
-            // Find the constructor - look for any constructor matching the pattern:
-            // (ModKey, IEnumerable<IXXXModGetter>, IReadOnlyList<IMasterReferenceGetter>)
-            var constructor = overlayType.GetConstructors(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance)
-                .FirstOrDefault(c =>
-                {
-                    var parameters = c.GetParameters();
-                    if (parameters.Length != 3) return false;
-                    if (parameters[0].ParameterType != typeof(ModKey)) return false;
-                    // Check that parameter 1 is IEnumerable<T> where T is assignable from IModGetter
-                    if (!parameters[1].ParameterType.IsGenericType) return false;
-                    var genDef = parameters[1].ParameterType.GetGenericTypeDefinition();
-                    if (genDef != typeof(IEnumerable<>)) return false;
-                    var listElementType = parameters[1].ParameterType.GetGenericArguments()[0];
-                    if (!typeof(IModGetter).IsAssignableFrom(listElementType)) return false;
-                    if (parameters[2].ParameterType != typeof(IReadOnlyList<IMasterReferenceGetter>)) return false;
-                    return true;
-                });
-
-            if (constructor == null)
-            {
-                throw new InvalidOperationException($"Could not find appropriate constructor for {assemblyQualifiedName}");
-            }
-
-            // Get the expected list element type from the constructor parameter
-            var listParameterType = constructor.GetParameters()[1].ParameterType;
-            var listElementType = listParameterType.GetGenericArguments()[0];
-
-            // Create a properly-typed list by casting each overlay to the expected type
-            // Use reflection to create a List<TCorrectType>
-            var typedListType = typeof(List<>).MakeGenericType(listElementType);
-            var typedList = (System.Collections.IList)System.Activator.CreateInstance(typedListType)!;
-            foreach (var item in overlays)
-            {
-                typedList.Add(item);
-            }
-
-            // Instantiate the overlay
-            var overlay = constructor.Invoke(new object[]
-            {
-                modKey,
-                typedList,
-                mergedMasters
-            });
-
-            if (overlay == null)
-            {
-                throw new InvalidOperationException($"Failed to create multi-file overlay of type {assemblyQualifiedName}");
-            }
-
-            return (IModDisposeGetter)overlay;
         }
 
         private static void ValidateNoDuplicates(List<IModDisposeGetter> overlays, ModKey modKey, GameRelease release)
