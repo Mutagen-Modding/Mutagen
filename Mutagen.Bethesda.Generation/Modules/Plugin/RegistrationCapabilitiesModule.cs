@@ -1,6 +1,8 @@
 using Loqui;
 using Loqui.Generation;
+using Mutagen.Bethesda.Generation.Modules.Binary;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
@@ -28,6 +30,7 @@ public class RegistrationCapabilitiesModule : GenerationModule
         ObjectGeneration.AddAutogenerationComment(sb);
         sb.AppendLine("#nullable enable");
         sb.AppendLine("using Mutagen.Bethesda.Plugins;");
+        sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Overlay;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Streams;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Translations;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Internals;");
@@ -99,7 +102,29 @@ public class RegistrationCapabilitiesModule : GenerationModule
                 binaryFactory,
                 $"{obj.Name} {binaryFactory}.CreateFromBinary({nameof(MutagenFrame)} frame, {nameof(TypedParseParams)} translationParams) => {obj.Name}.CreateFromBinary(frame, translationParams);"));
         }
+        if (HasBinaryOverlayFactory(obj))
+        {
+            var getter = obj.Interface(getter: true);
+            var overlayFactory = $"{nameof(IBinaryOverlayFactory<>)}<{getter}>";
+            capabilities.Add(new(
+                overlayFactory,
+                $"{getter} {overlayFactory}.CreateBinaryOverlay({nameof(OverlayStream)} stream, {nameof(BinaryOverlayFactoryPackage)} package, {nameof(TypedParseParams)} translationParams) => {obj.Name}BinaryOverlay.{obj.Name}Factory(stream, package, translationParams);"));
+        }
         return capabilities;
+    }
+
+    // Mirrors when PluginTranslationModule generates a {Name}Factory(OverlayStream, BinaryOverlayFactoryPackage, TypedParseParams).
+    // Variable length structs take an extra finalPos. Objects whose factory is hand-written, abstract ones and those
+    // that opt out of the generated ctor, implement the capability by hand.
+    private static bool HasBinaryOverlayFactory(ObjectGeneration obj)
+    {
+        var data = obj.GetObjectData();
+        return !obj.Abstract
+               && obj.GetObjectType() != ObjectType.Mod
+               && obj.Generics.Count == 0
+               && data.BinaryOverlay == BinaryGenerationType.Normal
+               && data.BinaryOverlayGenerateCtor
+               && !obj.IsVariableLengthStruct();
     }
 
     // Mirrors where TriggeringRecordModule puts the static GrupRecordType on the class.
