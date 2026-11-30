@@ -1,4 +1,5 @@
 using System.Reflection;
+using Loqui;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Internals;
 using Shouldly;
@@ -24,6 +25,18 @@ public class RegistrationCapabilitiesTests
 
         registrations.ShouldNotBeEmpty();
         registrations.Where(t => !t.IsAssignableTo(typeof(ITriggeringRecordRegistration))).ShouldBeEmpty();
+    }
+
+    [Theory]
+    [MemberData(nameof(Games))]
+    public void ClassesWithGrupRecordTypeHaveRegistrationsThatImplementTheCapability(GameCategory category)
+    {
+        var classes = TypesOf(category)
+            .Where(t => t.GetField(Constants.GrupRecordTypeMember, DeclaredStatic) != null)
+            .ToArray();
+
+        classes.ShouldNotBeEmpty();
+        classes.Where(t => LoquiRegistration.GetRegister(t) is not IGrupRecordRegistration).ShouldBeEmpty();
     }
 
     private static Type[] TypesOf(GameCategory category)

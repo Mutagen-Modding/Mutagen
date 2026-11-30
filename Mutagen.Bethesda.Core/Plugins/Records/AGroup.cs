@@ -179,14 +179,7 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
 
 internal static class GroupRecordTypeGetter<T>
 {
-    public static readonly RecordType GRUP_RECORD_TYPE;
-
-    static GroupRecordTypeGetter()
-    {
-        var regis = LoquiRegistration.GetRegister(typeof(T));
-        if (regis == null) throw new ArgumentException();
-        GRUP_RECORD_TYPE = (RecordType)regis.ClassType.GetField(Constants.GrupRecordTypeMember)!.GetValue(null)!;
-    }
+    public static readonly RecordType GRUP_RECORD_TYPE = RegistrationCapability.Get<IGrupRecordRegistration>(typeof(T)).GrupRecordType;
 }
 
 internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKey>
