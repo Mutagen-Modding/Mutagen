@@ -2,6 +2,7 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Oblivion;
 
@@ -37,6 +38,11 @@ public partial class GameSetting : IGameSettingCommon
                 throw new ArgumentException($"Unknown game type: {settingType.Value}");
         }
     }
+}
+
+partial class GameSetting_Registration : IBinaryFactory<GameSetting>
+{
+    GameSetting IBinaryFactory<GameSetting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSetting.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GameSettingBinaryOverlay

@@ -4,6 +4,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Translations.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Fallout3;
 
@@ -45,6 +46,11 @@ public partial class Global : GlobalCustomParsing.IGlobalCommon
                 }
             });
     }
+}
+
+partial class Global_Registration : IBinaryFactory<Global>
+{
+    Global IBinaryFactory<Global>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Global.CreateFromBinary(frame, translationParams);
 }
 
 partial class GlobalBinaryWriteTranslation

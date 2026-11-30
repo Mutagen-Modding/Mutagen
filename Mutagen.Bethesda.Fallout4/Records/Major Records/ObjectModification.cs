@@ -7,6 +7,7 @@ using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Fallout4;
 
@@ -76,6 +77,11 @@ partial class AObjectModification
             throw;
         }
     }
+}
+
+partial class AObjectModification_Registration : IBinaryFactory<AObjectModification>
+{
+    AObjectModification IBinaryFactory<AObjectModification>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AObjectModification.CreateFromBinary(frame, translationParams);
 }
 
 partial class AObjectModificationBinaryCreateTranslation

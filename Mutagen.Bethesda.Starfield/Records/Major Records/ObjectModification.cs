@@ -6,6 +6,7 @@ using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Noggog;
 using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -84,6 +85,11 @@ partial class AObjectModification
             throw;
         }
     }
+}
+
+partial class AObjectModification_Registration : IBinaryFactory<AObjectModification>
+{
+    AObjectModification IBinaryFactory<AObjectModification>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AObjectModification.CreateFromBinary(frame, translationParams);
 }
 
 partial class AObjectModificationBinaryCreateTranslation

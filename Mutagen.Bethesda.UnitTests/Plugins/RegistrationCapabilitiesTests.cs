@@ -1,6 +1,8 @@
 using System.Reflection;
 using Loqui;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
 using Shouldly;
 using Xunit;
@@ -50,6 +52,20 @@ public class RegistrationCapabilitiesTests
 
         records.ShouldNotBeEmpty();
         records.Where(t => LoquiRegistration.GetRegister(t) is not IMajorRecordInstantiator).ShouldBeEmpty();
+    }
+
+    // Generic objects are left out: Loqui emits their registrations without partial, and they are always created directly.
+    [Theory]
+    [MemberData(nameof(Games))]
+    public void ObjectsWithBinaryFactoryHaveRegistrationsThatImplementTheCapability(GameCategory category)
+    {
+        var objects = TypesOf(category)
+            .Where(t => !t.ContainsGenericParameters
+                        && t.GetMethod("CreateFromBinary", DeclaredStatic, [typeof(MutagenFrame), typeof(TypedParseParams)])?.ReturnType == t)
+            .ToArray();
+
+        objects.ShouldNotBeEmpty();
+        objects.Where(t => !typeof(IBinaryFactory<>).MakeGenericType(t).IsInstanceOfType(LoquiRegistration.GetRegister(t))).ShouldBeEmpty();
     }
 
     private static Type[] TypesOf(GameCategory category)

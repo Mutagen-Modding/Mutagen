@@ -867,6 +867,11 @@ public partial class Condition
     }
 }
 
+partial class Condition_Registration : IBinaryFactory<Condition>
+{
+    Condition IBinaryFactory<Condition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Condition.CreateFromBinary(frame, translationParams);
+}
+
 public static class ParameterTypeMixIn
 {
     public static Condition.ParameterCategory GetCategory(this Condition.ParameterType type)

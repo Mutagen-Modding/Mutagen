@@ -5,6 +5,7 @@ using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Starfield.Internals;
 using Mutagen.Bethesda.Strings.DI;
 using Noggog;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -241,6 +242,11 @@ public partial class AComponent
     {
         return Enum.Parse<ComponentType>(bfcb.AsString(MutagenEncoding._1252));
     }
+}
+
+partial class AComponent_Registration : IBinaryFactory<AComponent>
+{
+    AComponent IBinaryFactory<AComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AComponent.CreateFromBinary(frame, translationParams);
 }
 
 partial class AComponentBinaryOverlay

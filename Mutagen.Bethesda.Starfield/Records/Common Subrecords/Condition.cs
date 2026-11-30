@@ -1074,6 +1074,11 @@ public partial class Condition
     }
 }
 
+partial class Condition_Registration : IBinaryFactory<Condition>
+{
+    Condition IBinaryFactory<Condition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Condition.CreateFromBinary(frame, translationParams);
+}
+
 partial class ConditionBinaryCreateTranslation
 {
     public const byte CompareMask = 0xE0;
