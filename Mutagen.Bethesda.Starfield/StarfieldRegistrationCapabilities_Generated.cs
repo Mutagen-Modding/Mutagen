@@ -15,19 +15,28 @@ internal partial class AComponent_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AcousticSpace_Registration : ITriggeringRecordRegistration
+internal partial class AcousticSpace_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AcousticSpace.GrupRecordType;
 }
 
-internal partial class ActionRecord_Registration : ITriggeringRecordRegistration
+internal partial class ActionRecord_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ActionRecord.GrupRecordType;
 }
 
-internal partial class Activator_Registration : ITriggeringRecordRegistration
+internal partial class Activator_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Activator.GrupRecordType;
 }
 
 internal partial class Activity_Registration : ITriggeringRecordRegistration
@@ -45,14 +54,20 @@ internal partial class ActorInstanceNamingRules_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ActorValueInformation_Registration : ITriggeringRecordRegistration
+internal partial class ActorValueInformation_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ActorValueInformation.GrupRecordType;
 }
 
-internal partial class ActorValueModulation_Registration : ITriggeringRecordRegistration
+internal partial class ActorValueModulation_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ActorValueModulation.GrupRecordType;
 }
 
 internal partial class ActorValueModulationEntry_Registration : ITriggeringRecordRegistration
@@ -65,9 +80,12 @@ internal partial class AdaptiveTriggerDataComponent_Registration : ITriggeringRe
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AddonNode_Registration : ITriggeringRecordRegistration
+internal partial class AddonNode_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AddonNode.GrupRecordType;
 }
 
 internal partial class AddToInventoryOnDestroyComponent_Registration : ITriggeringRecordRegistration
@@ -75,9 +93,12 @@ internal partial class AddToInventoryOnDestroyComponent_Registration : ITriggeri
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AffinityEvent_Registration : ITriggeringRecordRegistration
+internal partial class AffinityEvent_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AffinityEvent.GrupRecordType;
 }
 
 internal partial class AGameplayOptionsNode_Registration : ITriggeringRecordRegistration
@@ -85,24 +106,36 @@ internal partial class AGameplayOptionsNode_Registration : ITriggeringRecordRegi
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AimAssistModel_Registration : ITriggeringRecordRegistration
+internal partial class AimAssistModel_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AimAssistModel.GrupRecordType;
 }
 
-internal partial class AimAssistPose_Registration : ITriggeringRecordRegistration
+internal partial class AimAssistPose_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AimAssistPose.GrupRecordType;
 }
 
-internal partial class AimModel_Registration : ITriggeringRecordRegistration
+internal partial class AimModel_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AimModel.GrupRecordType;
 }
 
-internal partial class AimOpticalSightMarker_Registration : ITriggeringRecordRegistration
+internal partial class AimOpticalSightMarker_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AimOpticalSightMarker.GrupRecordType;
 }
 
 internal partial class AInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -110,9 +143,12 @@ internal partial class AInstanceNamingRules_Registration : ITriggeringRecordRegi
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AmbienceSet_Registration : ITriggeringRecordRegistration
+internal partial class AmbienceSet_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AmbienceSet.GrupRecordType;
 }
 
 internal partial class AmbientSoundEvent_Registration : ITriggeringRecordRegistration
@@ -120,14 +156,20 @@ internal partial class AmbientSoundEvent_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Ammunition_Registration : ITriggeringRecordRegistration
+internal partial class Ammunition_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Ammunition.GrupRecordType;
 }
 
-internal partial class AnimatedObject_Registration : ITriggeringRecordRegistration
+internal partial class AnimatedObject_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
 }
 
 internal partial class Animation_Registration : ITriggeringRecordRegistration
@@ -150,14 +192,20 @@ internal partial class AnimationSoundTag_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AnimationSoundTagSet_Registration : ITriggeringRecordRegistration
+internal partial class AnimationSoundTagSet_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AnimationSoundTagSet.GrupRecordType;
 }
 
-internal partial class AObjectModification_Registration : ITriggeringRecordRegistration
+internal partial class AObjectModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AObjectModification.GrupRecordType;
 }
 
 internal partial class APerkEffect_Registration : ITriggeringRecordRegistration
@@ -170,14 +218,20 @@ internal partial class APerkEntryPointEffect_Registration : ITriggeringRecordReg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Armor_Registration : ITriggeringRecordRegistration
+internal partial class Armor_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Armor.GrupRecordType;
 }
 
-internal partial class ArmorAddon_Registration : ITriggeringRecordRegistration
+internal partial class ArmorAddon_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
 }
 
 internal partial class ArmorAddonModel_Registration : ITriggeringRecordRegistration
@@ -190,14 +244,20 @@ internal partial class ArmorInstanceNamingRules_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ArmorModification_Registration : ITriggeringRecordRegistration
+internal partial class ArmorModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ArmorModification.GrupRecordType;
 }
 
-internal partial class ArtObject_Registration : ITriggeringRecordRegistration
+internal partial class ArtObject_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ArtObject.GrupRecordType;
 }
 
 internal partial class ASceneAction_Registration : ITriggeringRecordRegistration
@@ -205,9 +265,12 @@ internal partial class ASceneAction_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Atmosphere_Registration : ITriggeringRecordRegistration
+internal partial class Atmosphere_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Atmosphere.GrupRecordType;
 }
 
 internal partial class AtmosphereData_Registration : ITriggeringRecordRegistration
@@ -230,14 +293,20 @@ internal partial class AttackData_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AttractionRule_Registration : ITriggeringRecordRegistration
+internal partial class AttractionRule_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AttractionRule.GrupRecordType;
 }
 
-internal partial class AudioOcclusionPrimitive_Registration : ITriggeringRecordRegistration
+internal partial class AudioOcclusionPrimitive_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => AudioOcclusionPrimitive.GrupRecordType;
 }
 
 internal partial class AVirtualMachineAdapter_Registration : ITriggeringRecordRegistration
@@ -245,14 +314,20 @@ internal partial class AVirtualMachineAdapter_Registration : ITriggeringRecordRe
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class BendableSpline_Registration : ITriggeringRecordRegistration
+internal partial class BendableSpline_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => BendableSpline.GrupRecordType;
 }
 
-internal partial class Biome_Registration : ITriggeringRecordRegistration
+internal partial class Biome_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Biome.GrupRecordType;
 }
 
 internal partial class BiomeFootprints_Registration : ITriggeringRecordRegistration
@@ -260,9 +335,12 @@ internal partial class BiomeFootprints_Registration : ITriggeringRecordRegistrat
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class BiomeMarker_Registration : ITriggeringRecordRegistration
+internal partial class BiomeMarker_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => BiomeMarker.GrupRecordType;
 }
 
 internal partial class BiomeNoise_Registration : ITriggeringRecordRegistration
@@ -305,9 +383,12 @@ internal partial class BlueprintComponentBODSRow_Registration : ITriggeringRecor
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class BodyPartData_Registration : ITriggeringRecordRegistration
+internal partial class BodyPartData_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
 }
 
 internal partial class BodyPartInfoComponent_Registration : ITriggeringRecordRegistration
@@ -315,19 +396,28 @@ internal partial class BodyPartInfoComponent_Registration : ITriggeringRecordReg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class BoneModifier_Registration : ITriggeringRecordRegistration
+internal partial class BoneModifier_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => BoneModifier.GrupRecordType;
 }
 
-internal partial class Book_Registration : ITriggeringRecordRegistration
+internal partial class Book_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Book.GrupRecordType;
 }
 
-internal partial class CameraPath_Registration : ITriggeringRecordRegistration
+internal partial class CameraPath_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => CameraPath.GrupRecordType;
 }
 
 internal partial class CameraSceneAction_Registration : ITriggeringRecordRegistration
@@ -335,19 +425,28 @@ internal partial class CameraSceneAction_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class CameraShot_Registration : ITriggeringRecordRegistration
+internal partial class CameraShot_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => CameraShot.GrupRecordType;
 }
 
-internal partial class Cell_Registration : ITriggeringRecordRegistration
+internal partial class Cell_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
 }
 
-internal partial class CellBlock_Registration : ITriggeringRecordRegistration
+internal partial class CellBlock_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => CellBlock.GrupRecordType;
 }
 
 internal partial class CellGrid_Registration : ITriggeringRecordRegistration
@@ -365,9 +464,12 @@ internal partial class CellMaxHeightData_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class CellSubBlock_Registration : ITriggeringRecordRegistration
+internal partial class CellSubBlock_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => CellSubBlock.GrupRecordType;
 }
 
 internal partial class CellWaterVelocity_Registration : ITriggeringRecordRegistration
@@ -375,9 +477,12 @@ internal partial class CellWaterVelocity_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Challenge_Registration : ITriggeringRecordRegistration
+internal partial class Challenge_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Challenge.GrupRecordType;
 }
 
 internal partial class Chargen_Registration : ITriggeringRecordRegistration
@@ -390,34 +495,52 @@ internal partial class CityMapsUsageComponent_Registration : ITriggeringRecordRe
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Class_Registration : ITriggeringRecordRegistration
+internal partial class Class_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
 }
 
-internal partial class Climate_Registration : ITriggeringRecordRegistration
+internal partial class Climate_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
 }
 
-internal partial class Clouds_Registration : ITriggeringRecordRegistration
+internal partial class Clouds_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Clouds.GrupRecordType;
 }
 
-internal partial class CollisionLayer_Registration : ITriggeringRecordRegistration
+internal partial class CollisionLayer_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => CollisionLayer.GrupRecordType;
 }
 
-internal partial class ColorRecord_Registration : ITriggeringRecordRegistration
+internal partial class ColorRecord_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ColorRecord.GrupRecordType;
 }
 
-internal partial class CombatStyle_Registration : ITriggeringRecordRegistration
+internal partial class CombatStyle_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => CombatStyle.GrupRecordType;
 }
 
 internal partial class CombatStyleTemplates_Registration : ITriggeringRecordRegistration
@@ -440,14 +563,20 @@ internal partial class ConditionGlobal_Registration : ITriggeringRecordRegistrat
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ConditionRecord_Registration : ITriggeringRecordRegistration
+internal partial class ConditionRecord_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ConditionRecord.GrupRecordType;
 }
 
-internal partial class ConstructibleObject_Registration : ITriggeringRecordRegistration
+internal partial class ConstructibleObject_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ConstructibleObject.GrupRecordType;
 }
 
 internal partial class ContactShadowComponent_Registration : ITriggeringRecordRegistration
@@ -460,9 +589,12 @@ internal partial class ContactShadowComponentItem_Registration : ITriggeringReco
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Container_Registration : ITriggeringRecordRegistration
+internal partial class Container_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
 }
 
 internal partial class ContainerComponent_Registration : ITriggeringRecordRegistration
@@ -485,9 +617,12 @@ internal partial class ContainerItem_Registration : ITriggeringRecordRegistratio
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ContainerModification_Registration : ITriggeringRecordRegistration
+internal partial class ContainerModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ContainerModification.GrupRecordType;
 }
 
 internal partial class CreateReferenceToObject_Registration : ITriggeringRecordRegistration
@@ -505,19 +640,28 @@ internal partial class CrowdComponent_Registration : ITriggeringRecordRegistrati
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Curve3D_Registration : ITriggeringRecordRegistration
+internal partial class Curve3D_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Curve3D.GrupRecordType;
 }
 
-internal partial class CurveTable_Registration : ITriggeringRecordRegistration
+internal partial class CurveTable_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => CurveTable.GrupRecordType;
 }
 
-internal partial class DamageType_Registration : ITriggeringRecordRegistration
+internal partial class DamageType_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => DamageType.GrupRecordType;
 }
 
 internal partial class DamageTypeItem_Registration : ITriggeringRecordRegistration
@@ -525,9 +669,12 @@ internal partial class DamageTypeItem_Registration : ITriggeringRecordRegistrati
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Debris_Registration : ITriggeringRecordRegistration
+internal partial class Debris_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Debris.GrupRecordType;
 }
 
 internal partial class DebrisModel_Registration : ITriggeringRecordRegistration
@@ -540,14 +687,20 @@ internal partial class Decal_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class DefaultObject_Registration : ITriggeringRecordRegistration
+internal partial class DefaultObject_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => DefaultObject.GrupRecordType;
 }
 
-internal partial class DefaultObjectManager_Registration : ITriggeringRecordRegistration
+internal partial class DefaultObjectManager_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => DefaultObjectManager.GrupRecordType;
 }
 
 internal partial class DestructableData_Registration : ITriggeringRecordRegistration
@@ -565,9 +718,12 @@ internal partial class DestructionStage_Registration : ITriggeringRecordRegistra
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class DialogBranch_Registration : ITriggeringRecordRegistration
+internal partial class DialogBranch_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => DialogBranch.GrupRecordType;
 }
 
 internal partial class DialogResponse_Registration : ITriggeringRecordRegistration
@@ -580,9 +736,12 @@ internal partial class DialogResponseFlags_Registration : ITriggeringRecordRegis
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class DialogResponses_Registration : ITriggeringRecordRegistration
+internal partial class DialogResponses_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
 }
 
 internal partial class DialogResponsesAdapter_Registration : ITriggeringRecordRegistration
@@ -600,9 +759,12 @@ internal partial class DialogSetParentQuestStage_Registration : ITriggeringRecor
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class DialogTopic_Registration : ITriggeringRecordRegistration
+internal partial class DialogTopic_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
 }
 
 internal partial class DialogueSceneAction_Registration : ITriggeringRecordRegistration
@@ -615,9 +777,12 @@ internal partial class DisplayCaseComponent_Registration : ITriggeringRecordRegi
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Door_Registration : ITriggeringRecordRegistration
+internal partial class Door_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
 }
 
 internal partial class EffectData_Registration : ITriggeringRecordRegistration
@@ -625,9 +790,12 @@ internal partial class EffectData_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class EffectSequence_Registration : ITriggeringRecordRegistration
+internal partial class EffectSequence_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => EffectSequence.GrupRecordType;
 }
 
 internal partial class EffectSequenceComponent_Registration : ITriggeringRecordRegistration
@@ -635,9 +803,12 @@ internal partial class EffectSequenceComponent_Registration : ITriggeringRecordR
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class EffectShader_Registration : ITriggeringRecordRegistration
+internal partial class EffectShader_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
 }
 
 internal partial class EnableParent_Registration : ITriggeringRecordRegistration
@@ -645,14 +816,20 @@ internal partial class EnableParent_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class EquipType_Registration : ITriggeringRecordRegistration
+internal partial class EquipType_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => EquipType.GrupRecordType;
 }
 
-internal partial class Explosion_Registration : ITriggeringRecordRegistration
+internal partial class Explosion_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Explosion.GrupRecordType;
 }
 
 internal partial class ExternalDataSource_Registration : ITriggeringRecordRegistration
@@ -675,14 +852,20 @@ internal partial class ExtraData_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class FacialExpression_Registration : ITriggeringRecordRegistration
+internal partial class FacialExpression_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => FacialExpression.GrupRecordType;
 }
 
-internal partial class Faction_Registration : ITriggeringRecordRegistration
+internal partial class Faction_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
 }
 
 internal partial class FactionHerd_Registration : ITriggeringRecordRegistration
@@ -690,9 +873,12 @@ internal partial class FactionHerd_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Flora_Registration : ITriggeringRecordRegistration
+internal partial class Flora_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Flora.GrupRecordType;
 }
 
 internal partial class FloraInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -700,29 +886,44 @@ internal partial class FloraInstanceNamingRules_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class FloraModification_Registration : ITriggeringRecordRegistration
+internal partial class FloraModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => FloraModification.GrupRecordType;
 }
 
-internal partial class FogVolume_Registration : ITriggeringRecordRegistration
+internal partial class FogVolume_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => FogVolume.GrupRecordType;
 }
 
-internal partial class Footstep_Registration : ITriggeringRecordRegistration
+internal partial class Footstep_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Footstep.GrupRecordType;
 }
 
-internal partial class FootstepSet_Registration : ITriggeringRecordRegistration
+internal partial class FootstepSet_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => FootstepSet.GrupRecordType;
 }
 
-internal partial class ForceData_Registration : ITriggeringRecordRegistration
+internal partial class ForceData_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ForceData.GrupRecordType;
 }
 
 internal partial class ForcedLocRefTypeComponent_Registration : ITriggeringRecordRegistration
@@ -730,9 +931,12 @@ internal partial class ForcedLocRefTypeComponent_Registration : ITriggeringRecor
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class FormFolderKeywordList_Registration : ITriggeringRecordRegistration
+internal partial class FormFolderKeywordList_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => FormFolderKeywordList.GrupRecordType;
 }
 
 internal partial class FormLinkDataComponent_Registration : ITriggeringRecordRegistration
@@ -740,9 +944,12 @@ internal partial class FormLinkDataComponent_Registration : ITriggeringRecordReg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class FormList_Registration : ITriggeringRecordRegistration
+internal partial class FormList_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => FormList.GrupRecordType;
 }
 
 internal partial class FullNameComponent_Registration : ITriggeringRecordRegistration
@@ -750,9 +957,12 @@ internal partial class FullNameComponent_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Furniture_Registration : ITriggeringRecordRegistration
+internal partial class Furniture_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Furniture.GrupRecordType;
 }
 
 internal partial class FurnitureInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -775,14 +985,20 @@ internal partial class GalaxyData_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class GameplayOption_Registration : ITriggeringRecordRegistration
+internal partial class GameplayOption_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameplayOption.GrupRecordType;
 }
 
-internal partial class GameplayOptionsGroup_Registration : ITriggeringRecordRegistration
+internal partial class GameplayOptionsGroup_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameplayOptionsGroup.GrupRecordType;
 }
 
 internal partial class GameplayOptionsGroupLeaf_Registration : ITriggeringRecordRegistration
@@ -795,64 +1011,100 @@ internal partial class GameplayOptionsGroupRoot_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class GameSetting_Registration : ITriggeringRecordRegistration
+internal partial class GameSetting_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameSetting.GrupRecordType;
 }
 
-internal partial class GameSettingBool_Registration : ITriggeringRecordRegistration
+internal partial class GameSettingBool_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameSettingBool.GrupRecordType;
 }
 
-internal partial class GameSettingFloat_Registration : ITriggeringRecordRegistration
+internal partial class GameSettingFloat_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameSettingFloat.GrupRecordType;
 }
 
-internal partial class GameSettingInt_Registration : ITriggeringRecordRegistration
+internal partial class GameSettingInt_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
 }
 
-internal partial class GameSettingString_Registration : ITriggeringRecordRegistration
+internal partial class GameSettingString_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameSettingString.GrupRecordType;
 }
 
-internal partial class GameSettingUInt_Registration : ITriggeringRecordRegistration
+internal partial class GameSettingUInt_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GameSettingUInt.GrupRecordType;
 }
 
-internal partial class GenericBaseForm_Registration : ITriggeringRecordRegistration
+internal partial class GenericBaseForm_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GenericBaseForm.GrupRecordType;
 }
 
-internal partial class GenericBaseFormTemplate_Registration : ITriggeringRecordRegistration
+internal partial class GenericBaseFormTemplate_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GenericBaseFormTemplate.GrupRecordType;
 }
 
-internal partial class Global_Registration : ITriggeringRecordRegistration
+internal partial class Global_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Global.GrupRecordType;
 }
 
-internal partial class Grass_Registration : ITriggeringRecordRegistration
+internal partial class Grass_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Grass.GrupRecordType;
 }
 
-internal partial class GravityWielderEffectData_Registration : ITriggeringRecordRegistration
+internal partial class GravityWielderEffectData_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GravityWielderEffectData.GrupRecordType;
 }
 
-internal partial class GroundCover_Registration : ITriggeringRecordRegistration
+internal partial class GroundCover_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => GroundCover.GrupRecordType;
 }
 
 internal partial class GroupedPackIn_Registration : ITriggeringRecordRegistration
@@ -860,14 +1112,20 @@ internal partial class GroupedPackIn_Registration : ITriggeringRecordRegistratio
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Hazard_Registration : ITriggeringRecordRegistration
+internal partial class Hazard_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Hazard.GrupRecordType;
 }
 
-internal partial class HeadPart_Registration : ITriggeringRecordRegistration
+internal partial class HeadPart_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => HeadPart.GrupRecordType;
 }
 
 internal partial class HeadTracking_Registration : ITriggeringRecordRegistration
@@ -880,24 +1138,36 @@ internal partial class HoudiniDataComponent_Registration : ITriggeringRecordRegi
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class IdleAnimation_Registration : ITriggeringRecordRegistration
+internal partial class IdleAnimation_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
 }
 
-internal partial class IdleMarker_Registration : ITriggeringRecordRegistration
+internal partial class IdleMarker_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => IdleMarker.GrupRecordType;
 }
 
-internal partial class ImageSpace_Registration : ITriggeringRecordRegistration
+internal partial class ImageSpace_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ImageSpace.GrupRecordType;
 }
 
-internal partial class ImageSpaceAdapter_Registration : ITriggeringRecordRegistration
+internal partial class ImageSpaceAdapter_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ImageSpaceAdapter.GrupRecordType;
 }
 
 internal partial class ImageSpaceModifiableFormComponent_Registration : ITriggeringRecordRegistration
@@ -905,9 +1175,12 @@ internal partial class ImageSpaceModifiableFormComponent_Registration : ITrigger
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Impact_Registration : ITriggeringRecordRegistration
+internal partial class Impact_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Impact.GrupRecordType;
 }
 
 internal partial class ImpactData_Registration : ITriggeringRecordRegistration
@@ -915,14 +1188,20 @@ internal partial class ImpactData_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ImpactDataSet_Registration : ITriggeringRecordRegistration
+internal partial class ImpactDataSet_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ImpactDataSet.GrupRecordType;
 }
 
-internal partial class Ingestible_Registration : ITriggeringRecordRegistration
+internal partial class Ingestible_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Ingestible.GrupRecordType;
 }
 
 internal partial class InstanceNamingRuleProperty_Registration : ITriggeringRecordRegistration
@@ -930,9 +1209,12 @@ internal partial class InstanceNamingRuleProperty_Registration : ITriggeringReco
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class InstanceNamingRules_Registration : ITriggeringRecordRegistration
+internal partial class InstanceNamingRules_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => InstanceNamingRules.GrupRecordType;
 }
 
 internal partial class InstanceNamingRuleSet_Registration : ITriggeringRecordRegistration
@@ -940,14 +1222,20 @@ internal partial class InstanceNamingRuleSet_Registration : ITriggeringRecordReg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Key_Registration : ITriggeringRecordRegistration
+internal partial class Key_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Key.GrupRecordType;
 }
 
-internal partial class Keyword_Registration : ITriggeringRecordRegistration
+internal partial class Keyword_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Keyword.GrupRecordType;
 }
 
 internal partial class KeywordFormComponent_Registration : ITriggeringRecordRegistration
@@ -955,29 +1243,44 @@ internal partial class KeywordFormComponent_Registration : ITriggeringRecordRegi
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LandscapeTexture_Registration : ITriggeringRecordRegistration
+internal partial class LandscapeTexture_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LandscapeTexture.GrupRecordType;
 }
 
-internal partial class Layer_Registration : ITriggeringRecordRegistration
+internal partial class Layer_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Layer.GrupRecordType;
 }
 
-internal partial class LayeredMaterialSwap_Registration : ITriggeringRecordRegistration
+internal partial class LayeredMaterialSwap_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LayeredMaterialSwap.GrupRecordType;
 }
 
-internal partial class LegendaryItem_Registration : ITriggeringRecordRegistration
+internal partial class LegendaryItem_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LegendaryItem.GrupRecordType;
 }
 
-internal partial class LensFlare_Registration : ITriggeringRecordRegistration
+internal partial class LensFlare_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LensFlare.GrupRecordType;
 }
 
 internal partial class LensFlareAttachmentFormComponent_Registration : ITriggeringRecordRegistration
@@ -990,9 +1293,12 @@ internal partial class LensFlareSpriteData_Registration : ITriggeringRecordRegis
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LeveledBaseForm_Registration : ITriggeringRecordRegistration
+internal partial class LeveledBaseForm_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LeveledBaseForm.GrupRecordType;
 }
 
 internal partial class LeveledBaseFormEntry_Registration : ITriggeringRecordRegistration
@@ -1000,9 +1306,12 @@ internal partial class LeveledBaseFormEntry_Registration : ITriggeringRecordRegi
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LeveledItem_Registration : ITriggeringRecordRegistration
+internal partial class LeveledItem_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LeveledItem.GrupRecordType;
 }
 
 internal partial class LeveledItemEntry_Registration : ITriggeringRecordRegistration
@@ -1010,9 +1319,12 @@ internal partial class LeveledItemEntry_Registration : ITriggeringRecordRegistra
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LeveledNpc_Registration : ITriggeringRecordRegistration
+internal partial class LeveledNpc_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LeveledNpc.GrupRecordType;
 }
 
 internal partial class LeveledNpcEntry_Registration : ITriggeringRecordRegistration
@@ -1020,9 +1332,12 @@ internal partial class LeveledNpcEntry_Registration : ITriggeringRecordRegistrat
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LeveledPackIn_Registration : ITriggeringRecordRegistration
+internal partial class LeveledPackIn_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LeveledPackIn.GrupRecordType;
 }
 
 internal partial class LeveledPackInEntry_Registration : ITriggeringRecordRegistration
@@ -1030,9 +1345,12 @@ internal partial class LeveledPackInEntry_Registration : ITriggeringRecordRegist
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LeveledSpaceCell_Registration : ITriggeringRecordRegistration
+internal partial class LeveledSpaceCell_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LeveledSpaceCell.GrupRecordType;
 }
 
 internal partial class LeveledSpaceCellEntry_Registration : ITriggeringRecordRegistration
@@ -1040,9 +1358,12 @@ internal partial class LeveledSpaceCellEntry_Registration : ITriggeringRecordReg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Light_Registration : ITriggeringRecordRegistration
+internal partial class Light_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Light.GrupRecordType;
 }
 
 internal partial class LightAnimFormComponent_Registration : ITriggeringRecordRegistration
@@ -1060,9 +1381,12 @@ internal partial class LightBarndoors_Registration : ITriggeringRecordRegistrati
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LightingTemplate_Registration : ITriggeringRecordRegistration
+internal partial class LightingTemplate_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LightingTemplate.GrupRecordType;
 }
 
 internal partial class LinkedReferences_Registration : ITriggeringRecordRegistration
@@ -1075,14 +1399,20 @@ internal partial class LinkedVoiceTypeComponent_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LoadScreen_Registration : ITriggeringRecordRegistration
+internal partial class LoadScreen_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
 }
 
-internal partial class Location_Registration : ITriggeringRecordRegistration
+internal partial class Location_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Location.GrupRecordType;
 }
 
 internal partial class LocationOwnerData_Registration : ITriggeringRecordRegistration
@@ -1090,9 +1420,12 @@ internal partial class LocationOwnerData_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class LocationReferenceType_Registration : ITriggeringRecordRegistration
+internal partial class LocationReferenceType_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => LocationReferenceType.GrupRecordType;
 }
 
 internal partial class LockData_Registration : ITriggeringRecordRegistration
@@ -1105,9 +1438,12 @@ internal partial class LodOwnerComponent_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class MagicEffect_Registration : ITriggeringRecordRegistration
+internal partial class MagicEffect_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
 }
 
 internal partial class MagicEffectSound_Registration : ITriggeringRecordRegistration
@@ -1120,9 +1456,12 @@ internal partial class MagicTargetFormComponent_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class MaterialPath_Registration : ITriggeringRecordRegistration
+internal partial class MaterialPath_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MaterialPath.GrupRecordType;
 }
 
 internal partial class MaterialPropertyComponent_Registration : ITriggeringRecordRegistration
@@ -1130,24 +1469,36 @@ internal partial class MaterialPropertyComponent_Registration : ITriggeringRecor
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class MaterialType_Registration : ITriggeringRecordRegistration
+internal partial class MaterialType_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MaterialType.GrupRecordType;
 }
 
-internal partial class MeleeAimAssistModel_Registration : ITriggeringRecordRegistration
+internal partial class MeleeAimAssistModel_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MeleeAimAssistModel.GrupRecordType;
 }
 
-internal partial class Message_Registration : ITriggeringRecordRegistration
+internal partial class Message_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Message.GrupRecordType;
 }
 
-internal partial class MiscItem_Registration : ITriggeringRecordRegistration
+internal partial class MiscItem_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MiscItem.GrupRecordType;
 }
 
 internal partial class ModelComponent_Registration : ITriggeringRecordRegistration
@@ -1160,19 +1511,28 @@ internal partial class ModStats_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class MorphableObject_Registration : ITriggeringRecordRegistration
+internal partial class MorphableObject_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MorphableObject.GrupRecordType;
 }
 
-internal partial class MoveableStatic_Registration : ITriggeringRecordRegistration
+internal partial class MoveableStatic_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
 }
 
-internal partial class MovementType_Registration : ITriggeringRecordRegistration
+internal partial class MovementType_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MovementType.GrupRecordType;
 }
 
 internal partial class MoveSceneAction_Registration : ITriggeringRecordRegistration
@@ -1180,14 +1540,20 @@ internal partial class MoveSceneAction_Registration : ITriggeringRecordRegistrat
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class MusicTrack_Registration : ITriggeringRecordRegistration
+internal partial class MusicTrack_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MusicTrack.GrupRecordType;
 }
 
-internal partial class MusicType_Registration : ITriggeringRecordRegistration
+internal partial class MusicType_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
 }
 
 internal partial class MusicTypeData_Registration : ITriggeringRecordRegistration
@@ -1205,19 +1571,28 @@ internal partial class NavigationMapInfo_Registration : ITriggeringRecordRegistr
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class NavigationMesh_Registration : ITriggeringRecordRegistration
+internal partial class NavigationMesh_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
 }
 
-internal partial class NavigationMeshInfoMap_Registration : ITriggeringRecordRegistration
+internal partial class NavigationMeshInfoMap_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
 }
 
-internal partial class NavigationMeshObstacleCoverManager_Registration : ITriggeringRecordRegistration
+internal partial class NavigationMeshObstacleCoverManager_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshObstacleCoverManager.GrupRecordType;
 }
 
 internal partial class NavmeshGeometry_Registration : ITriggeringRecordRegistration
@@ -1230,14 +1605,20 @@ internal partial class NoInstanceNamingRules_Registration : ITriggeringRecordReg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Note_Registration : ITriggeringRecordRegistration
+internal partial class Note_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Note.GrupRecordType;
 }
 
-internal partial class Npc_Registration : ITriggeringRecordRegistration
+internal partial class Npc_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
 }
 
 internal partial class NpcFaceDialPosition_Registration : ITriggeringRecordRegistration
@@ -1250,9 +1631,12 @@ internal partial class NpcFLEE_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class NpcModification_Registration : ITriggeringRecordRegistration
+internal partial class NpcModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => NpcModification.GrupRecordType;
 }
 
 internal partial class NpcMorphBlend_Registration : ITriggeringRecordRegistration
@@ -1285,14 +1669,20 @@ internal partial class ObjectBounds_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ObjectEffect_Registration : ITriggeringRecordRegistration
+internal partial class ObjectEffect_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ObjectEffect.GrupRecordType;
 }
 
-internal partial class ObjectModification_Registration : ITriggeringRecordRegistration
+internal partial class ObjectModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ObjectModification.GrupRecordType;
 }
 
 internal partial class ObjectPaletteDefaults_Registration : ITriggeringRecordRegistration
@@ -1305,14 +1695,20 @@ internal partial class ObjectPaletteDefaultsComponent_Registration : ITriggering
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ObjectSwap_Registration : ITriggeringRecordRegistration
+internal partial class ObjectSwap_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ObjectSwap.GrupRecordType;
 }
 
-internal partial class ObjectVisibilityManager_Registration : ITriggeringRecordRegistration
+internal partial class ObjectVisibilityManager_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ObjectVisibilityManager.GrupRecordType;
 }
 
 internal partial class ObjectWindowFilterComponent_Registration : ITriggeringRecordRegistration
@@ -1340,9 +1736,12 @@ internal partial class OrbitedDataComponent_Registration : ITriggeringRecordRegi
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Outfit_Registration : ITriggeringRecordRegistration
+internal partial class Outfit_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Outfit.GrupRecordType;
 }
 
 internal partial class OverlayDesignatedPlacementInfoComponent_Registration : ITriggeringRecordRegistration
@@ -1355,9 +1754,12 @@ internal partial class Ownership_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Package_Registration : ITriggeringRecordRegistration
+internal partial class Package_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Package.GrupRecordType;
 }
 
 internal partial class PackageAdapter_Registration : ITriggeringRecordRegistration
@@ -1390,9 +1792,12 @@ internal partial class PackageSceneAction_Registration : ITriggeringRecordRegist
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class PackIn_Registration : ITriggeringRecordRegistration
+internal partial class PackIn_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PackIn.GrupRecordType;
 }
 
 internal partial class PapyrusScriptsComponent_Registration : ITriggeringRecordRegistration
@@ -1405,9 +1810,12 @@ internal partial class ParticleSystemComponent_Registration : ITriggeringRecordR
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ParticleSystemDefineCollision_Registration : ITriggeringRecordRegistration
+internal partial class ParticleSystemDefineCollision_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ParticleSystemDefineCollision.GrupRecordType;
 }
 
 internal partial class PathingDataComponent_Registration : ITriggeringRecordRegistration
@@ -1420,9 +1828,12 @@ internal partial class Patrol_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Perk_Registration : ITriggeringRecordRegistration
+internal partial class Perk_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Perk.GrupRecordType;
 }
 
 internal partial class PerkAbilityEffect_Registration : ITriggeringRecordRegistration
@@ -1510,59 +1921,92 @@ internal partial class PerkQuestEffect_Registration : ITriggeringRecordRegistrat
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class PERS_Registration : ITriggeringRecordRegistration
+internal partial class PERS_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PERS.GrupRecordType;
 }
 
-internal partial class PhotoModeFeature_Registration : ITriggeringRecordRegistration
+internal partial class PhotoModeFeature_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PhotoModeFeature.GrupRecordType;
 }
 
-internal partial class PlacedArrow_Registration : ITriggeringRecordRegistration
+internal partial class PlacedArrow_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedArrow.GrupRecordType;
 }
 
-internal partial class PlacedBarrier_Registration : ITriggeringRecordRegistration
+internal partial class PlacedBarrier_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedBarrier.GrupRecordType;
 }
 
-internal partial class PlacedBeam_Registration : ITriggeringRecordRegistration
+internal partial class PlacedBeam_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedBeam.GrupRecordType;
 }
 
-internal partial class PlacedCone_Registration : ITriggeringRecordRegistration
+internal partial class PlacedCone_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedCone.GrupRecordType;
 }
 
-internal partial class PlacedFlame_Registration : ITriggeringRecordRegistration
+internal partial class PlacedFlame_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedFlame.GrupRecordType;
 }
 
-internal partial class PlacedHazard_Registration : ITriggeringRecordRegistration
+internal partial class PlacedHazard_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedHazard.GrupRecordType;
 }
 
-internal partial class PlacedMissile_Registration : ITriggeringRecordRegistration
+internal partial class PlacedMissile_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedMissile.GrupRecordType;
 }
 
-internal partial class PlacedNpc_Registration : ITriggeringRecordRegistration
+internal partial class PlacedNpc_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
 }
 
-internal partial class PlacedObject_Registration : ITriggeringRecordRegistration
+internal partial class PlacedObject_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
 }
 
 internal partial class PlacedObjectCollision_Registration : ITriggeringRecordRegistration
@@ -1635,14 +2079,20 @@ internal partial class PlacedPrimitive_Registration : ITriggeringRecordRegistrat
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class PlacedTrap_Registration : ITriggeringRecordRegistration
+internal partial class PlacedTrap_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlacedTrap.GrupRecordType;
 }
 
-internal partial class Planet_Registration : ITriggeringRecordRegistration
+internal partial class Planet_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Planet.GrupRecordType;
 }
 
 internal partial class PlanetBiome_Registration : ITriggeringRecordRegistration
@@ -1650,14 +2100,20 @@ internal partial class PlanetBiome_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class PlanetContentManagerBranchNode_Registration : ITriggeringRecordRegistration
+internal partial class PlanetContentManagerBranchNode_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerBranchNode.GrupRecordType;
 }
 
-internal partial class PlanetContentManagerContentNode_Registration : ITriggeringRecordRegistration
+internal partial class PlanetContentManagerContentNode_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerContentNode.GrupRecordType;
 }
 
 internal partial class PlanetContentManagerContentPropertiesComponent_Registration : ITriggeringRecordRegistration
@@ -1665,9 +2121,12 @@ internal partial class PlanetContentManagerContentPropertiesComponent_Registrati
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class PlanetContentManagerTree_Registration : ITriggeringRecordRegistration
+internal partial class PlanetContentManagerTree_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerTree.GrupRecordType;
 }
 
 internal partial class PlanetDetails_Registration : ITriggeringRecordRegistration
@@ -1705,14 +2164,20 @@ internal partial class PrimitiveComponent_Registration : ITriggeringRecordRegist
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ProjectedDecal_Registration : ITriggeringRecordRegistration
+internal partial class ProjectedDecal_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ProjectedDecal.GrupRecordType;
 }
 
-internal partial class Projectile_Registration : ITriggeringRecordRegistration
+internal partial class Projectile_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Projectile.GrupRecordType;
 }
 
 internal partial class PropertySheetComponent_Registration : ITriggeringRecordRegistration
@@ -1730,9 +2195,12 @@ internal partial class QualityUpgradeComponent_Registration : ITriggeringRecordR
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Quest_Registration : ITriggeringRecordRegistration
+internal partial class Quest_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
 }
 
 internal partial class QuestAdapter_Registration : ITriggeringRecordRegistration
@@ -1780,9 +2248,12 @@ internal partial class QuestStageReward_Registration : ITriggeringRecordRegistra
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Race_Registration : ITriggeringRecordRegistration
+internal partial class Race_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
 }
 
 internal partial class RaceHeadPart_Registration : ITriggeringRecordRegistration
@@ -1800,9 +2271,12 @@ internal partial class RankPlacement_Registration : ITriggeringRecordRegistratio
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ReferenceGroup_Registration : ITriggeringRecordRegistration
+internal partial class ReferenceGroup_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ReferenceGroup.GrupRecordType;
 }
 
 internal partial class ReflectionProbesComponent_Registration : ITriggeringRecordRegistration
@@ -1810,9 +2284,12 @@ internal partial class ReflectionProbesComponent_Registration : ITriggeringRecor
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Region_Registration : ITriggeringRecordRegistration
+internal partial class Region_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Region.GrupRecordType;
 }
 
 internal partial class RegionArea_Registration : ITriggeringRecordRegistration
@@ -1840,19 +2317,28 @@ internal partial class Relation_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ResearchProject_Registration : ITriggeringRecordRegistration
+internal partial class ResearchProject_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ResearchProject.GrupRecordType;
 }
 
-internal partial class Resource_Registration : ITriggeringRecordRegistration
+internal partial class Resource_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Resource.GrupRecordType;
 }
 
-internal partial class ResourceGenerationData_Registration : ITriggeringRecordRegistration
+internal partial class ResourceGenerationData_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ResourceGenerationData.GrupRecordType;
 }
 
 internal partial class ResourceGenerationDataItem_Registration : ITriggeringRecordRegistration
@@ -1860,9 +2346,12 @@ internal partial class ResourceGenerationDataItem_Registration : ITriggeringReco
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ReverbParameters_Registration : ITriggeringRecordRegistration
+internal partial class ReverbParameters_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ReverbParameters.GrupRecordType;
 }
 
 internal partial class ScannableComponent_Registration : ITriggeringRecordRegistration
@@ -1870,9 +2359,12 @@ internal partial class ScannableComponent_Registration : ITriggeringRecordRegist
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Scene_Registration : ITriggeringRecordRegistration
+internal partial class Scene_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Scene.GrupRecordType;
 }
 
 internal partial class SceneActor_Registration : ITriggeringRecordRegistration
@@ -1885,9 +2377,12 @@ internal partial class SceneAdapter_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class SceneCollection_Registration : ITriggeringRecordRegistration
+internal partial class SceneCollection_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SceneCollection.GrupRecordType;
 }
 
 internal partial class SceneCollectionItem_Registration : ITriggeringRecordRegistration
@@ -1915,14 +2410,20 @@ internal partial class SecondaryDamageItem_Registration : ITriggeringRecordRegis
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class SecondaryDamageList_Registration : ITriggeringRecordRegistration
+internal partial class SecondaryDamageList_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SecondaryDamageList.GrupRecordType;
 }
 
-internal partial class ShaderParticleGeometry_Registration : ITriggeringRecordRegistration
+internal partial class ShaderParticleGeometry_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => ShaderParticleGeometry.GrupRecordType;
 }
 
 internal partial class ShipManagementComponent_Registration : ITriggeringRecordRegistration
@@ -1940,14 +2441,20 @@ internal partial class SnapNodeEntry_Registration : ITriggeringRecordRegistratio
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class SnapTemplate_Registration : ITriggeringRecordRegistration
+internal partial class SnapTemplate_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplate.GrupRecordType;
 }
 
-internal partial class SnapTemplateBehavior_Registration : ITriggeringRecordRegistration
+internal partial class SnapTemplateBehavior_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplateBehavior.GrupRecordType;
 }
 
 internal partial class SnapTemplateBehaviorItem_Registration : ITriggeringRecordRegistration
@@ -1955,24 +2462,36 @@ internal partial class SnapTemplateBehaviorItem_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class SnapTemplateNode_Registration : ITriggeringRecordRegistration
+internal partial class SnapTemplateNode_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplateNode.GrupRecordType;
 }
 
-internal partial class SoundEchoMarker_Registration : ITriggeringRecordRegistration
+internal partial class SoundEchoMarker_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SoundEchoMarker.GrupRecordType;
 }
 
-internal partial class SoundKeywordMapping_Registration : ITriggeringRecordRegistration
+internal partial class SoundKeywordMapping_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SoundKeywordMapping.GrupRecordType;
 }
 
-internal partial class SoundMarker_Registration : ITriggeringRecordRegistration
+internal partial class SoundMarker_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SoundMarker.GrupRecordType;
 }
 
 internal partial class SoundTagComponent_Registration : ITriggeringRecordRegistration
@@ -2015,19 +2534,28 @@ internal partial class SpawnOnDestroyComponent_Registration : ITriggeringRecordR
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class SpeechChallenge_Registration : ITriggeringRecordRegistration
+internal partial class SpeechChallenge_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SpeechChallenge.GrupRecordType;
 }
 
-internal partial class Spell_Registration : ITriggeringRecordRegistration
+internal partial class Spell_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Spell.GrupRecordType;
 }
 
-internal partial class Star_Registration : ITriggeringRecordRegistration
+internal partial class Star_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Star.GrupRecordType;
 }
 
 internal partial class StarDataComponent_Registration : ITriggeringRecordRegistration
@@ -2050,9 +2578,12 @@ internal partial class StarfieldMod_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class StarfieldModHeader_Registration : ITriggeringRecordRegistration
+internal partial class StarfieldModHeader_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => StarfieldModHeader.GrupRecordType;
 }
 
 internal partial class StartSceneAction_Registration : ITriggeringRecordRegistration
@@ -2060,14 +2591,20 @@ internal partial class StartSceneAction_Registration : ITriggeringRecordRegistra
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Static_Registration : ITriggeringRecordRegistration
+internal partial class Static_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Static.GrupRecordType;
 }
 
-internal partial class StaticCollection_Registration : ITriggeringRecordRegistration
+internal partial class StaticCollection_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => StaticCollection.GrupRecordType;
 }
 
 internal partial class StaticPart_Registration : ITriggeringRecordRegistration
@@ -2080,39 +2617,60 @@ internal partial class StoredTraversalsComponent_Registration : ITriggeringRecor
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class StoryManagerBranchNode_Registration : ITriggeringRecordRegistration
+internal partial class StoryManagerBranchNode_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerBranchNode.GrupRecordType;
 }
 
-internal partial class StoryManagerEventNode_Registration : ITriggeringRecordRegistration
+internal partial class StoryManagerEventNode_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerEventNode.GrupRecordType;
 }
 
-internal partial class StoryManagerQuestNode_Registration : ITriggeringRecordRegistration
+internal partial class StoryManagerQuestNode_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerQuestNode.GrupRecordType;
 }
 
-internal partial class SunPreset_Registration : ITriggeringRecordRegistration
+internal partial class SunPreset_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SunPreset.GrupRecordType;
 }
 
-internal partial class SurfaceBlock_Registration : ITriggeringRecordRegistration
+internal partial class SurfaceBlock_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SurfaceBlock.GrupRecordType;
 }
 
-internal partial class SurfacePattern_Registration : ITriggeringRecordRegistration
+internal partial class SurfacePattern_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SurfacePattern.GrupRecordType;
 }
 
-internal partial class SurfacePatternConfig_Registration : ITriggeringRecordRegistration
+internal partial class SurfacePatternConfig_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SurfacePatternConfig.GrupRecordType;
 }
 
 internal partial class SurfacePatternRarityConfig_Registration : ITriggeringRecordRegistration
@@ -2120,14 +2678,20 @@ internal partial class SurfacePatternRarityConfig_Registration : ITriggeringReco
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class SurfacePatternStyle_Registration : ITriggeringRecordRegistration
+internal partial class SurfacePatternStyle_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SurfacePatternStyle.GrupRecordType;
 }
 
-internal partial class SurfaceTree_Registration : ITriggeringRecordRegistration
+internal partial class SurfaceTree_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => SurfaceTree.GrupRecordType;
 }
 
 internal partial class SurfaceTreePatternSwapInfoComponent_Registration : ITriggeringRecordRegistration
@@ -2150,14 +2714,20 @@ internal partial class TemplateActors_Registration : ITriggeringRecordRegistrati
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Terminal_Registration : ITriggeringRecordRegistration
+internal partial class Terminal_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Terminal.GrupRecordType;
 }
 
-internal partial class TerminalMenu_Registration : ITriggeringRecordRegistration
+internal partial class TerminalMenu_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => TerminalMenu.GrupRecordType;
 }
 
 internal partial class TerminalMenuBodyText_Registration : ITriggeringRecordRegistration
@@ -2185,9 +2755,12 @@ internal partial class TerminalMenuItemSubmenu_Registration : ITriggeringRecordR
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class TextureSet_Registration : ITriggeringRecordRegistration
+internal partial class TextureSet_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => TextureSet.GrupRecordType;
 }
 
 internal partial class TimelineSceneAction_Registration : ITriggeringRecordRegistration
@@ -2195,9 +2768,12 @@ internal partial class TimelineSceneAction_Registration : ITriggeringRecordRegis
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class TimeOfDayRecord_Registration : ITriggeringRecordRegistration
+internal partial class TimeOfDayRecord_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => TimeOfDayRecord.GrupRecordType;
 }
 
 internal partial class TimerSceneAction_Registration : ITriggeringRecordRegistration
@@ -2215,9 +2791,12 @@ internal partial class TopicReferenceSubtype_Registration : ITriggeringRecordReg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Transform_Registration : ITriggeringRecordRegistration
+internal partial class Transform_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Transform.GrupRecordType;
 }
 
 internal partial class Transforms_Registration : ITriggeringRecordRegistration
@@ -2230,9 +2809,12 @@ internal partial class TransientType_Registration : ITriggeringRecordRegistratio
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Traversal_Registration : ITriggeringRecordRegistration
+internal partial class Traversal_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Traversal.GrupRecordType;
 }
 
 internal partial class UniqueOverlayListComponent_Registration : ITriggeringRecordRegistration
@@ -2245,9 +2827,12 @@ internal partial class UniquePatternPlacementInfoComponent_Registration : ITrigg
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class UnknownObjectModification_Registration : ITriggeringRecordRegistration
+internal partial class UnknownObjectModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => UnknownObjectModification.GrupRecordType;
 }
 
 internal partial class VehicleConfigComponent_Registration : ITriggeringRecordRegistration
@@ -2295,9 +2880,12 @@ internal partial class VirtualMachineAdapterIndexed_Registration : ITriggeringRe
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class VoiceType_Registration : ITriggeringRecordRegistration
+internal partial class VoiceType_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
 }
 
 internal partial class VolumeReflectionProbeOffsetIntensity_Registration : ITriggeringRecordRegistration
@@ -2310,24 +2898,36 @@ internal partial class VolumesComponent_Registration : ITriggeringRecordRegistra
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class VolumetricLighting_Registration : ITriggeringRecordRegistration
+internal partial class VolumetricLighting_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => VolumetricLighting.GrupRecordType;
 }
 
-internal partial class Water_Registration : ITriggeringRecordRegistration
+internal partial class Water_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Water.GrupRecordType;
 }
 
-internal partial class Weapon_Registration : ITriggeringRecordRegistration
+internal partial class Weapon_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Weapon.GrupRecordType;
 }
 
-internal partial class WeaponBarrelModel_Registration : ITriggeringRecordRegistration
+internal partial class WeaponBarrelModel_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => WeaponBarrelModel.GrupRecordType;
 }
 
 internal partial class WeaponInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -2335,14 +2935,20 @@ internal partial class WeaponInstanceNamingRules_Registration : ITriggeringRecor
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class WeaponModification_Registration : ITriggeringRecordRegistration
+internal partial class WeaponModification_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => WeaponModification.GrupRecordType;
 }
 
-internal partial class Weather_Registration : ITriggeringRecordRegistration
+internal partial class Weather_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
 }
 
 internal partial class WeatherMagic_Registration : ITriggeringRecordRegistration
@@ -2350,9 +2956,12 @@ internal partial class WeatherMagic_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class WeatherSetting_Registration : ITriggeringRecordRegistration
+internal partial class WeatherSetting_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => WeatherSetting.GrupRecordType;
 }
 
 internal partial class WorkshopItemColorComponent_Registration : ITriggeringRecordRegistration
@@ -2360,14 +2969,20 @@ internal partial class WorkshopItemColorComponent_Registration : ITriggeringReco
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Worldspace_Registration : ITriggeringRecordRegistration
+internal partial class Worldspace_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
 }
 
-internal partial class WorldspaceBlock_Registration : ITriggeringRecordRegistration
+internal partial class WorldspaceBlock_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => WorldspaceBlock.GrupRecordType;
 }
 
 internal partial class WorldspaceGridReference_Registration : ITriggeringRecordRegistration
@@ -2395,9 +3010,12 @@ internal partial class WorldspaceParent_Registration : ITriggeringRecordRegistra
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class WorldspaceSubBlock_Registration : ITriggeringRecordRegistration
+internal partial class WorldspaceSubBlock_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => WorldspaceSubBlock.GrupRecordType;
 }
 
 internal partial class WorldspaceWorldMapOffset_Registration : ITriggeringRecordRegistration
@@ -2405,14 +3023,20 @@ internal partial class WorldspaceWorldMapOffset_Registration : ITriggeringRecord
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class WWiseEventData_Registration : ITriggeringRecordRegistration
+internal partial class WWiseEventData_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => WWiseEventData.GrupRecordType;
 }
 
-internal partial class WWiseKeywordMapping_Registration : ITriggeringRecordRegistration
+internal partial class WWiseKeywordMapping_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => WWiseKeywordMapping.GrupRecordType;
 }
 
 internal partial class WWiseKeywordMappingSoundItem_Registration : ITriggeringRecordRegistration
@@ -2425,8 +3049,11 @@ internal partial class XTRV_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class Zoom_Registration : ITriggeringRecordRegistration
+internal partial class Zoom_Registration :
+    IGrupRecordRegistration,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RecordType IGrupRecordRegistration.GrupRecordType => Zoom.GrupRecordType;
 }
 
