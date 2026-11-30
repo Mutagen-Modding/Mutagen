@@ -1,7 +1,9 @@
 using Loqui;
 using Loqui.Generation;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
 using Noggog;
 using Noggog.IO;
@@ -30,7 +32,9 @@ public class GameModuleModule : GenerationModule
         sb.AppendLine("#nullable enable");
         sb.AppendLine("using Loqui;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins;");
+        sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Parameters;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Cache.Internals;");
+        sb.AppendLine("using Mutagen.Bethesda.Plugins.Records;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Records.Mapping;");
         sb.AppendLine();
         using (sb.Namespace(proto.DefaultNamespace))
@@ -57,6 +61,16 @@ public class GameModuleModule : GenerationModule
                 }
                 sb.AppendLine();
                 sb.AppendLine($"public {nameof(IOverrideMaskRegistration)} CreateOverrideMaskRegistration() => new {game}OverrideMaskRegistration();");
+                sb.AppendLine();
+                // Mods of games without releases take no release argument.
+                var release = mod.GetObjectData().GameReleaseOptions == null ? null : $", release.To{ModModule.ReleaseEnumName(mod)}()";
+                sb.AppendLine($"public Type ModDisposableGetterType => typeof(I{mod.Name}DisposableGetter);");
+                sb.AppendLine();
+                sb.AppendLine($"public {nameof(IMod)} CreateMod({nameof(ModKey)} modKey, {nameof(GameRelease)} release, float? headerVersion, bool? forceUseLowerFormIDRanges) => new {mod.Name}(modKey{release}, headerVersion, forceUseLowerFormIDRanges);");
+                sb.AppendLine();
+                sb.AppendLine($"public {nameof(IMod)} ImportMod({nameof(ModPath)} path, {nameof(GameRelease)} release, {nameof(BinaryReadParameters)}? param) => {mod.Name}.CreateFromBinary(path{release}, param);");
+                sb.AppendLine();
+                sb.AppendLine($"public {nameof(IModDisposeGetter)} ImportModOverlay({nameof(ModPath)} path, {nameof(GameRelease)} release, {nameof(BinaryReadParameters)}? param) => {mod.Name}.CreateFromBinaryOverlay(path{release}, param);");
             }
         }
 
