@@ -7,15 +7,18 @@
 #nullable enable
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 
 namespace Mutagen.Bethesda.Fallout3;
 
 internal partial class AcousticSpace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AcousticSpace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AcousticSpace(formKey, release.ToFallout3Release());
 }
 
 internal partial class ActivateParent_Registration : ITriggeringRecordRegistration
@@ -30,26 +33,32 @@ internal partial class ActivateParents_Registration : ITriggeringRecordRegistrat
 
 internal partial class Activator_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Activator.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Activator(formKey, release.ToFallout3Release());
 }
 
 internal partial class ActorValueInformation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActorValueInformation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActorValueInformation(formKey, release.ToFallout3Release());
 }
 
 internal partial class AddonNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AddonNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AddonNode(formKey, release.ToFallout3Release());
 }
 
 internal partial class AlphaLayer_Registration : ITriggeringRecordRegistration
@@ -59,18 +68,22 @@ internal partial class AlphaLayer_Registration : ITriggeringRecordRegistration
 
 internal partial class AmmoEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AmmoEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AmmoEffect(formKey, release.ToFallout3Release());
 }
 
 internal partial class Ammunition_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ammunition.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ammunition(formKey, release.ToFallout3Release());
 }
 
 internal partial class AmmunitionExtraData_Registration : ITriggeringRecordRegistration
@@ -80,10 +93,12 @@ internal partial class AmmunitionExtraData_Registration : ITriggeringRecordRegis
 
 internal partial class AnimatedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimatedObject(formKey, release.ToFallout3Release());
 }
 
 internal partial class APerkEffect_Registration : ITriggeringRecordRegistration
@@ -98,18 +113,22 @@ internal partial class APerkEntryPointEffect_Registration : ITriggeringRecordReg
 
 internal partial class Armor_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Armor.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Armor(formKey, release.ToFallout3Release());
 }
 
 internal partial class ArmorAddon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToFallout3Release());
 }
 
 internal partial class ArmorAnimationSound_Registration : ITriggeringRecordRegistration
@@ -124,82 +143,102 @@ internal partial class BipedData_Registration : ITriggeringRecordRegistration
 
 internal partial class BodyPartData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BodyPartData(formKey, release.ToFallout3Release());
 }
 
 internal partial class Book_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Book.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Book(formKey, release.ToFallout3Release());
 }
 
 internal partial class CameraPath_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraPath.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraPath(formKey, release.ToFallout3Release());
 }
 
 internal partial class CameraShot_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraShot.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraShot(formKey, release.ToFallout3Release());
 }
 
 internal partial class CaravanCard_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CaravanCard.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanCard(formKey, release.ToFallout3Release());
 }
 
 internal partial class CaravanDeck_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CaravanDeck.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanDeck(formKey, release.ToFallout3Release());
 }
 
 internal partial class CaravanMoney_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CaravanMoney.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanMoney(formKey, release.ToFallout3Release());
 }
 
 internal partial class Casino_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Casino.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Casino(formKey, release.ToFallout3Release());
 }
 
 internal partial class CasinoChip_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CasinoChip.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CasinoChip(formKey, release.ToFallout3Release());
 }
 
 internal partial class Cell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Cell(formKey, release.ToFallout3Release());
 }
 
 internal partial class CellBlock_Registration :
@@ -230,34 +269,42 @@ internal partial class CellSubBlock_Registration :
 
 internal partial class Challenge_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Challenge.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Challenge(formKey, release.ToFallout3Release());
 }
 
 internal partial class Class_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Class(formKey, release.ToFallout3Release());
 }
 
 internal partial class Climate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToFallout3Release());
 }
 
 internal partial class CombatStyle_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CombatStyle.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CombatStyle(formKey, release.ToFallout3Release());
 }
 
 internal partial class Condition_Registration : ITriggeringRecordRegistration
@@ -267,18 +314,22 @@ internal partial class Condition_Registration : ITriggeringRecordRegistration
 
 internal partial class ConstructibleObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ConstructibleObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConstructibleObject(formKey, release.ToFallout3Release());
 }
 
 internal partial class Container_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Container(formKey, release.ToFallout3Release());
 }
 
 internal partial class ContainerEntry_Registration : ITriggeringRecordRegistration
@@ -293,10 +344,12 @@ internal partial class ContainerItem_Registration : ITriggeringRecordRegistratio
 
 internal partial class Creature_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Creature.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Creature(formKey, release.ToFallout3Release());
 }
 
 internal partial class CreatureAIData_Registration : ITriggeringRecordRegistration
@@ -321,10 +374,12 @@ internal partial class CreatureSoundItem_Registration : ITriggeringRecordRegistr
 
 internal partial class Debris_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Debris.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Debris(formKey, release.ToFallout3Release());
 }
 
 internal partial class DebrisModel_Registration : ITriggeringRecordRegistration
@@ -339,18 +394,22 @@ internal partial class Decal_Registration : ITriggeringRecordRegistration
 
 internal partial class DefaultObjectManager_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DefaultObjectManager.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DefaultObjectManager(formKey, release.ToFallout3Release());
 }
 
 internal partial class DehydrationStage_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DehydrationStage.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DehydrationStage(formKey, release.ToFallout3Release());
 }
 
 internal partial class DestructableData_Registration : ITriggeringRecordRegistration
@@ -380,10 +439,12 @@ internal partial class DialogResponseData_Registration : ITriggeringRecordRegist
 
 internal partial class DialogResponses_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogResponses(formKey, release.ToFallout3Release());
 }
 
 internal partial class DialogResponsesData_Registration : ITriggeringRecordRegistration
@@ -393,10 +454,12 @@ internal partial class DialogResponsesData_Registration : ITriggeringRecordRegis
 
 internal partial class DialogTopic_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogTopic(formKey, release.ToFallout3Release());
 }
 
 internal partial class DialogTopicSharedInfo_Registration : ITriggeringRecordRegistration
@@ -406,10 +469,12 @@ internal partial class DialogTopicSharedInfo_Registration : ITriggeringRecordReg
 
 internal partial class Door_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Door(formKey, release.ToFallout3Release());
 }
 
 internal partial class EffectData_Registration : ITriggeringRecordRegistration
@@ -419,10 +484,12 @@ internal partial class EffectData_Registration : ITriggeringRecordRegistration
 
 internal partial class EffectShader_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectShader(formKey, release.ToFallout3Release());
 }
 
 internal partial class EffectShaderData_Registration : ITriggeringRecordRegistration
@@ -437,18 +504,22 @@ internal partial class EnableParent_Registration : ITriggeringRecordRegistration
 
 internal partial class EncounterZone_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EncounterZone.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EncounterZone(formKey, release.ToFallout3Release());
 }
 
 internal partial class Explosion_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Explosion.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Explosion(formKey, release.ToFallout3Release());
 }
 
 internal partial class ExtraData_Registration : ITriggeringRecordRegistration
@@ -458,26 +529,32 @@ internal partial class ExtraData_Registration : ITriggeringRecordRegistration
 
 internal partial class Eye_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Eye.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eye(formKey, release.ToFallout3Release());
 }
 
 internal partial class Eyes_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Eyes.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eyes(formKey, release.ToFallout3Release());
 }
 
 internal partial class Faction_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Faction(formKey, release.ToFallout3Release());
 }
 
 internal partial class Fallout3Group_Registration : ITriggeringRecordRegistration
@@ -510,18 +587,22 @@ internal partial class FootstepMaterials_Registration : ITriggeringRecordRegistr
 
 internal partial class FormList_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FormList.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FormList(formKey, release.ToFallout3Release());
 }
 
 internal partial class Furniture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Furniture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Furniture(formKey, release.ToFallout3Release());
 }
 
 internal partial class GameSetting_Registration :
@@ -534,26 +615,32 @@ internal partial class GameSetting_Registration :
 
 internal partial class GameSettingFloat_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingFloat.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingFloat(formKey, release.ToFallout3Release());
 }
 
 internal partial class GameSettingInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingInt(formKey, release.ToFallout3Release());
 }
 
 internal partial class GameSettingString_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingString.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingString(formKey, release.ToFallout3Release());
 }
 
 internal partial class Global_Registration :
@@ -566,50 +653,62 @@ internal partial class Global_Registration :
 
 internal partial class GlobalFloat_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalFloat.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalFloat(formKey, release.ToFallout3Release());
 }
 
 internal partial class GlobalInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalInt(formKey, release.ToFallout3Release());
 }
 
 internal partial class GlobalShort_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalShort.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalShort(formKey, release.ToFallout3Release());
 }
 
 internal partial class GlobalUnknown_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalUnknown.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalUnknown(formKey, release.ToFallout3Release());
 }
 
 internal partial class Grass_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Grass.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Grass(formKey, release.ToFallout3Release());
 }
 
 internal partial class Hair_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Hair.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hair(formKey, release.ToFallout3Release());
 }
 
 internal partial class HavokData_Registration : ITriggeringRecordRegistration
@@ -619,18 +718,22 @@ internal partial class HavokData_Registration : ITriggeringRecordRegistration
 
 internal partial class HeadPart_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => HeadPart.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HeadPart(formKey, release.ToFallout3Release());
 }
 
 internal partial class HungerStage_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => HungerStage.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HungerStage(formKey, release.ToFallout3Release());
 }
 
 internal partial class Icons_Registration : ITriggeringRecordRegistration
@@ -640,10 +743,12 @@ internal partial class Icons_Registration : ITriggeringRecordRegistration
 
 internal partial class IdleAnimation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleAnimation(formKey, release.ToFallout3Release());
 }
 
 internal partial class IdleAnimationData_Registration : ITriggeringRecordRegistration
@@ -658,90 +763,112 @@ internal partial class IdleAnimationRelatedAnimations_Registration : ITriggering
 
 internal partial class IdleMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleMarker(formKey, release.ToFallout3Release());
 }
 
 internal partial class ImageSpace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpace(formKey, release.ToFallout3Release());
 }
 
 internal partial class ImageSpaceAdapter_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpaceAdapter.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpaceAdapter(formKey, release.ToFallout3Release());
 }
 
 internal partial class Impact_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Impact.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Impact(formKey, release.ToFallout3Release());
 }
 
 internal partial class ImpactDataSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImpactDataSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImpactDataSet(formKey, release.ToFallout3Release());
 }
 
 internal partial class Ingestible_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingestible.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingestible(formKey, release.ToFallout3Release());
 }
 
 internal partial class Ingredient_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingredient.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingredient(formKey, release.ToFallout3Release());
 }
 
 internal partial class ItemMod_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ItemMod.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ItemMod(formKey, release.ToFallout3Release());
 }
 
 internal partial class Key_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Key.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Key(formKey, release.ToFallout3Release());
 }
 
 internal partial class Landscape_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Landscape.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Landscape(formKey, release.ToFallout3Release());
 }
 
 internal partial class LandscapeTexture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LandscapeTexture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandscapeTexture(formKey, release.ToFallout3Release());
 }
 
 internal partial class LandscapeVertexHeightMap_Registration : ITriggeringRecordRegistration
@@ -756,10 +883,12 @@ internal partial class LayerHeader_Registration : ITriggeringRecordRegistration
 
 internal partial class LeveledCreature_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledCreature.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledCreature(formKey, release.ToFallout3Release());
 }
 
 internal partial class LeveledCreatureEntry_Registration : ITriggeringRecordRegistration
@@ -774,10 +903,12 @@ internal partial class LeveledCreatureEntryData_Registration : ITriggeringRecord
 
 internal partial class LeveledItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledItem(formKey, release.ToFallout3Release());
 }
 
 internal partial class LeveledItemEntry_Registration : ITriggeringRecordRegistration
@@ -792,10 +923,12 @@ internal partial class LeveledItemEntryData_Registration : ITriggeringRecordRegi
 
 internal partial class LeveledNpc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledNpc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledNpc(formKey, release.ToFallout3Release());
 }
 
 internal partial class LeveledNpcEntry_Registration : ITriggeringRecordRegistration
@@ -810,18 +943,22 @@ internal partial class LeveledNpcEntryData_Registration : ITriggeringRecordRegis
 
 internal partial class Light_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Light.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Light(formKey, release.ToFallout3Release());
 }
 
 internal partial class LightingTemplate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LightingTemplate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LightingTemplate(formKey, release.ToFallout3Release());
 }
 
 internal partial class LinkedDecal_Registration : ITriggeringRecordRegistration
@@ -836,10 +973,12 @@ internal partial class LinkedReferenceColor_Registration : ITriggeringRecordRegi
 
 internal partial class LoadScreen_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreen(formKey, release.ToFallout3Release());
 }
 
 internal partial class LoadScreenLocation_Registration : ITriggeringRecordRegistration
@@ -849,10 +988,12 @@ internal partial class LoadScreenLocation_Registration : ITriggeringRecordRegist
 
 internal partial class LoadScreenType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreenType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreenType(formKey, release.ToFallout3Release());
 }
 
 internal partial class LocalVariableData_Registration : ITriggeringRecordRegistration
@@ -867,10 +1008,12 @@ internal partial class LockData_Registration : ITriggeringRecordRegistration
 
 internal partial class MagicEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MagicEffect(formKey, release.ToFallout3Release());
 }
 
 internal partial class MapMarker_Registration : ITriggeringRecordRegistration
@@ -880,42 +1023,52 @@ internal partial class MapMarker_Registration : ITriggeringRecordRegistration
 
 internal partial class MediaLocationController_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MediaLocationController.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MediaLocationController(formKey, release.ToFallout3Release());
 }
 
 internal partial class MediaSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MediaSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MediaSet(formKey, release.ToFallout3Release());
 }
 
 internal partial class MenuIcon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MenuIcon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MenuIcon(formKey, release.ToFallout3Release());
 }
 
 internal partial class Message_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Message.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Message(formKey, release.ToFallout3Release());
 }
 
 internal partial class MiscItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MiscItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MiscItem(formKey, release.ToFallout3Release());
 }
 
 internal partial class ModStats_Registration : ITriggeringRecordRegistration
@@ -925,18 +1078,22 @@ internal partial class ModStats_Registration : ITriggeringRecordRegistration
 
 internal partial class MoveableStatic_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MoveableStatic(formKey, release.ToFallout3Release());
 }
 
 internal partial class MusicType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicType(formKey, release.ToFallout3Release());
 }
 
 internal partial class NavigationConnectionInfo_Registration : ITriggeringRecordRegistration
@@ -951,10 +1108,12 @@ internal partial class NavigationDoorLink_Registration : ITriggeringRecordRegist
 
 internal partial class NavigationMesh_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMesh(formKey, release.ToFallout3Release());
 }
 
 internal partial class NavigationMeshData_Registration : ITriggeringRecordRegistration
@@ -969,10 +1128,12 @@ internal partial class NavigationMeshInfo_Registration : ITriggeringRecordRegist
 
 internal partial class NavigationMeshInfoMap_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshInfoMap(formKey, release.ToFallout3Release());
 }
 
 internal partial class NavmeshGrid_Registration : ITriggeringRecordRegistration
@@ -982,18 +1143,22 @@ internal partial class NavmeshGrid_Registration : ITriggeringRecordRegistration
 
 internal partial class Note_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Note.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Note(formKey, release.ToFallout3Release());
 }
 
 internal partial class Npc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToFallout3Release());
 }
 
 internal partial class NpcAIData_Registration : ITriggeringRecordRegistration
@@ -1013,18 +1178,22 @@ internal partial class ObjectBounds_Registration : ITriggeringRecordRegistration
 
 internal partial class ObjectEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectEffect(formKey, release.ToFallout3Release());
 }
 
 internal partial class Package_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Package.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Package(formKey, release.ToFallout3Release());
 }
 
 internal partial class PackageDialogueData_Registration : ITriggeringRecordRegistration
@@ -1054,10 +1223,12 @@ internal partial class Patrol_Registration : ITriggeringRecordRegistration
 
 internal partial class Perk_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Perk.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Perk(formKey, release.ToFallout3Release());
 }
 
 internal partial class PerkAbilityEffect_Registration : ITriggeringRecordRegistration
@@ -1107,58 +1278,72 @@ internal partial class PerkQuestEffect_Registration : ITriggeringRecordRegistrat
 
 internal partial class PlaceableWater_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlaceableWater.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlaceableWater(formKey, release.ToFallout3Release());
 }
 
 internal partial class PlacedBeam_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBeam.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBeam(formKey, release.ToFallout3Release());
 }
 
 internal partial class PlacedCreature_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedCreature.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedCreature(formKey, release.ToFallout3Release());
 }
 
 internal partial class PlacedGrenade_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedGrenade.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedGrenade(formKey, release.ToFallout3Release());
 }
 
 internal partial class PlacedMissile_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedMissile.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedMissile(formKey, release.ToFallout3Release());
 }
 
 internal partial class PlacedNpc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedNpc(formKey, release.ToFallout3Release());
 }
 
 internal partial class PlacedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToFallout3Release());
 }
 
 internal partial class PlacedPrimitive_Registration : ITriggeringRecordRegistration
@@ -1178,18 +1363,22 @@ internal partial class PlayerSkills_Registration : ITriggeringRecordRegistration
 
 internal partial class Projectile_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Projectile.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Projectile(formKey, release.ToFallout3Release());
 }
 
 internal partial class Quest_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Quest(formKey, release.ToFallout3Release());
 }
 
 internal partial class QuestData_Registration : ITriggeringRecordRegistration
@@ -1214,10 +1403,12 @@ internal partial class QuestStage_Registration : ITriggeringRecordRegistration
 
 internal partial class Race_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToFallout3Release());
 }
 
 internal partial class RaceData_Registration : ITriggeringRecordRegistration
@@ -1232,10 +1423,12 @@ internal partial class RaceRelation_Registration : ITriggeringRecordRegistration
 
 internal partial class RadiationStage_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => RadiationStage.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new RadiationStage(formKey, release.ToFallout3Release());
 }
 
 internal partial class RadioData_Registration : ITriggeringRecordRegistration
@@ -1245,10 +1438,12 @@ internal partial class RadioData_Registration : ITriggeringRecordRegistration
 
 internal partial class Ragdoll_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ragdoll.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ragdoll(formKey, release.ToFallout3Release());
 }
 
 internal partial class RagdollFeedbackData_Registration : ITriggeringRecordRegistration
@@ -1268,26 +1463,32 @@ internal partial class RankPlacement_Registration : ITriggeringRecordRegistratio
 
 internal partial class Recipe_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Recipe.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Recipe(formKey, release.ToFallout3Release());
 }
 
 internal partial class RecipeCategory_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => RecipeCategory.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new RecipeCategory(formKey, release.ToFallout3Release());
 }
 
 internal partial class Region_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Region.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Region(formKey, release.ToFallout3Release());
 }
 
 internal partial class RegionData_Registration : ITriggeringRecordRegistration
@@ -1342,18 +1543,22 @@ internal partial class Relation_Registration : ITriggeringRecordRegistration
 
 internal partial class Reputation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Reputation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Reputation(formKey, release.ToFallout3Release());
 }
 
 internal partial class Script_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Script.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Script(formKey, release.ToFallout3Release());
 }
 
 internal partial class ScriptFields_Registration : ITriggeringRecordRegistration
@@ -1378,18 +1583,22 @@ internal partial class ScriptVariableReference_Registration : ITriggeringRecordR
 
 internal partial class SleepDeprivationStage_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SleepDeprivationStage.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SleepDeprivationStage(formKey, release.ToFallout3Release());
 }
 
 internal partial class Sound_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Sound.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Sound(formKey, release.ToFallout3Release());
 }
 
 internal partial class SoundDataExtended_Registration : ITriggeringRecordRegistration
@@ -1399,34 +1608,42 @@ internal partial class SoundDataExtended_Registration : ITriggeringRecordRegistr
 
 internal partial class Spell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Spell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Spell(formKey, release.ToFallout3Release());
 }
 
 internal partial class Static_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Static.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Static(formKey, release.ToFallout3Release());
 }
 
 internal partial class StaticCollection_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StaticCollection.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StaticCollection(formKey, release.ToFallout3Release());
 }
 
 internal partial class TalkingActivator_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TalkingActivator.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TalkingActivator(formKey, release.ToFallout3Release());
 }
 
 internal partial class TeleportDestination_Registration : ITriggeringRecordRegistration
@@ -1436,42 +1653,52 @@ internal partial class TeleportDestination_Registration : ITriggeringRecordRegis
 
 internal partial class Terminal_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Terminal.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Terminal(formKey, release.ToFallout3Release());
 }
 
 internal partial class TextureSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TextureSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TextureSet(formKey, release.ToFallout3Release());
 }
 
 internal partial class Tree_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Tree.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Tree(formKey, release.ToFallout3Release());
 }
 
 internal partial class VoiceType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VoiceType(formKey, release.ToFallout3Release());
 }
 
 internal partial class Water_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Water.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Water(formKey, release.ToFallout3Release());
 }
 
 internal partial class WaterReflection_Registration : ITriggeringRecordRegistration
@@ -1481,10 +1708,12 @@ internal partial class WaterReflection_Registration : ITriggeringRecordRegistrat
 
 internal partial class Weapon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weapon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weapon(formKey, release.ToFallout3Release());
 }
 
 internal partial class WeaponVats_Registration : ITriggeringRecordRegistration
@@ -1494,10 +1723,12 @@ internal partial class WeaponVats_Registration : ITriggeringRecordRegistration
 
 internal partial class Weather_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToFallout3Release());
 }
 
 internal partial class WeatherCloudLayerColors_Registration : ITriggeringRecordRegistration
@@ -1532,10 +1763,12 @@ internal partial class WeatherSound_Registration : ITriggeringRecordRegistration
 
 internal partial class Worldspace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToFallout3Release());
 }
 
 internal partial class WorldspaceBlock_Registration :

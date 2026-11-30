@@ -7,6 +7,7 @@
 #nullable enable
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -17,26 +18,32 @@ internal partial class AComponent_Registration : ITriggeringRecordRegistration
 
 internal partial class AcousticSpace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AcousticSpace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AcousticSpace(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ActionRecord_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActionRecord.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActionRecord(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Activator_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Activator.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Activator(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Activity_Registration : ITriggeringRecordRegistration
@@ -56,18 +63,22 @@ internal partial class ActorInstanceNamingRules_Registration : ITriggeringRecord
 
 internal partial class ActorValueInformation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActorValueInformation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActorValueInformation(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ActorValueModulation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActorValueModulation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActorValueModulation(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ActorValueModulationEntry_Registration : ITriggeringRecordRegistration
@@ -82,10 +93,12 @@ internal partial class AdaptiveTriggerDataComponent_Registration : ITriggeringRe
 
 internal partial class AddonNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AddonNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AddonNode(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AddToInventoryOnDestroyComponent_Registration : ITriggeringRecordRegistration
@@ -95,10 +108,12 @@ internal partial class AddToInventoryOnDestroyComponent_Registration : ITriggeri
 
 internal partial class AffinityEvent_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AffinityEvent.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AffinityEvent(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AGameplayOptionsNode_Registration : ITriggeringRecordRegistration
@@ -108,34 +123,42 @@ internal partial class AGameplayOptionsNode_Registration : ITriggeringRecordRegi
 
 internal partial class AimAssistModel_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AimAssistModel.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AimAssistModel(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AimAssistPose_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AimAssistPose.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AimAssistPose(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AimModel_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AimModel.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AimModel(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AimOpticalSightMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AimOpticalSightMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AimOpticalSightMarker(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -145,10 +168,12 @@ internal partial class AInstanceNamingRules_Registration : ITriggeringRecordRegi
 
 internal partial class AmbienceSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AmbienceSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AmbienceSet(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AmbientSoundEvent_Registration : ITriggeringRecordRegistration
@@ -158,18 +183,22 @@ internal partial class AmbientSoundEvent_Registration : ITriggeringRecordRegistr
 
 internal partial class Ammunition_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ammunition.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ammunition(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AnimatedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimatedObject(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Animation_Registration : ITriggeringRecordRegistration
@@ -194,10 +223,12 @@ internal partial class AnimationSoundTag_Registration : ITriggeringRecordRegistr
 
 internal partial class AnimationSoundTagSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AnimationSoundTagSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimationSoundTagSet(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AObjectModification_Registration :
@@ -220,18 +251,22 @@ internal partial class APerkEntryPointEffect_Registration : ITriggeringRecordReg
 
 internal partial class Armor_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Armor.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Armor(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ArmorAddon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ArmorAddonModel_Registration : ITriggeringRecordRegistration
@@ -246,18 +281,22 @@ internal partial class ArmorInstanceNamingRules_Registration : ITriggeringRecord
 
 internal partial class ArmorModification_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArmorModification.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorModification(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ArtObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArtObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArtObject(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ASceneAction_Registration : ITriggeringRecordRegistration
@@ -267,10 +306,12 @@ internal partial class ASceneAction_Registration : ITriggeringRecordRegistration
 
 internal partial class Atmosphere_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Atmosphere.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Atmosphere(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AtmosphereData_Registration : ITriggeringRecordRegistration
@@ -295,18 +336,22 @@ internal partial class AttackData_Registration : ITriggeringRecordRegistration
 
 internal partial class AttractionRule_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AttractionRule.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AttractionRule(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AudioOcclusionPrimitive_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AudioOcclusionPrimitive.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AudioOcclusionPrimitive(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class AVirtualMachineAdapter_Registration : ITriggeringRecordRegistration
@@ -316,18 +361,22 @@ internal partial class AVirtualMachineAdapter_Registration : ITriggeringRecordRe
 
 internal partial class BendableSpline_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => BendableSpline.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BendableSpline(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Biome_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Biome.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Biome(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class BiomeFootprints_Registration : ITriggeringRecordRegistration
@@ -337,10 +386,12 @@ internal partial class BiomeFootprints_Registration : ITriggeringRecordRegistrat
 
 internal partial class BiomeMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => BiomeMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BiomeMarker(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class BiomeNoise_Registration : ITriggeringRecordRegistration
@@ -385,10 +436,12 @@ internal partial class BlueprintComponentBODSRow_Registration : ITriggeringRecor
 
 internal partial class BodyPartData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BodyPartData(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class BodyPartInfoComponent_Registration : ITriggeringRecordRegistration
@@ -398,26 +451,32 @@ internal partial class BodyPartInfoComponent_Registration : ITriggeringRecordReg
 
 internal partial class BoneModifier_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => BoneModifier.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BoneModifier(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Book_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Book.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Book(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CameraPath_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraPath.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraPath(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CameraSceneAction_Registration : ITriggeringRecordRegistration
@@ -427,18 +486,22 @@ internal partial class CameraSceneAction_Registration : ITriggeringRecordRegistr
 
 internal partial class CameraShot_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraShot.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraShot(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Cell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Cell(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CellBlock_Registration :
@@ -479,10 +542,12 @@ internal partial class CellWaterVelocity_Registration : ITriggeringRecordRegistr
 
 internal partial class Challenge_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Challenge.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Challenge(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Chargen_Registration : ITriggeringRecordRegistration
@@ -497,50 +562,62 @@ internal partial class CityMapsUsageComponent_Registration : ITriggeringRecordRe
 
 internal partial class Class_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Class(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Climate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Clouds_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Clouds.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Clouds(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CollisionLayer_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CollisionLayer.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CollisionLayer(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ColorRecord_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ColorRecord.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ColorRecord(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CombatStyle_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CombatStyle.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CombatStyle(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CombatStyleTemplates_Registration : ITriggeringRecordRegistration
@@ -565,18 +642,22 @@ internal partial class ConditionGlobal_Registration : ITriggeringRecordRegistrat
 
 internal partial class ConditionRecord_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ConditionRecord.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConditionRecord(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ConstructibleObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ConstructibleObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConstructibleObject(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ContactShadowComponent_Registration : ITriggeringRecordRegistration
@@ -591,10 +672,12 @@ internal partial class ContactShadowComponentItem_Registration : ITriggeringReco
 
 internal partial class Container_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Container(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ContainerComponent_Registration : ITriggeringRecordRegistration
@@ -619,10 +702,12 @@ internal partial class ContainerItem_Registration : ITriggeringRecordRegistratio
 
 internal partial class ContainerModification_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ContainerModification.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ContainerModification(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CreateReferenceToObject_Registration : ITriggeringRecordRegistration
@@ -642,26 +727,32 @@ internal partial class CrowdComponent_Registration : ITriggeringRecordRegistrati
 
 internal partial class Curve3D_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Curve3D.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Curve3D(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class CurveTable_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CurveTable.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CurveTable(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DamageType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DamageType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DamageType(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DamageTypeItem_Registration : ITriggeringRecordRegistration
@@ -671,10 +762,12 @@ internal partial class DamageTypeItem_Registration : ITriggeringRecordRegistrati
 
 internal partial class Debris_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Debris.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Debris(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DebrisModel_Registration : ITriggeringRecordRegistration
@@ -689,18 +782,22 @@ internal partial class Decal_Registration : ITriggeringRecordRegistration
 
 internal partial class DefaultObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DefaultObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DefaultObject(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DefaultObjectManager_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DefaultObjectManager.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DefaultObjectManager(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DestructableData_Registration : ITriggeringRecordRegistration
@@ -720,10 +817,12 @@ internal partial class DestructionStage_Registration : ITriggeringRecordRegistra
 
 internal partial class DialogBranch_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogBranch.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogBranch(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DialogResponse_Registration : ITriggeringRecordRegistration
@@ -738,10 +837,12 @@ internal partial class DialogResponseFlags_Registration : ITriggeringRecordRegis
 
 internal partial class DialogResponses_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogResponses(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DialogResponsesAdapter_Registration : ITriggeringRecordRegistration
@@ -761,10 +862,12 @@ internal partial class DialogSetParentQuestStage_Registration : ITriggeringRecor
 
 internal partial class DialogTopic_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogTopic(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class DialogueSceneAction_Registration : ITriggeringRecordRegistration
@@ -779,10 +882,12 @@ internal partial class DisplayCaseComponent_Registration : ITriggeringRecordRegi
 
 internal partial class Door_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Door(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class EffectData_Registration : ITriggeringRecordRegistration
@@ -792,10 +897,12 @@ internal partial class EffectData_Registration : ITriggeringRecordRegistration
 
 internal partial class EffectSequence_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EffectSequence.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectSequence(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class EffectSequenceComponent_Registration : ITriggeringRecordRegistration
@@ -805,10 +912,12 @@ internal partial class EffectSequenceComponent_Registration : ITriggeringRecordR
 
 internal partial class EffectShader_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectShader(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class EnableParent_Registration : ITriggeringRecordRegistration
@@ -818,18 +927,22 @@ internal partial class EnableParent_Registration : ITriggeringRecordRegistration
 
 internal partial class EquipType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EquipType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EquipType(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Explosion_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Explosion.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Explosion(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ExternalDataSource_Registration : ITriggeringRecordRegistration
@@ -854,18 +967,22 @@ internal partial class ExtraData_Registration : ITriggeringRecordRegistration
 
 internal partial class FacialExpression_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FacialExpression.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FacialExpression(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Faction_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Faction(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class FactionHerd_Registration : ITriggeringRecordRegistration
@@ -875,10 +992,12 @@ internal partial class FactionHerd_Registration : ITriggeringRecordRegistration
 
 internal partial class Flora_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Flora.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Flora(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class FloraInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -888,42 +1007,52 @@ internal partial class FloraInstanceNamingRules_Registration : ITriggeringRecord
 
 internal partial class FloraModification_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FloraModification.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FloraModification(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class FogVolume_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FogVolume.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FogVolume(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Footstep_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Footstep.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Footstep(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class FootstepSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FootstepSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FootstepSet(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ForceData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ForceData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ForceData(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ForcedLocRefTypeComponent_Registration : ITriggeringRecordRegistration
@@ -933,10 +1062,12 @@ internal partial class ForcedLocRefTypeComponent_Registration : ITriggeringRecor
 
 internal partial class FormFolderKeywordList_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FormFolderKeywordList.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FormFolderKeywordList(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class FormLinkDataComponent_Registration : ITriggeringRecordRegistration
@@ -946,10 +1077,12 @@ internal partial class FormLinkDataComponent_Registration : ITriggeringRecordReg
 
 internal partial class FormList_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FormList.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FormList(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class FullNameComponent_Registration : ITriggeringRecordRegistration
@@ -959,10 +1092,12 @@ internal partial class FullNameComponent_Registration : ITriggeringRecordRegistr
 
 internal partial class Furniture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Furniture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Furniture(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class FurnitureInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -987,18 +1122,22 @@ internal partial class GalaxyData_Registration : ITriggeringRecordRegistration
 
 internal partial class GameplayOption_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameplayOption.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameplayOption(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GameplayOptionsGroup_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameplayOptionsGroup.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameplayOptionsGroup(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GameplayOptionsGroupLeaf_Registration : ITriggeringRecordRegistration
@@ -1021,90 +1160,112 @@ internal partial class GameSetting_Registration :
 
 internal partial class GameSettingBool_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingBool.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingBool(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GameSettingFloat_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingFloat.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingFloat(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GameSettingInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingInt(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GameSettingString_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingString.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingString(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GameSettingUInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingUInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingUInt(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GenericBaseForm_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GenericBaseForm.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GenericBaseForm(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GenericBaseFormTemplate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GenericBaseFormTemplate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GenericBaseFormTemplate(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Global_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Global.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Global(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Grass_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Grass.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Grass(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GravityWielderEffectData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GravityWielderEffectData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GravityWielderEffectData(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GroundCover_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GroundCover.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GroundCover(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class GroupedPackIn_Registration : ITriggeringRecordRegistration
@@ -1114,18 +1275,22 @@ internal partial class GroupedPackIn_Registration : ITriggeringRecordRegistratio
 
 internal partial class Hazard_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Hazard.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hazard(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class HeadPart_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => HeadPart.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HeadPart(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class HeadTracking_Registration : ITriggeringRecordRegistration
@@ -1140,34 +1305,42 @@ internal partial class HoudiniDataComponent_Registration : ITriggeringRecordRegi
 
 internal partial class IdleAnimation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleAnimation(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class IdleMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleMarker(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ImageSpace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpace(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ImageSpaceAdapter_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpaceAdapter.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpaceAdapter(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ImageSpaceModifiableFormComponent_Registration : ITriggeringRecordRegistration
@@ -1177,10 +1350,12 @@ internal partial class ImageSpaceModifiableFormComponent_Registration : ITrigger
 
 internal partial class Impact_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Impact.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Impact(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ImpactData_Registration : ITriggeringRecordRegistration
@@ -1190,18 +1365,22 @@ internal partial class ImpactData_Registration : ITriggeringRecordRegistration
 
 internal partial class ImpactDataSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImpactDataSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImpactDataSet(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Ingestible_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingestible.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingestible(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class InstanceNamingRuleProperty_Registration : ITriggeringRecordRegistration
@@ -1211,10 +1390,12 @@ internal partial class InstanceNamingRuleProperty_Registration : ITriggeringReco
 
 internal partial class InstanceNamingRules_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => InstanceNamingRules.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new InstanceNamingRules(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class InstanceNamingRuleSet_Registration : ITriggeringRecordRegistration
@@ -1224,18 +1405,22 @@ internal partial class InstanceNamingRuleSet_Registration : ITriggeringRecordReg
 
 internal partial class Key_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Key.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Key(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Keyword_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Keyword.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Keyword(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class KeywordFormComponent_Registration : ITriggeringRecordRegistration
@@ -1245,42 +1430,52 @@ internal partial class KeywordFormComponent_Registration : ITriggeringRecordRegi
 
 internal partial class LandscapeTexture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LandscapeTexture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandscapeTexture(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Layer_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Layer.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Layer(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LayeredMaterialSwap_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LayeredMaterialSwap.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LayeredMaterialSwap(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LegendaryItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LegendaryItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LegendaryItem(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LensFlare_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LensFlare.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LensFlare(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LensFlareAttachmentFormComponent_Registration : ITriggeringRecordRegistration
@@ -1295,10 +1490,12 @@ internal partial class LensFlareSpriteData_Registration : ITriggeringRecordRegis
 
 internal partial class LeveledBaseForm_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledBaseForm.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledBaseForm(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LeveledBaseFormEntry_Registration : ITriggeringRecordRegistration
@@ -1308,10 +1505,12 @@ internal partial class LeveledBaseFormEntry_Registration : ITriggeringRecordRegi
 
 internal partial class LeveledItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledItem(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LeveledItemEntry_Registration : ITriggeringRecordRegistration
@@ -1321,10 +1520,12 @@ internal partial class LeveledItemEntry_Registration : ITriggeringRecordRegistra
 
 internal partial class LeveledNpc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledNpc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledNpc(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LeveledNpcEntry_Registration : ITriggeringRecordRegistration
@@ -1334,10 +1535,12 @@ internal partial class LeveledNpcEntry_Registration : ITriggeringRecordRegistrat
 
 internal partial class LeveledPackIn_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledPackIn.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledPackIn(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LeveledPackInEntry_Registration : ITriggeringRecordRegistration
@@ -1347,10 +1550,12 @@ internal partial class LeveledPackInEntry_Registration : ITriggeringRecordRegist
 
 internal partial class LeveledSpaceCell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledSpaceCell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledSpaceCell(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LeveledSpaceCellEntry_Registration : ITriggeringRecordRegistration
@@ -1360,10 +1565,12 @@ internal partial class LeveledSpaceCellEntry_Registration : ITriggeringRecordReg
 
 internal partial class Light_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Light.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Light(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LightAnimFormComponent_Registration : ITriggeringRecordRegistration
@@ -1383,10 +1590,12 @@ internal partial class LightBarndoors_Registration : ITriggeringRecordRegistrati
 
 internal partial class LightingTemplate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LightingTemplate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LightingTemplate(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LinkedReferences_Registration : ITriggeringRecordRegistration
@@ -1401,18 +1610,22 @@ internal partial class LinkedVoiceTypeComponent_Registration : ITriggeringRecord
 
 internal partial class LoadScreen_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreen(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Location_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Location.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Location(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LocationOwnerData_Registration : ITriggeringRecordRegistration
@@ -1422,10 +1635,12 @@ internal partial class LocationOwnerData_Registration : ITriggeringRecordRegistr
 
 internal partial class LocationReferenceType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LocationReferenceType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LocationReferenceType(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class LockData_Registration : ITriggeringRecordRegistration
@@ -1440,10 +1655,12 @@ internal partial class LodOwnerComponent_Registration : ITriggeringRecordRegistr
 
 internal partial class MagicEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MagicEffect(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MagicEffectSound_Registration : ITriggeringRecordRegistration
@@ -1458,10 +1675,12 @@ internal partial class MagicTargetFormComponent_Registration : ITriggeringRecord
 
 internal partial class MaterialPath_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MaterialPath.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MaterialPath(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MaterialPropertyComponent_Registration : ITriggeringRecordRegistration
@@ -1471,34 +1690,42 @@ internal partial class MaterialPropertyComponent_Registration : ITriggeringRecor
 
 internal partial class MaterialType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MaterialType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MaterialType(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MeleeAimAssistModel_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MeleeAimAssistModel.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MeleeAimAssistModel(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Message_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Message.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Message(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MiscItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MiscItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MiscItem(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ModelComponent_Registration : ITriggeringRecordRegistration
@@ -1513,26 +1740,32 @@ internal partial class ModStats_Registration : ITriggeringRecordRegistration
 
 internal partial class MorphableObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MorphableObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MorphableObject(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MoveableStatic_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MoveableStatic(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MovementType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MovementType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MovementType(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MoveSceneAction_Registration : ITriggeringRecordRegistration
@@ -1542,18 +1775,22 @@ internal partial class MoveSceneAction_Registration : ITriggeringRecordRegistrat
 
 internal partial class MusicTrack_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MusicTrack.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicTrack(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MusicType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicType(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class MusicTypeData_Registration : ITriggeringRecordRegistration
@@ -1573,26 +1810,32 @@ internal partial class NavigationMapInfo_Registration : ITriggeringRecordRegistr
 
 internal partial class NavigationMesh_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMesh(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class NavigationMeshInfoMap_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshInfoMap(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class NavigationMeshObstacleCoverManager_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshObstacleCoverManager.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshObstacleCoverManager(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class NavmeshGeometry_Registration : ITriggeringRecordRegistration
@@ -1607,18 +1850,22 @@ internal partial class NoInstanceNamingRules_Registration : ITriggeringRecordReg
 
 internal partial class Note_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Note.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Note(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Npc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class NpcFaceDialPosition_Registration : ITriggeringRecordRegistration
@@ -1633,10 +1880,12 @@ internal partial class NpcFLEE_Registration : ITriggeringRecordRegistration
 
 internal partial class NpcModification_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NpcModification.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NpcModification(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class NpcMorphBlend_Registration : ITriggeringRecordRegistration
@@ -1671,18 +1920,22 @@ internal partial class ObjectBounds_Registration : ITriggeringRecordRegistration
 
 internal partial class ObjectEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectEffect(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ObjectModification_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectModification.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectModification(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ObjectPaletteDefaults_Registration : ITriggeringRecordRegistration
@@ -1697,18 +1950,22 @@ internal partial class ObjectPaletteDefaultsComponent_Registration : ITriggering
 
 internal partial class ObjectSwap_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectSwap.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectSwap(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ObjectVisibilityManager_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectVisibilityManager.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectVisibilityManager(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ObjectWindowFilterComponent_Registration : ITriggeringRecordRegistration
@@ -1738,10 +1995,12 @@ internal partial class OrbitedDataComponent_Registration : ITriggeringRecordRegi
 
 internal partial class Outfit_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Outfit.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Outfit(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class OverlayDesignatedPlacementInfoComponent_Registration : ITriggeringRecordRegistration
@@ -1756,10 +2015,12 @@ internal partial class Ownership_Registration : ITriggeringRecordRegistration
 
 internal partial class Package_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Package.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Package(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PackageAdapter_Registration : ITriggeringRecordRegistration
@@ -1794,10 +2055,12 @@ internal partial class PackageSceneAction_Registration : ITriggeringRecordRegist
 
 internal partial class PackIn_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PackIn.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PackIn(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PapyrusScriptsComponent_Registration : ITriggeringRecordRegistration
@@ -1812,10 +2075,12 @@ internal partial class ParticleSystemComponent_Registration : ITriggeringRecordR
 
 internal partial class ParticleSystemDefineCollision_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ParticleSystemDefineCollision.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ParticleSystemDefineCollision(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PathingDataComponent_Registration : ITriggeringRecordRegistration
@@ -1830,10 +2095,12 @@ internal partial class Patrol_Registration : ITriggeringRecordRegistration
 
 internal partial class Perk_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Perk.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Perk(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PerkAbilityEffect_Registration : ITriggeringRecordRegistration
@@ -1923,90 +2190,112 @@ internal partial class PerkQuestEffect_Registration : ITriggeringRecordRegistrat
 
 internal partial class PERS_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PERS.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PERS(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PhotoModeFeature_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PhotoModeFeature.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PhotoModeFeature(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedArrow_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedArrow.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedArrow(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedBarrier_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBarrier.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBarrier(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedBeam_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBeam.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBeam(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedCone_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedCone.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedCone(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedFlame_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedFlame.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedFlame(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedHazard_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedHazard.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedHazard(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedMissile_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedMissile.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedMissile(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedNpc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedNpc(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlacedObjectCollision_Registration : ITriggeringRecordRegistration
@@ -2081,18 +2370,22 @@ internal partial class PlacedPrimitive_Registration : ITriggeringRecordRegistrat
 
 internal partial class PlacedTrap_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedTrap.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedTrap(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Planet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Planet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Planet(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlanetBiome_Registration : ITriggeringRecordRegistration
@@ -2102,18 +2395,22 @@ internal partial class PlanetBiome_Registration : ITriggeringRecordRegistration
 
 internal partial class PlanetContentManagerBranchNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerBranchNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlanetContentManagerBranchNode(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlanetContentManagerContentNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerContentNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlanetContentManagerContentNode(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlanetContentManagerContentPropertiesComponent_Registration : ITriggeringRecordRegistration
@@ -2123,10 +2420,12 @@ internal partial class PlanetContentManagerContentPropertiesComponent_Registrati
 
 internal partial class PlanetContentManagerTree_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerTree.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlanetContentManagerTree(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PlanetDetails_Registration : ITriggeringRecordRegistration
@@ -2166,18 +2465,22 @@ internal partial class PrimitiveComponent_Registration : ITriggeringRecordRegist
 
 internal partial class ProjectedDecal_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ProjectedDecal.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ProjectedDecal(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Projectile_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Projectile.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Projectile(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class PropertySheetComponent_Registration : ITriggeringRecordRegistration
@@ -2197,10 +2500,12 @@ internal partial class QualityUpgradeComponent_Registration : ITriggeringRecordR
 
 internal partial class Quest_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Quest(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class QuestAdapter_Registration : ITriggeringRecordRegistration
@@ -2250,10 +2555,12 @@ internal partial class QuestStageReward_Registration : ITriggeringRecordRegistra
 
 internal partial class Race_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class RaceHeadPart_Registration : ITriggeringRecordRegistration
@@ -2273,10 +2580,12 @@ internal partial class RankPlacement_Registration : ITriggeringRecordRegistratio
 
 internal partial class ReferenceGroup_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ReferenceGroup.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ReferenceGroup(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ReflectionProbesComponent_Registration : ITriggeringRecordRegistration
@@ -2286,10 +2595,12 @@ internal partial class ReflectionProbesComponent_Registration : ITriggeringRecor
 
 internal partial class Region_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Region.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Region(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class RegionArea_Registration : ITriggeringRecordRegistration
@@ -2319,26 +2630,32 @@ internal partial class Relation_Registration : ITriggeringRecordRegistration
 
 internal partial class ResearchProject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ResearchProject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ResearchProject(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Resource_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Resource.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Resource(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ResourceGenerationData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ResourceGenerationData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ResourceGenerationData(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ResourceGenerationDataItem_Registration : ITriggeringRecordRegistration
@@ -2348,10 +2665,12 @@ internal partial class ResourceGenerationDataItem_Registration : ITriggeringReco
 
 internal partial class ReverbParameters_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ReverbParameters.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ReverbParameters(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ScannableComponent_Registration : ITriggeringRecordRegistration
@@ -2361,10 +2680,12 @@ internal partial class ScannableComponent_Registration : ITriggeringRecordRegist
 
 internal partial class Scene_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Scene.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scene(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SceneActor_Registration : ITriggeringRecordRegistration
@@ -2379,10 +2700,12 @@ internal partial class SceneAdapter_Registration : ITriggeringRecordRegistration
 
 internal partial class SceneCollection_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SceneCollection.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SceneCollection(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SceneCollectionItem_Registration : ITriggeringRecordRegistration
@@ -2412,18 +2735,22 @@ internal partial class SecondaryDamageItem_Registration : ITriggeringRecordRegis
 
 internal partial class SecondaryDamageList_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SecondaryDamageList.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SecondaryDamageList(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ShaderParticleGeometry_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ShaderParticleGeometry.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ShaderParticleGeometry(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class ShipManagementComponent_Registration : ITriggeringRecordRegistration
@@ -2443,18 +2770,22 @@ internal partial class SnapNodeEntry_Registration : ITriggeringRecordRegistratio
 
 internal partial class SnapTemplate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SnapTemplate(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SnapTemplateBehavior_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplateBehavior.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SnapTemplateBehavior(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SnapTemplateBehaviorItem_Registration : ITriggeringRecordRegistration
@@ -2464,34 +2795,42 @@ internal partial class SnapTemplateBehaviorItem_Registration : ITriggeringRecord
 
 internal partial class SnapTemplateNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplateNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SnapTemplateNode(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SoundEchoMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundEchoMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundEchoMarker(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SoundKeywordMapping_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundKeywordMapping.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundKeywordMapping(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SoundMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundMarker(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SoundTagComponent_Registration : ITriggeringRecordRegistration
@@ -2536,26 +2875,32 @@ internal partial class SpawnOnDestroyComponent_Registration : ITriggeringRecordR
 
 internal partial class SpeechChallenge_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SpeechChallenge.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SpeechChallenge(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Spell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Spell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Spell(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Star_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Star.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Star(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class StarDataComponent_Registration : ITriggeringRecordRegistration
@@ -2593,18 +2938,22 @@ internal partial class StartSceneAction_Registration : ITriggeringRecordRegistra
 
 internal partial class Static_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Static.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Static(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class StaticCollection_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StaticCollection.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StaticCollection(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class StaticPart_Registration : ITriggeringRecordRegistration
@@ -2619,58 +2968,72 @@ internal partial class StoredTraversalsComponent_Registration : ITriggeringRecor
 
 internal partial class StoryManagerBranchNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerBranchNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerBranchNode(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class StoryManagerEventNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerEventNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerEventNode(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class StoryManagerQuestNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerQuestNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerQuestNode(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SunPreset_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SunPreset.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SunPreset(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SurfaceBlock_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SurfaceBlock.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SurfaceBlock(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SurfacePattern_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SurfacePattern.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SurfacePattern(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SurfacePatternConfig_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SurfacePatternConfig.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SurfacePatternConfig(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SurfacePatternRarityConfig_Registration : ITriggeringRecordRegistration
@@ -2680,18 +3043,22 @@ internal partial class SurfacePatternRarityConfig_Registration : ITriggeringReco
 
 internal partial class SurfacePatternStyle_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SurfacePatternStyle.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SurfacePatternStyle(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SurfaceTree_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SurfaceTree.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SurfaceTree(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class SurfaceTreePatternSwapInfoComponent_Registration : ITriggeringRecordRegistration
@@ -2716,18 +3083,22 @@ internal partial class TemplateActors_Registration : ITriggeringRecordRegistrati
 
 internal partial class Terminal_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Terminal.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Terminal(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class TerminalMenu_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TerminalMenu.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TerminalMenu(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class TerminalMenuBodyText_Registration : ITriggeringRecordRegistration
@@ -2757,10 +3128,12 @@ internal partial class TerminalMenuItemSubmenu_Registration : ITriggeringRecordR
 
 internal partial class TextureSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TextureSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TextureSet(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class TimelineSceneAction_Registration : ITriggeringRecordRegistration
@@ -2770,10 +3143,12 @@ internal partial class TimelineSceneAction_Registration : ITriggeringRecordRegis
 
 internal partial class TimeOfDayRecord_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TimeOfDayRecord.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TimeOfDayRecord(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class TimerSceneAction_Registration : ITriggeringRecordRegistration
@@ -2793,10 +3168,12 @@ internal partial class TopicReferenceSubtype_Registration : ITriggeringRecordReg
 
 internal partial class Transform_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Transform.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Transform(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Transforms_Registration : ITriggeringRecordRegistration
@@ -2811,10 +3188,12 @@ internal partial class TransientType_Registration : ITriggeringRecordRegistratio
 
 internal partial class Traversal_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Traversal.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Traversal(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class UniqueOverlayListComponent_Registration : ITriggeringRecordRegistration
@@ -2829,10 +3208,12 @@ internal partial class UniquePatternPlacementInfoComponent_Registration : ITrigg
 
 internal partial class UnknownObjectModification_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => UnknownObjectModification.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new UnknownObjectModification(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class VehicleConfigComponent_Registration : ITriggeringRecordRegistration
@@ -2882,10 +3263,12 @@ internal partial class VirtualMachineAdapterIndexed_Registration : ITriggeringRe
 
 internal partial class VoiceType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VoiceType(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class VolumeReflectionProbeOffsetIntensity_Registration : ITriggeringRecordRegistration
@@ -2900,34 +3283,42 @@ internal partial class VolumesComponent_Registration : ITriggeringRecordRegistra
 
 internal partial class VolumetricLighting_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VolumetricLighting.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VolumetricLighting(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Water_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Water.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Water(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Weapon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weapon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weapon(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class WeaponBarrelModel_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WeaponBarrelModel.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WeaponBarrelModel(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class WeaponInstanceNamingRules_Registration : ITriggeringRecordRegistration
@@ -2937,18 +3328,22 @@ internal partial class WeaponInstanceNamingRules_Registration : ITriggeringRecor
 
 internal partial class WeaponModification_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WeaponModification.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WeaponModification(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class Weather_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class WeatherMagic_Registration : ITriggeringRecordRegistration
@@ -2958,10 +3353,12 @@ internal partial class WeatherMagic_Registration : ITriggeringRecordRegistration
 
 internal partial class WeatherSetting_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WeatherSetting.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WeatherSetting(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class WorkshopItemColorComponent_Registration : ITriggeringRecordRegistration
@@ -2971,10 +3368,12 @@ internal partial class WorkshopItemColorComponent_Registration : ITriggeringReco
 
 internal partial class Worldspace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class WorldspaceBlock_Registration :
@@ -3025,18 +3424,22 @@ internal partial class WorldspaceWorldMapOffset_Registration : ITriggeringRecord
 
 internal partial class WWiseEventData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WWiseEventData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WWiseEventData(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class WWiseKeywordMapping_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WWiseKeywordMapping.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WWiseKeywordMapping(formKey, release.ToStarfieldRelease());
 }
 
 internal partial class WWiseKeywordMappingSoundItem_Registration : ITriggeringRecordRegistration
@@ -3051,9 +3454,11 @@ internal partial class XTRV_Registration : ITriggeringRecordRegistration
 
 internal partial class Zoom_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Zoom.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Zoom(formKey, release.ToStarfieldRelease());
 }
 

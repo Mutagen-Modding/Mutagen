@@ -7,23 +7,28 @@
 #nullable enable
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 
 namespace Mutagen.Bethesda.Skyrim;
 
 internal partial class AcousticSpace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AcousticSpace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AcousticSpace(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ActionRecord_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActionRecord.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActionRecord(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ActivateParent_Registration : ITriggeringRecordRegistration
@@ -38,18 +43,22 @@ internal partial class ActivateParents_Registration : ITriggeringRecordRegistrat
 
 internal partial class Activator_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Activator.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Activator(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ActorValueInformation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActorValueInformation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActorValueInformation(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ActorValuePerkNode_Registration : ITriggeringRecordRegistration
@@ -64,10 +73,12 @@ internal partial class ActorValueSkill_Registration : ITriggeringRecordRegistrat
 
 internal partial class AddonNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AddonNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AddonNode(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class AIData_Registration : ITriggeringRecordRegistration
@@ -77,10 +88,12 @@ internal partial class AIData_Registration : ITriggeringRecordRegistration
 
 internal partial class AlchemicalApparatus_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AlchemicalApparatus.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AlchemicalApparatus(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Alpha_Registration : ITriggeringRecordRegistration
@@ -95,18 +108,22 @@ internal partial class AlphaLayer_Registration : ITriggeringRecordRegistration
 
 internal partial class Ammunition_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ammunition.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ammunition(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class AnimatedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimatedObject(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class AnimationChangeThresholds_Registration : ITriggeringRecordRegistration
@@ -126,34 +143,42 @@ internal partial class APerkEntryPointEffect_Registration : ITriggeringRecordReg
 
 internal partial class Armor_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Armor.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Armor(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ArmorAddon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ArtObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArtObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArtObject(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class AssociationType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AssociationType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AssociationType(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ATopicReference_Registration : ITriggeringRecordRegistration
@@ -183,42 +208,52 @@ internal partial class BodyPart_Registration : ITriggeringRecordRegistration
 
 internal partial class BodyPartData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BodyPartData(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Book_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Book.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Book(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class CameraPath_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraPath.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraPath(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class CameraShot_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraShot.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraShot(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Cell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Cell(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class CellBlock_Registration :
@@ -259,42 +294,52 @@ internal partial class CellWaterVelocity_Registration : ITriggeringRecordRegistr
 
 internal partial class Class_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Class(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Climate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class CollisionLayer_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CollisionLayer.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CollisionLayer(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ColorRecord_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ColorRecord.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ColorRecord(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class CombatStyle_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CombatStyle.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CombatStyle(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class CombatStyleCloseRange_Registration : ITriggeringRecordRegistration
@@ -329,18 +374,22 @@ internal partial class ConditionGlobal_Registration : ITriggeringRecordRegistrat
 
 internal partial class ConstructibleObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ConstructibleObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConstructibleObject(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Container_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Container(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ContainerEntry_Registration : ITriggeringRecordRegistration
@@ -370,10 +419,12 @@ internal partial class CriticalData_Registration : ITriggeringRecordRegistration
 
 internal partial class Debris_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Debris.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Debris(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class DebrisModel_Registration : ITriggeringRecordRegistration
@@ -388,10 +439,12 @@ internal partial class Decal_Registration : ITriggeringRecordRegistration
 
 internal partial class DefaultObjectManager_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DefaultObjectManager.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DefaultObjectManager(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class DestructableData_Registration : ITriggeringRecordRegistration
@@ -406,10 +459,12 @@ internal partial class DestructionStageData_Registration : ITriggeringRecordRegi
 
 internal partial class DialogBranch_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogBranch.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogBranch(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class DialogResponse_Registration : ITriggeringRecordRegistration
@@ -424,10 +479,12 @@ internal partial class DialogResponseFlags_Registration : ITriggeringRecordRegis
 
 internal partial class DialogResponses_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogResponses(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class DialogResponsesAdapter_Registration : ITriggeringRecordRegistration
@@ -437,34 +494,42 @@ internal partial class DialogResponsesAdapter_Registration : ITriggeringRecordRe
 
 internal partial class DialogTopic_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogTopic(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class DialogView_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogView.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogView(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Door_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Door(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class DualCastData_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DualCastData.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DualCastData(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class EffectData_Registration : ITriggeringRecordRegistration
@@ -474,10 +539,12 @@ internal partial class EffectData_Registration : ITriggeringRecordRegistration
 
 internal partial class EffectShader_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectShader(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class EnableParent_Registration : ITriggeringRecordRegistration
@@ -487,26 +554,32 @@ internal partial class EnableParent_Registration : ITriggeringRecordRegistration
 
 internal partial class EncounterZone_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EncounterZone.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EncounterZone(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class EquipType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EquipType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EquipType(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Explosion_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Explosion.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Explosion(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ExtraData_Registration : ITriggeringRecordRegistration
@@ -516,58 +589,72 @@ internal partial class ExtraData_Registration : ITriggeringRecordRegistration
 
 internal partial class Eyes_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Eyes.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eyes(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Faction_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Faction(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Flora_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Flora.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Flora(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Footstep_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Footstep.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Footstep(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class FootstepSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FootstepSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FootstepSet(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class FormList_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FormList.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FormList(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Furniture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Furniture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Furniture(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class GameSetting_Registration :
@@ -580,34 +667,42 @@ internal partial class GameSetting_Registration :
 
 internal partial class GameSettingBool_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingBool.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingBool(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class GameSettingFloat_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingFloat.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingFloat(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class GameSettingInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingInt(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class GameSettingString_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingString.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingString(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Global_Registration :
@@ -620,66 +715,82 @@ internal partial class Global_Registration :
 
 internal partial class GlobalFloat_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalFloat.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalFloat(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class GlobalInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalInt(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class GlobalShort_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalShort.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalShort(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class GlobalUnknown_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalUnknown.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalUnknown(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Grass_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Grass.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Grass(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Hair_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Hair.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hair(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Hazard_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Hazard.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hazard(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class HeadPart_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => HeadPart.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HeadPart(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Icons_Registration : ITriggeringRecordRegistration
@@ -689,34 +800,42 @@ internal partial class Icons_Registration : ITriggeringRecordRegistration
 
 internal partial class IdleAnimation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleAnimation(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class IdleMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleMarker(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ImageSpace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpace(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ImageSpaceAdapter_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpaceAdapter.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpaceAdapter(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ImageSpaceCinematic_Registration : ITriggeringRecordRegistration
@@ -741,10 +860,12 @@ internal partial class ImageSpaceTint_Registration : ITriggeringRecordRegistrati
 
 internal partial class Impact_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Impact.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Impact(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ImpactData_Registration : ITriggeringRecordRegistration
@@ -754,58 +875,72 @@ internal partial class ImpactData_Registration : ITriggeringRecordRegistration
 
 internal partial class ImpactDataSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImpactDataSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImpactDataSet(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Ingestible_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingestible.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingestible(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Ingredient_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingredient.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingredient(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Key_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Key.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Key(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Keyword_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Keyword.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Keyword(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Landscape_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Landscape.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Landscape(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LandscapeTexture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LandscapeTexture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandscapeTexture(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LandscapeVertexHeightMap_Registration : ITriggeringRecordRegistration
@@ -820,10 +955,12 @@ internal partial class LayerHeader_Registration : ITriggeringRecordRegistration
 
 internal partial class LensFlare_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LensFlare.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LensFlare(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LensFlareSpriteData_Registration : ITriggeringRecordRegistration
@@ -833,10 +970,12 @@ internal partial class LensFlareSpriteData_Registration : ITriggeringRecordRegis
 
 internal partial class LeveledItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledItem(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LeveledItemEntryData_Registration : ITriggeringRecordRegistration
@@ -846,10 +985,12 @@ internal partial class LeveledItemEntryData_Registration : ITriggeringRecordRegi
 
 internal partial class LeveledNpc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledNpc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledNpc(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LeveledNpcEntryData_Registration : ITriggeringRecordRegistration
@@ -859,10 +1000,12 @@ internal partial class LeveledNpcEntryData_Registration : ITriggeringRecordRegis
 
 internal partial class LeveledSpell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledSpell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledSpell(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LeveledSpellEntryData_Registration : ITriggeringRecordRegistration
@@ -872,10 +1015,12 @@ internal partial class LeveledSpellEntryData_Registration : ITriggeringRecordReg
 
 internal partial class Light_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Light.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Light(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LightData_Registration : ITriggeringRecordRegistration
@@ -885,10 +1030,12 @@ internal partial class LightData_Registration : ITriggeringRecordRegistration
 
 internal partial class LightingTemplate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LightingTemplate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LightingTemplate(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LinkedReferenceColor_Registration : ITriggeringRecordRegistration
@@ -903,26 +1050,32 @@ internal partial class LinkedReferences_Registration : ITriggeringRecordRegistra
 
 internal partial class LoadScreen_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreen(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Location_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Location.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Location(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LocationReferenceType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LocationReferenceType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LocationReferenceType(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class LockData_Registration : ITriggeringRecordRegistration
@@ -937,10 +1090,12 @@ internal partial class Lod_Registration : ITriggeringRecordRegistration
 
 internal partial class MagicEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MagicEffect(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class MapMarker_Registration : ITriggeringRecordRegistration
@@ -950,34 +1105,42 @@ internal partial class MapMarker_Registration : ITriggeringRecordRegistration
 
 internal partial class MaterialObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MaterialObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MaterialObject(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class MaterialType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MaterialType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MaterialType(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Message_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Message.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Message(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class MiscItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MiscItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MiscItem(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Model_Registration : ITriggeringRecordRegistration
@@ -1002,26 +1165,32 @@ internal partial class ModStats_Registration : ITriggeringRecordRegistration
 
 internal partial class MoveableStatic_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MoveableStatic(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class MovementType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MovementType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MovementType(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class MusicTrack_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MusicTrack.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicTrack(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class MusicTrackLoopData_Registration : ITriggeringRecordRegistration
@@ -1031,10 +1200,12 @@ internal partial class MusicTrackLoopData_Registration : ITriggeringRecordRegist
 
 internal partial class MusicType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicType(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class MusicTypeData_Registration : ITriggeringRecordRegistration
@@ -1054,10 +1225,12 @@ internal partial class NavigationMapInfo_Registration : ITriggeringRecordRegistr
 
 internal partial class NavigationMesh_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMesh(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class NavigationMeshData_Registration : ITriggeringRecordRegistration
@@ -1067,18 +1240,22 @@ internal partial class NavigationMeshData_Registration : ITriggeringRecordRegist
 
 internal partial class NavigationMeshInfoMap_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshInfoMap(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Npc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class NpcConfiguration_Registration : ITriggeringRecordRegistration
@@ -1108,26 +1285,32 @@ internal partial class ObjectBounds_Registration : ITriggeringRecordRegistration
 
 internal partial class ObjectEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectEffect(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Outfit_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Outfit.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Outfit(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Package_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Package.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Package(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PackageAdapter_Registration : ITriggeringRecordRegistration
@@ -1162,10 +1345,12 @@ internal partial class Patrol_Registration : ITriggeringRecordRegistration
 
 internal partial class Perk_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Perk.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Perk(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PerkAbilityEffect_Registration : ITriggeringRecordRegistration
@@ -1250,74 +1435,92 @@ internal partial class PerkScriptFlag_Registration : ITriggeringRecordRegistrati
 
 internal partial class PlacedArrow_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedArrow.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedArrow(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedBarrier_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBarrier.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBarrier(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedBeam_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBeam.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBeam(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedCone_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedCone.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedCone(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedFlame_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedFlame.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedFlame(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedHazard_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedHazard.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedHazard(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedMissile_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedMissile.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedMissile(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedNpc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedNpc(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class PlacedPrimitive_Registration : ITriggeringRecordRegistration
@@ -1327,10 +1530,12 @@ internal partial class PlacedPrimitive_Registration : ITriggeringRecordRegistrat
 
 internal partial class PlacedTrap_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedTrap.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedTrap(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Placement_Registration : ITriggeringRecordRegistration
@@ -1350,18 +1555,22 @@ internal partial class PreferredPathing_Registration : ITriggeringRecordRegistra
 
 internal partial class Projectile_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Projectile.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Projectile(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Quest_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Quest(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class QuestAdapter_Registration : ITriggeringRecordRegistration
@@ -1391,10 +1600,12 @@ internal partial class QuestTarget_Registration : ITriggeringRecordRegistration
 
 internal partial class Race_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class RankPlacement_Registration : ITriggeringRecordRegistration
@@ -1404,10 +1615,12 @@ internal partial class RankPlacement_Registration : ITriggeringRecordRegistratio
 
 internal partial class Region_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Region.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Region(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class RegionData_Registration : ITriggeringRecordRegistration
@@ -1452,26 +1665,32 @@ internal partial class Relation_Registration : ITriggeringRecordRegistration
 
 internal partial class Relationship_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Relationship.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Relationship(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ReverbParameters_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ReverbParameters.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ReverbParameters(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Scene_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Scene.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scene(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class SceneAction_Registration : ITriggeringRecordRegistration
@@ -1496,10 +1715,12 @@ internal partial class ScenePhase_Registration : ITriggeringRecordRegistration
 
 internal partial class Scroll_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Scroll.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scroll(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class SeasonalIngredientProduction_Registration : ITriggeringRecordRegistration
@@ -1509,18 +1730,22 @@ internal partial class SeasonalIngredientProduction_Registration : ITriggeringRe
 
 internal partial class ShaderParticleGeometry_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ShaderParticleGeometry.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ShaderParticleGeometry(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Shout_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Shout.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Shout(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class ShoutWord_Registration : ITriggeringRecordRegistration
@@ -1558,26 +1783,32 @@ internal partial class SkyrimModHeader_Registration :
 
 internal partial class SoulGem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoulGem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoulGem(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class SoundCategory_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundCategory.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundCategory(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class SoundDescriptor_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundDescriptor.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundDescriptor(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class SoundLoopAndRumble_Registration : ITriggeringRecordRegistration
@@ -1587,10 +1818,12 @@ internal partial class SoundLoopAndRumble_Registration : ITriggeringRecordRegist
 
 internal partial class SoundMarker_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundMarker.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundMarker(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class SoundOutputAttenuation_Registration : ITriggeringRecordRegistration
@@ -1610,10 +1843,12 @@ internal partial class SoundOutputData_Registration : ITriggeringRecordRegistrat
 
 internal partial class SoundOutputModel_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundOutputModel.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundOutputModel(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class SpeedOverrides_Registration : ITriggeringRecordRegistration
@@ -1623,50 +1858,62 @@ internal partial class SpeedOverrides_Registration : ITriggeringRecordRegistrati
 
 internal partial class Spell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Spell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Spell(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Static_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Static.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Static(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class StoryManagerBranchNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerBranchNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerBranchNode(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class StoryManagerEventNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerEventNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerEventNode(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class StoryManagerQuestNode_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerQuestNode.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerQuestNode(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class TalkingActivator_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TalkingActivator.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TalkingActivator(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class TeleportDestination_Registration : ITriggeringRecordRegistration
@@ -1676,10 +1923,12 @@ internal partial class TeleportDestination_Registration : ITriggeringRecordRegis
 
 internal partial class TextureSet_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TextureSet.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TextureSet(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class TopicReference_Registration : ITriggeringRecordRegistration
@@ -1694,10 +1943,12 @@ internal partial class TopicReferenceSubtype_Registration : ITriggeringRecordReg
 
 internal partial class Tree_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Tree.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Tree(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class VendorValues_Registration : ITriggeringRecordRegistration
@@ -1712,34 +1963,42 @@ internal partial class VirtualMachineAdapter_Registration : ITriggeringRecordReg
 
 internal partial class VisualEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VisualEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VisualEffect(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class VoiceType_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VoiceType(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class VolumetricLighting_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VolumetricLighting.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VolumetricLighting(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class Water_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Water.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Water(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class WaterReflection_Registration : ITriggeringRecordRegistration
@@ -1754,10 +2013,12 @@ internal partial class WaterVelocity_Registration : ITriggeringRecordRegistratio
 
 internal partial class Weapon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weapon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weapon(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class WeaponBasicStats_Registration : ITriggeringRecordRegistration
@@ -1772,10 +2033,12 @@ internal partial class WeaponData_Registration : ITriggeringRecordRegistration
 
 internal partial class Weather_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class WeatherAmbientColorSet_Registration : ITriggeringRecordRegistration
@@ -1800,10 +2063,12 @@ internal partial class WeatherVolumetricLighting_Registration : ITriggeringRecor
 
 internal partial class WordOfPower_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WordOfPower.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WordOfPower(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class WorkbenchData_Registration : ITriggeringRecordRegistration
@@ -1813,10 +2078,12 @@ internal partial class WorkbenchData_Registration : ITriggeringRecordRegistratio
 
 internal partial class Worldspace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToSkyrimRelease());
 }
 
 internal partial class WorldspaceBlock_Registration :

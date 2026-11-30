@@ -7,15 +7,18 @@
 #nullable enable
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 
 namespace Mutagen.Bethesda.Oblivion;
 
 internal partial class Activator_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Activator.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Activator(formKey, release.ToOblivionRelease());
 }
 
 internal partial class AIData_Registration : ITriggeringRecordRegistration
@@ -25,10 +28,12 @@ internal partial class AIData_Registration : ITriggeringRecordRegistration
 
 internal partial class AIPackage_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AIPackage.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AIPackage(formKey, release.ToOblivionRelease());
 }
 
 internal partial class AIPackageData_Registration : ITriggeringRecordRegistration
@@ -53,10 +58,12 @@ internal partial class AIPackageTarget_Registration : ITriggeringRecordRegistrat
 
 internal partial class AlchemicalApparatus_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AlchemicalApparatus.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AlchemicalApparatus(formKey, release.ToOblivionRelease());
 }
 
 internal partial class AlchemicalApparatusData_Registration : ITriggeringRecordRegistration
@@ -71,10 +78,12 @@ internal partial class AlphaLayer_Registration : ITriggeringRecordRegistration
 
 internal partial class Ammunition_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ammunition.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ammunition(formKey, release.ToOblivionRelease());
 }
 
 internal partial class AmmunitionData_Registration : ITriggeringRecordRegistration
@@ -84,18 +93,22 @@ internal partial class AmmunitionData_Registration : ITriggeringRecordRegistrati
 
 internal partial class AnimatedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimatedObject(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Armor_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Armor.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Armor(formKey, release.ToOblivionRelease());
 }
 
 internal partial class ArmorData_Registration : ITriggeringRecordRegistration
@@ -105,18 +118,22 @@ internal partial class ArmorData_Registration : ITriggeringRecordRegistration
 
 internal partial class Birthsign_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Birthsign.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Birthsign(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Book_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Book.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Book(formKey, release.ToOblivionRelease());
 }
 
 internal partial class BookData_Registration : ITriggeringRecordRegistration
@@ -126,10 +143,12 @@ internal partial class BookData_Registration : ITriggeringRecordRegistration
 
 internal partial class Cell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Cell(formKey, release.ToOblivionRelease());
 }
 
 internal partial class CellBlock_Registration :
@@ -155,10 +174,12 @@ internal partial class CellSubBlock_Registration :
 
 internal partial class Class_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Class(formKey, release.ToOblivionRelease());
 }
 
 internal partial class ClassData_Registration : ITriggeringRecordRegistration
@@ -168,10 +189,12 @@ internal partial class ClassData_Registration : ITriggeringRecordRegistration
 
 internal partial class Climate_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToOblivionRelease());
 }
 
 internal partial class ClimateData_Registration : ITriggeringRecordRegistration
@@ -181,10 +204,12 @@ internal partial class ClimateData_Registration : ITriggeringRecordRegistration
 
 internal partial class Clothing_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Clothing.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Clothing(formKey, release.ToOblivionRelease());
 }
 
 internal partial class ClothingData_Registration : ITriggeringRecordRegistration
@@ -199,10 +224,12 @@ internal partial class ClothingFlags_Registration : ITriggeringRecordRegistratio
 
 internal partial class CombatStyle_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CombatStyle.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CombatStyle(formKey, release.ToOblivionRelease());
 }
 
 internal partial class CombatStyleAdvanced_Registration : ITriggeringRecordRegistration
@@ -217,10 +244,12 @@ internal partial class CombatStyleData_Registration : ITriggeringRecordRegistrat
 
 internal partial class Container_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Container(formKey, release.ToOblivionRelease());
 }
 
 internal partial class ContainerData_Registration : ITriggeringRecordRegistration
@@ -235,10 +264,12 @@ internal partial class ContainerItem_Registration : ITriggeringRecordRegistratio
 
 internal partial class Creature_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Creature.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Creature(formKey, release.ToOblivionRelease());
 }
 
 internal partial class CreatureAIData_Registration : ITriggeringRecordRegistration
@@ -258,10 +289,12 @@ internal partial class CreatureData_Registration : ITriggeringRecordRegistration
 
 internal partial class DialogItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogItem(formKey, release.ToOblivionRelease());
 }
 
 internal partial class DialogItemData_Registration : ITriggeringRecordRegistration
@@ -276,10 +309,12 @@ internal partial class DialogResponseData_Registration : ITriggeringRecordRegist
 
 internal partial class DialogTopic_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogTopic(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Dimensions_Registration : ITriggeringRecordRegistration
@@ -294,10 +329,12 @@ internal partial class DistantLODData_Registration : ITriggeringRecordRegistrati
 
 internal partial class Door_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Door(formKey, release.ToOblivionRelease());
 }
 
 internal partial class EffectData_Registration : ITriggeringRecordRegistration
@@ -307,10 +344,12 @@ internal partial class EffectData_Registration : ITriggeringRecordRegistration
 
 internal partial class EffectShader_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectShader(formKey, release.ToOblivionRelease());
 }
 
 internal partial class EffectShaderData_Registration : ITriggeringRecordRegistration
@@ -325,10 +364,12 @@ internal partial class EnableParent_Registration : ITriggeringRecordRegistration
 
 internal partial class Enchantment_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Enchantment.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Enchantment(formKey, release.ToOblivionRelease());
 }
 
 internal partial class EnchantmentData_Registration : ITriggeringRecordRegistration
@@ -338,26 +379,32 @@ internal partial class EnchantmentData_Registration : ITriggeringRecordRegistrat
 
 internal partial class Eye_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Eye.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eye(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Faction_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Faction(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Flora_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Flora.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Flora(formKey, release.ToOblivionRelease());
 }
 
 internal partial class FogDistance_Registration : ITriggeringRecordRegistration
@@ -367,10 +414,12 @@ internal partial class FogDistance_Registration : ITriggeringRecordRegistration
 
 internal partial class Furniture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Furniture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Furniture(formKey, release.ToOblivionRelease());
 }
 
 internal partial class GameSetting_Registration :
@@ -383,26 +432,32 @@ internal partial class GameSetting_Registration :
 
 internal partial class GameSettingFloat_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingFloat.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingFloat(formKey, release.ToOblivionRelease());
 }
 
 internal partial class GameSettingInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingInt(formKey, release.ToOblivionRelease());
 }
 
 internal partial class GameSettingString_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingString.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingString(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Global_Registration :
@@ -415,42 +470,52 @@ internal partial class Global_Registration :
 
 internal partial class GlobalFloat_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalFloat.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalFloat(formKey, release.ToOblivionRelease());
 }
 
 internal partial class GlobalInt_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalInt.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalInt(formKey, release.ToOblivionRelease());
 }
 
 internal partial class GlobalShort_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalShort.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalShort(formKey, release.ToOblivionRelease());
 }
 
 internal partial class GlobalUnknown_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalUnknown.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalUnknown(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Grass_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Grass.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Grass(formKey, release.ToOblivionRelease());
 }
 
 internal partial class GrassData_Registration : ITriggeringRecordRegistration
@@ -460,10 +525,12 @@ internal partial class GrassData_Registration : ITriggeringRecordRegistration
 
 internal partial class Hair_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Hair.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hair(formKey, release.ToOblivionRelease());
 }
 
 internal partial class HavokData_Registration : ITriggeringRecordRegistration
@@ -478,18 +545,22 @@ internal partial class HDRData_Registration : ITriggeringRecordRegistration
 
 internal partial class IdleAnimation_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleAnimation(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Ingredient_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingredient.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingredient(formKey, release.ToOblivionRelease());
 }
 
 internal partial class IngredientData_Registration : ITriggeringRecordRegistration
@@ -504,10 +575,12 @@ internal partial class ItemEntry_Registration : ITriggeringRecordRegistration
 
 internal partial class Key_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Key.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Key(formKey, release.ToOblivionRelease());
 }
 
 internal partial class KeyData_Registration : ITriggeringRecordRegistration
@@ -517,18 +590,22 @@ internal partial class KeyData_Registration : ITriggeringRecordRegistration
 
 internal partial class Landscape_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Landscape.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Landscape(formKey, release.ToOblivionRelease());
 }
 
 internal partial class LandTexture_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LandTexture.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandTexture(formKey, release.ToOblivionRelease());
 }
 
 internal partial class LayerHeader_Registration : ITriggeringRecordRegistration
@@ -538,10 +615,12 @@ internal partial class LayerHeader_Registration : ITriggeringRecordRegistration
 
 internal partial class LeveledCreature_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledCreature.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledCreature(formKey, release.ToOblivionRelease());
 }
 
 internal partial class LeveledCreatureEntry_Registration : ITriggeringRecordRegistration
@@ -551,10 +630,12 @@ internal partial class LeveledCreatureEntry_Registration : ITriggeringRecordRegi
 
 internal partial class LeveledItem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledItem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledItem(formKey, release.ToOblivionRelease());
 }
 
 internal partial class LeveledItemEntry_Registration : ITriggeringRecordRegistration
@@ -564,10 +645,12 @@ internal partial class LeveledItemEntry_Registration : ITriggeringRecordRegistra
 
 internal partial class LeveledSpell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledSpell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledSpell(formKey, release.ToOblivionRelease());
 }
 
 internal partial class LeveledSpellEntry_Registration : ITriggeringRecordRegistration
@@ -577,10 +660,12 @@ internal partial class LeveledSpellEntry_Registration : ITriggeringRecordRegistr
 
 internal partial class Light_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Light.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Light(formKey, release.ToOblivionRelease());
 }
 
 internal partial class LightData_Registration : ITriggeringRecordRegistration
@@ -590,10 +675,12 @@ internal partial class LightData_Registration : ITriggeringRecordRegistration
 
 internal partial class LoadScreen_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreen(formKey, release.ToOblivionRelease());
 }
 
 internal partial class LoadScreenLocation_Registration : ITriggeringRecordRegistration
@@ -613,10 +700,12 @@ internal partial class LockInformation_Registration : ITriggeringRecordRegistrat
 
 internal partial class MagicEffect_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MagicEffect(formKey, release.ToOblivionRelease());
 }
 
 internal partial class MagicEffectData_Registration : ITriggeringRecordRegistration
@@ -631,10 +720,12 @@ internal partial class MapData_Registration : ITriggeringRecordRegistration
 
 internal partial class Miscellaneous_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Miscellaneous.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Miscellaneous(formKey, release.ToOblivionRelease());
 }
 
 internal partial class MiscellaneousData_Registration : ITriggeringRecordRegistration
@@ -654,10 +745,12 @@ internal partial class ModStats_Registration : ITriggeringRecordRegistration
 
 internal partial class Npc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToOblivionRelease());
 }
 
 internal partial class NpcConfiguration_Registration : ITriggeringRecordRegistration
@@ -695,34 +788,42 @@ internal partial class OblivionModHeader_Registration :
 
 internal partial class PathGrid_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PathGrid.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PathGrid(formKey, release.ToOblivionRelease());
 }
 
 internal partial class PlacedCreature_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedCreature.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedCreature(formKey, release.ToOblivionRelease());
 }
 
 internal partial class PlacedNpc_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedNpc(formKey, release.ToOblivionRelease());
 }
 
 internal partial class PlacedObject_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToOblivionRelease());
 }
 
 internal partial class PointToReferenceMapping_Registration : ITriggeringRecordRegistration
@@ -732,10 +833,12 @@ internal partial class PointToReferenceMapping_Registration : ITriggeringRecordR
 
 internal partial class Potion_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Potion.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Potion(formKey, release.ToOblivionRelease());
 }
 
 internal partial class PotionData_Registration : ITriggeringRecordRegistration
@@ -745,10 +848,12 @@ internal partial class PotionData_Registration : ITriggeringRecordRegistration
 
 internal partial class Quest_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Quest(formKey, release.ToOblivionRelease());
 }
 
 internal partial class QuestData_Registration : ITriggeringRecordRegistration
@@ -773,10 +878,12 @@ internal partial class QuestTargetData_Registration : ITriggeringRecordRegistrat
 
 internal partial class Race_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToOblivionRelease());
 }
 
 internal partial class RaceData_Registration : ITriggeringRecordRegistration
@@ -796,10 +903,12 @@ internal partial class RankPlacement_Registration : ITriggeringRecordRegistratio
 
 internal partial class Region_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Region.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Region(formKey, release.ToOblivionRelease());
 }
 
 internal partial class RegionData_Registration : ITriggeringRecordRegistration
@@ -844,18 +953,22 @@ internal partial class Relation_Registration : ITriggeringRecordRegistration
 
 internal partial class Road_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Road.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Road(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Script_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Script.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Script(formKey, release.ToOblivionRelease());
 }
 
 internal partial class ScriptEffectData_Registration : ITriggeringRecordRegistration
@@ -885,10 +998,12 @@ internal partial class SeasonalIngredientProduction_Registration : ITriggeringRe
 
 internal partial class SigilStone_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SigilStone.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SigilStone(formKey, release.ToOblivionRelease());
 }
 
 internal partial class SigilStoneData_Registration : ITriggeringRecordRegistration
@@ -903,18 +1018,22 @@ internal partial class SkillData_Registration : ITriggeringRecordRegistration
 
 internal partial class SkillRecord_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SkillRecord.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SkillRecord(formKey, release.ToOblivionRelease());
 }
 
 internal partial class SoulGem_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoulGem.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoulGem(formKey, release.ToOblivionRelease());
 }
 
 internal partial class SoulGemData_Registration : ITriggeringRecordRegistration
@@ -924,10 +1043,12 @@ internal partial class SoulGemData_Registration : ITriggeringRecordRegistration
 
 internal partial class Sound_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Sound.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Sound(formKey, release.ToOblivionRelease());
 }
 
 internal partial class SoundDataExtended_Registration : ITriggeringRecordRegistration
@@ -937,10 +1058,12 @@ internal partial class SoundDataExtended_Registration : ITriggeringRecordRegistr
 
 internal partial class Spell_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Spell.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Spell(formKey, release.ToOblivionRelease());
 }
 
 internal partial class SpellData_Registration : ITriggeringRecordRegistration
@@ -950,26 +1073,32 @@ internal partial class SpellData_Registration : ITriggeringRecordRegistration
 
 internal partial class SpellLeveled_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SpellLeveled.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SpellLeveled(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Static_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Static.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Static(formKey, release.ToOblivionRelease());
 }
 
 internal partial class Subspace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Subspace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Subspace(formKey, release.ToOblivionRelease());
 }
 
 internal partial class TeleportDestination_Registration : ITriggeringRecordRegistration
@@ -979,10 +1108,12 @@ internal partial class TeleportDestination_Registration : ITriggeringRecordRegis
 
 internal partial class Tree_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Tree.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Tree(formKey, release.ToOblivionRelease());
 }
 
 internal partial class TreeData_Registration : ITriggeringRecordRegistration
@@ -992,10 +1123,12 @@ internal partial class TreeData_Registration : ITriggeringRecordRegistration
 
 internal partial class Water_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Water.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Water(formKey, release.ToOblivionRelease());
 }
 
 internal partial class WaterData_Registration : ITriggeringRecordRegistration
@@ -1005,10 +1138,12 @@ internal partial class WaterData_Registration : ITriggeringRecordRegistration
 
 internal partial class Weapon_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weapon.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weapon(formKey, release.ToOblivionRelease());
 }
 
 internal partial class WeaponData_Registration : ITriggeringRecordRegistration
@@ -1018,10 +1153,12 @@ internal partial class WeaponData_Registration : ITriggeringRecordRegistration
 
 internal partial class Weather_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToOblivionRelease());
 }
 
 internal partial class WeatherData_Registration : ITriggeringRecordRegistration
@@ -1036,10 +1173,12 @@ internal partial class WeatherSound_Registration : ITriggeringRecordRegistration
 
 internal partial class Worldspace_Registration :
     IGrupRecordRegistration,
+    IMajorRecordInstantiator,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
+    IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToOblivionRelease());
 }
 
 internal partial class WorldspaceBlock_Registration :
