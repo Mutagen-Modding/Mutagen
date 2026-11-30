@@ -36,4 +36,6 @@ internal partial class SkyrimGameModule : IGameModule
     public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => SkyrimMod.CreateFromBinary(path, release.ToSkyrimRelease(), param);
 
     public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => SkyrimMod.CreateFromBinaryOverlay(path, release.ToSkyrimRelease(), param);
+
+    public IModDisposeGetter CreateMultiModOverlay(ModKey modKey, IReadOnlyList<IModDisposeGetter> overlays, IReadOnlyList<IMasterReferenceGetter> mergedMasters) => new SkyrimMultiModOverlay(modKey, overlays.Cast<ISkyrimModGetter>(), mergedMasters);
 }

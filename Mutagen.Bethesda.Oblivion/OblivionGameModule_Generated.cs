@@ -36,4 +36,6 @@ internal partial class OblivionGameModule : IGameModule
     public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => OblivionMod.CreateFromBinary(path, release.ToOblivionRelease(), param);
 
     public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => OblivionMod.CreateFromBinaryOverlay(path, release.ToOblivionRelease(), param);
+
+    public IModDisposeGetter CreateMultiModOverlay(ModKey modKey, IReadOnlyList<IModDisposeGetter> overlays, IReadOnlyList<IMasterReferenceGetter> mergedMasters) => new OblivionMultiModOverlay(modKey, overlays.Cast<IOblivionModGetter>(), mergedMasters);
 }

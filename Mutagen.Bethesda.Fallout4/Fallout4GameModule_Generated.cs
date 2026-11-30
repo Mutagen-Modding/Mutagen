@@ -36,4 +36,6 @@ internal partial class Fallout4GameModule : IGameModule
     public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => Fallout4Mod.CreateFromBinary(path, release.ToFallout4Release(), param);
 
     public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => Fallout4Mod.CreateFromBinaryOverlay(path, release.ToFallout4Release(), param);
+
+    public IModDisposeGetter CreateMultiModOverlay(ModKey modKey, IReadOnlyList<IModDisposeGetter> overlays, IReadOnlyList<IMasterReferenceGetter> mergedMasters) => new Fallout4MultiModOverlay(modKey, overlays.Cast<IFallout4ModGetter>(), mergedMasters);
 }

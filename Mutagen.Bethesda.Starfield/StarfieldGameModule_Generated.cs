@@ -36,4 +36,6 @@ internal partial class StarfieldGameModule : IGameModule
     public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => StarfieldMod.CreateFromBinary(path, release.ToStarfieldRelease(), param);
 
     public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => StarfieldMod.CreateFromBinaryOverlay(path, release.ToStarfieldRelease(), param);
+
+    public IModDisposeGetter CreateMultiModOverlay(ModKey modKey, IReadOnlyList<IModDisposeGetter> overlays, IReadOnlyList<IMasterReferenceGetter> mergedMasters) => new StarfieldMultiModOverlay(modKey, overlays.Cast<IStarfieldModGetter>(), mergedMasters);
 }
