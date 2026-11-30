@@ -7,7 +7,9 @@
 #nullable enable
 using Loqui;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
 
 namespace Mutagen.Bethesda.Oblivion;
@@ -26,4 +28,12 @@ internal partial class OblivionGameModule : IGameModule
     public IInterfaceMapping CreateIsolatedAbstractInterfaceMapping() => new OblivionIsolatedAbstractInterfaceMapping();
 
     public IOverrideMaskRegistration CreateOverrideMaskRegistration() => new OblivionOverrideMaskRegistration();
+
+    public Type ModDisposableGetterType => typeof(IOblivionModDisposableGetter);
+
+    public IMod CreateMod(ModKey modKey, GameRelease release, float? headerVersion, bool? forceUseLowerFormIDRanges) => new OblivionMod(modKey, release.ToOblivionRelease(), headerVersion, forceUseLowerFormIDRanges);
+
+    public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => OblivionMod.CreateFromBinary(path, release.ToOblivionRelease(), param);
+
+    public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => OblivionMod.CreateFromBinaryOverlay(path, release.ToOblivionRelease(), param);
 }

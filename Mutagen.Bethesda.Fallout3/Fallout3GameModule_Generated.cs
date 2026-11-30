@@ -7,7 +7,9 @@
 #nullable enable
 using Loqui;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
 
 namespace Mutagen.Bethesda.Fallout3;
@@ -26,4 +28,12 @@ internal partial class Fallout3GameModule : IGameModule
     public IInterfaceMapping CreateIsolatedAbstractInterfaceMapping() => new Fallout3IsolatedAbstractInterfaceMapping();
 
     public IOverrideMaskRegistration CreateOverrideMaskRegistration() => new Fallout3OverrideMaskRegistration();
+
+    public Type ModDisposableGetterType => typeof(IFallout3ModDisposableGetter);
+
+    public IMod CreateMod(ModKey modKey, GameRelease release, float? headerVersion, bool? forceUseLowerFormIDRanges) => new Fallout3Mod(modKey, release.ToFallout3Release(), headerVersion, forceUseLowerFormIDRanges);
+
+    public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => Fallout3Mod.CreateFromBinary(path, release.ToFallout3Release(), param);
+
+    public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => Fallout3Mod.CreateFromBinaryOverlay(path, release.ToFallout3Release(), param);
 }
