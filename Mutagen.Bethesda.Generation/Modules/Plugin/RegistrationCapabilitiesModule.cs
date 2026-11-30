@@ -2,6 +2,7 @@ using Loqui;
 using Loqui.Generation;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
 using Noggog.IO;
 using Noggog.StructuredStrings;
@@ -26,6 +27,7 @@ public class RegistrationCapabilitiesModule : GenerationModule
         sb.AppendLine("#nullable enable");
         sb.AppendLine("using Mutagen.Bethesda.Plugins;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Internals;");
+        sb.AppendLine("using Mutagen.Bethesda.Plugins.Records;");
         sb.AppendLine();
         using (sb.Namespace(proto.DefaultNamespace))
         {
@@ -75,6 +77,14 @@ public class RegistrationCapabilitiesModule : GenerationModule
             capabilities.Add(new(
                 nameof(IGrupRecordRegistration),
                 $"{nameof(RecordType)} {nameof(IGrupRecordRegistration)}.{nameof(IGrupRecordRegistration.GrupRecordType)} => {obj.Name}.{Plugins.Internals.Constants.GrupRecordTypeMember};"));
+        }
+        if (!obj.Abstract && await obj.IsMajorRecord())
+        {
+            var data = obj.GetObjectData();
+            var releaseArg = data.HasMultipleReleases ? $", release.To{data.GameCategory}Release()" : string.Empty;
+            capabilities.Add(new(
+                nameof(IMajorRecordInstantiator),
+                $"{nameof(IMajorRecord)} {nameof(IMajorRecordInstantiator)}.{nameof(IMajorRecordInstantiator.Instantiate)}({nameof(FormKey)} formKey, {nameof(GameRelease)} release) => new {obj.Name}(formKey{releaseArg});"));
         }
         return capabilities;
     }
