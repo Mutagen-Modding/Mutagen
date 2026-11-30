@@ -6,6 +6,7 @@ using Noggog;
 using Noggog.IO;
 using Noggog.StructuredStrings;
 using Noggog.StructuredStrings.CSharp;
+using ObjectType = Mutagen.Bethesda.Plugins.Meta.ObjectType;
 
 namespace Mutagen.Bethesda.Generation.Modules.Plugin;
 
@@ -30,16 +31,23 @@ public class RegistrationCapabilitiesModule : GenerationModule
         {
             foreach (var obj in proto.ObjectGenerationsByName.Values.OrderBy(o => o.Name))
             {
-                if (!await obj.IsSingleTriggerSource()) continue;
+                var capabilities = await GetCapabilities(obj);
+                if (capabilities.Count == 0) continue;
                 using (var c = sb.Class(obj.RegistrationName))
                 {
                     c.AccessModifier = AccessModifier.Internal;
                     c.Partial = true;
-                    c.Interfaces.Add(nameof(ITriggeringRecordRegistration));
+                    foreach (var capability in capabilities)
+                    {
+                        c.Interfaces.Add(capability.Interface);
+                    }
                 }
                 using (sb.CurlyBrace())
                 {
-                    sb.AppendLine($"{nameof(RecordType)} {nameof(ITriggeringRecordRegistration)}.{nameof(ITriggeringRecordRegistration.TriggeringRecordType)} => {Plugins.Internals.Constants.TriggeringRecordTypeMember};");
+                    foreach (var capability in capabilities)
+                    {
+                        sb.AppendLine(capability.Member);
+                    }
                 }
                 sb.AppendLine();
             }
@@ -49,5 +57,37 @@ public class RegistrationCapabilitiesModule : GenerationModule
         ExportStringToFile exportStringToFile = new(IFileSystemExt.DefaultFilesystem);
         exportStringToFile.ExportToFile(path, sb.GetString());
         proto.GeneratedFiles.Add(path, ProjItemType.Compile);
+    }
+
+    private record Capability(string Interface, string Member);
+
+    private static async Task<List<Capability>> GetCapabilities(ObjectGeneration obj)
+    {
+        var capabilities = new List<Capability>();
+        if (await obj.IsSingleTriggerSource())
+        {
+            capabilities.Add(new(
+                nameof(ITriggeringRecordRegistration),
+                $"{nameof(RecordType)} {nameof(ITriggeringRecordRegistration)}.{nameof(ITriggeringRecordRegistration.TriggeringRecordType)} => {Plugins.Internals.Constants.TriggeringRecordTypeMember};"));
+        }
+        if (await HasGrupRecordType(obj))
+        {
+            capabilities.Add(new(
+                nameof(IGrupRecordRegistration),
+                $"{nameof(RecordType)} {nameof(IGrupRecordRegistration)}.{nameof(IGrupRecordRegistration.GrupRecordType)} => {obj.Name}.{Plugins.Internals.Constants.GrupRecordTypeMember};"));
+        }
+        return capabilities;
+    }
+
+    // Mirrors where TriggeringRecordModule puts the static GrupRecordType on the class.
+    private static async Task<bool> HasGrupRecordType(ObjectGeneration obj)
+    {
+        if (obj.GetObjectType() == ObjectType.Group)
+        {
+            return (await obj.GetGroupLoquiType()).GenericDef == null;
+        }
+        return obj.GetObjectType() != ObjectType.Mod
+               && obj.GetObjectType() != ObjectType.Subrecord
+               && await obj.IsSingleTriggerSource();
     }
 }
