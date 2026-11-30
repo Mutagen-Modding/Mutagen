@@ -5326,9 +5326,6 @@
     <Compile Include="Records\Major Records\BipedObjectData_Generated.cs">
       <DependentUpon>Race.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NeckFatAdjustmentsScale_Generated.cs">
-      <DependentUpon>Race.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\ReferenceGroup_Generated.cs">
       <DependentUpon>ReferenceGroup.xml</DependentUpon>
     </Compile>
@@ -6385,9 +6382,6 @@
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\RegionWeather_Generated.cs">
-      <DependentUpon>Region.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\RegionSound_Generated.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\RegionSounds_Generated.cs">
