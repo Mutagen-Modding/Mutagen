@@ -88,6 +88,19 @@ public class RegistrationCapabilitiesTests
             .ShouldBeEmpty();
     }
 
+    // Orphaned subgroups are only read for partial forms that list subgroup types.
+    [Theory]
+    [MemberData(nameof(Games))]
+    public void PartialFormRegistrationsWithSubgroupsImplementTheCapability(GameCategory category)
+    {
+        var types = TypesOf(category);
+        var registrationsWithSubgroups = types
+            .Where(t => t.GetProperty(Constants.PartialFormMember, DeclaredStatic) != null
+                        && t.GetProperty(Constants.SubgroupsMember, DeclaredStatic) != null);
+
+        types.Where(t => t.IsAssignableTo(typeof(ISubgroupRegistration))).ShouldBe(registrationsWithSubgroups, ignoreOrder: true);
+    }
+
     private static Type[] TypesOf(GameCategory category)
     {
         return GameRuntime.Modules.Single(m => m.Category == category).GetType().Assembly.GetTypes();
