@@ -382,6 +382,11 @@ partial class AObjectModificationBinaryOverlay
     }
 }
 
+partial class AObjectModification_Registration : IBinaryOverlayFactory<IAObjectModificationGetter>
+{
+    IAObjectModificationGetter IBinaryOverlayFactory<IAObjectModificationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AObjectModificationBinaryOverlay.AObjectModificationFactory(stream, package, translationParams);
+}
+
 partial class ArmorModificationBinaryOverlay
 {
     public IReadOnlyList<IAObjectModPropertyGetter<Armor.Property>> Properties { get; internal set; } = Array.Empty<IAObjectModPropertyGetter<Armor.Property>>();

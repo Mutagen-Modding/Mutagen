@@ -116,3 +116,7 @@ abstract partial class GlobalBinaryOverlay
         return null;
     }
 }
+partial class Global_Registration : IBinaryOverlayFactory<IGlobalGetter>
+{
+    IGlobalGetter IBinaryOverlayFactory<IGlobalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalBinaryOverlay.GlobalFactory(stream, package, translationParams);
+}

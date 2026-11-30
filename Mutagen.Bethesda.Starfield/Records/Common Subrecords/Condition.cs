@@ -2629,3 +2629,7 @@ abstract partial class ConditionBinaryOverlay
             locs: recordLocs);
     }
 }
+partial class Condition_Registration : IBinaryOverlayFactory<IConditionGetter>
+{
+    IConditionGetter IBinaryOverlayFactory<IConditionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConditionBinaryOverlay.ConditionFactory(stream, package, translationParams);
+}

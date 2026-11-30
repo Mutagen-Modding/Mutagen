@@ -138,6 +138,11 @@ abstract partial class GlobalBinaryOverlay
     }
 }
 
+partial class Global_Registration : IBinaryOverlayFactory<IGlobalGetter>
+{
+    IGlobalGetter IBinaryOverlayFactory<IGlobalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalBinaryOverlay.GlobalFactory(stream, package, translationParams);
+}
+
 partial class GlobalFloatBinaryOverlay
 {
     public bool OutputChar { get; set; }

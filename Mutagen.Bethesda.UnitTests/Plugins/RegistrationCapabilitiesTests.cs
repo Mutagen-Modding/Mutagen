@@ -1,6 +1,7 @@
 using System.Reflection;
 using Loqui;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
@@ -66,6 +67,25 @@ public class RegistrationCapabilitiesTests
 
         objects.ShouldNotBeEmpty();
         objects.Where(t => !typeof(IBinaryFactory<>).MakeGenericType(t).IsInstanceOfType(LoquiRegistration.GetRegister(t))).ShouldBeEmpty();
+    }
+
+    // Only objects with a {Name}BinaryOverlay class carrying a {Name}Factory of the shape Core calls count.
+    [Theory]
+    [MemberData(nameof(Games))]
+    public void ObjectsWithBinaryOverlayFactoryHaveRegistrationsThatImplementTheCapability(GameCategory category)
+    {
+        var types = TypesOf(category);
+        var registrations = types
+            .Where(t => t.Name.EndsWith("BinaryOverlay") && !t.ContainsGenericParameters)
+            .Where(t => t.GetMethod(t.Name.Replace("BinaryOverlay", "Factory"), DeclaredStatic, [typeof(OverlayStream), typeof(BinaryOverlayFactoryPackage), typeof(TypedParseParams)]) != null)
+            .Select(t => LoquiRegistration.GetRegister(t))
+            .ToArray();
+
+        registrations.ShouldNotBeEmpty();
+        registrations
+            .Where(r => !typeof(IBinaryOverlayFactory<>).MakeGenericType(r.GetterType).IsInstanceOfType(r))
+            .Select(r => r.ClassType)
+            .ShouldBeEmpty();
     }
 
     private static Type[] TypesOf(GameCategory category)

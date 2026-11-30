@@ -48,6 +48,11 @@ partial class ADamageTypeBinaryOverlay
     }
 }
 
+partial class ADamageType_Registration : IBinaryOverlayFactory<IADamageTypeGetter>
+{
+    IADamageTypeGetter IBinaryOverlayFactory<IADamageTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ADamageTypeBinaryOverlay.ADamageTypeFactory(stream, package, translationParams);
+}
+
 partial class ADamageTypeBinaryCreateTranslation
 {
     public static partial void FillBinaryCustomLogicCustom(MutagenFrame frame, IADamageTypeInternal item)

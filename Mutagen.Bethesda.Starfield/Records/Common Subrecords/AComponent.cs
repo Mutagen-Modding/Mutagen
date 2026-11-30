@@ -504,3 +504,7 @@ partial class AComponentBinaryOverlay
         }
     }
 }
+partial class AComponent_Registration : IBinaryOverlayFactory<IAComponentGetter>
+{
+    IAComponentGetter IBinaryOverlayFactory<IAComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AComponentBinaryOverlay.AComponentFactory(stream, package, translationParams);
+}

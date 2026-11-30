@@ -70,3 +70,7 @@ internal partial class GameSettingBinaryOverlay
         }
     }
 }
+partial class GameSetting_Registration : IBinaryOverlayFactory<IGameSettingGetter>
+{
+    IGameSettingGetter IBinaryOverlayFactory<IGameSettingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingBinaryOverlay.GameSettingFactory(stream, package, translationParams);
+}

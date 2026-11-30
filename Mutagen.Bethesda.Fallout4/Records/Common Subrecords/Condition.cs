@@ -1147,6 +1147,11 @@ abstract partial class ConditionBinaryOverlay
     }
 }
 
+partial class Condition_Registration : IBinaryOverlayFactory<IConditionGetter>
+{
+    IConditionGetter IBinaryOverlayFactory<IConditionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConditionBinaryOverlay.ConditionFactory(stream, package, translationParams);
+}
+
 partial class ConditionGlobalBinaryCreateTranslation
 {
     public static partial void FillBinaryDataCustom(MutagenFrame frame, IConditionGlobal item)
