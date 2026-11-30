@@ -55,7 +55,10 @@ public class RegistrationCapabilitiesModule : GenerationModule
                 {
                     foreach (var capability in capabilities)
                     {
-                        sb.AppendLine(capability.Member);
+                        foreach (var member in capability.Members)
+                        {
+                            sb.AppendLine(member);
+                        }
                     }
                 }
                 sb.AppendLine();
@@ -68,7 +71,7 @@ public class RegistrationCapabilitiesModule : GenerationModule
         proto.GeneratedFiles.Add(path, ProjItemType.Compile);
     }
 
-    private record Capability(string Interface, string Member);
+    private record Capability(string Interface, IReadOnlyList<string> Members);
 
     private static async Task<List<Capability>> GetCapabilities(ObjectGeneration obj)
     {
@@ -77,13 +80,13 @@ public class RegistrationCapabilitiesModule : GenerationModule
         {
             capabilities.Add(new(
                 nameof(ITriggeringRecordRegistration),
-                $"{nameof(RecordType)} {nameof(ITriggeringRecordRegistration)}.{nameof(ITriggeringRecordRegistration.TriggeringRecordType)} => {Plugins.Internals.Constants.TriggeringRecordTypeMember};"));
+                [$"{nameof(RecordType)} {nameof(ITriggeringRecordRegistration)}.{nameof(ITriggeringRecordRegistration.TriggeringRecordType)} => {Plugins.Internals.Constants.TriggeringRecordTypeMember};"]));
         }
         if (await HasGrupRecordType(obj))
         {
             capabilities.Add(new(
                 nameof(IGrupRecordRegistration),
-                $"{nameof(RecordType)} {nameof(IGrupRecordRegistration)}.{nameof(IGrupRecordRegistration.GrupRecordType)} => {obj.Name}.{Plugins.Internals.Constants.GrupRecordTypeMember};"));
+                [$"{nameof(RecordType)} {nameof(IGrupRecordRegistration)}.{nameof(IGrupRecordRegistration.GrupRecordType)} => {obj.Name}.{Plugins.Internals.Constants.GrupRecordTypeMember};"]));
         }
         if (!obj.Abstract && await obj.IsMajorRecord())
         {
@@ -91,7 +94,7 @@ public class RegistrationCapabilitiesModule : GenerationModule
             var releaseArg = data.HasMultipleReleases ? $", release.To{data.GameCategory}Release()" : string.Empty;
             capabilities.Add(new(
                 nameof(IMajorRecordInstantiator),
-                $"{nameof(IMajorRecord)} {nameof(IMajorRecordInstantiator)}.{nameof(IMajorRecordInstantiator.Instantiate)}({nameof(FormKey)} formKey, {nameof(GameRelease)} release) => new {obj.Name}(formKey{releaseArg});"));
+                [$"{nameof(IMajorRecord)} {nameof(IMajorRecordInstantiator)}.{nameof(IMajorRecordInstantiator.Instantiate)}({nameof(FormKey)} formKey, {nameof(GameRelease)} release) => new {obj.Name}(formKey{releaseArg});"]));
         }
         // Abstract objects with a hand-written factory implement it by hand. Generic registrations are
         // emitted by Loqui without being partial, and generic objects are only ever created directly.
@@ -100,7 +103,7 @@ public class RegistrationCapabilitiesModule : GenerationModule
             var binaryFactory = $"{nameof(IBinaryFactory<>)}<{obj.Name}>";
             capabilities.Add(new(
                 binaryFactory,
-                $"{obj.Name} {binaryFactory}.CreateFromBinary({nameof(MutagenFrame)} frame, {nameof(TypedParseParams)} translationParams) => {obj.Name}.CreateFromBinary(frame, translationParams);"));
+                [$"{obj.Name} {binaryFactory}.CreateFromBinary({nameof(MutagenFrame)} frame, {nameof(TypedParseParams)} translationParams) => {obj.Name}.CreateFromBinary(frame, translationParams);"]));
         }
         if (HasBinaryOverlayFactory(obj))
         {
@@ -108,7 +111,17 @@ public class RegistrationCapabilitiesModule : GenerationModule
             var overlayFactory = $"{nameof(IBinaryOverlayFactory<>)}<{getter}>";
             capabilities.Add(new(
                 overlayFactory,
-                $"{getter} {overlayFactory}.CreateBinaryOverlay({nameof(OverlayStream)} stream, {nameof(BinaryOverlayFactoryPackage)} package, {nameof(TypedParseParams)} translationParams) => {obj.Name}BinaryOverlay.{obj.Name}Factory(stream, package, translationParams);"));
+                [$"{getter} {overlayFactory}.CreateBinaryOverlay({nameof(OverlayStream)} stream, {nameof(BinaryOverlayFactoryPackage)} package, {nameof(TypedParseParams)} translationParams) => {obj.Name}BinaryOverlay.{obj.Name}Factory(stream, package, translationParams);"]));
+        }
+        // Only partial forms can appear as subgroups without their record.
+        if (obj.GetObjectData().PartialForm && SubgroupsModule.HasSubgroups(obj) && await obj.IsMajorRecord())
+        {
+            capabilities.Add(new(
+                nameof(ISubgroupRegistration),
+                [
+                    $"IReadOnlyCollection<int> {nameof(ISubgroupRegistration)}.{nameof(ISubgroupRegistration.SubgroupTypes)} => {Plugins.Internals.Constants.SubgroupsMember};",
+                    $"void {nameof(ISubgroupRegistration)}.{nameof(ISubgroupRegistration.ParseSubgroups)}({nameof(MutagenFrame)} frame, {nameof(IMajorRecord)} record) => {obj.Name}BinaryCreateTranslation.ParseSubgroupsLogic(frame, ({obj.GetTypeName(LoquiInterfaceType.ISetter)})record);",
+                ]));
         }
         return capabilities;
     }
