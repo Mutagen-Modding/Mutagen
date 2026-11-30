@@ -5,6 +5,7 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 using Shouldly;
 using Xunit;
 
@@ -42,17 +43,24 @@ public class RegistrationCapabilitiesTests
         classes.Where(t => LoquiRegistration.GetRegister(t) is not IGrupRecordRegistration).ShouldBeEmpty();
     }
 
+    // MajorRecordInstantiator accepts any registered concrete major record type.
     [Theory]
     [MemberData(nameof(Games))]
-    public void InstantiableMajorRecordsHaveRegistrationsThatImplementTheCapability(GameCategory category)
+    public void ConcreteMajorRecordRegistrationsImplementTheInstantiator(GameCategory category)
     {
-        var records = TypesOf(category)
-            .Where(t => !t.IsAbstract
-                        && t.GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic, [typeof(FormKey), typeof(GameRelease)]) != null)
+        Warmup.Init();
+        var assembly = AssemblyOf(category);
+        var registrations = LoquiRegistration.StaticRegister.Registrations
+            .Where(r => r.ClassType.Assembly == assembly
+                        && !r.ClassType.IsAbstract
+                        && r.ClassType.IsAssignableTo(typeof(IMajorRecord)))
             .ToArray();
 
-        records.ShouldNotBeEmpty();
-        records.Where(t => LoquiRegistration.GetRegister(t) is not IMajorRecordInstantiator).ShouldBeEmpty();
+        registrations.ShouldNotBeEmpty();
+        registrations
+            .Where(r => r is not IMajorRecordInstantiator)
+            .Select(r => r.ClassType)
+            .ShouldBeEmpty();
     }
 
     // Generic objects are left out: Loqui emits their registrations without partial, and they are always created directly.
@@ -103,6 +111,11 @@ public class RegistrationCapabilitiesTests
 
     private static Type[] TypesOf(GameCategory category)
     {
-        return GameRuntime.Modules.Single(m => m.Category == category).GetType().Assembly.GetTypes();
+        return AssemblyOf(category).GetTypes();
+    }
+
+    private static Assembly AssemblyOf(GameCategory category)
+    {
+        return GameRuntime.Modules.Single(m => m.Category == category).GetType().Assembly;
     }
 }
