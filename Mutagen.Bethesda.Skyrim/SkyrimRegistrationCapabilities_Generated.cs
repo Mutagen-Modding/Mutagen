@@ -6,12 +6,15 @@
 */
 #nullable enable
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
 
 namespace Mutagen.Bethesda.Skyrim;
 
 internal partial class AcousticSpace_Registration :
+    IBinaryFactory<AcousticSpace>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -19,9 +22,11 @@ internal partial class AcousticSpace_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AcousticSpace.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AcousticSpace(formKey, release.ToSkyrimRelease());
+    AcousticSpace IBinaryFactory<AcousticSpace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AcousticSpace.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ActionRecord_Registration :
+    IBinaryFactory<ActionRecord>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -29,19 +34,27 @@ internal partial class ActionRecord_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActionRecord.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActionRecord(formKey, release.ToSkyrimRelease());
+    ActionRecord IBinaryFactory<ActionRecord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActionRecord.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ActivateParent_Registration : ITriggeringRecordRegistration
+internal partial class ActivateParent_Registration :
+    IBinaryFactory<ActivateParent>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ActivateParent IBinaryFactory<ActivateParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActivateParent.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ActivateParents_Registration : ITriggeringRecordRegistration
+internal partial class ActivateParents_Registration :
+    IBinaryFactory<ActivateParents>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ActivateParents IBinaryFactory<ActivateParents>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActivateParents.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Activator_Registration :
+    IBinaryFactory<Activator>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -49,9 +62,11 @@ internal partial class Activator_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Activator.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Activator(formKey, release.ToSkyrimRelease());
+    Activator IBinaryFactory<Activator>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Activator.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ActorValueInformation_Registration :
+    IBinaryFactory<ActorValueInformation>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -59,19 +74,27 @@ internal partial class ActorValueInformation_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ActorValueInformation.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActorValueInformation(formKey, release.ToSkyrimRelease());
+    ActorValueInformation IBinaryFactory<ActorValueInformation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorValueInformation.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ActorValuePerkNode_Registration : ITriggeringRecordRegistration
+internal partial class ActorValuePerkNode_Registration :
+    IBinaryFactory<ActorValuePerkNode>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ActorValuePerkNode IBinaryFactory<ActorValuePerkNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorValuePerkNode.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ActorValueSkill_Registration : ITriggeringRecordRegistration
+internal partial class ActorValueSkill_Registration :
+    IBinaryFactory<ActorValueSkill>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ActorValueSkill IBinaryFactory<ActorValueSkill>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorValueSkill.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class AddonNode_Registration :
+    IBinaryFactory<AddonNode>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -79,14 +102,19 @@ internal partial class AddonNode_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AddonNode.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AddonNode(formKey, release.ToSkyrimRelease());
+    AddonNode IBinaryFactory<AddonNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AddonNode.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class AIData_Registration : ITriggeringRecordRegistration
+internal partial class AIData_Registration :
+    IBinaryFactory<AIData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    AIData IBinaryFactory<AIData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AIData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class AlchemicalApparatus_Registration :
+    IBinaryFactory<AlchemicalApparatus>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -94,19 +122,42 @@ internal partial class AlchemicalApparatus_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AlchemicalApparatus.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AlchemicalApparatus(formKey, release.ToSkyrimRelease());
+    AlchemicalApparatus IBinaryFactory<AlchemicalApparatus>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlchemicalApparatus.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Alpha_Registration : ITriggeringRecordRegistration
+internal partial class Alpha_Registration :
+    IBinaryFactory<Alpha>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Alpha IBinaryFactory<Alpha>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Alpha.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class AlphaLayer_Registration : ITriggeringRecordRegistration
+internal partial class AlphaLayer_Registration :
+    IBinaryFactory<AlphaLayer>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    AlphaLayer IBinaryFactory<AlphaLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlphaLayer.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class AlphaLayerData_Registration : IBinaryFactory<AlphaLayerData>
+{
+    AlphaLayerData IBinaryFactory<AlphaLayerData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlphaLayerData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class AlternateTexture_Registration : IBinaryFactory<AlternateTexture>
+{
+    AlternateTexture IBinaryFactory<AlternateTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlternateTexture.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class AmbientColors_Registration : IBinaryFactory<AmbientColors>
+{
+    AmbientColors IBinaryFactory<AmbientColors>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmbientColors.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Ammunition_Registration :
+    IBinaryFactory<Ammunition>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -114,9 +165,11 @@ internal partial class Ammunition_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ammunition.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ammunition(formKey, release.ToSkyrimRelease());
+    Ammunition IBinaryFactory<Ammunition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ammunition.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class AnimatedObject_Registration :
+    IBinaryFactory<AnimatedObject>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -124,11 +177,20 @@ internal partial class AnimatedObject_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimatedObject(formKey, release.ToSkyrimRelease());
+    AnimatedObject IBinaryFactory<AnimatedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AnimatedObject.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class AnimationChangeThresholds_Registration : ITriggeringRecordRegistration
+internal partial class AnimationChangeThresholds_Registration :
+    IBinaryFactory<AnimationChangeThresholds>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    AnimationChangeThresholds IBinaryFactory<AnimationChangeThresholds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AnimationChangeThresholds.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class APackageData_Registration : IBinaryFactory<APackageData>
+{
+    APackageData IBinaryFactory<APackageData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => APackageData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class APerkEffect_Registration : ITriggeringRecordRegistration
@@ -142,6 +204,7 @@ internal partial class APerkEntryPointEffect_Registration : ITriggeringRecordReg
 }
 
 internal partial class Armor_Registration :
+    IBinaryFactory<Armor>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -149,9 +212,11 @@ internal partial class Armor_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Armor.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Armor(formKey, release.ToSkyrimRelease());
+    Armor IBinaryFactory<Armor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Armor.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ArmorAddon_Registration :
+    IBinaryFactory<ArmorAddon>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -159,9 +224,16 @@ internal partial class ArmorAddon_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToSkyrimRelease());
+    ArmorAddon IBinaryFactory<ArmorAddon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddon.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ArmorModel_Registration : IBinaryFactory<ArmorModel>
+{
+    ArmorModel IBinaryFactory<ArmorModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorModel.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ArtObject_Registration :
+    IBinaryFactory<ArtObject>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -169,9 +241,11 @@ internal partial class ArtObject_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ArtObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArtObject(formKey, release.ToSkyrimRelease());
+    ArtObject IBinaryFactory<ArtObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArtObject.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class AssociationType_Registration :
+    IBinaryFactory<AssociationType>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -179,6 +253,7 @@ internal partial class AssociationType_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => AssociationType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AssociationType(formKey, release.ToSkyrimRelease());
+    AssociationType IBinaryFactory<AssociationType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AssociationType.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ATopicReference_Registration : ITriggeringRecordRegistration
@@ -186,14 +261,25 @@ internal partial class ATopicReference_Registration : ITriggeringRecordRegistrat
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class AttackData_Registration : ITriggeringRecordRegistration
+internal partial class Attack_Registration : IBinaryFactory<Attack>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Attack IBinaryFactory<Attack>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Attack.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class AvailableMorphs_Registration : ITriggeringRecordRegistration
+internal partial class AttackData_Registration :
+    IBinaryFactory<AttackData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    AttackData IBinaryFactory<AttackData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AttackData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class AvailableMorphs_Registration :
+    IBinaryFactory<AvailableMorphs>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    AvailableMorphs IBinaryFactory<AvailableMorphs>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AvailableMorphs.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class AVirtualMachineAdapter_Registration : ITriggeringRecordRegistration
@@ -201,12 +287,26 @@ internal partial class AVirtualMachineAdapter_Registration : ITriggeringRecordRe
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class BodyPart_Registration : ITriggeringRecordRegistration
+internal partial class BaseLayer_Registration : IBinaryFactory<BaseLayer>
+{
+    BaseLayer IBinaryFactory<BaseLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BaseLayer.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class BodyData_Registration : IBinaryFactory<BodyData>
+{
+    BodyData IBinaryFactory<BodyData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class BodyPart_Registration :
+    IBinaryFactory<BodyPart>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    BodyPart IBinaryFactory<BodyPart>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPart.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class BodyPartData_Registration :
+    IBinaryFactory<BodyPartData>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -214,9 +314,16 @@ internal partial class BodyPartData_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BodyPartData(formKey, release.ToSkyrimRelease());
+    BodyPartData IBinaryFactory<BodyPartData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPartData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class BodyTemplate_Registration : IBinaryFactory<BodyTemplate>
+{
+    BodyTemplate IBinaryFactory<BodyTemplate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyTemplate.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Book_Registration :
+    IBinaryFactory<Book>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -224,9 +331,31 @@ internal partial class Book_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Book.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Book(formKey, release.ToSkyrimRelease());
+    Book IBinaryFactory<Book>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Book.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class BookSkill_Registration : IBinaryFactory<BookSkill>
+{
+    BookSkill IBinaryFactory<BookSkill>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookSkill.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class BookSpell_Registration : IBinaryFactory<BookSpell>
+{
+    BookSpell IBinaryFactory<BookSpell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookSpell.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class BookTeachesNothing_Registration : IBinaryFactory<BookTeachesNothing>
+{
+    BookTeachesNothing IBinaryFactory<BookTeachesNothing>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookTeachesNothing.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Bounding_Registration : IBinaryFactory<Bounding>
+{
+    Bounding IBinaryFactory<Bounding>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Bounding.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class CameraPath_Registration :
+    IBinaryFactory<CameraPath>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -234,9 +363,11 @@ internal partial class CameraPath_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraPath.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraPath(formKey, release.ToSkyrimRelease());
+    CameraPath IBinaryFactory<CameraPath>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CameraPath.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class CameraShot_Registration :
+    IBinaryFactory<CameraShot>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -244,9 +375,26 @@ internal partial class CameraShot_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CameraShot.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraShot(formKey, release.ToSkyrimRelease());
+    CameraShot IBinaryFactory<CameraShot>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CameraShot.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class CanFlyHereConditionData_Registration : IBinaryFactory<CanFlyHereConditionData>
+{
+    CanFlyHereConditionData IBinaryFactory<CanFlyHereConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CanFlyHereConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class CanHaveFlamesConditionData_Registration : IBinaryFactory<CanHaveFlamesConditionData>
+{
+    CanHaveFlamesConditionData IBinaryFactory<CanHaveFlamesConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CanHaveFlamesConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class CanPayCrimeGoldConditionData_Registration : IBinaryFactory<CanPayCrimeGoldConditionData>
+{
+    CanPayCrimeGoldConditionData IBinaryFactory<CanPayCrimeGoldConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CanPayCrimeGoldConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Cell_Registration :
+    IBinaryFactory<Cell>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -254,45 +402,68 @@ internal partial class Cell_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Cell(formKey, release.ToSkyrimRelease());
+    Cell IBinaryFactory<Cell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Cell.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class CellBlock_Registration :
+    IBinaryFactory<CellBlock>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CellBlock.GrupRecordType;
+    CellBlock IBinaryFactory<CellBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellBlock.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CellGrid_Registration : ITriggeringRecordRegistration
+internal partial class CellGrid_Registration :
+    IBinaryFactory<CellGrid>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CellGrid IBinaryFactory<CellGrid>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellGrid.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CellLighting_Registration : ITriggeringRecordRegistration
+internal partial class CellLighting_Registration :
+    IBinaryFactory<CellLighting>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CellLighting IBinaryFactory<CellLighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellLighting.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CellMaxHeightData_Registration : ITriggeringRecordRegistration
+internal partial class CellMaxHeightData_Registration :
+    IBinaryFactory<CellMaxHeightData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CellMaxHeightData IBinaryFactory<CellMaxHeightData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellMaxHeightData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class CellNavmeshParent_Registration : IBinaryFactory<CellNavmeshParent>
+{
+    CellNavmeshParent IBinaryFactory<CellNavmeshParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellNavmeshParent.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class CellSubBlock_Registration :
+    IBinaryFactory<CellSubBlock>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CellSubBlock.GrupRecordType;
+    CellSubBlock IBinaryFactory<CellSubBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellSubBlock.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CellWaterVelocity_Registration : ITriggeringRecordRegistration
+internal partial class CellWaterVelocity_Registration :
+    IBinaryFactory<CellWaterVelocity>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CellWaterVelocity IBinaryFactory<CellWaterVelocity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellWaterVelocity.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Class_Registration :
+    IBinaryFactory<Class>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -300,9 +471,16 @@ internal partial class Class_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Class(formKey, release.ToSkyrimRelease());
+    Class IBinaryFactory<Class>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Class.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ClearInvalidRegistrationsConditionData_Registration : IBinaryFactory<ClearInvalidRegistrationsConditionData>
+{
+    ClearInvalidRegistrationsConditionData IBinaryFactory<ClearInvalidRegistrationsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ClearInvalidRegistrationsConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Climate_Registration :
+    IBinaryFactory<Climate>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -310,9 +488,16 @@ internal partial class Climate_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToSkyrimRelease());
+    Climate IBinaryFactory<Climate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Climate.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class CloudLayer_Registration : IBinaryFactory<CloudLayer>
+{
+    CloudLayer IBinaryFactory<CloudLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CloudLayer.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class CollisionLayer_Registration :
+    IBinaryFactory<CollisionLayer>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -320,9 +505,16 @@ internal partial class CollisionLayer_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CollisionLayer.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CollisionLayer(formKey, release.ToSkyrimRelease());
+    CollisionLayer IBinaryFactory<CollisionLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CollisionLayer.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ColorFrame_Registration : IBinaryFactory<ColorFrame>
+{
+    ColorFrame IBinaryFactory<ColorFrame>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ColorFrame.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ColorRecord_Registration :
+    IBinaryFactory<ColorRecord>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -330,9 +522,11 @@ internal partial class ColorRecord_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ColorRecord.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ColorRecord(formKey, release.ToSkyrimRelease());
+    ColorRecord IBinaryFactory<ColorRecord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ColorRecord.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class CombatStyle_Registration :
+    IBinaryFactory<CombatStyle>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -340,21 +534,31 @@ internal partial class CombatStyle_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CombatStyle.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CombatStyle(formKey, release.ToSkyrimRelease());
+    CombatStyle IBinaryFactory<CombatStyle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyle.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CombatStyleCloseRange_Registration : ITriggeringRecordRegistration
+internal partial class CombatStyleCloseRange_Registration :
+    IBinaryFactory<CombatStyleCloseRange>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CombatStyleCloseRange IBinaryFactory<CombatStyleCloseRange>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleCloseRange.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CombatStyleFlight_Registration : ITriggeringRecordRegistration
+internal partial class CombatStyleFlight_Registration :
+    IBinaryFactory<CombatStyleFlight>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CombatStyleFlight IBinaryFactory<CombatStyleFlight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleFlight.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CombatStyleMelee_Registration : ITriggeringRecordRegistration
+internal partial class CombatStyleMelee_Registration :
+    IBinaryFactory<CombatStyleMelee>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CombatStyleMelee IBinaryFactory<CombatStyleMelee>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleMelee.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Condition_Registration : ITriggeringRecordRegistration
@@ -362,17 +566,24 @@ internal partial class Condition_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class ConditionFloat_Registration : ITriggeringRecordRegistration
+internal partial class ConditionFloat_Registration :
+    IBinaryFactory<ConditionFloat>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ConditionFloat IBinaryFactory<ConditionFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConditionFloat.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ConditionGlobal_Registration : ITriggeringRecordRegistration
+internal partial class ConditionGlobal_Registration :
+    IBinaryFactory<ConditionGlobal>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ConditionGlobal IBinaryFactory<ConditionGlobal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConditionGlobal.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ConstructibleObject_Registration :
+    IBinaryFactory<ConstructibleObject>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -380,9 +591,11 @@ internal partial class ConstructibleObject_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ConstructibleObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConstructibleObject(formKey, release.ToSkyrimRelease());
+    ConstructibleObject IBinaryFactory<ConstructibleObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConstructibleObject.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Container_Registration :
+    IBinaryFactory<Container>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -390,34 +603,51 @@ internal partial class Container_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Container(formKey, release.ToSkyrimRelease());
+    Container IBinaryFactory<Container>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Container.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ContainerEntry_Registration : ITriggeringRecordRegistration
+internal partial class ContainerEntry_Registration :
+    IBinaryFactory<ContainerEntry>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ContainerEntry IBinaryFactory<ContainerEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ContainerEntry.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ContainerItem_Registration : ITriggeringRecordRegistration
+internal partial class ContainerItem_Registration :
+    IBinaryFactory<ContainerItem>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ContainerItem IBinaryFactory<ContainerItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ContainerItem.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CreateReferenceToObject_Registration : ITriggeringRecordRegistration
+internal partial class CreateReferenceToObject_Registration :
+    IBinaryFactory<CreateReferenceToObject>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CreateReferenceToObject IBinaryFactory<CreateReferenceToObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreateReferenceToObject.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CrimeValues_Registration : ITriggeringRecordRegistration
+internal partial class CrimeValues_Registration :
+    IBinaryFactory<CrimeValues>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CrimeValues IBinaryFactory<CrimeValues>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CrimeValues.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class CriticalData_Registration : ITriggeringRecordRegistration
+internal partial class CriticalData_Registration :
+    IBinaryFactory<CriticalData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    CriticalData IBinaryFactory<CriticalData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CriticalData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Debris_Registration :
+    IBinaryFactory<Debris>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -425,19 +655,32 @@ internal partial class Debris_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Debris.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Debris(formKey, release.ToSkyrimRelease());
+    Debris IBinaryFactory<Debris>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Debris.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class DebrisModel_Registration : ITriggeringRecordRegistration
+internal partial class DebrisModel_Registration :
+    IBinaryFactory<DebrisModel>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    DebrisModel IBinaryFactory<DebrisModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DebrisModel.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Decal_Registration : ITriggeringRecordRegistration
+internal partial class Decal_Registration :
+    IBinaryFactory<Decal>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Decal IBinaryFactory<Decal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Decal.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class DefaultObject_Registration : IBinaryFactory<DefaultObject>
+{
+    DefaultObject IBinaryFactory<DefaultObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DefaultObject.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class DefaultObjectManager_Registration :
+    IBinaryFactory<DefaultObjectManager>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -445,19 +688,37 @@ internal partial class DefaultObjectManager_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DefaultObjectManager.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DefaultObjectManager(formKey, release.ToSkyrimRelease());
+    DefaultObjectManager IBinaryFactory<DefaultObjectManager>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DefaultObjectManager.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class DestructableData_Registration : ITriggeringRecordRegistration
+internal partial class DestructableData_Registration :
+    IBinaryFactory<DestructableData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    DestructableData IBinaryFactory<DestructableData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructableData.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class DestructionStageData_Registration : ITriggeringRecordRegistration
+internal partial class Destructible_Registration : IBinaryFactory<Destructible>
+{
+    Destructible IBinaryFactory<Destructible>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Destructible.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class DestructionStage_Registration : IBinaryFactory<DestructionStage>
+{
+    DestructionStage IBinaryFactory<DestructionStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructionStage.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class DestructionStageData_Registration :
+    IBinaryFactory<DestructionStageData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    DestructionStageData IBinaryFactory<DestructionStageData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructionStageData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class DialogBranch_Registration :
+    IBinaryFactory<DialogBranch>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -465,19 +726,27 @@ internal partial class DialogBranch_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogBranch.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogBranch(formKey, release.ToSkyrimRelease());
+    DialogBranch IBinaryFactory<DialogBranch>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogBranch.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class DialogResponse_Registration : ITriggeringRecordRegistration
+internal partial class DialogResponse_Registration :
+    IBinaryFactory<DialogResponse>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    DialogResponse IBinaryFactory<DialogResponse>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponse.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class DialogResponseFlags_Registration : ITriggeringRecordRegistration
+internal partial class DialogResponseFlags_Registration :
+    IBinaryFactory<DialogResponseFlags>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    DialogResponseFlags IBinaryFactory<DialogResponseFlags>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponseFlags.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class DialogResponses_Registration :
+    IBinaryFactory<DialogResponses>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -485,14 +754,24 @@ internal partial class DialogResponses_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogResponses(formKey, release.ToSkyrimRelease());
+    DialogResponses IBinaryFactory<DialogResponses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponses.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class DialogResponsesAdapter_Registration : ITriggeringRecordRegistration
+internal partial class DialogResponsesAdapter_Registration :
+    IBinaryFactory<DialogResponsesAdapter>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    DialogResponsesAdapter IBinaryFactory<DialogResponsesAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponsesAdapter.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class DialogResponsesUnknownData_Registration : IBinaryFactory<DialogResponsesUnknownData>
+{
+    DialogResponsesUnknownData IBinaryFactory<DialogResponsesUnknownData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponsesUnknownData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class DialogTopic_Registration :
+    IBinaryFactory<DialogTopic>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -500,9 +779,11 @@ internal partial class DialogTopic_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogTopic(formKey, release.ToSkyrimRelease());
+    DialogTopic IBinaryFactory<DialogTopic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogTopic.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class DialogView_Registration :
+    IBinaryFactory<DialogView>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -510,9 +791,16 @@ internal partial class DialogView_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DialogView.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogView(formKey, release.ToSkyrimRelease());
+    DialogView IBinaryFactory<DialogView>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogView.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class DoesNotExistConditionData_Registration : IBinaryFactory<DoesNotExistConditionData>
+{
+    DoesNotExistConditionData IBinaryFactory<DoesNotExistConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DoesNotExistConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Door_Registration :
+    IBinaryFactory<Door>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -520,9 +808,16 @@ internal partial class Door_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Door(formKey, release.ToSkyrimRelease());
+    Door IBinaryFactory<Door>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Door.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class DoorTriangle_Registration : IBinaryFactory<DoorTriangle>
+{
+    DoorTriangle IBinaryFactory<DoorTriangle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DoorTriangle.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class DualCastData_Registration :
+    IBinaryFactory<DualCastData>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -530,14 +825,29 @@ internal partial class DualCastData_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => DualCastData.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DualCastData(formKey, release.ToSkyrimRelease());
+    DualCastData IBinaryFactory<DualCastData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DualCastData.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class EffectData_Registration : ITriggeringRecordRegistration
+internal partial class EdgeLink_Registration : IBinaryFactory<EdgeLink>
+{
+    EdgeLink IBinaryFactory<EdgeLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EdgeLink.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Effect_Registration : IBinaryFactory<Effect>
+{
+    Effect IBinaryFactory<Effect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Effect.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EffectData_Registration :
+    IBinaryFactory<EffectData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    EffectData IBinaryFactory<EffectData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class EffectShader_Registration :
+    IBinaryFactory<EffectShader>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -545,14 +855,29 @@ internal partial class EffectShader_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectShader(formKey, release.ToSkyrimRelease());
+    EffectShader IBinaryFactory<EffectShader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectShader.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class EnableParent_Registration : ITriggeringRecordRegistration
+internal partial class EffectWasDualCastConditionData_Registration : IBinaryFactory<EffectWasDualCastConditionData>
+{
+    EffectWasDualCastConditionData IBinaryFactory<EffectWasDualCastConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectWasDualCastConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EnableParent_Registration :
+    IBinaryFactory<EnableParent>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    EnableParent IBinaryFactory<EnableParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EnableParent.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EnableParentReference_Registration : IBinaryFactory<EnableParentReference>
+{
+    EnableParentReference IBinaryFactory<EnableParentReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EnableParentReference.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class EncounterZone_Registration :
+    IBinaryFactory<EncounterZone>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -560,9 +885,61 @@ internal partial class EncounterZone_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EncounterZone.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EncounterZone(formKey, release.ToSkyrimRelease());
+    EncounterZone IBinaryFactory<EncounterZone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EncounterZone.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EntryPoints_Registration : IBinaryFactory<EntryPoints>
+{
+    EntryPoints IBinaryFactory<EntryPoints>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EntryPoints.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPAlchemyEffectHasKeywordConditionData_Registration : IBinaryFactory<EPAlchemyEffectHasKeywordConditionData>
+{
+    EPAlchemyEffectHasKeywordConditionData IBinaryFactory<EPAlchemyEffectHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPAlchemyEffectHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPAlchemyGetMakingPoisonConditionData_Registration : IBinaryFactory<EPAlchemyGetMakingPoisonConditionData>
+{
+    EPAlchemyGetMakingPoisonConditionData IBinaryFactory<EPAlchemyGetMakingPoisonConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPAlchemyGetMakingPoisonConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPMagic_IsAdvanceSkillConditionData_Registration : IBinaryFactory<EPMagic_IsAdvanceSkillConditionData>
+{
+    EPMagic_IsAdvanceSkillConditionData IBinaryFactory<EPMagic_IsAdvanceSkillConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPMagic_IsAdvanceSkillConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPMagic_SpellHasKeywordConditionData_Registration : IBinaryFactory<EPMagic_SpellHasKeywordConditionData>
+{
+    EPMagic_SpellHasKeywordConditionData IBinaryFactory<EPMagic_SpellHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPMagic_SpellHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPMagic_SpellHasSkillConditionData_Registration : IBinaryFactory<EPMagic_SpellHasSkillConditionData>
+{
+    EPMagic_SpellHasSkillConditionData IBinaryFactory<EPMagic_SpellHasSkillConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPMagic_SpellHasSkillConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPModSkillUsage_AdvanceObjectHasKeywordConditionData_Registration : IBinaryFactory<EPModSkillUsage_AdvanceObjectHasKeywordConditionData>
+{
+    EPModSkillUsage_AdvanceObjectHasKeywordConditionData IBinaryFactory<EPModSkillUsage_AdvanceObjectHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPModSkillUsage_AdvanceObjectHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPModSkillUsage_IsAdvanceActionConditionData_Registration : IBinaryFactory<EPModSkillUsage_IsAdvanceActionConditionData>
+{
+    EPModSkillUsage_IsAdvanceActionConditionData IBinaryFactory<EPModSkillUsage_IsAdvanceActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPModSkillUsage_IsAdvanceActionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPTemperingItemHasKeywordConditionData_Registration : IBinaryFactory<EPTemperingItemHasKeywordConditionData>
+{
+    EPTemperingItemHasKeywordConditionData IBinaryFactory<EPTemperingItemHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPTemperingItemHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class EPTemperingItemIsEnchantedConditionData_Registration : IBinaryFactory<EPTemperingItemIsEnchantedConditionData>
+{
+    EPTemperingItemIsEnchantedConditionData IBinaryFactory<EPTemperingItemIsEnchantedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPTemperingItemIsEnchantedConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class EquipType_Registration :
+    IBinaryFactory<EquipType>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -570,9 +947,16 @@ internal partial class EquipType_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => EquipType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EquipType(formKey, release.ToSkyrimRelease());
+    EquipType IBinaryFactory<EquipType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EquipType.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ExistsConditionData_Registration : IBinaryFactory<ExistsConditionData>
+{
+    ExistsConditionData IBinaryFactory<ExistsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExistsConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Explosion_Registration :
+    IBinaryFactory<Explosion>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -580,14 +964,24 @@ internal partial class Explosion_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Explosion.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Explosion(formKey, release.ToSkyrimRelease());
+    Explosion IBinaryFactory<Explosion>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Explosion.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ExtraData_Registration : ITriggeringRecordRegistration
+internal partial class ExternalAliasReference_Registration : IBinaryFactory<ExternalAliasReference>
+{
+    ExternalAliasReference IBinaryFactory<ExternalAliasReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExternalAliasReference.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ExtraData_Registration :
+    IBinaryFactory<ExtraData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ExtraData IBinaryFactory<ExtraData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExtraData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Eyes_Registration :
+    IBinaryFactory<Eyes>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -595,9 +989,16 @@ internal partial class Eyes_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Eyes.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eyes(formKey, release.ToSkyrimRelease());
+    Eyes IBinaryFactory<Eyes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Eyes.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class FaceFxPhonemes_Registration : IBinaryFactory<FaceFxPhonemes>
+{
+    FaceFxPhonemes IBinaryFactory<FaceFxPhonemes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceFxPhonemes.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Faction_Registration :
+    IBinaryFactory<Faction>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -605,9 +1006,26 @@ internal partial class Faction_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Faction(formKey, release.ToSkyrimRelease());
+    Faction IBinaryFactory<Faction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Faction.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class FactionOwner_Registration : IBinaryFactory<FactionOwner>
+{
+    FactionOwner IBinaryFactory<FactionOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FactionOwner.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class FindMatchingRefFromEvent_Registration : IBinaryFactory<FindMatchingRefFromEvent>
+{
+    FindMatchingRefFromEvent IBinaryFactory<FindMatchingRefFromEvent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FindMatchingRefFromEvent.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class FindMatchingRefNearAlias_Registration : IBinaryFactory<FindMatchingRefNearAlias>
+{
+    FindMatchingRefNearAlias IBinaryFactory<FindMatchingRefNearAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FindMatchingRefNearAlias.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Flora_Registration :
+    IBinaryFactory<Flora>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -615,9 +1033,11 @@ internal partial class Flora_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Flora.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Flora(formKey, release.ToSkyrimRelease());
+    Flora IBinaryFactory<Flora>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Flora.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Footstep_Registration :
+    IBinaryFactory<Footstep>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -625,9 +1045,11 @@ internal partial class Footstep_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Footstep.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Footstep(formKey, release.ToSkyrimRelease());
+    Footstep IBinaryFactory<Footstep>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Footstep.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class FootstepSet_Registration :
+    IBinaryFactory<FootstepSet>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -635,9 +1057,11 @@ internal partial class FootstepSet_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FootstepSet.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FootstepSet(formKey, release.ToSkyrimRelease());
+    FootstepSet IBinaryFactory<FootstepSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FootstepSet.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class FormList_Registration :
+    IBinaryFactory<FormList>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -645,9 +1069,11 @@ internal partial class FormList_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => FormList.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FormList(formKey, release.ToSkyrimRelease());
+    FormList IBinaryFactory<FormList>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FormList.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Furniture_Registration :
+    IBinaryFactory<Furniture>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -655,6 +1081,12 @@ internal partial class Furniture_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Furniture.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Furniture(formKey, release.ToSkyrimRelease());
+    Furniture IBinaryFactory<Furniture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Furniture.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class FurnitureMarker_Registration : IBinaryFactory<FurnitureMarker>
+{
+    FurnitureMarker IBinaryFactory<FurnitureMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureMarker.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GameSetting_Registration :
@@ -666,6 +1098,7 @@ internal partial class GameSetting_Registration :
 }
 
 internal partial class GameSettingBool_Registration :
+    IBinaryFactory<GameSettingBool>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -673,9 +1106,11 @@ internal partial class GameSettingBool_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingBool.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingBool(formKey, release.ToSkyrimRelease());
+    GameSettingBool IBinaryFactory<GameSettingBool>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingBool.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GameSettingFloat_Registration :
+    IBinaryFactory<GameSettingFloat>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -683,9 +1118,11 @@ internal partial class GameSettingFloat_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingFloat.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingFloat(formKey, release.ToSkyrimRelease());
+    GameSettingFloat IBinaryFactory<GameSettingFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingFloat.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GameSettingInt_Registration :
+    IBinaryFactory<GameSettingInt>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -693,9 +1130,11 @@ internal partial class GameSettingInt_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingInt(formKey, release.ToSkyrimRelease());
+    GameSettingInt IBinaryFactory<GameSettingInt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingInt.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GameSettingString_Registration :
+    IBinaryFactory<GameSettingString>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -703,6 +1142,1267 @@ internal partial class GameSettingString_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingString.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingString(formKey, release.ToSkyrimRelease());
+    GameSettingString IBinaryFactory<GameSettingString>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingString.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetActivatorHeightConditionData_Registration : IBinaryFactory<GetActivatorHeightConditionData>
+{
+    GetActivatorHeightConditionData IBinaryFactory<GetActivatorHeightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActivatorHeightConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetActorAggroRadiusViolatedConditionData_Registration : IBinaryFactory<GetActorAggroRadiusViolatedConditionData>
+{
+    GetActorAggroRadiusViolatedConditionData IBinaryFactory<GetActorAggroRadiusViolatedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorAggroRadiusViolatedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetActorCrimePlayerEnemyConditionData_Registration : IBinaryFactory<GetActorCrimePlayerEnemyConditionData>
+{
+    GetActorCrimePlayerEnemyConditionData IBinaryFactory<GetActorCrimePlayerEnemyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorCrimePlayerEnemyConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetActorsInHighConditionData_Registration : IBinaryFactory<GetActorsInHighConditionData>
+{
+    GetActorsInHighConditionData IBinaryFactory<GetActorsInHighConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorsInHighConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetActorValueConditionData_Registration : IBinaryFactory<GetActorValueConditionData>
+{
+    GetActorValueConditionData IBinaryFactory<GetActorValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorValueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetActorValuePercentConditionData_Registration : IBinaryFactory<GetActorValuePercentConditionData>
+{
+    GetActorValuePercentConditionData IBinaryFactory<GetActorValuePercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorValuePercentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetActorWarmthConditionData_Registration : IBinaryFactory<GetActorWarmthConditionData>
+{
+    GetActorWarmthConditionData IBinaryFactory<GetActorWarmthConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorWarmthConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetAlarmedConditionData_Registration : IBinaryFactory<GetAlarmedConditionData>
+{
+    GetAlarmedConditionData IBinaryFactory<GetAlarmedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAlarmedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetAllowWorldInteractionsConditionData_Registration : IBinaryFactory<GetAllowWorldInteractionsConditionData>
+{
+    GetAllowWorldInteractionsConditionData IBinaryFactory<GetAllowWorldInteractionsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAllowWorldInteractionsConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetAmountSoldStolenConditionData_Registration : IBinaryFactory<GetAmountSoldStolenConditionData>
+{
+    GetAmountSoldStolenConditionData IBinaryFactory<GetAmountSoldStolenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAmountSoldStolenConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetAngleConditionData_Registration : IBinaryFactory<GetAngleConditionData>
+{
+    GetAngleConditionData IBinaryFactory<GetAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAngleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetAnimActionConditionData_Registration : IBinaryFactory<GetAnimActionConditionData>
+{
+    GetAnimActionConditionData IBinaryFactory<GetAnimActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAnimActionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetArrestedStateConditionData_Registration : IBinaryFactory<GetArrestedStateConditionData>
+{
+    GetArrestedStateConditionData IBinaryFactory<GetArrestedStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetArrestedStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetArrestingActorConditionData_Registration : IBinaryFactory<GetArrestingActorConditionData>
+{
+    GetArrestingActorConditionData IBinaryFactory<GetArrestingActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetArrestingActorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetAttackedConditionData_Registration : IBinaryFactory<GetAttackedConditionData>
+{
+    GetAttackedConditionData IBinaryFactory<GetAttackedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAttackedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetAttackStateConditionData_Registration : IBinaryFactory<GetAttackStateConditionData>
+{
+    GetAttackStateConditionData IBinaryFactory<GetAttackStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAttackStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetBaseActorValueConditionData_Registration : IBinaryFactory<GetBaseActorValueConditionData>
+{
+    GetBaseActorValueConditionData IBinaryFactory<GetBaseActorValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetBaseActorValueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetBribeSuccessConditionData_Registration : IBinaryFactory<GetBribeSuccessConditionData>
+{
+    GetBribeSuccessConditionData IBinaryFactory<GetBribeSuccessConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetBribeSuccessConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCannibalConditionData_Registration : IBinaryFactory<GetCannibalConditionData>
+{
+    GetCannibalConditionData IBinaryFactory<GetCannibalConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCannibalConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCauseofDeathConditionData_Registration : IBinaryFactory<GetCauseofDeathConditionData>
+{
+    GetCauseofDeathConditionData IBinaryFactory<GetCauseofDeathConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCauseofDeathConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetClassDefaultMatchConditionData_Registration : IBinaryFactory<GetClassDefaultMatchConditionData>
+{
+    GetClassDefaultMatchConditionData IBinaryFactory<GetClassDefaultMatchConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetClassDefaultMatchConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetClothingValueConditionData_Registration : IBinaryFactory<GetClothingValueConditionData>
+{
+    GetClothingValueConditionData IBinaryFactory<GetClothingValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetClothingValueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCombatGroupMemberCountConditionData_Registration : IBinaryFactory<GetCombatGroupMemberCountConditionData>
+{
+    GetCombatGroupMemberCountConditionData IBinaryFactory<GetCombatGroupMemberCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCombatGroupMemberCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCombatStateConditionData_Registration : IBinaryFactory<GetCombatStateConditionData>
+{
+    GetCombatStateConditionData IBinaryFactory<GetCombatStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCombatStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCombatTargetHasKeywordConditionData_Registration : IBinaryFactory<GetCombatTargetHasKeywordConditionData>
+{
+    GetCombatTargetHasKeywordConditionData IBinaryFactory<GetCombatTargetHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCombatTargetHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetConcussedConditionData_Registration : IBinaryFactory<GetConcussedConditionData>
+{
+    GetConcussedConditionData IBinaryFactory<GetConcussedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetConcussedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCrimeConditionData_Registration : IBinaryFactory<GetCrimeConditionData>
+{
+    GetCrimeConditionData IBinaryFactory<GetCrimeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCrimeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCrimeGoldConditionData_Registration : IBinaryFactory<GetCrimeGoldConditionData>
+{
+    GetCrimeGoldConditionData IBinaryFactory<GetCrimeGoldConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCrimeGoldConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCrimeGoldNonviolentConditionData_Registration : IBinaryFactory<GetCrimeGoldNonviolentConditionData>
+{
+    GetCrimeGoldNonviolentConditionData IBinaryFactory<GetCrimeGoldNonviolentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCrimeGoldNonviolentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCrimeGoldViolentConditionData_Registration : IBinaryFactory<GetCrimeGoldViolentConditionData>
+{
+    GetCrimeGoldViolentConditionData IBinaryFactory<GetCrimeGoldViolentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCrimeGoldViolentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCurrentAIPackageConditionData_Registration : IBinaryFactory<GetCurrentAIPackageConditionData>
+{
+    GetCurrentAIPackageConditionData IBinaryFactory<GetCurrentAIPackageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentAIPackageConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCurrentAIProcedureConditionData_Registration : IBinaryFactory<GetCurrentAIProcedureConditionData>
+{
+    GetCurrentAIProcedureConditionData IBinaryFactory<GetCurrentAIProcedureConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentAIProcedureConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCurrentCastingTypeConditionData_Registration : IBinaryFactory<GetCurrentCastingTypeConditionData>
+{
+    GetCurrentCastingTypeConditionData IBinaryFactory<GetCurrentCastingTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentCastingTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCurrentDeliveryTypeConditionData_Registration : IBinaryFactory<GetCurrentDeliveryTypeConditionData>
+{
+    GetCurrentDeliveryTypeConditionData IBinaryFactory<GetCurrentDeliveryTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentDeliveryTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCurrentShoutVariationConditionData_Registration : IBinaryFactory<GetCurrentShoutVariationConditionData>
+{
+    GetCurrentShoutVariationConditionData IBinaryFactory<GetCurrentShoutVariationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentShoutVariationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCurrentTimeConditionData_Registration : IBinaryFactory<GetCurrentTimeConditionData>
+{
+    GetCurrentTimeConditionData IBinaryFactory<GetCurrentTimeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentTimeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetCurrentWeatherPercentConditionData_Registration : IBinaryFactory<GetCurrentWeatherPercentConditionData>
+{
+    GetCurrentWeatherPercentConditionData IBinaryFactory<GetCurrentWeatherPercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentWeatherPercentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDayOfWeekConditionData_Registration : IBinaryFactory<GetDayOfWeekConditionData>
+{
+    GetDayOfWeekConditionData IBinaryFactory<GetDayOfWeekConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDayOfWeekConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDaysInJailConditionData_Registration : IBinaryFactory<GetDaysInJailConditionData>
+{
+    GetDaysInJailConditionData IBinaryFactory<GetDaysInJailConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDaysInJailConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDeadConditionData_Registration : IBinaryFactory<GetDeadConditionData>
+{
+    GetDeadConditionData IBinaryFactory<GetDeadConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDeadConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDeadCountConditionData_Registration : IBinaryFactory<GetDeadCountConditionData>
+{
+    GetDeadCountConditionData IBinaryFactory<GetDeadCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDeadCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDefaultOpenConditionData_Registration : IBinaryFactory<GetDefaultOpenConditionData>
+{
+    GetDefaultOpenConditionData IBinaryFactory<GetDefaultOpenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDefaultOpenConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDestroyedConditionData_Registration : IBinaryFactory<GetDestroyedConditionData>
+{
+    GetDestroyedConditionData IBinaryFactory<GetDestroyedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDestroyedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDestructionStageConditionData_Registration : IBinaryFactory<GetDestructionStageConditionData>
+{
+    GetDestructionStageConditionData IBinaryFactory<GetDestructionStageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDestructionStageConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDetectedConditionData_Registration : IBinaryFactory<GetDetectedConditionData>
+{
+    GetDetectedConditionData IBinaryFactory<GetDetectedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDetectedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDialogueEmotionConditionData_Registration : IBinaryFactory<GetDialogueEmotionConditionData>
+{
+    GetDialogueEmotionConditionData IBinaryFactory<GetDialogueEmotionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDialogueEmotionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDialogueEmotionValueConditionData_Registration : IBinaryFactory<GetDialogueEmotionValueConditionData>
+{
+    GetDialogueEmotionValueConditionData IBinaryFactory<GetDialogueEmotionValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDialogueEmotionValueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDisabledConditionData_Registration : IBinaryFactory<GetDisabledConditionData>
+{
+    GetDisabledConditionData IBinaryFactory<GetDisabledConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDisabledConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDiseaseConditionData_Registration : IBinaryFactory<GetDiseaseConditionData>
+{
+    GetDiseaseConditionData IBinaryFactory<GetDiseaseConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDiseaseConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetDistanceConditionData_Registration : IBinaryFactory<GetDistanceConditionData>
+{
+    GetDistanceConditionData IBinaryFactory<GetDistanceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDistanceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetEquippedConditionData_Registration : IBinaryFactory<GetEquippedConditionData>
+{
+    GetEquippedConditionData IBinaryFactory<GetEquippedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetEquippedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetEquippedItemTypeConditionData_Registration : IBinaryFactory<GetEquippedItemTypeConditionData>
+{
+    GetEquippedItemTypeConditionData IBinaryFactory<GetEquippedItemTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetEquippedItemTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetEquippedShoutConditionData_Registration : IBinaryFactory<GetEquippedShoutConditionData>
+{
+    GetEquippedShoutConditionData IBinaryFactory<GetEquippedShoutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetEquippedShoutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetEventDataConditionData_Registration : IBinaryFactory<GetEventDataConditionData>
+{
+    GetEventDataConditionData IBinaryFactory<GetEventDataConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetEventDataConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetFactionCombatReactionConditionData_Registration : IBinaryFactory<GetFactionCombatReactionConditionData>
+{
+    GetFactionCombatReactionConditionData IBinaryFactory<GetFactionCombatReactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFactionCombatReactionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetFactionRankConditionData_Registration : IBinaryFactory<GetFactionRankConditionData>
+{
+    GetFactionRankConditionData IBinaryFactory<GetFactionRankConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFactionRankConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetFactionRankDifferenceConditionData_Registration : IBinaryFactory<GetFactionRankDifferenceConditionData>
+{
+    GetFactionRankDifferenceConditionData IBinaryFactory<GetFactionRankDifferenceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFactionRankDifferenceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetFactionRelationConditionData_Registration : IBinaryFactory<GetFactionRelationConditionData>
+{
+    GetFactionRelationConditionData IBinaryFactory<GetFactionRelationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFactionRelationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetFlyingStateConditionData_Registration : IBinaryFactory<GetFlyingStateConditionData>
+{
+    GetFlyingStateConditionData IBinaryFactory<GetFlyingStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFlyingStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetFriendHitConditionData_Registration : IBinaryFactory<GetFriendHitConditionData>
+{
+    GetFriendHitConditionData IBinaryFactory<GetFriendHitConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFriendHitConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetGlobalValueConditionData_Registration : IBinaryFactory<GetGlobalValueConditionData>
+{
+    GetGlobalValueConditionData IBinaryFactory<GetGlobalValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGlobalValueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetGoldConditionData_Registration : IBinaryFactory<GetGoldConditionData>
+{
+    GetGoldConditionData IBinaryFactory<GetGoldConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGoldConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetGraphVariableFloatConditionData_Registration : IBinaryFactory<GetGraphVariableFloatConditionData>
+{
+    GetGraphVariableFloatConditionData IBinaryFactory<GetGraphVariableFloatConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGraphVariableFloatConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetGraphVariableIntConditionData_Registration : IBinaryFactory<GetGraphVariableIntConditionData>
+{
+    GetGraphVariableIntConditionData IBinaryFactory<GetGraphVariableIntConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGraphVariableIntConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetGroupMemberCountConditionData_Registration : IBinaryFactory<GetGroupMemberCountConditionData>
+{
+    GetGroupMemberCountConditionData IBinaryFactory<GetGroupMemberCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGroupMemberCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetGroupTargetCountConditionData_Registration : IBinaryFactory<GetGroupTargetCountConditionData>
+{
+    GetGroupTargetCountConditionData IBinaryFactory<GetGroupTargetCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGroupTargetCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetHasNoteConditionData_Registration : IBinaryFactory<GetHasNoteConditionData>
+{
+    GetHasNoteConditionData IBinaryFactory<GetHasNoteConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHasNoteConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetHeadingAngleConditionData_Registration : IBinaryFactory<GetHeadingAngleConditionData>
+{
+    GetHeadingAngleConditionData IBinaryFactory<GetHeadingAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHeadingAngleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetHealthPercentageConditionData_Registration : IBinaryFactory<GetHealthPercentageConditionData>
+{
+    GetHealthPercentageConditionData IBinaryFactory<GetHealthPercentageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHealthPercentageConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetHighestRelationshipRankConditionData_Registration : IBinaryFactory<GetHighestRelationshipRankConditionData>
+{
+    GetHighestRelationshipRankConditionData IBinaryFactory<GetHighestRelationshipRankConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHighestRelationshipRankConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetHitLocationConditionData_Registration : IBinaryFactory<GetHitLocationConditionData>
+{
+    GetHitLocationConditionData IBinaryFactory<GetHitLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHitLocationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIdleDoneOnceConditionData_Registration : IBinaryFactory<GetIdleDoneOnceConditionData>
+{
+    GetIdleDoneOnceConditionData IBinaryFactory<GetIdleDoneOnceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIdleDoneOnceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIgnoreCrimeConditionData_Registration : IBinaryFactory<GetIgnoreCrimeConditionData>
+{
+    GetIgnoreCrimeConditionData IBinaryFactory<GetIgnoreCrimeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIgnoreCrimeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIgnoreFriendlyHitsConditionData_Registration : IBinaryFactory<GetIgnoreFriendlyHitsConditionData>
+{
+    GetIgnoreFriendlyHitsConditionData IBinaryFactory<GetIgnoreFriendlyHitsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIgnoreFriendlyHitsConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInCellConditionData_Registration : IBinaryFactory<GetInCellConditionData>
+{
+    GetInCellConditionData IBinaryFactory<GetInCellConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInCellConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInCellParamConditionData_Registration : IBinaryFactory<GetInCellParamConditionData>
+{
+    GetInCellParamConditionData IBinaryFactory<GetInCellParamConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInCellParamConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInContainerConditionData_Registration : IBinaryFactory<GetInContainerConditionData>
+{
+    GetInContainerConditionData IBinaryFactory<GetInContainerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInContainerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInCurrentLocAliasConditionData_Registration : IBinaryFactory<GetInCurrentLocAliasConditionData>
+{
+    GetInCurrentLocAliasConditionData IBinaryFactory<GetInCurrentLocAliasConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInCurrentLocAliasConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInCurrentLocConditionData_Registration : IBinaryFactory<GetInCurrentLocConditionData>
+{
+    GetInCurrentLocConditionData IBinaryFactory<GetInCurrentLocConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInCurrentLocConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInCurrentLocFormListConditionData_Registration : IBinaryFactory<GetInCurrentLocFormListConditionData>
+{
+    GetInCurrentLocFormListConditionData IBinaryFactory<GetInCurrentLocFormListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInCurrentLocFormListConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInFactionConditionData_Registration : IBinaryFactory<GetInFactionConditionData>
+{
+    GetInFactionConditionData IBinaryFactory<GetInFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInFactionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInfamyConditionData_Registration : IBinaryFactory<GetInfamyConditionData>
+{
+    GetInfamyConditionData IBinaryFactory<GetInfamyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInfamyConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInfamyNonViolentConditionData_Registration : IBinaryFactory<GetInfamyNonViolentConditionData>
+{
+    GetInfamyNonViolentConditionData IBinaryFactory<GetInfamyNonViolentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInfamyNonViolentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInfamyViolentConditionData_Registration : IBinaryFactory<GetInfamyViolentConditionData>
+{
+    GetInfamyViolentConditionData IBinaryFactory<GetInfamyViolentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInfamyViolentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInSameCellConditionData_Registration : IBinaryFactory<GetInSameCellConditionData>
+{
+    GetInSameCellConditionData IBinaryFactory<GetInSameCellConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInSameCellConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInSharedCrimeFactionConditionData_Registration : IBinaryFactory<GetInSharedCrimeFactionConditionData>
+{
+    GetInSharedCrimeFactionConditionData IBinaryFactory<GetInSharedCrimeFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInSharedCrimeFactionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIntimidateSuccessConditionData_Registration : IBinaryFactory<GetIntimidateSuccessConditionData>
+{
+    GetIntimidateSuccessConditionData IBinaryFactory<GetIntimidateSuccessConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIntimidateSuccessConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInWorldspaceConditionData_Registration : IBinaryFactory<GetInWorldspaceConditionData>
+{
+    GetInWorldspaceConditionData IBinaryFactory<GetInWorldspaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInWorldspaceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetInZoneConditionData_Registration : IBinaryFactory<GetInZoneConditionData>
+{
+    GetInZoneConditionData IBinaryFactory<GetInZoneConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInZoneConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsAlertedConditionData_Registration : IBinaryFactory<GetIsAlertedConditionData>
+{
+    GetIsAlertedConditionData IBinaryFactory<GetIsAlertedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsAlertedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsAliasRefConditionData_Registration : IBinaryFactory<GetIsAliasRefConditionData>
+{
+    GetIsAliasRefConditionData IBinaryFactory<GetIsAliasRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsAliasRefConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsAlignmentConditionData_Registration : IBinaryFactory<GetIsAlignmentConditionData>
+{
+    GetIsAlignmentConditionData IBinaryFactory<GetIsAlignmentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsAlignmentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsClassConditionData_Registration : IBinaryFactory<GetIsClassConditionData>
+{
+    GetIsClassConditionData IBinaryFactory<GetIsClassConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsClassConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsClassDefaultConditionData_Registration : IBinaryFactory<GetIsClassDefaultConditionData>
+{
+    GetIsClassDefaultConditionData IBinaryFactory<GetIsClassDefaultConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsClassDefaultConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsCrashLandRequestConditionData_Registration : IBinaryFactory<GetIsCrashLandRequestConditionData>
+{
+    GetIsCrashLandRequestConditionData IBinaryFactory<GetIsCrashLandRequestConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCrashLandRequestConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsCreatureConditionData_Registration : IBinaryFactory<GetIsCreatureConditionData>
+{
+    GetIsCreatureConditionData IBinaryFactory<GetIsCreatureConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCreatureConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsCreatureTypeConditionData_Registration : IBinaryFactory<GetIsCreatureTypeConditionData>
+{
+    GetIsCreatureTypeConditionData IBinaryFactory<GetIsCreatureTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCreatureTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsCrimeFactionConditionData_Registration : IBinaryFactory<GetIsCrimeFactionConditionData>
+{
+    GetIsCrimeFactionConditionData IBinaryFactory<GetIsCrimeFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCrimeFactionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsCurrentPackageConditionData_Registration : IBinaryFactory<GetIsCurrentPackageConditionData>
+{
+    GetIsCurrentPackageConditionData IBinaryFactory<GetIsCurrentPackageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCurrentPackageConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsCurrentWeatherConditionData_Registration : IBinaryFactory<GetIsCurrentWeatherConditionData>
+{
+    GetIsCurrentWeatherConditionData IBinaryFactory<GetIsCurrentWeatherConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCurrentWeatherConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsEditorLocAliasConditionData_Registration : IBinaryFactory<GetIsEditorLocAliasConditionData>
+{
+    GetIsEditorLocAliasConditionData IBinaryFactory<GetIsEditorLocAliasConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsEditorLocAliasConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsEditorLocationConditionData_Registration : IBinaryFactory<GetIsEditorLocationConditionData>
+{
+    GetIsEditorLocationConditionData IBinaryFactory<GetIsEditorLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsEditorLocationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsFlyingConditionData_Registration : IBinaryFactory<GetIsFlyingConditionData>
+{
+    GetIsFlyingConditionData IBinaryFactory<GetIsFlyingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsFlyingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsGhostConditionData_Registration : IBinaryFactory<GetIsGhostConditionData>
+{
+    GetIsGhostConditionData IBinaryFactory<GetIsGhostConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsGhostConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsHastyLandRequestConditionData_Registration : IBinaryFactory<GetIsHastyLandRequestConditionData>
+{
+    GetIsHastyLandRequestConditionData IBinaryFactory<GetIsHastyLandRequestConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsHastyLandRequestConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsIDConditionData_Registration : IBinaryFactory<GetIsIDConditionData>
+{
+    GetIsIDConditionData IBinaryFactory<GetIsIDConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsIDConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsInjuredConditionData_Registration : IBinaryFactory<GetIsInjuredConditionData>
+{
+    GetIsInjuredConditionData IBinaryFactory<GetIsInjuredConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsInjuredConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsObjectTypeConditionData_Registration : IBinaryFactory<GetIsObjectTypeConditionData>
+{
+    GetIsObjectTypeConditionData IBinaryFactory<GetIsObjectTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsObjectTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsPlayableRaceConditionData_Registration : IBinaryFactory<GetIsPlayableRaceConditionData>
+{
+    GetIsPlayableRaceConditionData IBinaryFactory<GetIsPlayableRaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsPlayableRaceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsRaceConditionData_Registration : IBinaryFactory<GetIsRaceConditionData>
+{
+    GetIsRaceConditionData IBinaryFactory<GetIsRaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsRaceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsReferenceConditionData_Registration : IBinaryFactory<GetIsReferenceConditionData>
+{
+    GetIsReferenceConditionData IBinaryFactory<GetIsReferenceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsReferenceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsSexConditionData_Registration : IBinaryFactory<GetIsSexConditionData>
+{
+    GetIsSexConditionData IBinaryFactory<GetIsSexConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsSexConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsUsedItemConditionData_Registration : IBinaryFactory<GetIsUsedItemConditionData>
+{
+    GetIsUsedItemConditionData IBinaryFactory<GetIsUsedItemConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsUsedItemConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsUsedItemEquipTypeConditionData_Registration : IBinaryFactory<GetIsUsedItemEquipTypeConditionData>
+{
+    GetIsUsedItemEquipTypeConditionData IBinaryFactory<GetIsUsedItemEquipTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsUsedItemEquipTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsUsedItemTypeConditionData_Registration : IBinaryFactory<GetIsUsedItemTypeConditionData>
+{
+    GetIsUsedItemTypeConditionData IBinaryFactory<GetIsUsedItemTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsUsedItemTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetIsVoiceTypeConditionData_Registration : IBinaryFactory<GetIsVoiceTypeConditionData>
+{
+    GetIsVoiceTypeConditionData IBinaryFactory<GetIsVoiceTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsVoiceTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetItemCountConditionData_Registration : IBinaryFactory<GetItemCountConditionData>
+{
+    GetItemCountConditionData IBinaryFactory<GetItemCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetItemCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetItemHealthPercentConditionData_Registration : IBinaryFactory<GetItemHealthPercentConditionData>
+{
+    GetItemHealthPercentConditionData IBinaryFactory<GetItemHealthPercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetItemHealthPercentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetKeywordDataForAliasConditionData_Registration : IBinaryFactory<GetKeywordDataForAliasConditionData>
+{
+    GetKeywordDataForAliasConditionData IBinaryFactory<GetKeywordDataForAliasConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKeywordDataForAliasConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetKeywordDataForCurrentLocationConditionData_Registration : IBinaryFactory<GetKeywordDataForCurrentLocationConditionData>
+{
+    GetKeywordDataForCurrentLocationConditionData IBinaryFactory<GetKeywordDataForCurrentLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKeywordDataForCurrentLocationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetKeywordDataForLocationConditionData_Registration : IBinaryFactory<GetKeywordDataForLocationConditionData>
+{
+    GetKeywordDataForLocationConditionData IBinaryFactory<GetKeywordDataForLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKeywordDataForLocationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetKeywordItemCountConditionData_Registration : IBinaryFactory<GetKeywordItemCountConditionData>
+{
+    GetKeywordItemCountConditionData IBinaryFactory<GetKeywordItemCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKeywordItemCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetKillingBlowLimbConditionData_Registration : IBinaryFactory<GetKillingBlowLimbConditionData>
+{
+    GetKillingBlowLimbConditionData IBinaryFactory<GetKillingBlowLimbConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKillingBlowLimbConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetKnockedStateConditionData_Registration : IBinaryFactory<GetKnockedStateConditionData>
+{
+    GetKnockedStateConditionData IBinaryFactory<GetKnockedStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKnockedStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetKnockedStateEnumConditionData_Registration : IBinaryFactory<GetKnockedStateEnumConditionData>
+{
+    GetKnockedStateEnumConditionData IBinaryFactory<GetKnockedStateEnumConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKnockedStateEnumConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLastBumpDirectionConditionData_Registration : IBinaryFactory<GetLastBumpDirectionConditionData>
+{
+    GetLastBumpDirectionConditionData IBinaryFactory<GetLastBumpDirectionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLastBumpDirectionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLastHitCriticalConditionData_Registration : IBinaryFactory<GetLastHitCriticalConditionData>
+{
+    GetLastHitCriticalConditionData IBinaryFactory<GetLastHitCriticalConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLastHitCriticalConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLastPlayerActionConditionData_Registration : IBinaryFactory<GetLastPlayerActionConditionData>
+{
+    GetLastPlayerActionConditionData IBinaryFactory<GetLastPlayerActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLastPlayerActionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLevelConditionData_Registration : IBinaryFactory<GetLevelConditionData>
+{
+    GetLevelConditionData IBinaryFactory<GetLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLevelConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLightLevelConditionData_Registration : IBinaryFactory<GetLightLevelConditionData>
+{
+    GetLightLevelConditionData IBinaryFactory<GetLightLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLightLevelConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLineOfSightConditionData_Registration : IBinaryFactory<GetLineOfSightConditionData>
+{
+    GetLineOfSightConditionData IBinaryFactory<GetLineOfSightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLineOfSightConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLocAliasRefTypeAliveCountConditionData_Registration : IBinaryFactory<GetLocAliasRefTypeAliveCountConditionData>
+{
+    GetLocAliasRefTypeAliveCountConditionData IBinaryFactory<GetLocAliasRefTypeAliveCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLocAliasRefTypeAliveCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLocAliasRefTypeDeadCountConditionData_Registration : IBinaryFactory<GetLocAliasRefTypeDeadCountConditionData>
+{
+    GetLocAliasRefTypeDeadCountConditionData IBinaryFactory<GetLocAliasRefTypeDeadCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLocAliasRefTypeDeadCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLocationAliasClearedConditionData_Registration : IBinaryFactory<GetLocationAliasClearedConditionData>
+{
+    GetLocationAliasClearedConditionData IBinaryFactory<GetLocationAliasClearedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLocationAliasClearedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLocationClearedConditionData_Registration : IBinaryFactory<GetLocationClearedConditionData>
+{
+    GetLocationClearedConditionData IBinaryFactory<GetLocationClearedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLocationClearedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLockedConditionData_Registration : IBinaryFactory<GetLockedConditionData>
+{
+    GetLockedConditionData IBinaryFactory<GetLockedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLockedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLockIsBrokenConditionData_Registration : IBinaryFactory<GetLockIsBrokenConditionData>
+{
+    GetLockIsBrokenConditionData IBinaryFactory<GetLockIsBrokenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLockIsBrokenConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLockLevelConditionData_Registration : IBinaryFactory<GetLockLevelConditionData>
+{
+    GetLockLevelConditionData IBinaryFactory<GetLockLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLockLevelConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetLowestRelationshipRankConditionData_Registration : IBinaryFactory<GetLowestRelationshipRankConditionData>
+{
+    GetLowestRelationshipRankConditionData IBinaryFactory<GetLowestRelationshipRankConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLowestRelationshipRankConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetMapMarkerVisibleConditionData_Registration : IBinaryFactory<GetMapMarkerVisibleConditionData>
+{
+    GetMapMarkerVisibleConditionData IBinaryFactory<GetMapMarkerVisibleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetMapMarkerVisibleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetMovementDirectionConditionData_Registration : IBinaryFactory<GetMovementDirectionConditionData>
+{
+    GetMovementDirectionConditionData IBinaryFactory<GetMovementDirectionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetMovementDirectionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetMovementSpeedConditionData_Registration : IBinaryFactory<GetMovementSpeedConditionData>
+{
+    GetMovementSpeedConditionData IBinaryFactory<GetMovementSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetMovementSpeedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetNoBleedoutRecoveryConditionData_Registration : IBinaryFactory<GetNoBleedoutRecoveryConditionData>
+{
+    GetNoBleedoutRecoveryConditionData IBinaryFactory<GetNoBleedoutRecoveryConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetNoBleedoutRecoveryConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetNoRumorsConditionData_Registration : IBinaryFactory<GetNoRumorsConditionData>
+{
+    GetNoRumorsConditionData IBinaryFactory<GetNoRumorsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetNoRumorsConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetNumericPackageDataConditionData_Registration : IBinaryFactory<GetNumericPackageDataConditionData>
+{
+    GetNumericPackageDataConditionData IBinaryFactory<GetNumericPackageDataConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetNumericPackageDataConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetOffersServicesNowConditionData_Registration : IBinaryFactory<GetOffersServicesNowConditionData>
+{
+    GetOffersServicesNowConditionData IBinaryFactory<GetOffersServicesNowConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetOffersServicesNowConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetOpenStateConditionData_Registration : IBinaryFactory<GetOpenStateConditionData>
+{
+    GetOpenStateConditionData IBinaryFactory<GetOpenStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetOpenStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPairedAnimationConditionData_Registration : IBinaryFactory<GetPairedAnimationConditionData>
+{
+    GetPairedAnimationConditionData IBinaryFactory<GetPairedAnimationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPairedAnimationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPathingCurrentSpeedAngleConditionData_Registration : IBinaryFactory<GetPathingCurrentSpeedAngleConditionData>
+{
+    GetPathingCurrentSpeedAngleConditionData IBinaryFactory<GetPathingCurrentSpeedAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingCurrentSpeedAngleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPathingCurrentSpeedConditionData_Registration : IBinaryFactory<GetPathingCurrentSpeedConditionData>
+{
+    GetPathingCurrentSpeedConditionData IBinaryFactory<GetPathingCurrentSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingCurrentSpeedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPathingTargetAngleOffsetConditionData_Registration : IBinaryFactory<GetPathingTargetAngleOffsetConditionData>
+{
+    GetPathingTargetAngleOffsetConditionData IBinaryFactory<GetPathingTargetAngleOffsetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingTargetAngleOffsetConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPathingTargetOffsetConditionData_Registration : IBinaryFactory<GetPathingTargetOffsetConditionData>
+{
+    GetPathingTargetOffsetConditionData IBinaryFactory<GetPathingTargetOffsetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingTargetOffsetConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPathingTargetSpeedAngleConditionData_Registration : IBinaryFactory<GetPathingTargetSpeedAngleConditionData>
+{
+    GetPathingTargetSpeedAngleConditionData IBinaryFactory<GetPathingTargetSpeedAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingTargetSpeedAngleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPathingTargetSpeedConditionData_Registration : IBinaryFactory<GetPathingTargetSpeedConditionData>
+{
+    GetPathingTargetSpeedConditionData IBinaryFactory<GetPathingTargetSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingTargetSpeedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCEnemyofFactionConditionData_Registration : IBinaryFactory<GetPCEnemyofFactionConditionData>
+{
+    GetPCEnemyofFactionConditionData IBinaryFactory<GetPCEnemyofFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCEnemyofFactionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCExpelledConditionData_Registration : IBinaryFactory<GetPCExpelledConditionData>
+{
+    GetPCExpelledConditionData IBinaryFactory<GetPCExpelledConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCExpelledConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCFactionAttackConditionData_Registration : IBinaryFactory<GetPCFactionAttackConditionData>
+{
+    GetPCFactionAttackConditionData IBinaryFactory<GetPCFactionAttackConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCFactionAttackConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCFactionMurderConditionData_Registration : IBinaryFactory<GetPCFactionMurderConditionData>
+{
+    GetPCFactionMurderConditionData IBinaryFactory<GetPCFactionMurderConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCFactionMurderConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCInFactionConditionData_Registration : IBinaryFactory<GetPCInFactionConditionData>
+{
+    GetPCInFactionConditionData IBinaryFactory<GetPCInFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCInFactionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCIsClassConditionData_Registration : IBinaryFactory<GetPCIsClassConditionData>
+{
+    GetPCIsClassConditionData IBinaryFactory<GetPCIsClassConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCIsClassConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCIsRaceConditionData_Registration : IBinaryFactory<GetPCIsRaceConditionData>
+{
+    GetPCIsRaceConditionData IBinaryFactory<GetPCIsRaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCIsRaceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCIsSexConditionData_Registration : IBinaryFactory<GetPCIsSexConditionData>
+{
+    GetPCIsSexConditionData IBinaryFactory<GetPCIsSexConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCIsSexConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPCMiscStatConditionData_Registration : IBinaryFactory<GetPCMiscStatConditionData>
+{
+    GetPCMiscStatConditionData IBinaryFactory<GetPCMiscStatConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCMiscStatConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPermanentActorValueConditionData_Registration : IBinaryFactory<GetPermanentActorValueConditionData>
+{
+    GetPermanentActorValueConditionData IBinaryFactory<GetPermanentActorValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPermanentActorValueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPersuasionNumberConditionData_Registration : IBinaryFactory<GetPersuasionNumberConditionData>
+{
+    GetPersuasionNumberConditionData IBinaryFactory<GetPersuasionNumberConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPersuasionNumberConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPlantedExplosiveConditionData_Registration : IBinaryFactory<GetPlantedExplosiveConditionData>
+{
+    GetPlantedExplosiveConditionData IBinaryFactory<GetPlantedExplosiveConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlantedExplosiveConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPlayerActionConditionData_Registration : IBinaryFactory<GetPlayerActionConditionData>
+{
+    GetPlayerActionConditionData IBinaryFactory<GetPlayerActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerActionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPlayerControlsDisabledConditionData_Registration : IBinaryFactory<GetPlayerControlsDisabledConditionData>
+{
+    GetPlayerControlsDisabledConditionData IBinaryFactory<GetPlayerControlsDisabledConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerControlsDisabledConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPlayerTeammateConditionData_Registration : IBinaryFactory<GetPlayerTeammateConditionData>
+{
+    GetPlayerTeammateConditionData IBinaryFactory<GetPlayerTeammateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerTeammateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPlayerTeammateCountConditionData_Registration : IBinaryFactory<GetPlayerTeammateCountConditionData>
+{
+    GetPlayerTeammateCountConditionData IBinaryFactory<GetPlayerTeammateCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerTeammateCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetPosConditionData_Registration : IBinaryFactory<GetPosConditionData>
+{
+    GetPosConditionData IBinaryFactory<GetPosConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPosConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetQuestCompletedConditionData_Registration : IBinaryFactory<GetQuestCompletedConditionData>
+{
+    GetQuestCompletedConditionData IBinaryFactory<GetQuestCompletedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetQuestCompletedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetQuestRunningConditionData_Registration : IBinaryFactory<GetQuestRunningConditionData>
+{
+    GetQuestRunningConditionData IBinaryFactory<GetQuestRunningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetQuestRunningConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetQuestVariableConditionData_Registration : IBinaryFactory<GetQuestVariableConditionData>
+{
+    GetQuestVariableConditionData IBinaryFactory<GetQuestVariableConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetQuestVariableConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetRandomPercentConditionData_Registration : IBinaryFactory<GetRandomPercentConditionData>
+{
+    GetRandomPercentConditionData IBinaryFactory<GetRandomPercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRandomPercentConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetRealHoursPassedConditionData_Registration : IBinaryFactory<GetRealHoursPassedConditionData>
+{
+    GetRealHoursPassedConditionData IBinaryFactory<GetRealHoursPassedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRealHoursPassedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetRefTypeAliveCountConditionData_Registration : IBinaryFactory<GetRefTypeAliveCountConditionData>
+{
+    GetRefTypeAliveCountConditionData IBinaryFactory<GetRefTypeAliveCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRefTypeAliveCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetRefTypeDeadCountConditionData_Registration : IBinaryFactory<GetRefTypeDeadCountConditionData>
+{
+    GetRefTypeDeadCountConditionData IBinaryFactory<GetRefTypeDeadCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRefTypeDeadCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetRelationshipRankConditionData_Registration : IBinaryFactory<GetRelationshipRankConditionData>
+{
+    GetRelationshipRankConditionData IBinaryFactory<GetRelationshipRankConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRelationshipRankConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetRelativeAngleConditionData_Registration : IBinaryFactory<GetRelativeAngleConditionData>
+{
+    GetRelativeAngleConditionData IBinaryFactory<GetRelativeAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRelativeAngleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetReplacedItemTypeConditionData_Registration : IBinaryFactory<GetReplacedItemTypeConditionData>
+{
+    GetReplacedItemTypeConditionData IBinaryFactory<GetReplacedItemTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetReplacedItemTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetRestrainedConditionData_Registration : IBinaryFactory<GetRestrainedConditionData>
+{
+    GetRestrainedConditionData IBinaryFactory<GetRestrainedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRestrainedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetScaleConditionData_Registration : IBinaryFactory<GetScaleConditionData>
+{
+    GetScaleConditionData IBinaryFactory<GetScaleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetScaleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetScriptVariableConditionData_Registration : IBinaryFactory<GetScriptVariableConditionData>
+{
+    GetScriptVariableConditionData IBinaryFactory<GetScriptVariableConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetScriptVariableConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSecondsPassedConditionData_Registration : IBinaryFactory<GetSecondsPassedConditionData>
+{
+    GetSecondsPassedConditionData IBinaryFactory<GetSecondsPassedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSecondsPassedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetShouldAttackConditionData_Registration : IBinaryFactory<GetShouldAttackConditionData>
+{
+    GetShouldAttackConditionData IBinaryFactory<GetShouldAttackConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetShouldAttackConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetShouldHelpConditionData_Registration : IBinaryFactory<GetShouldHelpConditionData>
+{
+    GetShouldHelpConditionData IBinaryFactory<GetShouldHelpConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetShouldHelpConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSittingConditionData_Registration : IBinaryFactory<GetSittingConditionData>
+{
+    GetSittingConditionData IBinaryFactory<GetSittingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSittingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSKSEReleaseConditionData_Registration : IBinaryFactory<GetSKSEReleaseConditionData>
+{
+    GetSKSEReleaseConditionData IBinaryFactory<GetSKSEReleaseConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSKSEReleaseConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSKSEVersionBetaConditionData_Registration : IBinaryFactory<GetSKSEVersionBetaConditionData>
+{
+    GetSKSEVersionBetaConditionData IBinaryFactory<GetSKSEVersionBetaConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSKSEVersionBetaConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSKSEVersionConditionData_Registration : IBinaryFactory<GetSKSEVersionConditionData>
+{
+    GetSKSEVersionConditionData IBinaryFactory<GetSKSEVersionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSKSEVersionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSKSEVersionMinorConditionData_Registration : IBinaryFactory<GetSKSEVersionMinorConditionData>
+{
+    GetSKSEVersionMinorConditionData IBinaryFactory<GetSKSEVersionMinorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSKSEVersionMinorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSleepingConditionData_Registration : IBinaryFactory<GetSleepingConditionData>
+{
+    GetSleepingConditionData IBinaryFactory<GetSleepingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSleepingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetSpellUsageNumConditionData_Registration : IBinaryFactory<GetSpellUsageNumConditionData>
+{
+    GetSpellUsageNumConditionData IBinaryFactory<GetSpellUsageNumConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSpellUsageNumConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetStageConditionData_Registration : IBinaryFactory<GetStageConditionData>
+{
+    GetStageConditionData IBinaryFactory<GetStageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStageConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetStageDoneConditionData_Registration : IBinaryFactory<GetStageDoneConditionData>
+{
+    GetStageDoneConditionData IBinaryFactory<GetStageDoneConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStageDoneConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetStaminaPercentageConditionData_Registration : IBinaryFactory<GetStaminaPercentageConditionData>
+{
+    GetStaminaPercentageConditionData IBinaryFactory<GetStaminaPercentageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStaminaPercentageConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetStartingAngleConditionData_Registration : IBinaryFactory<GetStartingAngleConditionData>
+{
+    GetStartingAngleConditionData IBinaryFactory<GetStartingAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStartingAngleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetStartingPosConditionData_Registration : IBinaryFactory<GetStartingPosConditionData>
+{
+    GetStartingPosConditionData IBinaryFactory<GetStartingPosConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStartingPosConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetStolenItemValueConditionData_Registration : IBinaryFactory<GetStolenItemValueConditionData>
+{
+    GetStolenItemValueConditionData IBinaryFactory<GetStolenItemValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStolenItemValueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetStolenItemValueNoCrimeConditionData_Registration : IBinaryFactory<GetStolenItemValueNoCrimeConditionData>
+{
+    GetStolenItemValueNoCrimeConditionData IBinaryFactory<GetStolenItemValueNoCrimeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStolenItemValueNoCrimeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetTalkedToPCConditionData_Registration : IBinaryFactory<GetTalkedToPCConditionData>
+{
+    GetTalkedToPCConditionData IBinaryFactory<GetTalkedToPCConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTalkedToPCConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetTalkedToPCParamConditionData_Registration : IBinaryFactory<GetTalkedToPCParamConditionData>
+{
+    GetTalkedToPCParamConditionData IBinaryFactory<GetTalkedToPCParamConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTalkedToPCParamConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetTargetHeightConditionData_Registration : IBinaryFactory<GetTargetHeightConditionData>
+{
+    GetTargetHeightConditionData IBinaryFactory<GetTargetHeightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTargetHeightConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetThreatRatioConditionData_Registration : IBinaryFactory<GetThreatRatioConditionData>
+{
+    GetThreatRatioConditionData IBinaryFactory<GetThreatRatioConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetThreatRatioConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetTimeDeadConditionData_Registration : IBinaryFactory<GetTimeDeadConditionData>
+{
+    GetTimeDeadConditionData IBinaryFactory<GetTimeDeadConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTimeDeadConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetTotalPersuasionNumberConditionData_Registration : IBinaryFactory<GetTotalPersuasionNumberConditionData>
+{
+    GetTotalPersuasionNumberConditionData IBinaryFactory<GetTotalPersuasionNumberConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTotalPersuasionNumberConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetTrespassWarningLevelConditionData_Registration : IBinaryFactory<GetTrespassWarningLevelConditionData>
+{
+    GetTrespassWarningLevelConditionData IBinaryFactory<GetTrespassWarningLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTrespassWarningLevelConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetUnconsciousConditionData_Registration : IBinaryFactory<GetUnconsciousConditionData>
+{
+    GetUnconsciousConditionData IBinaryFactory<GetUnconsciousConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetUnconsciousConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVampireFeedConditionData_Registration : IBinaryFactory<GetVampireFeedConditionData>
+{
+    GetVampireFeedConditionData IBinaryFactory<GetVampireFeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVampireFeedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSBackAreaFreeConditionData_Registration : IBinaryFactory<GetVATSBackAreaFreeConditionData>
+{
+    GetVATSBackAreaFreeConditionData IBinaryFactory<GetVATSBackAreaFreeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSBackAreaFreeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSBackTargetVisibleConditionData_Registration : IBinaryFactory<GetVATSBackTargetVisibleConditionData>
+{
+    GetVATSBackTargetVisibleConditionData IBinaryFactory<GetVATSBackTargetVisibleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSBackTargetVisibleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSFrontAreaFreeConditionData_Registration : IBinaryFactory<GetVATSFrontAreaFreeConditionData>
+{
+    GetVATSFrontAreaFreeConditionData IBinaryFactory<GetVATSFrontAreaFreeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSFrontAreaFreeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSFrontTargetVisibleConditionData_Registration : IBinaryFactory<GetVATSFrontTargetVisibleConditionData>
+{
+    GetVATSFrontTargetVisibleConditionData IBinaryFactory<GetVATSFrontTargetVisibleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSFrontTargetVisibleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSLeftAreaFreeConditionData_Registration : IBinaryFactory<GetVATSLeftAreaFreeConditionData>
+{
+    GetVATSLeftAreaFreeConditionData IBinaryFactory<GetVATSLeftAreaFreeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSLeftAreaFreeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSLeftTargetVisibleConditionData_Registration : IBinaryFactory<GetVATSLeftTargetVisibleConditionData>
+{
+    GetVATSLeftTargetVisibleConditionData IBinaryFactory<GetVATSLeftTargetVisibleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSLeftTargetVisibleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSModeConditionData_Registration : IBinaryFactory<GetVATSModeConditionData>
+{
+    GetVATSModeConditionData IBinaryFactory<GetVATSModeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSModeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSRightAreaFreeConditionData_Registration : IBinaryFactory<GetVATSRightAreaFreeConditionData>
+{
+    GetVATSRightAreaFreeConditionData IBinaryFactory<GetVATSRightAreaFreeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSRightAreaFreeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSRightTargetVisibleConditionData_Registration : IBinaryFactory<GetVATSRightTargetVisibleConditionData>
+{
+    GetVATSRightTargetVisibleConditionData IBinaryFactory<GetVATSRightTargetVisibleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSRightTargetVisibleConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVatsTargetHeightConditionData_Registration : IBinaryFactory<GetVatsTargetHeightConditionData>
+{
+    GetVatsTargetHeightConditionData IBinaryFactory<GetVatsTargetHeightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVatsTargetHeightConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueActionConditionData_Registration : IBinaryFactory<GetVATSValueActionConditionData>
+{
+    GetVATSValueActionConditionData IBinaryFactory<GetVATSValueActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueActionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueCastingTypeConditionData_Registration : IBinaryFactory<GetVATSValueCastingTypeConditionData>
+{
+    GetVATSValueCastingTypeConditionData IBinaryFactory<GetVATSValueCastingTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueCastingTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueCripplePartConditionData_Registration : IBinaryFactory<GetVATSValueCripplePartConditionData>
+{
+    GetVATSValueCripplePartConditionData IBinaryFactory<GetVATSValueCripplePartConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueCripplePartConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueCriticalEffectConditionData_Registration : IBinaryFactory<GetVATSValueCriticalEffectConditionData>
+{
+    GetVATSValueCriticalEffectConditionData IBinaryFactory<GetVATSValueCriticalEffectConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueCriticalEffectConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueCriticalEffectOrListConditionData_Registration : IBinaryFactory<GetVATSValueCriticalEffectOrListConditionData>
+{
+    GetVATSValueCriticalEffectOrListConditionData IBinaryFactory<GetVATSValueCriticalEffectOrListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueCriticalEffectOrListConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueDeliveryTypeConditionData_Registration : IBinaryFactory<GetVATSValueDeliveryTypeConditionData>
+{
+    GetVATSValueDeliveryTypeConditionData IBinaryFactory<GetVATSValueDeliveryTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueDeliveryTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueDismemberPartConditionData_Registration : IBinaryFactory<GetVATSValueDismemberPartConditionData>
+{
+    GetVATSValueDismemberPartConditionData IBinaryFactory<GetVATSValueDismemberPartConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueDismemberPartConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueExplodePartConditionData_Registration : IBinaryFactory<GetVATSValueExplodePartConditionData>
+{
+    GetVATSValueExplodePartConditionData IBinaryFactory<GetVATSValueExplodePartConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueExplodePartConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueIsCriticalConditionData_Registration : IBinaryFactory<GetVATSValueIsCriticalConditionData>
+{
+    GetVATSValueIsCriticalConditionData IBinaryFactory<GetVATSValueIsCriticalConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueIsCriticalConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueIsFatalConditionData_Registration : IBinaryFactory<GetVATSValueIsFatalConditionData>
+{
+    GetVATSValueIsFatalConditionData IBinaryFactory<GetVATSValueIsFatalConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueIsFatalConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueIsParalyzingPalmConditionData_Registration : IBinaryFactory<GetVATSValueIsParalyzingPalmConditionData>
+{
+    GetVATSValueIsParalyzingPalmConditionData IBinaryFactory<GetVATSValueIsParalyzingPalmConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueIsParalyzingPalmConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueIsStrangerConditionData_Registration : IBinaryFactory<GetVATSValueIsStrangerConditionData>
+{
+    GetVATSValueIsStrangerConditionData IBinaryFactory<GetVATSValueIsStrangerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueIsStrangerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueIsSuccessConditionData_Registration : IBinaryFactory<GetVATSValueIsSuccessConditionData>
+{
+    GetVATSValueIsSuccessConditionData IBinaryFactory<GetVATSValueIsSuccessConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueIsSuccessConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueProjectileTypeConditionData_Registration : IBinaryFactory<GetVATSValueProjectileTypeConditionData>
+{
+    GetVATSValueProjectileTypeConditionData IBinaryFactory<GetVATSValueProjectileTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueProjectileTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueTargetConditionData_Registration : IBinaryFactory<GetVATSValueTargetConditionData>
+{
+    GetVATSValueTargetConditionData IBinaryFactory<GetVATSValueTargetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueTargetConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueTargetDistanceConditionData_Registration : IBinaryFactory<GetVATSValueTargetDistanceConditionData>
+{
+    GetVATSValueTargetDistanceConditionData IBinaryFactory<GetVATSValueTargetDistanceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueTargetDistanceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueTargetOrListConditionData_Registration : IBinaryFactory<GetVATSValueTargetOrListConditionData>
+{
+    GetVATSValueTargetOrListConditionData IBinaryFactory<GetVATSValueTargetOrListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueTargetOrListConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueTargetPartConditionData_Registration : IBinaryFactory<GetVATSValueTargetPartConditionData>
+{
+    GetVATSValueTargetPartConditionData IBinaryFactory<GetVATSValueTargetPartConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueTargetPartConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueUnknownConditionData_Registration : IBinaryFactory<GetVATSValueUnknownConditionData>
+{
+    GetVATSValueUnknownConditionData IBinaryFactory<GetVATSValueUnknownConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueUnknownConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueWeaponConditionData_Registration : IBinaryFactory<GetVATSValueWeaponConditionData>
+{
+    GetVATSValueWeaponConditionData IBinaryFactory<GetVATSValueWeaponConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueWeaponConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueWeaponOrListConditionData_Registration : IBinaryFactory<GetVATSValueWeaponOrListConditionData>
+{
+    GetVATSValueWeaponOrListConditionData IBinaryFactory<GetVATSValueWeaponOrListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueWeaponOrListConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVATSValueWeaponTypeConditionData_Registration : IBinaryFactory<GetVATSValueWeaponTypeConditionData>
+{
+    GetVATSValueWeaponTypeConditionData IBinaryFactory<GetVATSValueWeaponTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueWeaponTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVelocityConditionData_Registration : IBinaryFactory<GetVelocityConditionData>
+{
+    GetVelocityConditionData IBinaryFactory<GetVelocityConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVelocityConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVMQuestVariableConditionData_Registration : IBinaryFactory<GetVMQuestVariableConditionData>
+{
+    GetVMQuestVariableConditionData IBinaryFactory<GetVMQuestVariableConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVMQuestVariableConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetVMScriptVariableConditionData_Registration : IBinaryFactory<GetVMScriptVariableConditionData>
+{
+    GetVMScriptVariableConditionData IBinaryFactory<GetVMScriptVariableConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVMScriptVariableConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetWalkSpeedConditionData_Registration : IBinaryFactory<GetWalkSpeedConditionData>
+{
+    GetWalkSpeedConditionData IBinaryFactory<GetWalkSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWalkSpeedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetWantBlockingConditionData_Registration : IBinaryFactory<GetWantBlockingConditionData>
+{
+    GetWantBlockingConditionData IBinaryFactory<GetWantBlockingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWantBlockingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetWeaponAnimTypeConditionData_Registration : IBinaryFactory<GetWeaponAnimTypeConditionData>
+{
+    GetWeaponAnimTypeConditionData IBinaryFactory<GetWeaponAnimTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWeaponAnimTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetWindSpeedConditionData_Registration : IBinaryFactory<GetWindSpeedConditionData>
+{
+    GetWindSpeedConditionData IBinaryFactory<GetWindSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWindSpeedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetWithinDistanceConditionData_Registration : IBinaryFactory<GetWithinDistanceConditionData>
+{
+    GetWithinDistanceConditionData IBinaryFactory<GetWithinDistanceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWithinDistanceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetWithinPackageLocationConditionData_Registration : IBinaryFactory<GetWithinPackageLocationConditionData>
+{
+    GetWithinPackageLocationConditionData IBinaryFactory<GetWithinPackageLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWithinPackageLocationConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class GetXPForNextLevelConditionData_Registration : IBinaryFactory<GetXPForNextLevelConditionData>
+{
+    GetXPForNextLevelConditionData IBinaryFactory<GetXPForNextLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetXPForNextLevelConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Global_Registration :
@@ -714,6 +2414,7 @@ internal partial class Global_Registration :
 }
 
 internal partial class GlobalFloat_Registration :
+    IBinaryFactory<GlobalFloat>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -721,9 +2422,11 @@ internal partial class GlobalFloat_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalFloat.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalFloat(formKey, release.ToSkyrimRelease());
+    GlobalFloat IBinaryFactory<GlobalFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalFloat.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GlobalInt_Registration :
+    IBinaryFactory<GlobalInt>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -731,9 +2434,11 @@ internal partial class GlobalInt_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalInt.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalInt(formKey, release.ToSkyrimRelease());
+    GlobalInt IBinaryFactory<GlobalInt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalInt.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GlobalShort_Registration :
+    IBinaryFactory<GlobalShort>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -741,9 +2446,11 @@ internal partial class GlobalShort_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalShort.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalShort(formKey, release.ToSkyrimRelease());
+    GlobalShort IBinaryFactory<GlobalShort>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalShort.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class GlobalUnknown_Registration :
+    IBinaryFactory<GlobalUnknown>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -751,9 +2458,11 @@ internal partial class GlobalUnknown_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalUnknown.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalUnknown(formKey, release.ToSkyrimRelease());
+    GlobalUnknown IBinaryFactory<GlobalUnknown>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalUnknown.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Grass_Registration :
+    IBinaryFactory<Grass>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -761,9 +2470,11 @@ internal partial class Grass_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Grass.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Grass(formKey, release.ToSkyrimRelease());
+    Grass IBinaryFactory<Grass>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Grass.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Hair_Registration :
+    IBinaryFactory<Hair>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -771,9 +2482,116 @@ internal partial class Hair_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Hair.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hair(formKey, release.ToSkyrimRelease());
+    Hair IBinaryFactory<Hair>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Hair.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasAssociationTypeAnyConditionData_Registration : IBinaryFactory<HasAssociationTypeAnyConditionData>
+{
+    HasAssociationTypeAnyConditionData IBinaryFactory<HasAssociationTypeAnyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasAssociationTypeAnyConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasAssociationTypeConditionData_Registration : IBinaryFactory<HasAssociationTypeConditionData>
+{
+    HasAssociationTypeConditionData IBinaryFactory<HasAssociationTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasAssociationTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasBeenEatenConditionData_Registration : IBinaryFactory<HasBeenEatenConditionData>
+{
+    HasBeenEatenConditionData IBinaryFactory<HasBeenEatenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasBeenEatenConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasBoundWeaponEquippedConditionData_Registration : IBinaryFactory<HasBoundWeaponEquippedConditionData>
+{
+    HasBoundWeaponEquippedConditionData IBinaryFactory<HasBoundWeaponEquippedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasBoundWeaponEquippedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasEquippedSpellConditionData_Registration : IBinaryFactory<HasEquippedSpellConditionData>
+{
+    HasEquippedSpellConditionData IBinaryFactory<HasEquippedSpellConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasEquippedSpellConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasFamilyRelationshipAnyConditionData_Registration : IBinaryFactory<HasFamilyRelationshipAnyConditionData>
+{
+    HasFamilyRelationshipAnyConditionData IBinaryFactory<HasFamilyRelationshipAnyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasFamilyRelationshipAnyConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasFamilyRelationshipConditionData_Registration : IBinaryFactory<HasFamilyRelationshipConditionData>
+{
+    HasFamilyRelationshipConditionData IBinaryFactory<HasFamilyRelationshipConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasFamilyRelationshipConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasFlamesConditionData_Registration : IBinaryFactory<HasFlamesConditionData>
+{
+    HasFlamesConditionData IBinaryFactory<HasFlamesConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasFlamesConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasKeywordConditionData_Registration : IBinaryFactory<HasKeywordConditionData>
+{
+    HasKeywordConditionData IBinaryFactory<HasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasLinkedRefConditionData_Registration : IBinaryFactory<HasLinkedRefConditionData>
+{
+    HasLinkedRefConditionData IBinaryFactory<HasLinkedRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasLinkedRefConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasLoaded3DConditionData_Registration : IBinaryFactory<HasLoaded3DConditionData>
+{
+    HasLoaded3DConditionData IBinaryFactory<HasLoaded3DConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasLoaded3DConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasMagicEffectConditionData_Registration : IBinaryFactory<HasMagicEffectConditionData>
+{
+    HasMagicEffectConditionData IBinaryFactory<HasMagicEffectConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasMagicEffectConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasMagicEffectKeywordConditionData_Registration : IBinaryFactory<HasMagicEffectKeywordConditionData>
+{
+    HasMagicEffectKeywordConditionData IBinaryFactory<HasMagicEffectKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasMagicEffectKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasParentRelationshipConditionData_Registration : IBinaryFactory<HasParentRelationshipConditionData>
+{
+    HasParentRelationshipConditionData IBinaryFactory<HasParentRelationshipConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasParentRelationshipConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasPerkConditionData_Registration : IBinaryFactory<HasPerkConditionData>
+{
+    HasPerkConditionData IBinaryFactory<HasPerkConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasPerkConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasRefTypeConditionData_Registration : IBinaryFactory<HasRefTypeConditionData>
+{
+    HasRefTypeConditionData IBinaryFactory<HasRefTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasRefTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasSameEditorLocAsRefAliasConditionData_Registration : IBinaryFactory<HasSameEditorLocAsRefAliasConditionData>
+{
+    HasSameEditorLocAsRefAliasConditionData IBinaryFactory<HasSameEditorLocAsRefAliasConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasSameEditorLocAsRefAliasConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasSameEditorLocAsRefConditionData_Registration : IBinaryFactory<HasSameEditorLocAsRefConditionData>
+{
+    HasSameEditorLocAsRefConditionData IBinaryFactory<HasSameEditorLocAsRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasSameEditorLocAsRefConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasShoutConditionData_Registration : IBinaryFactory<HasShoutConditionData>
+{
+    HasShoutConditionData IBinaryFactory<HasShoutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasShoutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasSpellConditionData_Registration : IBinaryFactory<HasSpellConditionData>
+{
+    HasSpellConditionData IBinaryFactory<HasSpellConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasSpellConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HasTwoHandedWeaponEquippedConditionData_Registration : IBinaryFactory<HasTwoHandedWeaponEquippedConditionData>
+{
+    HasTwoHandedWeaponEquippedConditionData IBinaryFactory<HasTwoHandedWeaponEquippedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasTwoHandedWeaponEquippedConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Hazard_Registration :
+    IBinaryFactory<Hazard>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -781,9 +2599,16 @@ internal partial class Hazard_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Hazard.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hazard(formKey, release.ToSkyrimRelease());
+    Hazard IBinaryFactory<Hazard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Hazard.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class HeadData_Registration : IBinaryFactory<HeadData>
+{
+    HeadData IBinaryFactory<HeadData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class HeadPart_Registration :
+    IBinaryFactory<HeadPart>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -791,14 +2616,24 @@ internal partial class HeadPart_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => HeadPart.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HeadPart(formKey, release.ToSkyrimRelease());
+    HeadPart IBinaryFactory<HeadPart>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPart.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Icons_Registration : ITriggeringRecordRegistration
+internal partial class HeadPartReference_Registration : IBinaryFactory<HeadPartReference>
+{
+    HeadPartReference IBinaryFactory<HeadPartReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPartReference.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Icons_Registration :
+    IBinaryFactory<Icons>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Icons IBinaryFactory<Icons>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Icons.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class IdleAnimation_Registration :
+    IBinaryFactory<IdleAnimation>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -806,9 +2641,11 @@ internal partial class IdleAnimation_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleAnimation(formKey, release.ToSkyrimRelease());
+    IdleAnimation IBinaryFactory<IdleAnimation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleAnimation.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class IdleMarker_Registration :
+    IBinaryFactory<IdleMarker>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -816,9 +2653,11 @@ internal partial class IdleMarker_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => IdleMarker.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleMarker(formKey, release.ToSkyrimRelease());
+    IdleMarker IBinaryFactory<IdleMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleMarker.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ImageSpace_Registration :
+    IBinaryFactory<ImageSpace>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -826,9 +2665,11 @@ internal partial class ImageSpace_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpace.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpace(formKey, release.ToSkyrimRelease());
+    ImageSpace IBinaryFactory<ImageSpace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpace.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ImageSpaceAdapter_Registration :
+    IBinaryFactory<ImageSpaceAdapter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -836,29 +2677,43 @@ internal partial class ImageSpaceAdapter_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpaceAdapter.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpaceAdapter(formKey, release.ToSkyrimRelease());
+    ImageSpaceAdapter IBinaryFactory<ImageSpaceAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceAdapter.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ImageSpaceCinematic_Registration : ITriggeringRecordRegistration
+internal partial class ImageSpaceCinematic_Registration :
+    IBinaryFactory<ImageSpaceCinematic>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ImageSpaceCinematic IBinaryFactory<ImageSpaceCinematic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceCinematic.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ImageSpaceDepthOfField_Registration : ITriggeringRecordRegistration
+internal partial class ImageSpaceDepthOfField_Registration :
+    IBinaryFactory<ImageSpaceDepthOfField>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ImageSpaceDepthOfField IBinaryFactory<ImageSpaceDepthOfField>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceDepthOfField.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ImageSpaceHdr_Registration : ITriggeringRecordRegistration
+internal partial class ImageSpaceHdr_Registration :
+    IBinaryFactory<ImageSpaceHdr>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ImageSpaceHdr IBinaryFactory<ImageSpaceHdr>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceHdr.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ImageSpaceTint_Registration : ITriggeringRecordRegistration
+internal partial class ImageSpaceTint_Registration :
+    IBinaryFactory<ImageSpaceTint>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ImageSpaceTint IBinaryFactory<ImageSpaceTint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceTint.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Impact_Registration :
+    IBinaryFactory<Impact>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -866,14 +2721,19 @@ internal partial class Impact_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Impact.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Impact(formKey, release.ToSkyrimRelease());
+    Impact IBinaryFactory<Impact>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Impact.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ImpactData_Registration : ITriggeringRecordRegistration
+internal partial class ImpactData_Registration :
+    IBinaryFactory<ImpactData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ImpactData IBinaryFactory<ImpactData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImpactData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ImpactDataSet_Registration :
+    IBinaryFactory<ImpactDataSet>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -881,9 +2741,16 @@ internal partial class ImpactDataSet_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ImpactDataSet.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImpactDataSet(formKey, release.ToSkyrimRelease());
+    ImpactDataSet IBinaryFactory<ImpactDataSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImpactDataSet.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IndexedScriptFragment_Registration : IBinaryFactory<IndexedScriptFragment>
+{
+    IndexedScriptFragment IBinaryFactory<IndexedScriptFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IndexedScriptFragment.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Ingestible_Registration :
+    IBinaryFactory<Ingestible>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -891,9 +2758,11 @@ internal partial class Ingestible_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingestible.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingestible(formKey, release.ToSkyrimRelease());
+    Ingestible IBinaryFactory<Ingestible>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ingestible.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Ingredient_Registration :
+    IBinaryFactory<Ingredient>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -901,9 +2770,606 @@ internal partial class Ingredient_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Ingredient.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingredient(formKey, release.ToSkyrimRelease());
+    Ingredient IBinaryFactory<Ingredient>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ingredient.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Int16MinMax_Registration : IBinaryFactory<Int16MinMax>
+{
+    Int16MinMax IBinaryFactory<Int16MinMax>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Int16MinMax.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsActorAVictimConditionData_Registration : IBinaryFactory<IsActorAVictimConditionData>
+{
+    IsActorAVictimConditionData IBinaryFactory<IsActorAVictimConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsActorAVictimConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsActorConditionData_Registration : IBinaryFactory<IsActorConditionData>
+{
+    IsActorConditionData IBinaryFactory<IsActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsActorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsActorUsingATorchConditionData_Registration : IBinaryFactory<IsActorUsingATorchConditionData>
+{
+    IsActorUsingATorchConditionData IBinaryFactory<IsActorUsingATorchConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsActorUsingATorchConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsAllowedToFlyConditionData_Registration : IBinaryFactory<IsAllowedToFlyConditionData>
+{
+    IsAllowedToFlyConditionData IBinaryFactory<IsAllowedToFlyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsAllowedToFlyConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsAttackingConditionData_Registration : IBinaryFactory<IsAttackingConditionData>
+{
+    IsAttackingConditionData IBinaryFactory<IsAttackingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsAttackingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsAttackTypeConditionData_Registration : IBinaryFactory<IsAttackTypeConditionData>
+{
+    IsAttackTypeConditionData IBinaryFactory<IsAttackTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsAttackTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsBeingRiddenConditionData_Registration : IBinaryFactory<IsBeingRiddenConditionData>
+{
+    IsBeingRiddenConditionData IBinaryFactory<IsBeingRiddenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsBeingRiddenConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsBleedingOutConditionData_Registration : IBinaryFactory<IsBleedingOutConditionData>
+{
+    IsBleedingOutConditionData IBinaryFactory<IsBleedingOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsBleedingOutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsBlockingConditionData_Registration : IBinaryFactory<IsBlockingConditionData>
+{
+    IsBlockingConditionData IBinaryFactory<IsBlockingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsBlockingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsBribedbyPlayerConditionData_Registration : IBinaryFactory<IsBribedbyPlayerConditionData>
+{
+    IsBribedbyPlayerConditionData IBinaryFactory<IsBribedbyPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsBribedbyPlayerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCarryableConditionData_Registration : IBinaryFactory<IsCarryableConditionData>
+{
+    IsCarryableConditionData IBinaryFactory<IsCarryableConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCarryableConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCastingConditionData_Registration : IBinaryFactory<IsCastingConditionData>
+{
+    IsCastingConditionData IBinaryFactory<IsCastingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCastingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCellOwnerConditionData_Registration : IBinaryFactory<IsCellOwnerConditionData>
+{
+    IsCellOwnerConditionData IBinaryFactory<IsCellOwnerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCellOwnerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsChildConditionData_Registration : IBinaryFactory<IsChildConditionData>
+{
+    IsChildConditionData IBinaryFactory<IsChildConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsChildConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCloserToAThanBConditionData_Registration : IBinaryFactory<IsCloserToAThanBConditionData>
+{
+    IsCloserToAThanBConditionData IBinaryFactory<IsCloserToAThanBConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCloserToAThanBConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCloudyConditionData_Registration : IBinaryFactory<IsCloudyConditionData>
+{
+    IsCloudyConditionData IBinaryFactory<IsCloudyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCloudyConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCombatTargetConditionData_Registration : IBinaryFactory<IsCombatTargetConditionData>
+{
+    IsCombatTargetConditionData IBinaryFactory<IsCombatTargetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCombatTargetConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCommandedActorConditionData_Registration : IBinaryFactory<IsCommandedActorConditionData>
+{
+    IsCommandedActorConditionData IBinaryFactory<IsCommandedActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCommandedActorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsContinuingPackagePCNearConditionData_Registration : IBinaryFactory<IsContinuingPackagePCNearConditionData>
+{
+    IsContinuingPackagePCNearConditionData IBinaryFactory<IsContinuingPackagePCNearConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsContinuingPackagePCNearConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCurrentFurnitureObjConditionData_Registration : IBinaryFactory<IsCurrentFurnitureObjConditionData>
+{
+    IsCurrentFurnitureObjConditionData IBinaryFactory<IsCurrentFurnitureObjConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCurrentFurnitureObjConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCurrentFurnitureRefConditionData_Registration : IBinaryFactory<IsCurrentFurnitureRefConditionData>
+{
+    IsCurrentFurnitureRefConditionData IBinaryFactory<IsCurrentFurnitureRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCurrentFurnitureRefConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsCurrentSpellConditionData_Registration : IBinaryFactory<IsCurrentSpellConditionData>
+{
+    IsCurrentSpellConditionData IBinaryFactory<IsCurrentSpellConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCurrentSpellConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsDualCastingConditionData_Registration : IBinaryFactory<IsDualCastingConditionData>
+{
+    IsDualCastingConditionData IBinaryFactory<IsDualCastingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsDualCastingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsEnteringInteractionQuickConditionData_Registration : IBinaryFactory<IsEnteringInteractionQuickConditionData>
+{
+    IsEnteringInteractionQuickConditionData IBinaryFactory<IsEnteringInteractionQuickConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsEnteringInteractionQuickConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsEssentialConditionData_Registration : IBinaryFactory<IsEssentialConditionData>
+{
+    IsEssentialConditionData IBinaryFactory<IsEssentialConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsEssentialConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsExitingInstantConditionData_Registration : IBinaryFactory<IsExitingInstantConditionData>
+{
+    IsExitingInstantConditionData IBinaryFactory<IsExitingInstantConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsExitingInstantConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsExitingInteractionQuickConditionData_Registration : IBinaryFactory<IsExitingInteractionQuickConditionData>
+{
+    IsExitingInteractionQuickConditionData IBinaryFactory<IsExitingInteractionQuickConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsExitingInteractionQuickConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsFacingUpConditionData_Registration : IBinaryFactory<IsFacingUpConditionData>
+{
+    IsFacingUpConditionData IBinaryFactory<IsFacingUpConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFacingUpConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsFleeingConditionData_Registration : IBinaryFactory<IsFleeingConditionData>
+{
+    IsFleeingConditionData IBinaryFactory<IsFleeingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFleeingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsFlyingMountFastTravellingConditionData_Registration : IBinaryFactory<IsFlyingMountFastTravellingConditionData>
+{
+    IsFlyingMountFastTravellingConditionData IBinaryFactory<IsFlyingMountFastTravellingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFlyingMountFastTravellingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsFlyingMountPatrolQueudConditionData_Registration : IBinaryFactory<IsFlyingMountPatrolQueudConditionData>
+{
+    IsFlyingMountPatrolQueudConditionData IBinaryFactory<IsFlyingMountPatrolQueudConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFlyingMountPatrolQueudConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsFurnitureAnimTypeConditionData_Registration : IBinaryFactory<IsFurnitureAnimTypeConditionData>
+{
+    IsFurnitureAnimTypeConditionData IBinaryFactory<IsFurnitureAnimTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFurnitureAnimTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsFurnitureEntryTypeConditionData_Registration : IBinaryFactory<IsFurnitureEntryTypeConditionData>
+{
+    IsFurnitureEntryTypeConditionData IBinaryFactory<IsFurnitureEntryTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFurnitureEntryTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsGoreDisabledConditionData_Registration : IBinaryFactory<IsGoreDisabledConditionData>
+{
+    IsGoreDisabledConditionData IBinaryFactory<IsGoreDisabledConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsGoreDisabledConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsGreetingPlayerConditionData_Registration : IBinaryFactory<IsGreetingPlayerConditionData>
+{
+    IsGreetingPlayerConditionData IBinaryFactory<IsGreetingPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsGreetingPlayerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsGuardConditionData_Registration : IBinaryFactory<IsGuardConditionData>
+{
+    IsGuardConditionData IBinaryFactory<IsGuardConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsGuardConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsHorseStolenConditionData_Registration : IBinaryFactory<IsHorseStolenConditionData>
+{
+    IsHorseStolenConditionData IBinaryFactory<IsHorseStolenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsHorseStolenConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsHostileToActorConditionData_Registration : IBinaryFactory<IsHostileToActorConditionData>
+{
+    IsHostileToActorConditionData IBinaryFactory<IsHostileToActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsHostileToActorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsIdlePlayingConditionData_Registration : IBinaryFactory<IsIdlePlayingConditionData>
+{
+    IsIdlePlayingConditionData IBinaryFactory<IsIdlePlayingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsIdlePlayingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsIgnoringCombatConditionData_Registration : IBinaryFactory<IsIgnoringCombatConditionData>
+{
+    IsIgnoringCombatConditionData IBinaryFactory<IsIgnoringCombatConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsIgnoringCombatConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInCombatConditionData_Registration : IBinaryFactory<IsInCombatConditionData>
+{
+    IsInCombatConditionData IBinaryFactory<IsInCombatConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInCombatConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInCriticalStageConditionData_Registration : IBinaryFactory<IsInCriticalStageConditionData>
+{
+    IsInCriticalStageConditionData IBinaryFactory<IsInCriticalStageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInCriticalStageConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInDangerousWaterConditionData_Registration : IBinaryFactory<IsInDangerousWaterConditionData>
+{
+    IsInDangerousWaterConditionData IBinaryFactory<IsInDangerousWaterConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInDangerousWaterConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInDialogueWithPlayerConditionData_Registration : IBinaryFactory<IsInDialogueWithPlayerConditionData>
+{
+    IsInDialogueWithPlayerConditionData IBinaryFactory<IsInDialogueWithPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInDialogueWithPlayerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInFavorStateConditionData_Registration : IBinaryFactory<IsInFavorStateConditionData>
+{
+    IsInFavorStateConditionData IBinaryFactory<IsInFavorStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInFavorStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInFriendStateWithPlayerConditionData_Registration : IBinaryFactory<IsInFriendStateWithPlayerConditionData>
+{
+    IsInFriendStateWithPlayerConditionData IBinaryFactory<IsInFriendStateWithPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInFriendStateWithPlayerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInFurnitureStateConditionData_Registration : IBinaryFactory<IsInFurnitureStateConditionData>
+{
+    IsInFurnitureStateConditionData IBinaryFactory<IsInFurnitureStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInFurnitureStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInInteriorConditionData_Registration : IBinaryFactory<IsInInteriorConditionData>
+{
+    IsInInteriorConditionData IBinaryFactory<IsInInteriorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInInteriorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInListConditionData_Registration : IBinaryFactory<IsInListConditionData>
+{
+    IsInListConditionData IBinaryFactory<IsInListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInListConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInMyOwnedCellConditionData_Registration : IBinaryFactory<IsInMyOwnedCellConditionData>
+{
+    IsInMyOwnedCellConditionData IBinaryFactory<IsInMyOwnedCellConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInMyOwnedCellConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInSameCurrentLocAsRefAliasConditionData_Registration : IBinaryFactory<IsInSameCurrentLocAsRefAliasConditionData>
+{
+    IsInSameCurrentLocAsRefAliasConditionData IBinaryFactory<IsInSameCurrentLocAsRefAliasConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInSameCurrentLocAsRefAliasConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInSameCurrentLocAsRefConditionData_Registration : IBinaryFactory<IsInSameCurrentLocAsRefConditionData>
+{
+    IsInSameCurrentLocAsRefConditionData IBinaryFactory<IsInSameCurrentLocAsRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInSameCurrentLocAsRefConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsInSceneConditionData_Registration : IBinaryFactory<IsInSceneConditionData>
+{
+    IsInSceneConditionData IBinaryFactory<IsInSceneConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInSceneConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsIntimidatedbyPlayerConditionData_Registration : IBinaryFactory<IsIntimidatedbyPlayerConditionData>
+{
+    IsIntimidatedbyPlayerConditionData IBinaryFactory<IsIntimidatedbyPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsIntimidatedbyPlayerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsKillerConditionData_Registration : IBinaryFactory<IsKillerConditionData>
+{
+    IsKillerConditionData IBinaryFactory<IsKillerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsKillerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsKillerObjectConditionData_Registration : IBinaryFactory<IsKillerObjectConditionData>
+{
+    IsKillerObjectConditionData IBinaryFactory<IsKillerObjectConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsKillerObjectConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IslandData_Registration : IBinaryFactory<IslandData>
+{
+    IslandData IBinaryFactory<IslandData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IslandData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsLastHostileActorConditionData_Registration : IBinaryFactory<IsLastHostileActorConditionData>
+{
+    IsLastHostileActorConditionData IBinaryFactory<IsLastHostileActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLastHostileActorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsLastIdlePlayedConditionData_Registration : IBinaryFactory<IsLastIdlePlayedConditionData>
+{
+    IsLastIdlePlayedConditionData IBinaryFactory<IsLastIdlePlayedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLastIdlePlayedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsLeftUpConditionData_Registration : IBinaryFactory<IsLeftUpConditionData>
+{
+    IsLeftUpConditionData IBinaryFactory<IsLeftUpConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLeftUpConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsLimbGoneConditionData_Registration : IBinaryFactory<IsLimbGoneConditionData>
+{
+    IsLimbGoneConditionData IBinaryFactory<IsLimbGoneConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLimbGoneConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsLinkedToConditionData_Registration : IBinaryFactory<IsLinkedToConditionData>
+{
+    IsLinkedToConditionData IBinaryFactory<IsLinkedToConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLinkedToConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsLocAliasLoadedConditionData_Registration : IBinaryFactory<IsLocAliasLoadedConditionData>
+{
+    IsLocAliasLoadedConditionData IBinaryFactory<IsLocAliasLoadedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLocAliasLoadedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsLocationLoadedConditionData_Registration : IBinaryFactory<IsLocationLoadedConditionData>
+{
+    IsLocationLoadedConditionData IBinaryFactory<IsLocationLoadedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLocationLoadedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsMovingConditionData_Registration : IBinaryFactory<IsMovingConditionData>
+{
+    IsMovingConditionData IBinaryFactory<IsMovingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsMovingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsNullPackageDataConditionData_Registration : IBinaryFactory<IsNullPackageDataConditionData>
+{
+    IsNullPackageDataConditionData IBinaryFactory<IsNullPackageDataConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsNullPackageDataConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsOnFlyingMountConditionData_Registration : IBinaryFactory<IsOnFlyingMountConditionData>
+{
+    IsOnFlyingMountConditionData IBinaryFactory<IsOnFlyingMountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsOnFlyingMountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsOverEncumberedConditionData_Registration : IBinaryFactory<IsOverEncumberedConditionData>
+{
+    IsOverEncumberedConditionData IBinaryFactory<IsOverEncumberedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsOverEncumberedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsOwnerConditionData_Registration : IBinaryFactory<IsOwnerConditionData>
+{
+    IsOwnerConditionData IBinaryFactory<IsOwnerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsOwnerConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPathingConditionData_Registration : IBinaryFactory<IsPathingConditionData>
+{
+    IsPathingConditionData IBinaryFactory<IsPathingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPathingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPC1stPersonConditionData_Registration : IBinaryFactory<IsPC1stPersonConditionData>
+{
+    IsPC1stPersonConditionData IBinaryFactory<IsPC1stPersonConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPC1stPersonConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPCAMurdererConditionData_Registration : IBinaryFactory<IsPCAMurdererConditionData>
+{
+    IsPCAMurdererConditionData IBinaryFactory<IsPCAMurdererConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPCAMurdererConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPCSleepingConditionData_Registration : IBinaryFactory<IsPCSleepingConditionData>
+{
+    IsPCSleepingConditionData IBinaryFactory<IsPCSleepingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPCSleepingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPlayerActionActiveConditionData_Registration : IBinaryFactory<IsPlayerActionActiveConditionData>
+{
+    IsPlayerActionActiveConditionData IBinaryFactory<IsPlayerActionActiveConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerActionActiveConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPlayerGrabbedRefConditionData_Registration : IBinaryFactory<IsPlayerGrabbedRefConditionData>
+{
+    IsPlayerGrabbedRefConditionData IBinaryFactory<IsPlayerGrabbedRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerGrabbedRefConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPlayerInRegionConditionData_Registration : IBinaryFactory<IsPlayerInRegionConditionData>
+{
+    IsPlayerInRegionConditionData IBinaryFactory<IsPlayerInRegionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerInRegionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPlayerMovingIntoNewSpaceConditionData_Registration : IBinaryFactory<IsPlayerMovingIntoNewSpaceConditionData>
+{
+    IsPlayerMovingIntoNewSpaceConditionData IBinaryFactory<IsPlayerMovingIntoNewSpaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerMovingIntoNewSpaceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPlayersLastRiddenMountConditionData_Registration : IBinaryFactory<IsPlayersLastRiddenMountConditionData>
+{
+    IsPlayersLastRiddenMountConditionData IBinaryFactory<IsPlayersLastRiddenMountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayersLastRiddenMountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPleasantConditionData_Registration : IBinaryFactory<IsPleasantConditionData>
+{
+    IsPleasantConditionData IBinaryFactory<IsPleasantConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPleasantConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPoisonConditionData_Registration : IBinaryFactory<IsPoisonConditionData>
+{
+    IsPoisonConditionData IBinaryFactory<IsPoisonConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPoisonConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPowerAttackingConditionData_Registration : IBinaryFactory<IsPowerAttackingConditionData>
+{
+    IsPowerAttackingConditionData IBinaryFactory<IsPowerAttackingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPowerAttackingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsProtectedConditionData_Registration : IBinaryFactory<IsProtectedConditionData>
+{
+    IsProtectedConditionData IBinaryFactory<IsProtectedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsProtectedConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsPS3ConditionData_Registration : IBinaryFactory<IsPS3ConditionData>
+{
+    IsPS3ConditionData IBinaryFactory<IsPS3ConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPS3ConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsRainingConditionData_Registration : IBinaryFactory<IsRainingConditionData>
+{
+    IsRainingConditionData IBinaryFactory<IsRainingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRainingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsRecoilingConditionData_Registration : IBinaryFactory<IsRecoilingConditionData>
+{
+    IsRecoilingConditionData IBinaryFactory<IsRecoilingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRecoilingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsRidingMountConditionData_Registration : IBinaryFactory<IsRidingMountConditionData>
+{
+    IsRidingMountConditionData IBinaryFactory<IsRidingMountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRidingMountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsRotatingConditionData_Registration : IBinaryFactory<IsRotatingConditionData>
+{
+    IsRotatingConditionData IBinaryFactory<IsRotatingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRotatingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsRunningConditionData_Registration : IBinaryFactory<IsRunningConditionData>
+{
+    IsRunningConditionData IBinaryFactory<IsRunningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRunningConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsSceneActionCompleteConditionData_Registration : IBinaryFactory<IsSceneActionCompleteConditionData>
+{
+    IsSceneActionCompleteConditionData IBinaryFactory<IsSceneActionCompleteConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSceneActionCompleteConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsScenePackageRunningConditionData_Registration : IBinaryFactory<IsScenePackageRunningConditionData>
+{
+    IsScenePackageRunningConditionData IBinaryFactory<IsScenePackageRunningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsScenePackageRunningConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsScenePlayingConditionData_Registration : IBinaryFactory<IsScenePlayingConditionData>
+{
+    IsScenePlayingConditionData IBinaryFactory<IsScenePlayingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsScenePlayingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsShieldOutConditionData_Registration : IBinaryFactory<IsShieldOutConditionData>
+{
+    IsShieldOutConditionData IBinaryFactory<IsShieldOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsShieldOutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsSmallBumpConditionData_Registration : IBinaryFactory<IsSmallBumpConditionData>
+{
+    IsSmallBumpConditionData IBinaryFactory<IsSmallBumpConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSmallBumpConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsSneakingConditionData_Registration : IBinaryFactory<IsSneakingConditionData>
+{
+    IsSneakingConditionData IBinaryFactory<IsSneakingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSneakingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsSnowingConditionData_Registration : IBinaryFactory<IsSnowingConditionData>
+{
+    IsSnowingConditionData IBinaryFactory<IsSnowingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSnowingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsSpellTargetConditionData_Registration : IBinaryFactory<IsSpellTargetConditionData>
+{
+    IsSpellTargetConditionData IBinaryFactory<IsSpellTargetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSpellTargetConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsSprintingConditionData_Registration : IBinaryFactory<IsSprintingConditionData>
+{
+    IsSprintingConditionData IBinaryFactory<IsSprintingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSprintingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsStaggeredConditionData_Registration : IBinaryFactory<IsStaggeredConditionData>
+{
+    IsStaggeredConditionData IBinaryFactory<IsStaggeredConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsStaggeredConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsSwimmingConditionData_Registration : IBinaryFactory<IsSwimmingConditionData>
+{
+    IsSwimmingConditionData IBinaryFactory<IsSwimmingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSwimmingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsTalkingActivatorActorConditionData_Registration : IBinaryFactory<IsTalkingActivatorActorConditionData>
+{
+    IsTalkingActivatorActorConditionData IBinaryFactory<IsTalkingActivatorActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTalkingActivatorActorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsTalkingConditionData_Registration : IBinaryFactory<IsTalkingConditionData>
+{
+    IsTalkingConditionData IBinaryFactory<IsTalkingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTalkingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsTimePassingConditionData_Registration : IBinaryFactory<IsTimePassingConditionData>
+{
+    IsTimePassingConditionData IBinaryFactory<IsTimePassingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTimePassingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsTorchOutConditionData_Registration : IBinaryFactory<IsTorchOutConditionData>
+{
+    IsTorchOutConditionData IBinaryFactory<IsTorchOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTorchOutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsTrespassingConditionData_Registration : IBinaryFactory<IsTrespassingConditionData>
+{
+    IsTrespassingConditionData IBinaryFactory<IsTrespassingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTrespassingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsTurningConditionData_Registration : IBinaryFactory<IsTurningConditionData>
+{
+    IsTurningConditionData IBinaryFactory<IsTurningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTurningConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsUndeadConditionData_Registration : IBinaryFactory<IsUndeadConditionData>
+{
+    IsUndeadConditionData IBinaryFactory<IsUndeadConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsUndeadConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsUniqueConditionData_Registration : IBinaryFactory<IsUniqueConditionData>
+{
+    IsUniqueConditionData IBinaryFactory<IsUniqueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsUniqueConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsUnlockedDoorConditionData_Registration : IBinaryFactory<IsUnlockedDoorConditionData>
+{
+    IsUnlockedDoorConditionData IBinaryFactory<IsUnlockedDoorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsUnlockedDoorConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWaitingConditionData_Registration : IBinaryFactory<IsWaitingConditionData>
+{
+    IsWaitingConditionData IBinaryFactory<IsWaitingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWaitingConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWardStateConditionData_Registration : IBinaryFactory<IsWardStateConditionData>
+{
+    IsWardStateConditionData IBinaryFactory<IsWardStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWardStateConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWarningAboutConditionData_Registration : IBinaryFactory<IsWarningAboutConditionData>
+{
+    IsWarningAboutConditionData IBinaryFactory<IsWarningAboutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWarningAboutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWaterObjectConditionData_Registration : IBinaryFactory<IsWaterObjectConditionData>
+{
+    IsWaterObjectConditionData IBinaryFactory<IsWaterObjectConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWaterObjectConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWeaponInListConditionData_Registration : IBinaryFactory<IsWeaponInListConditionData>
+{
+    IsWeaponInListConditionData IBinaryFactory<IsWeaponInListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWeaponInListConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWeaponMagicOutConditionData_Registration : IBinaryFactory<IsWeaponMagicOutConditionData>
+{
+    IsWeaponMagicOutConditionData IBinaryFactory<IsWeaponMagicOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWeaponMagicOutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWeaponOutConditionData_Registration : IBinaryFactory<IsWeaponOutConditionData>
+{
+    IsWeaponOutConditionData IBinaryFactory<IsWeaponOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWeaponOutConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWeaponSkillTypeConditionData_Registration : IBinaryFactory<IsWeaponSkillTypeConditionData>
+{
+    IsWeaponSkillTypeConditionData IBinaryFactory<IsWeaponSkillTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWeaponSkillTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsWin32ConditionData_Registration : IBinaryFactory<IsWin32ConditionData>
+{
+    IsWin32ConditionData IBinaryFactory<IsWin32ConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWin32ConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class IsXBoxConditionData_Registration : IBinaryFactory<IsXBoxConditionData>
+{
+    IsXBoxConditionData IBinaryFactory<IsXBoxConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsXBoxConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Key_Registration :
+    IBinaryFactory<Key>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -911,9 +3377,16 @@ internal partial class Key_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Key.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Key(formKey, release.ToSkyrimRelease());
+    Key IBinaryFactory<Key>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Key.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class KeyFrame_Registration : IBinaryFactory<KeyFrame>
+{
+    KeyFrame IBinaryFactory<KeyFrame>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => KeyFrame.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Keyword_Registration :
+    IBinaryFactory<Keyword>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -921,9 +3394,11 @@ internal partial class Keyword_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Keyword.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Keyword(formKey, release.ToSkyrimRelease());
+    Keyword IBinaryFactory<Keyword>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Keyword.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Landscape_Registration :
+    IBinaryFactory<Landscape>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -931,9 +3406,11 @@ internal partial class Landscape_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Landscape.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Landscape(formKey, release.ToSkyrimRelease());
+    Landscape IBinaryFactory<Landscape>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Landscape.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LandscapeTexture_Registration :
+    IBinaryFactory<LandscapeTexture>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -941,19 +3418,27 @@ internal partial class LandscapeTexture_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LandscapeTexture.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandscapeTexture(formKey, release.ToSkyrimRelease());
+    LandscapeTexture IBinaryFactory<LandscapeTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandscapeTexture.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LandscapeVertexHeightMap_Registration : ITriggeringRecordRegistration
+internal partial class LandscapeVertexHeightMap_Registration :
+    IBinaryFactory<LandscapeVertexHeightMap>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LandscapeVertexHeightMap IBinaryFactory<LandscapeVertexHeightMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandscapeVertexHeightMap.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LayerHeader_Registration : ITriggeringRecordRegistration
+internal partial class LayerHeader_Registration :
+    IBinaryFactory<LayerHeader>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LayerHeader IBinaryFactory<LayerHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LayerHeader.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LensFlare_Registration :
+    IBinaryFactory<LensFlare>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -961,14 +3446,24 @@ internal partial class LensFlare_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LensFlare.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LensFlare(formKey, release.ToSkyrimRelease());
+    LensFlare IBinaryFactory<LensFlare>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LensFlare.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LensFlareSpriteData_Registration : ITriggeringRecordRegistration
+internal partial class LensFlareSprite_Registration : IBinaryFactory<LensFlareSprite>
+{
+    LensFlareSprite IBinaryFactory<LensFlareSprite>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LensFlareSprite.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LensFlareSpriteData_Registration :
+    IBinaryFactory<LensFlareSpriteData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LensFlareSpriteData IBinaryFactory<LensFlareSpriteData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LensFlareSpriteData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LeveledItem_Registration :
+    IBinaryFactory<LeveledItem>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -976,14 +3471,24 @@ internal partial class LeveledItem_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledItem.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledItem(formKey, release.ToSkyrimRelease());
+    LeveledItem IBinaryFactory<LeveledItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItem.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LeveledItemEntryData_Registration : ITriggeringRecordRegistration
+internal partial class LeveledItemEntry_Registration : IBinaryFactory<LeveledItemEntry>
+{
+    LeveledItemEntry IBinaryFactory<LeveledItemEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItemEntry.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LeveledItemEntryData_Registration :
+    IBinaryFactory<LeveledItemEntryData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LeveledItemEntryData IBinaryFactory<LeveledItemEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItemEntryData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LeveledNpc_Registration :
+    IBinaryFactory<LeveledNpc>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -991,14 +3496,24 @@ internal partial class LeveledNpc_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledNpc.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledNpc(formKey, release.ToSkyrimRelease());
+    LeveledNpc IBinaryFactory<LeveledNpc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledNpc.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LeveledNpcEntryData_Registration : ITriggeringRecordRegistration
+internal partial class LeveledNpcEntry_Registration : IBinaryFactory<LeveledNpcEntry>
+{
+    LeveledNpcEntry IBinaryFactory<LeveledNpcEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledNpcEntry.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LeveledNpcEntryData_Registration :
+    IBinaryFactory<LeveledNpcEntryData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LeveledNpcEntryData IBinaryFactory<LeveledNpcEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledNpcEntryData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LeveledSpell_Registration :
+    IBinaryFactory<LeveledSpell>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1006,14 +3521,24 @@ internal partial class LeveledSpell_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledSpell.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledSpell(formKey, release.ToSkyrimRelease());
+    LeveledSpell IBinaryFactory<LeveledSpell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledSpell.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LeveledSpellEntryData_Registration : ITriggeringRecordRegistration
+internal partial class LeveledSpellEntry_Registration : IBinaryFactory<LeveledSpellEntry>
+{
+    LeveledSpellEntry IBinaryFactory<LeveledSpellEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledSpellEntry.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LeveledSpellEntryData_Registration :
+    IBinaryFactory<LeveledSpellEntryData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LeveledSpellEntryData IBinaryFactory<LeveledSpellEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledSpellEntryData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Light_Registration :
+    IBinaryFactory<Light>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1021,14 +3546,19 @@ internal partial class Light_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Light.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Light(formKey, release.ToSkyrimRelease());
+    Light IBinaryFactory<Light>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Light.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LightData_Registration : ITriggeringRecordRegistration
+internal partial class LightData_Registration :
+    IBinaryFactory<LightData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LightData IBinaryFactory<LightData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LightingTemplate_Registration :
+    IBinaryFactory<LightingTemplate>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1036,19 +3566,32 @@ internal partial class LightingTemplate_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LightingTemplate.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LightingTemplate(formKey, release.ToSkyrimRelease());
+    LightingTemplate IBinaryFactory<LightingTemplate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightingTemplate.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LinkedReferenceColor_Registration : ITriggeringRecordRegistration
+internal partial class LinkedDoor_Registration : IBinaryFactory<LinkedDoor>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LinkedDoor IBinaryFactory<LinkedDoor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedDoor.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LinkedReferences_Registration : ITriggeringRecordRegistration
+internal partial class LinkedReferenceColor_Registration :
+    IBinaryFactory<LinkedReferenceColor>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LinkedReferenceColor IBinaryFactory<LinkedReferenceColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedReferenceColor.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LinkedReferences_Registration :
+    IBinaryFactory<LinkedReferences>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LinkedReferences IBinaryFactory<LinkedReferences>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedReferences.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LoadScreen_Registration :
+    IBinaryFactory<LoadScreen>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1056,9 +3599,21 @@ internal partial class LoadScreen_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreen(formKey, release.ToSkyrimRelease());
+    LoadScreen IBinaryFactory<LoadScreen>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreen.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocAliasHasKeywordConditionData_Registration : IBinaryFactory<LocAliasHasKeywordConditionData>
+{
+    LocAliasHasKeywordConditionData IBinaryFactory<LocAliasHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocAliasHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocAliasIsLocationConditionData_Registration : IBinaryFactory<LocAliasIsLocationConditionData>
+{
+    LocAliasIsLocationConditionData IBinaryFactory<LocAliasIsLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocAliasIsLocationConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Location_Registration :
+    IBinaryFactory<Location>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1066,9 +3621,56 @@ internal partial class Location_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Location.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Location(formKey, release.ToSkyrimRelease());
+    Location IBinaryFactory<Location>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Location.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationAliasReference_Registration : IBinaryFactory<LocationAliasReference>
+{
+    LocationAliasReference IBinaryFactory<LocationAliasReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationAliasReference.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationCell_Registration : IBinaryFactory<LocationCell>
+{
+    LocationCell IBinaryFactory<LocationCell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationCell.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationCoordinate_Registration : IBinaryFactory<LocationCoordinate>
+{
+    LocationCoordinate IBinaryFactory<LocationCoordinate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationCoordinate.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationFallback_Registration : IBinaryFactory<LocationFallback>
+{
+    LocationFallback IBinaryFactory<LocationFallback>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationFallback.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationHasKeywordConditionData_Registration : IBinaryFactory<LocationHasKeywordConditionData>
+{
+    LocationHasKeywordConditionData IBinaryFactory<LocationHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationHasRefTypeConditionData_Registration : IBinaryFactory<LocationHasRefTypeConditionData>
+{
+    LocationHasRefTypeConditionData IBinaryFactory<LocationHasRefTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationHasRefTypeConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationKeyword_Registration : IBinaryFactory<LocationKeyword>
+{
+    LocationKeyword IBinaryFactory<LocationKeyword>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationKeyword.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationObjectId_Registration : IBinaryFactory<LocationObjectId>
+{
+    LocationObjectId IBinaryFactory<LocationObjectId>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationObjectId.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationObjectType_Registration : IBinaryFactory<LocationObjectType>
+{
+    LocationObjectType IBinaryFactory<LocationObjectType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationObjectType.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class LocationReferenceType_Registration :
+    IBinaryFactory<LocationReferenceType>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1076,19 +3678,42 @@ internal partial class LocationReferenceType_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => LocationReferenceType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LocationReferenceType(formKey, release.ToSkyrimRelease());
+    LocationReferenceType IBinaryFactory<LocationReferenceType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationReferenceType.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class LockData_Registration : ITriggeringRecordRegistration
+internal partial class LocationRefTypeReference_Registration : IBinaryFactory<LocationRefTypeReference>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LocationRefTypeReference IBinaryFactory<LocationRefTypeReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationRefTypeReference.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Lod_Registration : ITriggeringRecordRegistration
+internal partial class LocationTarget_Registration : IBinaryFactory<LocationTarget>
+{
+    LocationTarget IBinaryFactory<LocationTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationTarget.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LocationTargetRadius_Registration : IBinaryFactory<LocationTargetRadius>
+{
+    LocationTargetRadius IBinaryFactory<LocationTargetRadius>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationTargetRadius.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class LockData_Registration :
+    IBinaryFactory<LockData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    LockData IBinaryFactory<LockData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LockData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Lod_Registration :
+    IBinaryFactory<Lod>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Lod IBinaryFactory<Lod>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Lod.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MagicEffect_Registration :
+    IBinaryFactory<MagicEffect>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1096,14 +3721,79 @@ internal partial class MagicEffect_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MagicEffect(formKey, release.ToSkyrimRelease());
+    MagicEffect IBinaryFactory<MagicEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffect.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class MapMarker_Registration : ITriggeringRecordRegistration
+internal partial class MagicEffectArchetype_Registration : IBinaryFactory<MagicEffectArchetype>
+{
+    MagicEffectArchetype IBinaryFactory<MagicEffectArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectBoundArchetype_Registration : IBinaryFactory<MagicEffectBoundArchetype>
+{
+    MagicEffectBoundArchetype IBinaryFactory<MagicEffectBoundArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectBoundArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectCloakArchetype_Registration : IBinaryFactory<MagicEffectCloakArchetype>
+{
+    MagicEffectCloakArchetype IBinaryFactory<MagicEffectCloakArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectCloakArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectEnhanceWeaponArchetype_Registration : IBinaryFactory<MagicEffectEnhanceWeaponArchetype>
+{
+    MagicEffectEnhanceWeaponArchetype IBinaryFactory<MagicEffectEnhanceWeaponArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectEnhanceWeaponArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectGuideArchetype_Registration : IBinaryFactory<MagicEffectGuideArchetype>
+{
+    MagicEffectGuideArchetype IBinaryFactory<MagicEffectGuideArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectGuideArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectLightArchetype_Registration : IBinaryFactory<MagicEffectLightArchetype>
+{
+    MagicEffectLightArchetype IBinaryFactory<MagicEffectLightArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectLightArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectPeakValueModArchetype_Registration : IBinaryFactory<MagicEffectPeakValueModArchetype>
+{
+    MagicEffectPeakValueModArchetype IBinaryFactory<MagicEffectPeakValueModArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectPeakValueModArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectSound_Registration : IBinaryFactory<MagicEffectSound>
+{
+    MagicEffectSound IBinaryFactory<MagicEffectSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSound.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectSpawnHazardArchetype_Registration : IBinaryFactory<MagicEffectSpawnHazardArchetype>
+{
+    MagicEffectSpawnHazardArchetype IBinaryFactory<MagicEffectSpawnHazardArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSpawnHazardArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectSummonCreatureArchetype_Registration : IBinaryFactory<MagicEffectSummonCreatureArchetype>
+{
+    MagicEffectSummonCreatureArchetype IBinaryFactory<MagicEffectSummonCreatureArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSummonCreatureArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectVampireArchetype_Registration : IBinaryFactory<MagicEffectVampireArchetype>
+{
+    MagicEffectVampireArchetype IBinaryFactory<MagicEffectVampireArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectVampireArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MagicEffectWerewolfArchetype_Registration : IBinaryFactory<MagicEffectWerewolfArchetype>
+{
+    MagicEffectWerewolfArchetype IBinaryFactory<MagicEffectWerewolfArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectWerewolfArchetype.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MapMarker_Registration :
+    IBinaryFactory<MapMarker>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    MapMarker IBinaryFactory<MapMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MapMarker.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MaterialObject_Registration :
+    IBinaryFactory<MaterialObject>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1111,9 +3801,11 @@ internal partial class MaterialObject_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MaterialObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MaterialObject(formKey, release.ToSkyrimRelease());
+    MaterialObject IBinaryFactory<MaterialObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MaterialObject.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MaterialType_Registration :
+    IBinaryFactory<MaterialType>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1121,9 +3813,16 @@ internal partial class MaterialType_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MaterialType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MaterialType(formKey, release.ToSkyrimRelease());
+    MaterialType IBinaryFactory<MaterialType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MaterialType.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MenuModeConditionData_Registration : IBinaryFactory<MenuModeConditionData>
+{
+    MenuModeConditionData IBinaryFactory<MenuModeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MenuModeConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Message_Registration :
+    IBinaryFactory<Message>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1131,9 +3830,16 @@ internal partial class Message_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Message.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Message(formKey, release.ToSkyrimRelease());
+    Message IBinaryFactory<Message>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Message.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MessageButton_Registration : IBinaryFactory<MessageButton>
+{
+    MessageButton IBinaryFactory<MessageButton>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MessageButton.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MiscItem_Registration :
+    IBinaryFactory<MiscItem>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1141,29 +3847,53 @@ internal partial class MiscItem_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MiscItem.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MiscItem(formKey, release.ToSkyrimRelease());
+    MiscItem IBinaryFactory<MiscItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MiscItem.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Model_Registration : ITriggeringRecordRegistration
+internal partial class Model_Registration :
+    IBinaryFactory<Model>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Model IBinaryFactory<Model>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Model.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ModelBehavior_Registration : ITriggeringRecordRegistration
+internal partial class ModelBehavior_Registration :
+    IBinaryFactory<ModelBehavior>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ModelBehavior IBinaryFactory<ModelBehavior>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ModelBehavior.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ModelBodyTexture_Registration : ITriggeringRecordRegistration
+internal partial class ModelBodyTexture_Registration :
+    IBinaryFactory<ModelBodyTexture>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ModelBodyTexture IBinaryFactory<ModelBodyTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ModelBodyTexture.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ModStats_Registration : ITriggeringRecordRegistration
+internal partial class ModStats_Registration :
+    IBinaryFactory<ModStats>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ModStats IBinaryFactory<ModStats>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ModStats.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Morph_Registration : IBinaryFactory<Morph>
+{
+    Morph IBinaryFactory<Morph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Morph.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class MountData_Registration : IBinaryFactory<MountData>
+{
+    MountData IBinaryFactory<MountData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MountData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MoveableStatic_Registration :
+    IBinaryFactory<MoveableStatic>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1171,9 +3901,11 @@ internal partial class MoveableStatic_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MoveableStatic(formKey, release.ToSkyrimRelease());
+    MoveableStatic IBinaryFactory<MoveableStatic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MoveableStatic.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MovementType_Registration :
+    IBinaryFactory<MovementType>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1181,9 +3913,11 @@ internal partial class MovementType_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MovementType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MovementType(formKey, release.ToSkyrimRelease());
+    MovementType IBinaryFactory<MovementType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MovementType.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MusicTrack_Registration :
+    IBinaryFactory<MusicTrack>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1191,14 +3925,19 @@ internal partial class MusicTrack_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MusicTrack.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicTrack(formKey, release.ToSkyrimRelease());
+    MusicTrack IBinaryFactory<MusicTrack>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicTrack.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class MusicTrackLoopData_Registration : ITriggeringRecordRegistration
+internal partial class MusicTrackLoopData_Registration :
+    IBinaryFactory<MusicTrackLoopData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    MusicTrackLoopData IBinaryFactory<MusicTrackLoopData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicTrackLoopData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class MusicType_Registration :
+    IBinaryFactory<MusicType>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1206,24 +3945,45 @@ internal partial class MusicType_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicType(formKey, release.ToSkyrimRelease());
+    MusicType IBinaryFactory<MusicType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicType.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class MusicTypeData_Registration : ITriggeringRecordRegistration
+internal partial class MusicTypeData_Registration :
+    IBinaryFactory<MusicTypeData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    MusicTypeData IBinaryFactory<MusicTypeData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicTypeData.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class NavigationDoorLink_Registration : ITriggeringRecordRegistration
+internal partial class NavigationDoorLink_Registration :
+    IBinaryFactory<NavigationDoorLink>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    NavigationDoorLink IBinaryFactory<NavigationDoorLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationDoorLink.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class NavigationMapInfo_Registration : ITriggeringRecordRegistration
+internal partial class NavigationMapInfo_Registration :
+    IBinaryFactory<NavigationMapInfo>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    NavigationMapInfo IBinaryFactory<NavigationMapInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfo.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NavigationMapInfoCellParent_Registration : IBinaryFactory<NavigationMapInfoCellParent>
+{
+    NavigationMapInfoCellParent IBinaryFactory<NavigationMapInfoCellParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfoCellParent.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NavigationMapInfoWorldParent_Registration : IBinaryFactory<NavigationMapInfoWorldParent>
+{
+    NavigationMapInfoWorldParent IBinaryFactory<NavigationMapInfoWorldParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfoWorldParent.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class NavigationMesh_Registration :
+    IBinaryFactory<NavigationMesh>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1231,14 +3991,19 @@ internal partial class NavigationMesh_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMesh(formKey, release.ToSkyrimRelease());
+    NavigationMesh IBinaryFactory<NavigationMesh>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMesh.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class NavigationMeshData_Registration : ITriggeringRecordRegistration
+internal partial class NavigationMeshData_Registration :
+    IBinaryFactory<NavigationMeshData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    NavigationMeshData IBinaryFactory<NavigationMeshData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class NavigationMeshInfoMap_Registration :
+    IBinaryFactory<NavigationMeshInfoMap>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1246,9 +4011,26 @@ internal partial class NavigationMeshInfoMap_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshInfoMap(formKey, release.ToSkyrimRelease());
+    NavigationMeshInfoMap IBinaryFactory<NavigationMeshInfoMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshInfoMap.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NavmeshNode_Registration : IBinaryFactory<NavmeshNode>
+{
+    NavmeshNode IBinaryFactory<NavmeshNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshNode.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NavmeshSet_Registration : IBinaryFactory<NavmeshSet>
+{
+    NavmeshSet IBinaryFactory<NavmeshSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshSet.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NavmeshTriangle_Registration : IBinaryFactory<NavmeshTriangle>
+{
+    NavmeshTriangle IBinaryFactory<NavmeshTriangle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshTriangle.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Npc_Registration :
+    IBinaryFactory<Npc>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1256,34 +4038,76 @@ internal partial class Npc_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToSkyrimRelease());
+    Npc IBinaryFactory<Npc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Npc.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class NpcConfiguration_Registration : ITriggeringRecordRegistration
+internal partial class NpcConfiguration_Registration :
+    IBinaryFactory<NpcConfiguration>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    NpcConfiguration IBinaryFactory<NpcConfiguration>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcConfiguration.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class NpcFaceMorph_Registration : ITriggeringRecordRegistration
+internal partial class NpcFaceMorph_Registration :
+    IBinaryFactory<NpcFaceMorph>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    NpcFaceMorph IBinaryFactory<NpcFaceMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcFaceMorph.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class NpcFaceParts_Registration : ITriggeringRecordRegistration
+internal partial class NpcFaceParts_Registration :
+    IBinaryFactory<NpcFaceParts>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    NpcFaceParts IBinaryFactory<NpcFaceParts>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcFaceParts.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class NpcInheritSound_Registration : ITriggeringRecordRegistration
+internal partial class NpcInheritSound_Registration :
+    IBinaryFactory<NpcInheritSound>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    NpcInheritSound IBinaryFactory<NpcInheritSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcInheritSound.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ObjectBounds_Registration : ITriggeringRecordRegistration
+internal partial class NpcLevel_Registration : IBinaryFactory<NpcLevel>
+{
+    NpcLevel IBinaryFactory<NpcLevel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcLevel.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NpcOwner_Registration : IBinaryFactory<NpcOwner>
+{
+    NpcOwner IBinaryFactory<NpcOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcOwner.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NpcSound_Registration : IBinaryFactory<NpcSound>
+{
+    NpcSound IBinaryFactory<NpcSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcSound.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NpcSoundType_Registration : IBinaryFactory<NpcSoundType>
+{
+    NpcSoundType IBinaryFactory<NpcSoundType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcSoundType.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class NpcSoundTypes_Registration : IBinaryFactory<NpcSoundTypes>
+{
+    NpcSoundTypes IBinaryFactory<NpcSoundTypes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcSoundTypes.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ObjectBounds_Registration :
+    IBinaryFactory<ObjectBounds>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ObjectBounds IBinaryFactory<ObjectBounds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectBounds.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ObjectEffect_Registration :
+    IBinaryFactory<ObjectEffect>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1291,9 +4115,11 @@ internal partial class ObjectEffect_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectEffect.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectEffect(formKey, release.ToSkyrimRelease());
+    ObjectEffect IBinaryFactory<ObjectEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectEffect.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Outfit_Registration :
+    IBinaryFactory<Outfit>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1301,9 +4127,11 @@ internal partial class Outfit_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Outfit.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Outfit(formKey, release.ToSkyrimRelease());
+    Outfit IBinaryFactory<Outfit>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Outfit.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Package_Registration :
+    IBinaryFactory<Package>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1311,39 +4139,149 @@ internal partial class Package_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Package.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Package(formKey, release.ToSkyrimRelease());
+    Package IBinaryFactory<Package>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Package.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PackageAdapter_Registration : ITriggeringRecordRegistration
+internal partial class PackageAdapter_Registration :
+    IBinaryFactory<PackageAdapter>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageAdapter IBinaryFactory<PackageAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageAdapter.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PackageBranch_Registration : ITriggeringRecordRegistration
+internal partial class PackageBranch_Registration :
+    IBinaryFactory<PackageBranch>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageBranch IBinaryFactory<PackageBranch>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageBranch.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PackageEvent_Registration : ITriggeringRecordRegistration
+internal partial class PackageDataBool_Registration : IBinaryFactory<PackageDataBool>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageDataBool IBinaryFactory<PackageDataBool>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataBool.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PackageFlagsOverride_Registration : ITriggeringRecordRegistration
+internal partial class PackageDataFloat_Registration : IBinaryFactory<PackageDataFloat>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageDataFloat IBinaryFactory<PackageDataFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataFloat.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PackageIdles_Registration : ITriggeringRecordRegistration
+internal partial class PackageDataInt_Registration : IBinaryFactory<PackageDataInt>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageDataInt IBinaryFactory<PackageDataInt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataInt.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Patrol_Registration : ITriggeringRecordRegistration
+internal partial class PackageDataLocation_Registration : IBinaryFactory<PackageDataLocation>
+{
+    PackageDataLocation IBinaryFactory<PackageDataLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataLocation.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageDataObjectList_Registration : IBinaryFactory<PackageDataObjectList>
+{
+    PackageDataObjectList IBinaryFactory<PackageDataObjectList>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataObjectList.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageDataTarget_Registration : IBinaryFactory<PackageDataTarget>
+{
+    PackageDataTarget IBinaryFactory<PackageDataTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataTarget.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageDataTopic_Registration : IBinaryFactory<PackageDataTopic>
+{
+    PackageDataTopic IBinaryFactory<PackageDataTopic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataTopic.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageEvent_Registration :
+    IBinaryFactory<PackageEvent>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageEvent IBinaryFactory<PackageEvent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageEvent.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageFlagsOverride_Registration :
+    IBinaryFactory<PackageFlagsOverride>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageFlagsOverride IBinaryFactory<PackageFlagsOverride>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFlagsOverride.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageIdles_Registration :
+    IBinaryFactory<PackageIdles>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PackageIdles IBinaryFactory<PackageIdles>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageIdles.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageRoot_Registration : IBinaryFactory<PackageRoot>
+{
+    PackageRoot IBinaryFactory<PackageRoot>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageRoot.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageScriptFragments_Registration : IBinaryFactory<PackageScriptFragments>
+{
+    PackageScriptFragments IBinaryFactory<PackageScriptFragments>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageScriptFragments.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageTargetAlias_Registration : IBinaryFactory<PackageTargetAlias>
+{
+    PackageTargetAlias IBinaryFactory<PackageTargetAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetAlias.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageTargetLinkedReference_Registration : IBinaryFactory<PackageTargetLinkedReference>
+{
+    PackageTargetLinkedReference IBinaryFactory<PackageTargetLinkedReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetLinkedReference.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageTargetObjectID_Registration : IBinaryFactory<PackageTargetObjectID>
+{
+    PackageTargetObjectID IBinaryFactory<PackageTargetObjectID>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetObjectID.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageTargetObjectType_Registration : IBinaryFactory<PackageTargetObjectType>
+{
+    PackageTargetObjectType IBinaryFactory<PackageTargetObjectType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetObjectType.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageTargetSelf_Registration : IBinaryFactory<PackageTargetSelf>
+{
+    PackageTargetSelf IBinaryFactory<PackageTargetSelf>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetSelf.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageTargetSpecificReference_Registration : IBinaryFactory<PackageTargetSpecificReference>
+{
+    PackageTargetSpecificReference IBinaryFactory<PackageTargetSpecificReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetSpecificReference.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PackageTargetUnknown_Registration : IBinaryFactory<PackageTargetUnknown>
+{
+    PackageTargetUnknown IBinaryFactory<PackageTargetUnknown>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetUnknown.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Part_Registration : IBinaryFactory<Part>
+{
+    Part IBinaryFactory<Part>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Part.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Patrol_Registration :
+    IBinaryFactory<Patrol>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Patrol IBinaryFactory<Patrol>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Patrol.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PcLevelMult_Registration : IBinaryFactory<PcLevelMult>
+{
+    PcLevelMult IBinaryFactory<PcLevelMult>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PcLevelMult.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Perk_Registration :
+    IBinaryFactory<Perk>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1351,89 +4289,154 @@ internal partial class Perk_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Perk.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Perk(formKey, release.ToSkyrimRelease());
+    Perk IBinaryFactory<Perk>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Perk.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkAbilityEffect_Registration : ITriggeringRecordRegistration
+internal partial class PerkAbilityEffect_Registration :
+    IBinaryFactory<PerkAbilityEffect>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkAbilityEffect IBinaryFactory<PerkAbilityEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkAbilityEffect.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkAdapter_Registration : ITriggeringRecordRegistration
+internal partial class PerkAdapter_Registration :
+    IBinaryFactory<PerkAdapter>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkAdapter IBinaryFactory<PerkAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkAdapter.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkCondition_Registration : ITriggeringRecordRegistration
+internal partial class PerkCondition_Registration :
+    IBinaryFactory<PerkCondition>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkCondition IBinaryFactory<PerkCondition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkCondition.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointAbsoluteValue_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointAbsoluteValue_Registration :
+    IBinaryFactory<PerkEntryPointAbsoluteValue>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointAbsoluteValue IBinaryFactory<PerkEntryPointAbsoluteValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAbsoluteValue.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointAddActivateChoice_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointAddActivateChoice_Registration :
+    IBinaryFactory<PerkEntryPointAddActivateChoice>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointAddActivateChoice IBinaryFactory<PerkEntryPointAddActivateChoice>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddActivateChoice.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointAddLeveledItem_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointAddLeveledItem_Registration :
+    IBinaryFactory<PerkEntryPointAddLeveledItem>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointAddLeveledItem IBinaryFactory<PerkEntryPointAddLeveledItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddLeveledItem.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointAddRangeToValue_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointAddRangeToValue_Registration :
+    IBinaryFactory<PerkEntryPointAddRangeToValue>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointAddRangeToValue IBinaryFactory<PerkEntryPointAddRangeToValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddRangeToValue.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointModifyActorValue_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointModifyActorValue_Registration :
+    IBinaryFactory<PerkEntryPointModifyActorValue>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointModifyActorValue IBinaryFactory<PerkEntryPointModifyActorValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointModifyActorValue.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointModifyValue_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointModifyValue_Registration :
+    IBinaryFactory<PerkEntryPointModifyValue>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointModifyValue IBinaryFactory<PerkEntryPointModifyValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointModifyValue.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointModifyValues_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointModifyValues_Registration :
+    IBinaryFactory<PerkEntryPointModifyValues>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointModifyValues IBinaryFactory<PerkEntryPointModifyValues>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointModifyValues.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointSelectSpell_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointSelectSpell_Registration :
+    IBinaryFactory<PerkEntryPointSelectSpell>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointSelectSpell IBinaryFactory<PerkEntryPointSelectSpell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointSelectSpell.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointSelectText_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointSelectText_Registration :
+    IBinaryFactory<PerkEntryPointSelectText>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointSelectText IBinaryFactory<PerkEntryPointSelectText>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointSelectText.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkEntryPointSetText_Registration : ITriggeringRecordRegistration
+internal partial class PerkEntryPointSetText_Registration :
+    IBinaryFactory<PerkEntryPointSetText>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkEntryPointSetText IBinaryFactory<PerkEntryPointSetText>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointSetText.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkPlacement_Registration : ITriggeringRecordRegistration
+internal partial class PerkPlacement_Registration :
+    IBinaryFactory<PerkPlacement>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkPlacement IBinaryFactory<PerkPlacement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkPlacement.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkQuestEffect_Registration : ITriggeringRecordRegistration
+internal partial class PerkQuestEffect_Registration :
+    IBinaryFactory<PerkQuestEffect>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkQuestEffect IBinaryFactory<PerkQuestEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkQuestEffect.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PerkScriptFlag_Registration : ITriggeringRecordRegistration
+internal partial class PerkScriptFlag_Registration :
+    IBinaryFactory<PerkScriptFlag>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PerkScriptFlag IBinaryFactory<PerkScriptFlag>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkScriptFlag.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PerkScriptFragments_Registration : IBinaryFactory<PerkScriptFragments>
+{
+    PerkScriptFragments IBinaryFactory<PerkScriptFragments>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkScriptFragments.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PersistentActorReference_Registration : IBinaryFactory<PersistentActorReference>
+{
+    PersistentActorReference IBinaryFactory<PersistentActorReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PersistentActorReference.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Phoneme_Registration : IBinaryFactory<Phoneme>
+{
+    Phoneme IBinaryFactory<Phoneme>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Phoneme.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedArrow_Registration :
+    IBinaryFactory<PlacedArrow>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1441,9 +4444,11 @@ internal partial class PlacedArrow_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedArrow.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedArrow(formKey, release.ToSkyrimRelease());
+    PlacedArrow IBinaryFactory<PlacedArrow>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedArrow.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedBarrier_Registration :
+    IBinaryFactory<PlacedBarrier>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1451,9 +4456,11 @@ internal partial class PlacedBarrier_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBarrier.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBarrier(formKey, release.ToSkyrimRelease());
+    PlacedBarrier IBinaryFactory<PlacedBarrier>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedBarrier.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedBeam_Registration :
+    IBinaryFactory<PlacedBeam>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1461,9 +4468,11 @@ internal partial class PlacedBeam_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBeam.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBeam(formKey, release.ToSkyrimRelease());
+    PlacedBeam IBinaryFactory<PlacedBeam>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedBeam.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedCone_Registration :
+    IBinaryFactory<PlacedCone>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1471,9 +4480,11 @@ internal partial class PlacedCone_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedCone.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedCone(formKey, release.ToSkyrimRelease());
+    PlacedCone IBinaryFactory<PlacedCone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedCone.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedFlame_Registration :
+    IBinaryFactory<PlacedFlame>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1481,9 +4492,11 @@ internal partial class PlacedFlame_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedFlame.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedFlame(formKey, release.ToSkyrimRelease());
+    PlacedFlame IBinaryFactory<PlacedFlame>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedFlame.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedHazard_Registration :
+    IBinaryFactory<PlacedHazard>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1491,9 +4504,11 @@ internal partial class PlacedHazard_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedHazard.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedHazard(formKey, release.ToSkyrimRelease());
+    PlacedHazard IBinaryFactory<PlacedHazard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedHazard.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedMissile_Registration :
+    IBinaryFactory<PlacedMissile>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1501,9 +4516,11 @@ internal partial class PlacedMissile_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedMissile.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedMissile(formKey, release.ToSkyrimRelease());
+    PlacedMissile IBinaryFactory<PlacedMissile>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedMissile.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedNpc_Registration :
+    IBinaryFactory<PlacedNpc>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1511,9 +4528,11 @@ internal partial class PlacedNpc_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedNpc(formKey, release.ToSkyrimRelease());
+    PlacedNpc IBinaryFactory<PlacedNpc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedNpc.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedObject_Registration :
+    IBinaryFactory<PlacedObject>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1521,14 +4540,19 @@ internal partial class PlacedObject_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToSkyrimRelease());
+    PlacedObject IBinaryFactory<PlacedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObject.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PlacedPrimitive_Registration : ITriggeringRecordRegistration
+internal partial class PlacedPrimitive_Registration :
+    IBinaryFactory<PlacedPrimitive>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PlacedPrimitive IBinaryFactory<PlacedPrimitive>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedPrimitive.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class PlacedTrap_Registration :
+    IBinaryFactory<PlacedTrap>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1536,24 +4560,45 @@ internal partial class PlacedTrap_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedTrap.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedTrap(formKey, release.ToSkyrimRelease());
+    PlacedTrap IBinaryFactory<PlacedTrap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedTrap.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Placement_Registration : ITriggeringRecordRegistration
+internal partial class Placement_Registration :
+    IBinaryFactory<Placement>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Placement IBinaryFactory<Placement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Placement.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PlayerSkills_Registration : ITriggeringRecordRegistration
+internal partial class PlayerKnowsConditionData_Registration : IBinaryFactory<PlayerKnowsConditionData>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PlayerKnowsConditionData IBinaryFactory<PlayerKnowsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlayerKnowsConditionData.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PreferredPathing_Registration : ITriggeringRecordRegistration
+internal partial class PlayerSkills_Registration :
+    IBinaryFactory<PlayerSkills>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PlayerSkills IBinaryFactory<PlayerSkills>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlayerSkills.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Portal_Registration : IBinaryFactory<Portal>
+{
+    Portal IBinaryFactory<Portal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Portal.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class PreferredPathing_Registration :
+    IBinaryFactory<PreferredPathing>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    PreferredPathing IBinaryFactory<PreferredPathing>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PreferredPathing.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Projectile_Registration :
+    IBinaryFactory<Projectile>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1561,9 +4606,11 @@ internal partial class Projectile_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Projectile.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Projectile(formKey, release.ToSkyrimRelease());
+    Projectile IBinaryFactory<Projectile>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Projectile.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Quest_Registration :
+    IBinaryFactory<Quest>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1571,34 +4618,71 @@ internal partial class Quest_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Quest(formKey, release.ToSkyrimRelease());
+    Quest IBinaryFactory<Quest>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Quest.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class QuestAdapter_Registration : ITriggeringRecordRegistration
+internal partial class QuestAdapter_Registration :
+    IBinaryFactory<QuestAdapter>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestAdapter IBinaryFactory<QuestAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestAdapter.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class QuestObjective_Registration : ITriggeringRecordRegistration
+internal partial class QuestAlias_Registration : IBinaryFactory<QuestAlias>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestAlias IBinaryFactory<QuestAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestAlias.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class QuestObjectiveTarget_Registration : ITriggeringRecordRegistration
+internal partial class QuestFragmentAlias_Registration : IBinaryFactory<QuestFragmentAlias>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestFragmentAlias IBinaryFactory<QuestFragmentAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestFragmentAlias.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class QuestStage_Registration : ITriggeringRecordRegistration
+internal partial class QuestLogEntry_Registration : IBinaryFactory<QuestLogEntry>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestLogEntry IBinaryFactory<QuestLogEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestLogEntry.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class QuestTarget_Registration : ITriggeringRecordRegistration
+internal partial class QuestObjective_Registration :
+    IBinaryFactory<QuestObjective>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestObjective IBinaryFactory<QuestObjective>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestObjective.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class QuestObjectiveTarget_Registration :
+    IBinaryFactory<QuestObjectiveTarget>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestObjectiveTarget IBinaryFactory<QuestObjectiveTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestObjectiveTarget.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class QuestScriptFragment_Registration : IBinaryFactory<QuestScriptFragment>
+{
+    QuestScriptFragment IBinaryFactory<QuestScriptFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestScriptFragment.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class QuestStage_Registration :
+    IBinaryFactory<QuestStage>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestStage IBinaryFactory<QuestStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestStage.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class QuestTarget_Registration :
+    IBinaryFactory<QuestTarget>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    QuestTarget IBinaryFactory<QuestTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestTarget.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Race_Registration :
+    IBinaryFactory<Race>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1606,14 +4690,29 @@ internal partial class Race_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToSkyrimRelease());
+    Race IBinaryFactory<Race>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Race.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class RankPlacement_Registration : ITriggeringRecordRegistration
+internal partial class RaceMovementType_Registration : IBinaryFactory<RaceMovementType>
+{
+    RaceMovementType IBinaryFactory<RaceMovementType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceMovementType.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Rank_Registration : IBinaryFactory<Rank>
+{
+    Rank IBinaryFactory<Rank>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Rank.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class RankPlacement_Registration :
+    IBinaryFactory<RankPlacement>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RankPlacement IBinaryFactory<RankPlacement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RankPlacement.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Region_Registration :
+    IBinaryFactory<Region>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1621,6 +4720,12 @@ internal partial class Region_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Region.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Region(formKey, release.ToSkyrimRelease());
+    Region IBinaryFactory<Region>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Region.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class RegionArea_Registration : IBinaryFactory<RegionArea>
+{
+    RegionArea IBinaryFactory<RegionArea>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionArea.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class RegionData_Registration : ITriggeringRecordRegistration
@@ -1628,42 +4733,79 @@ internal partial class RegionData_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class RegionGrasses_Registration : ITriggeringRecordRegistration
+internal partial class RegionGrass_Registration : IBinaryFactory<RegionGrass>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionGrass IBinaryFactory<RegionGrass>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrass.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class RegionLand_Registration : ITriggeringRecordRegistration
+internal partial class RegionGrasses_Registration :
+    IBinaryFactory<RegionGrasses>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionGrasses IBinaryFactory<RegionGrasses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrasses.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class RegionMap_Registration : ITriggeringRecordRegistration
+internal partial class RegionLand_Registration :
+    IBinaryFactory<RegionLand>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionLand IBinaryFactory<RegionLand>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionLand.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class RegionObjects_Registration : ITriggeringRecordRegistration
+internal partial class RegionMap_Registration :
+    IBinaryFactory<RegionMap>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionMap IBinaryFactory<RegionMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionMap.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class RegionSounds_Registration : ITriggeringRecordRegistration
+internal partial class RegionObject_Registration : IBinaryFactory<RegionObject>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionObject IBinaryFactory<RegionObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionObject.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class RegionWeather_Registration : ITriggeringRecordRegistration
+internal partial class RegionObjects_Registration :
+    IBinaryFactory<RegionObjects>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionObjects IBinaryFactory<RegionObjects>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionObjects.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class Relation_Registration : ITriggeringRecordRegistration
+internal partial class RegionSound_Registration : IBinaryFactory<RegionSound>
+{
+    RegionSound IBinaryFactory<RegionSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionSound.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class RegionSounds_Registration :
+    IBinaryFactory<RegionSounds>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionSounds IBinaryFactory<RegionSounds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionSounds.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class RegionWeather_Registration :
+    IBinaryFactory<RegionWeather>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    RegionWeather IBinaryFactory<RegionWeather>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionWeather.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class Relation_Registration :
+    IBinaryFactory<Relation>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    Relation IBinaryFactory<Relation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Relation.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Relationship_Registration :
+    IBinaryFactory<Relationship>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1671,9 +4813,11 @@ internal partial class Relationship_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Relationship.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Relationship(formKey, release.ToSkyrimRelease());
+    Relationship IBinaryFactory<Relationship>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Relationship.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ReverbParameters_Registration :
+    IBinaryFactory<ReverbParameters>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1681,9 +4825,41 @@ internal partial class ReverbParameters_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ReverbParameters.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ReverbParameters(formKey, release.ToSkyrimRelease());
+    ReverbParameters IBinaryFactory<ReverbParameters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ReverbParameters.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SameFactionAsPCConditionData_Registration : IBinaryFactory<SameFactionAsPCConditionData>
+{
+    SameFactionAsPCConditionData IBinaryFactory<SameFactionAsPCConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameFactionAsPCConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SameFactionConditionData_Registration : IBinaryFactory<SameFactionConditionData>
+{
+    SameFactionConditionData IBinaryFactory<SameFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameFactionConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SameRaceAsPCConditionData_Registration : IBinaryFactory<SameRaceAsPCConditionData>
+{
+    SameRaceAsPCConditionData IBinaryFactory<SameRaceAsPCConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameRaceAsPCConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SameRaceConditionData_Registration : IBinaryFactory<SameRaceConditionData>
+{
+    SameRaceConditionData IBinaryFactory<SameRaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameRaceConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SameSexAsPCConditionData_Registration : IBinaryFactory<SameSexAsPCConditionData>
+{
+    SameSexAsPCConditionData IBinaryFactory<SameSexAsPCConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameSexAsPCConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SameSexConditionData_Registration : IBinaryFactory<SameSexConditionData>
+{
+    SameSexConditionData IBinaryFactory<SameSexConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameSexConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Scene_Registration :
+    IBinaryFactory<Scene>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1691,29 +4867,128 @@ internal partial class Scene_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Scene.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scene(formKey, release.ToSkyrimRelease());
+    Scene IBinaryFactory<Scene>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Scene.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SceneAction_Registration : ITriggeringRecordRegistration
+internal partial class SceneAction_Registration :
+    IBinaryFactory<SceneAction>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SceneAction IBinaryFactory<SceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneAction.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SceneActor_Registration : ITriggeringRecordRegistration
+internal partial class SceneActor_Registration :
+    IBinaryFactory<SceneActor>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SceneActor IBinaryFactory<SceneActor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneActor.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SceneAdapter_Registration : ITriggeringRecordRegistration
+internal partial class SceneAdapter_Registration :
+    IBinaryFactory<SceneAdapter>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SceneAdapter IBinaryFactory<SceneAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneAdapter.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ScenePhase_Registration : ITriggeringRecordRegistration
+internal partial class ScenePhase_Registration :
+    IBinaryFactory<ScenePhase>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ScenePhase IBinaryFactory<ScenePhase>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScenePhase.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScenePhaseFragment_Registration : IBinaryFactory<ScenePhaseFragment>
+{
+    ScenePhaseFragment IBinaryFactory<ScenePhaseFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScenePhaseFragment.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScenePhaseUnusedData_Registration : IBinaryFactory<ScenePhaseUnusedData>
+{
+    ScenePhaseUnusedData IBinaryFactory<ScenePhaseUnusedData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScenePhaseUnusedData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SceneScriptFragments_Registration : IBinaryFactory<SceneScriptFragments>
+{
+    SceneScriptFragments IBinaryFactory<SceneScriptFragments>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneScriptFragments.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptBoolListProperty_Registration : IBinaryFactory<ScriptBoolListProperty>
+{
+    ScriptBoolListProperty IBinaryFactory<ScriptBoolListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptBoolListProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptBoolProperty_Registration : IBinaryFactory<ScriptBoolProperty>
+{
+    ScriptBoolProperty IBinaryFactory<ScriptBoolProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptBoolProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptEntry_Registration : IBinaryFactory<ScriptEntry>
+{
+    ScriptEntry IBinaryFactory<ScriptEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptEntry.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptFloatListProperty_Registration : IBinaryFactory<ScriptFloatListProperty>
+{
+    ScriptFloatListProperty IBinaryFactory<ScriptFloatListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFloatListProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptFloatProperty_Registration : IBinaryFactory<ScriptFloatProperty>
+{
+    ScriptFloatProperty IBinaryFactory<ScriptFloatProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFloatProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptFragment_Registration : IBinaryFactory<ScriptFragment>
+{
+    ScriptFragment IBinaryFactory<ScriptFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFragment.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptFragments_Registration : IBinaryFactory<ScriptFragments>
+{
+    ScriptFragments IBinaryFactory<ScriptFragments>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFragments.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptIntListProperty_Registration : IBinaryFactory<ScriptIntListProperty>
+{
+    ScriptIntListProperty IBinaryFactory<ScriptIntListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptIntListProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptIntProperty_Registration : IBinaryFactory<ScriptIntProperty>
+{
+    ScriptIntProperty IBinaryFactory<ScriptIntProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptIntProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptObjectListProperty_Registration : IBinaryFactory<ScriptObjectListProperty>
+{
+    ScriptObjectListProperty IBinaryFactory<ScriptObjectListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptObjectListProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptObjectProperty_Registration : IBinaryFactory<ScriptObjectProperty>
+{
+    ScriptObjectProperty IBinaryFactory<ScriptObjectProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptObjectProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptProperty_Registration : IBinaryFactory<ScriptProperty>
+{
+    ScriptProperty IBinaryFactory<ScriptProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptStringListProperty_Registration : IBinaryFactory<ScriptStringListProperty>
+{
+    ScriptStringListProperty IBinaryFactory<ScriptStringListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptStringListProperty.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ScriptStringProperty_Registration : IBinaryFactory<ScriptStringProperty>
+{
+    ScriptStringProperty IBinaryFactory<ScriptStringProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptStringProperty.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Scroll_Registration :
+    IBinaryFactory<Scroll>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1721,14 +4996,19 @@ internal partial class Scroll_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Scroll.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scroll(formKey, release.ToSkyrimRelease());
+    Scroll IBinaryFactory<Scroll>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Scroll.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SeasonalIngredientProduction_Registration : ITriggeringRecordRegistration
+internal partial class SeasonalIngredientProduction_Registration :
+    IBinaryFactory<SeasonalIngredientProduction>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SeasonalIngredientProduction IBinaryFactory<SeasonalIngredientProduction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SeasonalIngredientProduction.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class ShaderParticleGeometry_Registration :
+    IBinaryFactory<ShaderParticleGeometry>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1736,9 +5016,16 @@ internal partial class ShaderParticleGeometry_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => ShaderParticleGeometry.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ShaderParticleGeometry(formKey, release.ToSkyrimRelease());
+    ShaderParticleGeometry IBinaryFactory<ShaderParticleGeometry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ShaderParticleGeometry.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class ShouldAttackKillConditionData_Registration : IBinaryFactory<ShouldAttackKillConditionData>
+{
+    ShouldAttackKillConditionData IBinaryFactory<ShouldAttackKillConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ShouldAttackKillConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Shout_Registration :
+    IBinaryFactory<Shout>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1746,16 +5033,28 @@ internal partial class Shout_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Shout.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Shout(formKey, release.ToSkyrimRelease());
+    Shout IBinaryFactory<Shout>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Shout.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class ShoutWord_Registration : ITriggeringRecordRegistration
+internal partial class ShoutWord_Registration :
+    IBinaryFactory<ShoutWord>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    ShoutWord IBinaryFactory<ShoutWord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ShoutWord.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SimpleModel_Registration : ITriggeringRecordRegistration
+internal partial class SimpleModel_Registration :
+    IBinaryFactory<SimpleModel>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SimpleModel IBinaryFactory<SimpleModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SimpleModel.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SkillBoost_Registration : IBinaryFactory<SkillBoost>
+{
+    SkillBoost IBinaryFactory<SkillBoost>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SkillBoost.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class SkyrimGroup_Registration : ITriggeringRecordRegistration
@@ -1774,14 +5073,17 @@ internal partial class SkyrimMod_Registration : ITriggeringRecordRegistration
 }
 
 internal partial class SkyrimModHeader_Registration :
+    IBinaryFactory<SkyrimModHeader>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SkyrimModHeader.GrupRecordType;
+    SkyrimModHeader IBinaryFactory<SkyrimModHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SkyrimModHeader.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class SoulGem_Registration :
+    IBinaryFactory<SoulGem>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1789,9 +5091,11 @@ internal partial class SoulGem_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoulGem.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoulGem(formKey, release.ToSkyrimRelease());
+    SoulGem IBinaryFactory<SoulGem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoulGem.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class SoundCategory_Registration :
+    IBinaryFactory<SoundCategory>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1799,9 +5103,11 @@ internal partial class SoundCategory_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundCategory.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundCategory(formKey, release.ToSkyrimRelease());
+    SoundCategory IBinaryFactory<SoundCategory>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundCategory.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class SoundDescriptor_Registration :
+    IBinaryFactory<SoundDescriptor>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1809,14 +5115,19 @@ internal partial class SoundDescriptor_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundDescriptor.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundDescriptor(formKey, release.ToSkyrimRelease());
+    SoundDescriptor IBinaryFactory<SoundDescriptor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundDescriptor.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SoundLoopAndRumble_Registration : ITriggeringRecordRegistration
+internal partial class SoundLoopAndRumble_Registration :
+    IBinaryFactory<SoundLoopAndRumble>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SoundLoopAndRumble IBinaryFactory<SoundLoopAndRumble>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundLoopAndRumble.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class SoundMarker_Registration :
+    IBinaryFactory<SoundMarker>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1824,24 +5135,40 @@ internal partial class SoundMarker_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundMarker.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundMarker(formKey, release.ToSkyrimRelease());
+    SoundMarker IBinaryFactory<SoundMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundMarker.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SoundOutputAttenuation_Registration : ITriggeringRecordRegistration
+internal partial class SoundOutputAttenuation_Registration :
+    IBinaryFactory<SoundOutputAttenuation>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SoundOutputAttenuation IBinaryFactory<SoundOutputAttenuation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundOutputAttenuation.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SoundOutputChannels_Registration : ITriggeringRecordRegistration
+internal partial class SoundOutputChannel_Registration : IBinaryFactory<SoundOutputChannel>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SoundOutputChannel IBinaryFactory<SoundOutputChannel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundOutputChannel.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SoundOutputData_Registration : ITriggeringRecordRegistration
+internal partial class SoundOutputChannels_Registration :
+    IBinaryFactory<SoundOutputChannels>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SoundOutputChannels IBinaryFactory<SoundOutputChannels>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundOutputChannels.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SoundOutputData_Registration :
+    IBinaryFactory<SoundOutputData>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SoundOutputData IBinaryFactory<SoundOutputData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundOutputData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class SoundOutputModel_Registration :
+    IBinaryFactory<SoundOutputModel>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1849,14 +5176,19 @@ internal partial class SoundOutputModel_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => SoundOutputModel.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundOutputModel(formKey, release.ToSkyrimRelease());
+    SoundOutputModel IBinaryFactory<SoundOutputModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundOutputModel.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class SpeedOverrides_Registration : ITriggeringRecordRegistration
+internal partial class SpeedOverrides_Registration :
+    IBinaryFactory<SpeedOverrides>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    SpeedOverrides IBinaryFactory<SpeedOverrides>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpeedOverrides.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Spell_Registration :
+    IBinaryFactory<Spell>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1864,9 +5196,21 @@ internal partial class Spell_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Spell.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Spell(formKey, release.ToSkyrimRelease());
+    Spell IBinaryFactory<Spell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Spell.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SpellHasCastingPerkConditionData_Registration : IBinaryFactory<SpellHasCastingPerkConditionData>
+{
+    SpellHasCastingPerkConditionData IBinaryFactory<SpellHasCastingPerkConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpellHasCastingPerkConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class SpellHasKeywordConditionData_Registration : IBinaryFactory<SpellHasKeywordConditionData>
+{
+    SpellHasKeywordConditionData IBinaryFactory<SpellHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpellHasKeywordConditionData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Static_Registration :
+    IBinaryFactory<Static>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1874,9 +5218,11 @@ internal partial class Static_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Static.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Static(formKey, release.ToSkyrimRelease());
+    Static IBinaryFactory<Static>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Static.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class StoryManagerBranchNode_Registration :
+    IBinaryFactory<StoryManagerBranchNode>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1884,9 +5230,11 @@ internal partial class StoryManagerBranchNode_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerBranchNode.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerBranchNode(formKey, release.ToSkyrimRelease());
+    StoryManagerBranchNode IBinaryFactory<StoryManagerBranchNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerBranchNode.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class StoryManagerEventNode_Registration :
+    IBinaryFactory<StoryManagerEventNode>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1894,9 +5242,16 @@ internal partial class StoryManagerEventNode_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerEventNode.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerEventNode(formKey, release.ToSkyrimRelease());
+    StoryManagerEventNode IBinaryFactory<StoryManagerEventNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerEventNode.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class StoryManagerQuest_Registration : IBinaryFactory<StoryManagerQuest>
+{
+    StoryManagerQuest IBinaryFactory<StoryManagerQuest>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerQuest.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class StoryManagerQuestNode_Registration :
+    IBinaryFactory<StoryManagerQuestNode>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1904,9 +5259,11 @@ internal partial class StoryManagerQuestNode_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerQuestNode.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerQuestNode(formKey, release.ToSkyrimRelease());
+    StoryManagerQuestNode IBinaryFactory<StoryManagerQuestNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerQuestNode.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class TalkingActivator_Registration :
+    IBinaryFactory<TalkingActivator>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1914,14 +5271,19 @@ internal partial class TalkingActivator_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TalkingActivator.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TalkingActivator(formKey, release.ToSkyrimRelease());
+    TalkingActivator IBinaryFactory<TalkingActivator>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TalkingActivator.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class TeleportDestination_Registration : ITriggeringRecordRegistration
+internal partial class TeleportDestination_Registration :
+    IBinaryFactory<TeleportDestination>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    TeleportDestination IBinaryFactory<TeleportDestination>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TeleportDestination.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class TextureSet_Registration :
+    IBinaryFactory<TextureSet>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1929,19 +5291,42 @@ internal partial class TextureSet_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => TextureSet.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TextureSet(formKey, release.ToSkyrimRelease());
+    TextureSet IBinaryFactory<TextureSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TextureSet.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class TopicReference_Registration : ITriggeringRecordRegistration
+internal partial class TintAssets_Registration : IBinaryFactory<TintAssets>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    TintAssets IBinaryFactory<TintAssets>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintAssets.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class TopicReferenceSubtype_Registration : ITriggeringRecordRegistration
+internal partial class TintLayer_Registration : IBinaryFactory<TintLayer>
+{
+    TintLayer IBinaryFactory<TintLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintLayer.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class TintPreset_Registration : IBinaryFactory<TintPreset>
+{
+    TintPreset IBinaryFactory<TintPreset>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintPreset.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class TopicReference_Registration :
+    IBinaryFactory<TopicReference>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    TopicReference IBinaryFactory<TopicReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TopicReference.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class TopicReferenceSubtype_Registration :
+    IBinaryFactory<TopicReferenceSubtype>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    TopicReferenceSubtype IBinaryFactory<TopicReferenceSubtype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TopicReferenceSubtype.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Tree_Registration :
+    IBinaryFactory<Tree>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1949,19 +5334,42 @@ internal partial class Tree_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Tree.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Tree(formKey, release.ToSkyrimRelease());
+    Tree IBinaryFactory<Tree>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Tree.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class VendorValues_Registration : ITriggeringRecordRegistration
+internal partial class UniqueActorReference_Registration : IBinaryFactory<UniqueActorReference>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    UniqueActorReference IBinaryFactory<UniqueActorReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UniqueActorReference.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class VirtualMachineAdapter_Registration : ITriggeringRecordRegistration
+internal partial class UnknownConditionData_Registration : IBinaryFactory<UnknownConditionData>
+{
+    UnknownConditionData IBinaryFactory<UnknownConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UnknownConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class UntypedOwner_Registration : IBinaryFactory<UntypedOwner>
+{
+    UntypedOwner IBinaryFactory<UntypedOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UntypedOwner.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class VendorValues_Registration :
+    IBinaryFactory<VendorValues>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    VendorValues IBinaryFactory<VendorValues>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VendorValues.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class VirtualMachineAdapter_Registration :
+    IBinaryFactory<VirtualMachineAdapter>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    VirtualMachineAdapter IBinaryFactory<VirtualMachineAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VirtualMachineAdapter.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class VisualEffect_Registration :
+    IBinaryFactory<VisualEffect>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1969,9 +5377,11 @@ internal partial class VisualEffect_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VisualEffect.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VisualEffect(formKey, release.ToSkyrimRelease());
+    VisualEffect IBinaryFactory<VisualEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VisualEffect.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class VoiceType_Registration :
+    IBinaryFactory<VoiceType>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1979,9 +5389,11 @@ internal partial class VoiceType_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VoiceType(formKey, release.ToSkyrimRelease());
+    VoiceType IBinaryFactory<VoiceType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VoiceType.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class VolumetricLighting_Registration :
+    IBinaryFactory<VolumetricLighting>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1989,9 +5401,11 @@ internal partial class VolumetricLighting_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => VolumetricLighting.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VolumetricLighting(formKey, release.ToSkyrimRelease());
+    VolumetricLighting IBinaryFactory<VolumetricLighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VolumetricLighting.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Water_Registration :
+    IBinaryFactory<Water>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1999,19 +5413,27 @@ internal partial class Water_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Water.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Water(formKey, release.ToSkyrimRelease());
+    Water IBinaryFactory<Water>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Water.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WaterReflection_Registration : ITriggeringRecordRegistration
+internal partial class WaterReflection_Registration :
+    IBinaryFactory<WaterReflection>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WaterReflection IBinaryFactory<WaterReflection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterReflection.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WaterVelocity_Registration : ITriggeringRecordRegistration
+internal partial class WaterVelocity_Registration :
+    IBinaryFactory<WaterVelocity>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WaterVelocity IBinaryFactory<WaterVelocity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterVelocity.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Weapon_Registration :
+    IBinaryFactory<Weapon>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2019,19 +5441,27 @@ internal partial class Weapon_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weapon.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weapon(formKey, release.ToSkyrimRelease());
+    Weapon IBinaryFactory<Weapon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Weapon.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WeaponBasicStats_Registration : ITriggeringRecordRegistration
+internal partial class WeaponBasicStats_Registration :
+    IBinaryFactory<WeaponBasicStats>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeaponBasicStats IBinaryFactory<WeaponBasicStats>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponBasicStats.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WeaponData_Registration : ITriggeringRecordRegistration
+internal partial class WeaponData_Registration :
+    IBinaryFactory<WeaponData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeaponData IBinaryFactory<WeaponData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Weather_Registration :
+    IBinaryFactory<Weather>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2039,29 +5469,58 @@ internal partial class Weather_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToSkyrimRelease());
+    Weather IBinaryFactory<Weather>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Weather.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WeatherAmbientColorSet_Registration : ITriggeringRecordRegistration
+internal partial class WeatherAlpha_Registration : IBinaryFactory<WeatherAlpha>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeatherAlpha IBinaryFactory<WeatherAlpha>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherAlpha.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WeatherImageSpaces_Registration : ITriggeringRecordRegistration
+internal partial class WeatherAmbientColorSet_Registration :
+    IBinaryFactory<WeatherAmbientColorSet>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeatherAmbientColorSet IBinaryFactory<WeatherAmbientColorSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherAmbientColorSet.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WeatherSound_Registration : ITriggeringRecordRegistration
+internal partial class WeatherColor_Registration : IBinaryFactory<WeatherColor>
 {
-    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeatherColor IBinaryFactory<WeatherColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherColor.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WeatherVolumetricLighting_Registration : ITriggeringRecordRegistration
+internal partial class WeatherImageSpaces_Registration :
+    IBinaryFactory<WeatherImageSpaces>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeatherImageSpaces IBinaryFactory<WeatherImageSpaces>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherImageSpaces.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class WeatherSound_Registration :
+    IBinaryFactory<WeatherSound>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeatherSound IBinaryFactory<WeatherSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherSound.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class WeatherType_Registration : IBinaryFactory<WeatherType>
+{
+    WeatherType IBinaryFactory<WeatherType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherType.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class WeatherVolumetricLighting_Registration :
+    IBinaryFactory<WeatherVolumetricLighting>,
+    ITriggeringRecordRegistration
+{
+    RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WeatherVolumetricLighting IBinaryFactory<WeatherVolumetricLighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherVolumetricLighting.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class WordOfPower_Registration :
+    IBinaryFactory<WordOfPower>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2069,14 +5528,19 @@ internal partial class WordOfPower_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WordOfPower.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WordOfPower(formKey, release.ToSkyrimRelease());
+    WordOfPower IBinaryFactory<WordOfPower>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WordOfPower.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WorkbenchData_Registration : ITriggeringRecordRegistration
+internal partial class WorkbenchData_Registration :
+    IBinaryFactory<WorkbenchData>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WorkbenchData IBinaryFactory<WorkbenchData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorkbenchData.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class Worldspace_Registration :
+    IBinaryFactory<Worldspace>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2084,46 +5548,86 @@ internal partial class Worldspace_Registration :
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToSkyrimRelease());
+    Worldspace IBinaryFactory<Worldspace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Worldspace.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class WorldspaceBlock_Registration :
+    IBinaryFactory<WorldspaceBlock>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WorldspaceBlock.GrupRecordType;
+    WorldspaceBlock IBinaryFactory<WorldspaceBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceBlock.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WorldspaceGridReference_Registration : ITriggeringRecordRegistration
+internal partial class WorldspaceGridReference_Registration :
+    IBinaryFactory<WorldspaceGridReference>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WorldspaceGridReference IBinaryFactory<WorldspaceGridReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceGridReference.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WorldspaceLandDefaults_Registration : ITriggeringRecordRegistration
+internal partial class WorldspaceLandDefaults_Registration :
+    IBinaryFactory<WorldspaceLandDefaults>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WorldspaceLandDefaults IBinaryFactory<WorldspaceLandDefaults>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceLandDefaults.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WorldspaceMap_Registration : ITriggeringRecordRegistration
+internal partial class WorldspaceMap_Registration :
+    IBinaryFactory<WorldspaceMap>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WorldspaceMap IBinaryFactory<WorldspaceMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceMap.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WorldspaceMaxHeight_Registration : ITriggeringRecordRegistration
+internal partial class WorldspaceMaxHeight_Registration :
+    IBinaryFactory<WorldspaceMaxHeight>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WorldspaceMaxHeight IBinaryFactory<WorldspaceMaxHeight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceMaxHeight.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class WorldspaceParent_Registration : ITriggeringRecordRegistration
+internal partial class WorldspaceNavmeshParent_Registration : IBinaryFactory<WorldspaceNavmeshParent>
+{
+    WorldspaceNavmeshParent IBinaryFactory<WorldspaceNavmeshParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceNavmeshParent.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class WorldspaceParent_Registration :
+    IBinaryFactory<WorldspaceParent>,
+    ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    WorldspaceParent IBinaryFactory<WorldspaceParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceParent.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class WorldspaceReference_Registration : IBinaryFactory<WorldspaceReference>
+{
+    WorldspaceReference IBinaryFactory<WorldspaceReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceReference.CreateFromBinary(frame, translationParams);
 }
 
 internal partial class WorldspaceSubBlock_Registration :
+    IBinaryFactory<WorldspaceSubBlock>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WorldspaceSubBlock.GrupRecordType;
+    WorldspaceSubBlock IBinaryFactory<WorldspaceSubBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceSubBlock.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class WornApparelHasKeywordCountConditionData_Registration : IBinaryFactory<WornApparelHasKeywordCountConditionData>
+{
+    WornApparelHasKeywordCountConditionData IBinaryFactory<WornApparelHasKeywordCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WornApparelHasKeywordCountConditionData.CreateFromBinary(frame, translationParams);
+}
+
+internal partial class WornHasKeywordConditionData_Registration : IBinaryFactory<WornHasKeywordConditionData>
+{
+    WornHasKeywordConditionData IBinaryFactory<WornHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WornHasKeywordConditionData.CreateFromBinary(frame, translationParams);
 }
 
