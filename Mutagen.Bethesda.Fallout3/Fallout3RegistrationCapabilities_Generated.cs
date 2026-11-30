@@ -6,6 +6,7 @@
 */
 #nullable enable
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
@@ -15,6 +16,7 @@ namespace Mutagen.Bethesda.Fallout3;
 
 internal partial class AcousticSpace_Registration :
     IBinaryFactory<AcousticSpace>,
+    IBinaryOverlayFactory<IAcousticSpaceGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -23,26 +25,32 @@ internal partial class AcousticSpace_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => AcousticSpace.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AcousticSpace(formKey, release.ToFallout3Release());
     AcousticSpace IBinaryFactory<AcousticSpace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AcousticSpace.CreateFromBinary(frame, translationParams);
+    IAcousticSpaceGetter IBinaryOverlayFactory<IAcousticSpaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AcousticSpaceBinaryOverlay.AcousticSpaceFactory(stream, package, translationParams);
 }
 
 internal partial class ActivateParent_Registration :
     IBinaryFactory<ActivateParent>,
+    IBinaryOverlayFactory<IActivateParentGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ActivateParent IBinaryFactory<ActivateParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActivateParent.CreateFromBinary(frame, translationParams);
+    IActivateParentGetter IBinaryOverlayFactory<IActivateParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActivateParentBinaryOverlay.ActivateParentFactory(stream, package, translationParams);
 }
 
 internal partial class ActivateParents_Registration :
     IBinaryFactory<ActivateParents>,
+    IBinaryOverlayFactory<IActivateParentsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ActivateParents IBinaryFactory<ActivateParents>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActivateParents.CreateFromBinary(frame, translationParams);
+    IActivateParentsGetter IBinaryOverlayFactory<IActivateParentsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActivateParentsBinaryOverlay.ActivateParentsFactory(stream, package, translationParams);
 }
 
 internal partial class Activator_Registration :
     IBinaryFactory<Activator>,
+    IBinaryOverlayFactory<IActivatorGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -51,10 +59,12 @@ internal partial class Activator_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Activator.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Activator(formKey, release.ToFallout3Release());
     Activator IBinaryFactory<Activator>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Activator.CreateFromBinary(frame, translationParams);
+    IActivatorGetter IBinaryOverlayFactory<IActivatorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActivatorBinaryOverlay.ActivatorFactory(stream, package, translationParams);
 }
 
 internal partial class ActorValueInformation_Registration :
     IBinaryFactory<ActorValueInformation>,
+    IBinaryOverlayFactory<IActorValueInformationGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -63,10 +73,12 @@ internal partial class ActorValueInformation_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ActorValueInformation.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ActorValueInformation(formKey, release.ToFallout3Release());
     ActorValueInformation IBinaryFactory<ActorValueInformation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorValueInformation.CreateFromBinary(frame, translationParams);
+    IActorValueInformationGetter IBinaryOverlayFactory<IActorValueInformationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActorValueInformationBinaryOverlay.ActorValueInformationFactory(stream, package, translationParams);
 }
 
 internal partial class AddonNode_Registration :
     IBinaryFactory<AddonNode>,
+    IBinaryOverlayFactory<IAddonNodeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -75,28 +87,38 @@ internal partial class AddonNode_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => AddonNode.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AddonNode(formKey, release.ToFallout3Release());
     AddonNode IBinaryFactory<AddonNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AddonNode.CreateFromBinary(frame, translationParams);
+    IAddonNodeGetter IBinaryOverlayFactory<IAddonNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AddonNodeBinaryOverlay.AddonNodeFactory(stream, package, translationParams);
 }
 
 internal partial class AlphaLayer_Registration :
     IBinaryFactory<AlphaLayer>,
+    IBinaryOverlayFactory<IAlphaLayerGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     AlphaLayer IBinaryFactory<AlphaLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlphaLayer.CreateFromBinary(frame, translationParams);
+    IAlphaLayerGetter IBinaryOverlayFactory<IAlphaLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AlphaLayerBinaryOverlay.AlphaLayerFactory(stream, package, translationParams);
 }
 
-internal partial class AlphaLayerData_Registration : IBinaryFactory<AlphaLayerData>
+internal partial class AlphaLayerData_Registration :
+    IBinaryFactory<AlphaLayerData>,
+    IBinaryOverlayFactory<IAlphaLayerDataGetter>
 {
     AlphaLayerData IBinaryFactory<AlphaLayerData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlphaLayerData.CreateFromBinary(frame, translationParams);
+    IAlphaLayerDataGetter IBinaryOverlayFactory<IAlphaLayerDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AlphaLayerDataBinaryOverlay.AlphaLayerDataFactory(stream, package, translationParams);
 }
 
-internal partial class AlternateTexture_Registration : IBinaryFactory<AlternateTexture>
+internal partial class AlternateTexture_Registration :
+    IBinaryFactory<AlternateTexture>,
+    IBinaryOverlayFactory<IAlternateTextureGetter>
 {
     AlternateTexture IBinaryFactory<AlternateTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlternateTexture.CreateFromBinary(frame, translationParams);
+    IAlternateTextureGetter IBinaryOverlayFactory<IAlternateTextureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AlternateTextureBinaryOverlay.AlternateTextureFactory(stream, package, translationParams);
 }
 
 internal partial class AmmoEffect_Registration :
     IBinaryFactory<AmmoEffect>,
+    IBinaryOverlayFactory<IAmmoEffectGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -105,10 +127,12 @@ internal partial class AmmoEffect_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => AmmoEffect.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AmmoEffect(formKey, release.ToFallout3Release());
     AmmoEffect IBinaryFactory<AmmoEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmmoEffect.CreateFromBinary(frame, translationParams);
+    IAmmoEffectGetter IBinaryOverlayFactory<IAmmoEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmmoEffectBinaryOverlay.AmmoEffectFactory(stream, package, translationParams);
 }
 
 internal partial class Ammunition_Registration :
     IBinaryFactory<Ammunition>,
+    IBinaryOverlayFactory<IAmmunitionGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -117,18 +141,22 @@ internal partial class Ammunition_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Ammunition.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ammunition(formKey, release.ToFallout3Release());
     Ammunition IBinaryFactory<Ammunition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ammunition.CreateFromBinary(frame, translationParams);
+    IAmmunitionGetter IBinaryOverlayFactory<IAmmunitionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmmunitionBinaryOverlay.AmmunitionFactory(stream, package, translationParams);
 }
 
 internal partial class AmmunitionExtraData_Registration :
     IBinaryFactory<AmmunitionExtraData>,
+    IBinaryOverlayFactory<IAmmunitionExtraDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     AmmunitionExtraData IBinaryFactory<AmmunitionExtraData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmmunitionExtraData.CreateFromBinary(frame, translationParams);
+    IAmmunitionExtraDataGetter IBinaryOverlayFactory<IAmmunitionExtraDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmmunitionExtraDataBinaryOverlay.AmmunitionExtraDataFactory(stream, package, translationParams);
 }
 
 internal partial class AnimatedObject_Registration :
     IBinaryFactory<AnimatedObject>,
+    IBinaryOverlayFactory<IAnimatedObjectGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -137,6 +165,7 @@ internal partial class AnimatedObject_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimatedObject(formKey, release.ToFallout3Release());
     AnimatedObject IBinaryFactory<AnimatedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AnimatedObject.CreateFromBinary(frame, translationParams);
+    IAnimatedObjectGetter IBinaryOverlayFactory<IAnimatedObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AnimatedObjectBinaryOverlay.AnimatedObjectFactory(stream, package, translationParams);
 }
 
 internal partial class APerkEffect_Registration : ITriggeringRecordRegistration
@@ -151,6 +180,7 @@ internal partial class APerkEntryPointEffect_Registration : ITriggeringRecordReg
 
 internal partial class Armor_Registration :
     IBinaryFactory<Armor>,
+    IBinaryOverlayFactory<IArmorGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -159,10 +189,12 @@ internal partial class Armor_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Armor.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Armor(formKey, release.ToFallout3Release());
     Armor IBinaryFactory<Armor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Armor.CreateFromBinary(frame, translationParams);
+    IArmorGetter IBinaryOverlayFactory<IArmorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorBinaryOverlay.ArmorFactory(stream, package, translationParams);
 }
 
 internal partial class ArmorAddon_Registration :
     IBinaryFactory<ArmorAddon>,
+    IBinaryOverlayFactory<IArmorAddonGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -171,46 +203,64 @@ internal partial class ArmorAddon_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToFallout3Release());
     ArmorAddon IBinaryFactory<ArmorAddon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddon.CreateFromBinary(frame, translationParams);
+    IArmorAddonGetter IBinaryOverlayFactory<IArmorAddonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonBinaryOverlay.ArmorAddonFactory(stream, package, translationParams);
 }
 
 internal partial class ArmorAnimationSound_Registration :
     IBinaryFactory<ArmorAnimationSound>,
+    IBinaryOverlayFactory<IArmorAnimationSoundGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ArmorAnimationSound IBinaryFactory<ArmorAnimationSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAnimationSound.CreateFromBinary(frame, translationParams);
+    IArmorAnimationSoundGetter IBinaryOverlayFactory<IArmorAnimationSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAnimationSoundBinaryOverlay.ArmorAnimationSoundFactory(stream, package, translationParams);
 }
 
-internal partial class AudioData_Registration : IBinaryFactory<AudioData>
+internal partial class AudioData_Registration :
+    IBinaryFactory<AudioData>,
+    IBinaryOverlayFactory<IAudioDataGetter>
 {
     AudioData IBinaryFactory<AudioData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AudioData.CreateFromBinary(frame, translationParams);
+    IAudioDataGetter IBinaryOverlayFactory<IAudioDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AudioDataBinaryOverlay.AudioDataFactory(stream, package, translationParams);
 }
 
-internal partial class BaseLayer_Registration : IBinaryFactory<BaseLayer>
+internal partial class BaseLayer_Registration :
+    IBinaryFactory<BaseLayer>,
+    IBinaryOverlayFactory<IBaseLayerGetter>
 {
     BaseLayer IBinaryFactory<BaseLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BaseLayer.CreateFromBinary(frame, translationParams);
+    IBaseLayerGetter IBinaryOverlayFactory<IBaseLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BaseLayerBinaryOverlay.BaseLayerFactory(stream, package, translationParams);
 }
 
 internal partial class BipedData_Registration :
     IBinaryFactory<BipedData>,
+    IBinaryOverlayFactory<IBipedDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     BipedData IBinaryFactory<BipedData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BipedData.CreateFromBinary(frame, translationParams);
+    IBipedDataGetter IBinaryOverlayFactory<IBipedDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BipedDataBinaryOverlay.BipedDataFactory(stream, package, translationParams);
 }
 
-internal partial class BodyData_Registration : IBinaryFactory<BodyData>
+internal partial class BodyData_Registration :
+    IBinaryFactory<BodyData>,
+    IBinaryOverlayFactory<IBodyDataGetter>
 {
     BodyData IBinaryFactory<BodyData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyData.CreateFromBinary(frame, translationParams);
+    IBodyDataGetter IBinaryOverlayFactory<IBodyDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyDataBinaryOverlay.BodyDataFactory(stream, package, translationParams);
 }
 
-internal partial class BodyPart_Registration : IBinaryFactory<BodyPart>
+internal partial class BodyPart_Registration :
+    IBinaryFactory<BodyPart>,
+    IBinaryOverlayFactory<IBodyPartGetter>
 {
     BodyPart IBinaryFactory<BodyPart>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPart.CreateFromBinary(frame, translationParams);
+    IBodyPartGetter IBinaryOverlayFactory<IBodyPartGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyPartBinaryOverlay.BodyPartFactory(stream, package, translationParams);
 }
 
 internal partial class BodyPartData_Registration :
     IBinaryFactory<BodyPartData>,
+    IBinaryOverlayFactory<IBodyPartDataGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -219,15 +269,20 @@ internal partial class BodyPartData_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BodyPartData(formKey, release.ToFallout3Release());
     BodyPartData IBinaryFactory<BodyPartData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPartData.CreateFromBinary(frame, translationParams);
+    IBodyPartDataGetter IBinaryOverlayFactory<IBodyPartDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyPartDataBinaryOverlay.BodyPartDataFactory(stream, package, translationParams);
 }
 
-internal partial class BodyPartItem_Registration : IBinaryFactory<BodyPartItem>
+internal partial class BodyPartItem_Registration :
+    IBinaryFactory<BodyPartItem>,
+    IBinaryOverlayFactory<IBodyPartItemGetter>
 {
     BodyPartItem IBinaryFactory<BodyPartItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPartItem.CreateFromBinary(frame, translationParams);
+    IBodyPartItemGetter IBinaryOverlayFactory<IBodyPartItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyPartItemBinaryOverlay.BodyPartItemFactory(stream, package, translationParams);
 }
 
 internal partial class Book_Registration :
     IBinaryFactory<Book>,
+    IBinaryOverlayFactory<IBookGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -236,15 +291,20 @@ internal partial class Book_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Book.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Book(formKey, release.ToFallout3Release());
     Book IBinaryFactory<Book>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Book.CreateFromBinary(frame, translationParams);
+    IBookGetter IBinaryOverlayFactory<IBookGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BookBinaryOverlay.BookFactory(stream, package, translationParams);
 }
 
-internal partial class Bounding_Registration : IBinaryFactory<Bounding>
+internal partial class Bounding_Registration :
+    IBinaryFactory<Bounding>,
+    IBinaryOverlayFactory<IBoundingGetter>
 {
     Bounding IBinaryFactory<Bounding>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Bounding.CreateFromBinary(frame, translationParams);
+    IBoundingGetter IBinaryOverlayFactory<IBoundingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoundingBinaryOverlay.BoundingFactory(stream, package, translationParams);
 }
 
 internal partial class CameraPath_Registration :
     IBinaryFactory<CameraPath>,
+    IBinaryOverlayFactory<ICameraPathGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -253,10 +313,12 @@ internal partial class CameraPath_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => CameraPath.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraPath(formKey, release.ToFallout3Release());
     CameraPath IBinaryFactory<CameraPath>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CameraPath.CreateFromBinary(frame, translationParams);
+    ICameraPathGetter IBinaryOverlayFactory<ICameraPathGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CameraPathBinaryOverlay.CameraPathFactory(stream, package, translationParams);
 }
 
 internal partial class CameraShot_Registration :
     IBinaryFactory<CameraShot>,
+    IBinaryOverlayFactory<ICameraShotGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -265,10 +327,12 @@ internal partial class CameraShot_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => CameraShot.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraShot(formKey, release.ToFallout3Release());
     CameraShot IBinaryFactory<CameraShot>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CameraShot.CreateFromBinary(frame, translationParams);
+    ICameraShotGetter IBinaryOverlayFactory<ICameraShotGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CameraShotBinaryOverlay.CameraShotFactory(stream, package, translationParams);
 }
 
 internal partial class CaravanCard_Registration :
     IBinaryFactory<CaravanCard>,
+    IBinaryOverlayFactory<ICaravanCardGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -277,10 +341,12 @@ internal partial class CaravanCard_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => CaravanCard.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanCard(formKey, release.ToFallout3Release());
     CaravanCard IBinaryFactory<CaravanCard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CaravanCard.CreateFromBinary(frame, translationParams);
+    ICaravanCardGetter IBinaryOverlayFactory<ICaravanCardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CaravanCardBinaryOverlay.CaravanCardFactory(stream, package, translationParams);
 }
 
 internal partial class CaravanDeck_Registration :
     IBinaryFactory<CaravanDeck>,
+    IBinaryOverlayFactory<ICaravanDeckGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -289,10 +355,12 @@ internal partial class CaravanDeck_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => CaravanDeck.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanDeck(formKey, release.ToFallout3Release());
     CaravanDeck IBinaryFactory<CaravanDeck>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CaravanDeck.CreateFromBinary(frame, translationParams);
+    ICaravanDeckGetter IBinaryOverlayFactory<ICaravanDeckGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CaravanDeckBinaryOverlay.CaravanDeckFactory(stream, package, translationParams);
 }
 
 internal partial class CaravanMoney_Registration :
     IBinaryFactory<CaravanMoney>,
+    IBinaryOverlayFactory<ICaravanMoneyGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -301,10 +369,12 @@ internal partial class CaravanMoney_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => CaravanMoney.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanMoney(formKey, release.ToFallout3Release());
     CaravanMoney IBinaryFactory<CaravanMoney>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CaravanMoney.CreateFromBinary(frame, translationParams);
+    ICaravanMoneyGetter IBinaryOverlayFactory<ICaravanMoneyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CaravanMoneyBinaryOverlay.CaravanMoneyFactory(stream, package, translationParams);
 }
 
 internal partial class Casino_Registration :
     IBinaryFactory<Casino>,
+    IBinaryOverlayFactory<ICasinoGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -313,10 +383,12 @@ internal partial class Casino_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Casino.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Casino(formKey, release.ToFallout3Release());
     Casino IBinaryFactory<Casino>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Casino.CreateFromBinary(frame, translationParams);
+    ICasinoGetter IBinaryOverlayFactory<ICasinoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CasinoBinaryOverlay.CasinoFactory(stream, package, translationParams);
 }
 
 internal partial class CasinoChip_Registration :
     IBinaryFactory<CasinoChip>,
+    IBinaryOverlayFactory<ICasinoChipGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -325,10 +397,12 @@ internal partial class CasinoChip_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => CasinoChip.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CasinoChip(formKey, release.ToFallout3Release());
     CasinoChip IBinaryFactory<CasinoChip>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CasinoChip.CreateFromBinary(frame, translationParams);
+    ICasinoChipGetter IBinaryOverlayFactory<ICasinoChipGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CasinoChipBinaryOverlay.CasinoChipFactory(stream, package, translationParams);
 }
 
 internal partial class Cell_Registration :
     IBinaryFactory<Cell>,
+    IBinaryOverlayFactory<ICellGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -337,46 +411,56 @@ internal partial class Cell_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Cell(formKey, release.ToFallout3Release());
     Cell IBinaryFactory<Cell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Cell.CreateFromBinary(frame, translationParams);
+    ICellGetter IBinaryOverlayFactory<ICellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellBinaryOverlay.CellFactory(stream, package, translationParams);
 }
 
 internal partial class CellBlock_Registration :
     IBinaryFactory<CellBlock>,
+    IBinaryOverlayFactory<ICellBlockGetter>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CellBlock.GrupRecordType;
     CellBlock IBinaryFactory<CellBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellBlock.CreateFromBinary(frame, translationParams);
+    ICellBlockGetter IBinaryOverlayFactory<ICellBlockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellBlockBinaryOverlay.CellBlockFactory(stream, package, translationParams);
 }
 
 internal partial class CellGrid_Registration :
     IBinaryFactory<CellGrid>,
+    IBinaryOverlayFactory<ICellGridGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     CellGrid IBinaryFactory<CellGrid>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellGrid.CreateFromBinary(frame, translationParams);
+    ICellGridGetter IBinaryOverlayFactory<ICellGridGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellGridBinaryOverlay.CellGridFactory(stream, package, translationParams);
 }
 
 internal partial class CellLighting_Registration :
     IBinaryFactory<CellLighting>,
+    IBinaryOverlayFactory<ICellLightingGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     CellLighting IBinaryFactory<CellLighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellLighting.CreateFromBinary(frame, translationParams);
+    ICellLightingGetter IBinaryOverlayFactory<ICellLightingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellLightingBinaryOverlay.CellLightingFactory(stream, package, translationParams);
 }
 
 internal partial class CellSubBlock_Registration :
     IBinaryFactory<CellSubBlock>,
+    IBinaryOverlayFactory<ICellSubBlockGetter>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => CellSubBlock.GrupRecordType;
     CellSubBlock IBinaryFactory<CellSubBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellSubBlock.CreateFromBinary(frame, translationParams);
+    ICellSubBlockGetter IBinaryOverlayFactory<ICellSubBlockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellSubBlockBinaryOverlay.CellSubBlockFactory(stream, package, translationParams);
 }
 
 internal partial class Challenge_Registration :
     IBinaryFactory<Challenge>,
+    IBinaryOverlayFactory<IChallengeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -385,10 +469,12 @@ internal partial class Challenge_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Challenge.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Challenge(formKey, release.ToFallout3Release());
     Challenge IBinaryFactory<Challenge>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Challenge.CreateFromBinary(frame, translationParams);
+    IChallengeGetter IBinaryOverlayFactory<IChallengeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ChallengeBinaryOverlay.ChallengeFactory(stream, package, translationParams);
 }
 
 internal partial class Class_Registration :
     IBinaryFactory<Class>,
+    IBinaryOverlayFactory<IClassGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -397,10 +483,12 @@ internal partial class Class_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Class(formKey, release.ToFallout3Release());
     Class IBinaryFactory<Class>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Class.CreateFromBinary(frame, translationParams);
+    IClassGetter IBinaryOverlayFactory<IClassGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClassBinaryOverlay.ClassFactory(stream, package, translationParams);
 }
 
 internal partial class Climate_Registration :
     IBinaryFactory<Climate>,
+    IBinaryOverlayFactory<IClimateGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -409,15 +497,20 @@ internal partial class Climate_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToFallout3Release());
     Climate IBinaryFactory<Climate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Climate.CreateFromBinary(frame, translationParams);
+    IClimateGetter IBinaryOverlayFactory<IClimateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClimateBinaryOverlay.ClimateFactory(stream, package, translationParams);
 }
 
-internal partial class ColorFrame_Registration : IBinaryFactory<ColorFrame>
+internal partial class ColorFrame_Registration :
+    IBinaryFactory<ColorFrame>,
+    IBinaryOverlayFactory<IColorFrameGetter>
 {
     ColorFrame IBinaryFactory<ColorFrame>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ColorFrame.CreateFromBinary(frame, translationParams);
+    IColorFrameGetter IBinaryOverlayFactory<IColorFrameGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ColorFrameBinaryOverlay.ColorFrameFactory(stream, package, translationParams);
 }
 
 internal partial class CombatStyle_Registration :
     IBinaryFactory<CombatStyle>,
+    IBinaryOverlayFactory<ICombatStyleGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -426,18 +519,22 @@ internal partial class CombatStyle_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => CombatStyle.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CombatStyle(formKey, release.ToFallout3Release());
     CombatStyle IBinaryFactory<CombatStyle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyle.CreateFromBinary(frame, translationParams);
+    ICombatStyleGetter IBinaryOverlayFactory<ICombatStyleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleBinaryOverlay.CombatStyleFactory(stream, package, translationParams);
 }
 
 internal partial class Condition_Registration :
     IBinaryFactory<Condition>,
+    IBinaryOverlayFactory<IConditionGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     Condition IBinaryFactory<Condition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Condition.CreateFromBinary(frame, translationParams);
+    IConditionGetter IBinaryOverlayFactory<IConditionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConditionBinaryOverlay.ConditionFactory(stream, package, translationParams);
 }
 
 internal partial class ConstructibleObject_Registration :
     IBinaryFactory<ConstructibleObject>,
+    IBinaryOverlayFactory<IConstructibleObjectGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -446,10 +543,12 @@ internal partial class ConstructibleObject_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ConstructibleObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConstructibleObject(formKey, release.ToFallout3Release());
     ConstructibleObject IBinaryFactory<ConstructibleObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConstructibleObject.CreateFromBinary(frame, translationParams);
+    IConstructibleObjectGetter IBinaryOverlayFactory<IConstructibleObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConstructibleObjectBinaryOverlay.ConstructibleObjectFactory(stream, package, translationParams);
 }
 
 internal partial class Container_Registration :
     IBinaryFactory<Container>,
+    IBinaryOverlayFactory<IContainerGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -458,26 +557,32 @@ internal partial class Container_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Container(formKey, release.ToFallout3Release());
     Container IBinaryFactory<Container>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Container.CreateFromBinary(frame, translationParams);
+    IContainerGetter IBinaryOverlayFactory<IContainerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ContainerBinaryOverlay.ContainerFactory(stream, package, translationParams);
 }
 
 internal partial class ContainerEntry_Registration :
     IBinaryFactory<ContainerEntry>,
+    IBinaryOverlayFactory<IContainerEntryGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ContainerEntry IBinaryFactory<ContainerEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ContainerEntry.CreateFromBinary(frame, translationParams);
+    IContainerEntryGetter IBinaryOverlayFactory<IContainerEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ContainerEntryBinaryOverlay.ContainerEntryFactory(stream, package, translationParams);
 }
 
 internal partial class ContainerItem_Registration :
     IBinaryFactory<ContainerItem>,
+    IBinaryOverlayFactory<IContainerItemGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ContainerItem IBinaryFactory<ContainerItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ContainerItem.CreateFromBinary(frame, translationParams);
+    IContainerItemGetter IBinaryOverlayFactory<IContainerItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ContainerItemBinaryOverlay.ContainerItemFactory(stream, package, translationParams);
 }
 
 internal partial class Creature_Registration :
     IBinaryFactory<Creature>,
+    IBinaryOverlayFactory<ICreatureGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -486,47 +591,60 @@ internal partial class Creature_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Creature.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Creature(formKey, release.ToFallout3Release());
     Creature IBinaryFactory<Creature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Creature.CreateFromBinary(frame, translationParams);
+    ICreatureGetter IBinaryOverlayFactory<ICreatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureBinaryOverlay.CreatureFactory(stream, package, translationParams);
 }
 
 internal partial class CreatureAIData_Registration :
     IBinaryFactory<CreatureAIData>,
+    IBinaryOverlayFactory<ICreatureAIDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     CreatureAIData IBinaryFactory<CreatureAIData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureAIData.CreateFromBinary(frame, translationParams);
+    ICreatureAIDataGetter IBinaryOverlayFactory<ICreatureAIDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureAIDataBinaryOverlay.CreatureAIDataFactory(stream, package, translationParams);
 }
 
 internal partial class CreatureConfiguration_Registration :
     IBinaryFactory<CreatureConfiguration>,
+    IBinaryOverlayFactory<ICreatureConfigurationGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     CreatureConfiguration IBinaryFactory<CreatureConfiguration>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureConfiguration.CreateFromBinary(frame, translationParams);
+    ICreatureConfigurationGetter IBinaryOverlayFactory<ICreatureConfigurationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureConfigurationBinaryOverlay.CreatureConfigurationFactory(stream, package, translationParams);
 }
 
 internal partial class CreatureData_Registration :
     IBinaryFactory<CreatureData>,
+    IBinaryOverlayFactory<ICreatureDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     CreatureData IBinaryFactory<CreatureData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureData.CreateFromBinary(frame, translationParams);
+    ICreatureDataGetter IBinaryOverlayFactory<ICreatureDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureDataBinaryOverlay.CreatureDataFactory(stream, package, translationParams);
 }
 
 internal partial class CreatureSoundItem_Registration :
     IBinaryFactory<CreatureSoundItem>,
+    IBinaryOverlayFactory<ICreatureSoundItemGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     CreatureSoundItem IBinaryFactory<CreatureSoundItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureSoundItem.CreateFromBinary(frame, translationParams);
+    ICreatureSoundItemGetter IBinaryOverlayFactory<ICreatureSoundItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureSoundItemBinaryOverlay.CreatureSoundItemFactory(stream, package, translationParams);
 }
 
-internal partial class CreatureSoundType_Registration : IBinaryFactory<CreatureSoundType>
+internal partial class CreatureSoundType_Registration :
+    IBinaryFactory<CreatureSoundType>,
+    IBinaryOverlayFactory<ICreatureSoundTypeGetter>
 {
     CreatureSoundType IBinaryFactory<CreatureSoundType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureSoundType.CreateFromBinary(frame, translationParams);
+    ICreatureSoundTypeGetter IBinaryOverlayFactory<ICreatureSoundTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureSoundTypeBinaryOverlay.CreatureSoundTypeFactory(stream, package, translationParams);
 }
 
 internal partial class Debris_Registration :
     IBinaryFactory<Debris>,
+    IBinaryOverlayFactory<IDebrisGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -535,26 +653,32 @@ internal partial class Debris_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Debris.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Debris(formKey, release.ToFallout3Release());
     Debris IBinaryFactory<Debris>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Debris.CreateFromBinary(frame, translationParams);
+    IDebrisGetter IBinaryOverlayFactory<IDebrisGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DebrisBinaryOverlay.DebrisFactory(stream, package, translationParams);
 }
 
 internal partial class DebrisModel_Registration :
     IBinaryFactory<DebrisModel>,
+    IBinaryOverlayFactory<IDebrisModelGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DebrisModel IBinaryFactory<DebrisModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DebrisModel.CreateFromBinary(frame, translationParams);
+    IDebrisModelGetter IBinaryOverlayFactory<IDebrisModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DebrisModelBinaryOverlay.DebrisModelFactory(stream, package, translationParams);
 }
 
 internal partial class Decal_Registration :
     IBinaryFactory<Decal>,
+    IBinaryOverlayFactory<IDecalGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     Decal IBinaryFactory<Decal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Decal.CreateFromBinary(frame, translationParams);
+    IDecalGetter IBinaryOverlayFactory<IDecalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DecalBinaryOverlay.DecalFactory(stream, package, translationParams);
 }
 
 internal partial class DefaultObjectManager_Registration :
     IBinaryFactory<DefaultObjectManager>,
+    IBinaryOverlayFactory<IDefaultObjectManagerGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -563,10 +687,12 @@ internal partial class DefaultObjectManager_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => DefaultObjectManager.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DefaultObjectManager(formKey, release.ToFallout3Release());
     DefaultObjectManager IBinaryFactory<DefaultObjectManager>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DefaultObjectManager.CreateFromBinary(frame, translationParams);
+    IDefaultObjectManagerGetter IBinaryOverlayFactory<IDefaultObjectManagerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DefaultObjectManagerBinaryOverlay.DefaultObjectManagerFactory(stream, package, translationParams);
 }
 
 internal partial class DehydrationStage_Registration :
     IBinaryFactory<DehydrationStage>,
+    IBinaryOverlayFactory<IDehydrationStageGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -575,55 +701,70 @@ internal partial class DehydrationStage_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => DehydrationStage.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DehydrationStage(formKey, release.ToFallout3Release());
     DehydrationStage IBinaryFactory<DehydrationStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DehydrationStage.CreateFromBinary(frame, translationParams);
+    IDehydrationStageGetter IBinaryOverlayFactory<IDehydrationStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DehydrationStageBinaryOverlay.DehydrationStageFactory(stream, package, translationParams);
 }
 
 internal partial class DestructableData_Registration :
     IBinaryFactory<DestructableData>,
+    IBinaryOverlayFactory<IDestructableDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DestructableData IBinaryFactory<DestructableData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructableData.CreateFromBinary(frame, translationParams);
+    IDestructableDataGetter IBinaryOverlayFactory<IDestructableDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructableDataBinaryOverlay.DestructableDataFactory(stream, package, translationParams);
 }
 
-internal partial class Destructible_Registration : IBinaryFactory<Destructible>
+internal partial class Destructible_Registration :
+    IBinaryFactory<Destructible>,
+    IBinaryOverlayFactory<IDestructibleGetter>
 {
     Destructible IBinaryFactory<Destructible>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Destructible.CreateFromBinary(frame, translationParams);
+    IDestructibleGetter IBinaryOverlayFactory<IDestructibleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructibleBinaryOverlay.DestructibleFactory(stream, package, translationParams);
 }
 
 internal partial class DestructionStage_Registration :
     IBinaryFactory<DestructionStage>,
+    IBinaryOverlayFactory<IDestructionStageGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DestructionStage IBinaryFactory<DestructionStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructionStage.CreateFromBinary(frame, translationParams);
+    IDestructionStageGetter IBinaryOverlayFactory<IDestructionStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructionStageBinaryOverlay.DestructionStageFactory(stream, package, translationParams);
 }
 
 internal partial class DestructionStageData_Registration :
     IBinaryFactory<DestructionStageData>,
+    IBinaryOverlayFactory<IDestructionStageDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DestructionStageData IBinaryFactory<DestructionStageData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructionStageData.CreateFromBinary(frame, translationParams);
+    IDestructionStageDataGetter IBinaryOverlayFactory<IDestructionStageDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructionStageDataBinaryOverlay.DestructionStageDataFactory(stream, package, translationParams);
 }
 
 internal partial class DialogResponse_Registration :
     IBinaryFactory<DialogResponse>,
+    IBinaryOverlayFactory<IDialogResponseGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DialogResponse IBinaryFactory<DialogResponse>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponse.CreateFromBinary(frame, translationParams);
+    IDialogResponseGetter IBinaryOverlayFactory<IDialogResponseGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponseBinaryOverlay.DialogResponseFactory(stream, package, translationParams);
 }
 
 internal partial class DialogResponseData_Registration :
     IBinaryFactory<DialogResponseData>,
+    IBinaryOverlayFactory<IDialogResponseDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DialogResponseData IBinaryFactory<DialogResponseData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponseData.CreateFromBinary(frame, translationParams);
+    IDialogResponseDataGetter IBinaryOverlayFactory<IDialogResponseDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponseDataBinaryOverlay.DialogResponseDataFactory(stream, package, translationParams);
 }
 
 internal partial class DialogResponses_Registration :
     IBinaryFactory<DialogResponses>,
+    IBinaryOverlayFactory<IDialogResponsesGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -632,18 +773,22 @@ internal partial class DialogResponses_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogResponses(formKey, release.ToFallout3Release());
     DialogResponses IBinaryFactory<DialogResponses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponses.CreateFromBinary(frame, translationParams);
+    IDialogResponsesGetter IBinaryOverlayFactory<IDialogResponsesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponsesBinaryOverlay.DialogResponsesFactory(stream, package, translationParams);
 }
 
 internal partial class DialogResponsesData_Registration :
     IBinaryFactory<DialogResponsesData>,
+    IBinaryOverlayFactory<IDialogResponsesDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DialogResponsesData IBinaryFactory<DialogResponsesData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponsesData.CreateFromBinary(frame, translationParams);
+    IDialogResponsesDataGetter IBinaryOverlayFactory<IDialogResponsesDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponsesDataBinaryOverlay.DialogResponsesDataFactory(stream, package, translationParams);
 }
 
 internal partial class DialogTopic_Registration :
     IBinaryFactory<DialogTopic>,
+    IBinaryOverlayFactory<IDialogTopicGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -652,23 +797,30 @@ internal partial class DialogTopic_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogTopic(formKey, release.ToFallout3Release());
     DialogTopic IBinaryFactory<DialogTopic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogTopic.CreateFromBinary(frame, translationParams);
+    IDialogTopicGetter IBinaryOverlayFactory<IDialogTopicGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogTopicBinaryOverlay.DialogTopicFactory(stream, package, translationParams);
 }
 
-internal partial class DialogTopicAssociatedQuest_Registration : IBinaryFactory<DialogTopicAssociatedQuest>
+internal partial class DialogTopicAssociatedQuest_Registration :
+    IBinaryFactory<DialogTopicAssociatedQuest>,
+    IBinaryOverlayFactory<IDialogTopicAssociatedQuestGetter>
 {
     DialogTopicAssociatedQuest IBinaryFactory<DialogTopicAssociatedQuest>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogTopicAssociatedQuest.CreateFromBinary(frame, translationParams);
+    IDialogTopicAssociatedQuestGetter IBinaryOverlayFactory<IDialogTopicAssociatedQuestGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogTopicAssociatedQuestBinaryOverlay.DialogTopicAssociatedQuestFactory(stream, package, translationParams);
 }
 
 internal partial class DialogTopicSharedInfo_Registration :
     IBinaryFactory<DialogTopicSharedInfo>,
+    IBinaryOverlayFactory<IDialogTopicSharedInfoGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     DialogTopicSharedInfo IBinaryFactory<DialogTopicSharedInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogTopicSharedInfo.CreateFromBinary(frame, translationParams);
+    IDialogTopicSharedInfoGetter IBinaryOverlayFactory<IDialogTopicSharedInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogTopicSharedInfoBinaryOverlay.DialogTopicSharedInfoFactory(stream, package, translationParams);
 }
 
 internal partial class Door_Registration :
     IBinaryFactory<Door>,
+    IBinaryOverlayFactory<IDoorGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -677,23 +829,30 @@ internal partial class Door_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Door(formKey, release.ToFallout3Release());
     Door IBinaryFactory<Door>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Door.CreateFromBinary(frame, translationParams);
+    IDoorGetter IBinaryOverlayFactory<IDoorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DoorBinaryOverlay.DoorFactory(stream, package, translationParams);
 }
 
-internal partial class Effect_Registration : IBinaryFactory<Effect>
+internal partial class Effect_Registration :
+    IBinaryFactory<Effect>,
+    IBinaryOverlayFactory<IEffectGetter>
 {
     Effect IBinaryFactory<Effect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Effect.CreateFromBinary(frame, translationParams);
+    IEffectGetter IBinaryOverlayFactory<IEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectBinaryOverlay.EffectFactory(stream, package, translationParams);
 }
 
 internal partial class EffectData_Registration :
     IBinaryFactory<EffectData>,
+    IBinaryOverlayFactory<IEffectDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     EffectData IBinaryFactory<EffectData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectData.CreateFromBinary(frame, translationParams);
+    IEffectDataGetter IBinaryOverlayFactory<IEffectDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectDataBinaryOverlay.EffectDataFactory(stream, package, translationParams);
 }
 
 internal partial class EffectShader_Registration :
     IBinaryFactory<EffectShader>,
+    IBinaryOverlayFactory<IEffectShaderGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -702,26 +861,32 @@ internal partial class EffectShader_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectShader(formKey, release.ToFallout3Release());
     EffectShader IBinaryFactory<EffectShader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectShader.CreateFromBinary(frame, translationParams);
+    IEffectShaderGetter IBinaryOverlayFactory<IEffectShaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectShaderBinaryOverlay.EffectShaderFactory(stream, package, translationParams);
 }
 
 internal partial class EffectShaderData_Registration :
     IBinaryFactory<EffectShaderData>,
+    IBinaryOverlayFactory<IEffectShaderDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     EffectShaderData IBinaryFactory<EffectShaderData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectShaderData.CreateFromBinary(frame, translationParams);
+    IEffectShaderDataGetter IBinaryOverlayFactory<IEffectShaderDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectShaderDataBinaryOverlay.EffectShaderDataFactory(stream, package, translationParams);
 }
 
 internal partial class EnableParent_Registration :
     IBinaryFactory<EnableParent>,
+    IBinaryOverlayFactory<IEnableParentGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     EnableParent IBinaryFactory<EnableParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EnableParent.CreateFromBinary(frame, translationParams);
+    IEnableParentGetter IBinaryOverlayFactory<IEnableParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EnableParentBinaryOverlay.EnableParentFactory(stream, package, translationParams);
 }
 
 internal partial class EncounterZone_Registration :
     IBinaryFactory<EncounterZone>,
+    IBinaryOverlayFactory<IEncounterZoneGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -730,10 +895,12 @@ internal partial class EncounterZone_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => EncounterZone.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EncounterZone(formKey, release.ToFallout3Release());
     EncounterZone IBinaryFactory<EncounterZone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EncounterZone.CreateFromBinary(frame, translationParams);
+    IEncounterZoneGetter IBinaryOverlayFactory<IEncounterZoneGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EncounterZoneBinaryOverlay.EncounterZoneFactory(stream, package, translationParams);
 }
 
 internal partial class Explosion_Registration :
     IBinaryFactory<Explosion>,
+    IBinaryOverlayFactory<IExplosionGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -742,18 +909,22 @@ internal partial class Explosion_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Explosion.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Explosion(formKey, release.ToFallout3Release());
     Explosion IBinaryFactory<Explosion>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Explosion.CreateFromBinary(frame, translationParams);
+    IExplosionGetter IBinaryOverlayFactory<IExplosionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ExplosionBinaryOverlay.ExplosionFactory(stream, package, translationParams);
 }
 
 internal partial class ExtraData_Registration :
     IBinaryFactory<ExtraData>,
+    IBinaryOverlayFactory<IExtraDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ExtraData IBinaryFactory<ExtraData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExtraData.CreateFromBinary(frame, translationParams);
+    IExtraDataGetter IBinaryOverlayFactory<IExtraDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ExtraDataBinaryOverlay.ExtraDataFactory(stream, package, translationParams);
 }
 
 internal partial class Eye_Registration :
     IBinaryFactory<Eye>,
+    IBinaryOverlayFactory<IEyeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -762,10 +933,12 @@ internal partial class Eye_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Eye.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eye(formKey, release.ToFallout3Release());
     Eye IBinaryFactory<Eye>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Eye.CreateFromBinary(frame, translationParams);
+    IEyeGetter IBinaryOverlayFactory<IEyeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EyeBinaryOverlay.EyeFactory(stream, package, translationParams);
 }
 
 internal partial class Eyes_Registration :
     IBinaryFactory<Eyes>,
+    IBinaryOverlayFactory<IEyesGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -774,15 +947,20 @@ internal partial class Eyes_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Eyes.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eyes(formKey, release.ToFallout3Release());
     Eyes IBinaryFactory<Eyes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Eyes.CreateFromBinary(frame, translationParams);
+    IEyesGetter IBinaryOverlayFactory<IEyesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EyesBinaryOverlay.EyesFactory(stream, package, translationParams);
 }
 
-internal partial class FaceGenData_Registration : IBinaryFactory<FaceGenData>
+internal partial class FaceGenData_Registration :
+    IBinaryFactory<FaceGenData>,
+    IBinaryOverlayFactory<IFaceGenDataGetter>
 {
     FaceGenData IBinaryFactory<FaceGenData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceGenData.CreateFromBinary(frame, translationParams);
+    IFaceGenDataGetter IBinaryOverlayFactory<IFaceGenDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FaceGenDataBinaryOverlay.FaceGenDataFactory(stream, package, translationParams);
 }
 
 internal partial class Faction_Registration :
     IBinaryFactory<Faction>,
+    IBinaryOverlayFactory<IFactionGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -791,11 +969,15 @@ internal partial class Faction_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Faction(formKey, release.ToFallout3Release());
     Faction IBinaryFactory<Faction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Faction.CreateFromBinary(frame, translationParams);
+    IFactionGetter IBinaryOverlayFactory<IFactionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FactionBinaryOverlay.FactionFactory(stream, package, translationParams);
 }
 
-internal partial class FactionOwner_Registration : IBinaryFactory<FactionOwner>
+internal partial class FactionOwner_Registration :
+    IBinaryFactory<FactionOwner>,
+    IBinaryOverlayFactory<IFactionOwnerGetter>
 {
     FactionOwner IBinaryFactory<FactionOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FactionOwner.CreateFromBinary(frame, translationParams);
+    IFactionOwnerGetter IBinaryOverlayFactory<IFactionOwnerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FactionOwnerBinaryOverlay.FactionOwnerFactory(stream, package, translationParams);
 }
 
 internal partial class Fallout3Group_Registration : ITriggeringRecordRegistration
@@ -815,24 +997,29 @@ internal partial class Fallout3Mod_Registration : ITriggeringRecordRegistration
 
 internal partial class Fallout3ModHeader_Registration :
     IBinaryFactory<Fallout3ModHeader>,
+    IBinaryOverlayFactory<IFallout3ModHeaderGetter>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => Fallout3ModHeader.GrupRecordType;
     Fallout3ModHeader IBinaryFactory<Fallout3ModHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Fallout3ModHeader.CreateFromBinary(frame, translationParams);
+    IFallout3ModHeaderGetter IBinaryOverlayFactory<IFallout3ModHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => Fallout3ModHeaderBinaryOverlay.Fallout3ModHeaderFactory(stream, package, translationParams);
 }
 
 internal partial class FootstepMaterials_Registration :
     IBinaryFactory<FootstepMaterials>,
+    IBinaryOverlayFactory<IFootstepMaterialsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     FootstepMaterials IBinaryFactory<FootstepMaterials>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FootstepMaterials.CreateFromBinary(frame, translationParams);
+    IFootstepMaterialsGetter IBinaryOverlayFactory<IFootstepMaterialsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FootstepMaterialsBinaryOverlay.FootstepMaterialsFactory(stream, package, translationParams);
 }
 
 internal partial class FormList_Registration :
     IBinaryFactory<FormList>,
+    IBinaryOverlayFactory<IFormListGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -841,10 +1028,12 @@ internal partial class FormList_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => FormList.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FormList(formKey, release.ToFallout3Release());
     FormList IBinaryFactory<FormList>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FormList.CreateFromBinary(frame, translationParams);
+    IFormListGetter IBinaryOverlayFactory<IFormListGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FormListBinaryOverlay.FormListFactory(stream, package, translationParams);
 }
 
 internal partial class Furniture_Registration :
     IBinaryFactory<Furniture>,
+    IBinaryOverlayFactory<IFurnitureGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -853,6 +1042,7 @@ internal partial class Furniture_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Furniture.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Furniture(formKey, release.ToFallout3Release());
     Furniture IBinaryFactory<Furniture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Furniture.CreateFromBinary(frame, translationParams);
+    IFurnitureGetter IBinaryOverlayFactory<IFurnitureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FurnitureBinaryOverlay.FurnitureFactory(stream, package, translationParams);
 }
 
 internal partial class GameSetting_Registration :
@@ -865,6 +1055,7 @@ internal partial class GameSetting_Registration :
 
 internal partial class GameSettingFloat_Registration :
     IBinaryFactory<GameSettingFloat>,
+    IBinaryOverlayFactory<IGameSettingFloatGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -873,10 +1064,12 @@ internal partial class GameSettingFloat_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingFloat.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingFloat(formKey, release.ToFallout3Release());
     GameSettingFloat IBinaryFactory<GameSettingFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingFloat.CreateFromBinary(frame, translationParams);
+    IGameSettingFloatGetter IBinaryOverlayFactory<IGameSettingFloatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingFloatBinaryOverlay.GameSettingFloatFactory(stream, package, translationParams);
 }
 
 internal partial class GameSettingInt_Registration :
     IBinaryFactory<GameSettingInt>,
+    IBinaryOverlayFactory<IGameSettingIntGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -885,10 +1078,12 @@ internal partial class GameSettingInt_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingInt(formKey, release.ToFallout3Release());
     GameSettingInt IBinaryFactory<GameSettingInt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingInt.CreateFromBinary(frame, translationParams);
+    IGameSettingIntGetter IBinaryOverlayFactory<IGameSettingIntGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingIntBinaryOverlay.GameSettingIntFactory(stream, package, translationParams);
 }
 
 internal partial class GameSettingString_Registration :
     IBinaryFactory<GameSettingString>,
+    IBinaryOverlayFactory<IGameSettingStringGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -897,6 +1092,7 @@ internal partial class GameSettingString_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => GameSettingString.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingString(formKey, release.ToFallout3Release());
     GameSettingString IBinaryFactory<GameSettingString>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingString.CreateFromBinary(frame, translationParams);
+    IGameSettingStringGetter IBinaryOverlayFactory<IGameSettingStringGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingStringBinaryOverlay.GameSettingStringFactory(stream, package, translationParams);
 }
 
 internal partial class Global_Registration :
@@ -909,6 +1105,7 @@ internal partial class Global_Registration :
 
 internal partial class GlobalFloat_Registration :
     IBinaryFactory<GlobalFloat>,
+    IBinaryOverlayFactory<IGlobalFloatGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -917,10 +1114,12 @@ internal partial class GlobalFloat_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalFloat.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalFloat(formKey, release.ToFallout3Release());
     GlobalFloat IBinaryFactory<GlobalFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalFloat.CreateFromBinary(frame, translationParams);
+    IGlobalFloatGetter IBinaryOverlayFactory<IGlobalFloatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalFloatBinaryOverlay.GlobalFloatFactory(stream, package, translationParams);
 }
 
 internal partial class GlobalInt_Registration :
     IBinaryFactory<GlobalInt>,
+    IBinaryOverlayFactory<IGlobalIntGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -929,10 +1128,12 @@ internal partial class GlobalInt_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalInt.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalInt(formKey, release.ToFallout3Release());
     GlobalInt IBinaryFactory<GlobalInt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalInt.CreateFromBinary(frame, translationParams);
+    IGlobalIntGetter IBinaryOverlayFactory<IGlobalIntGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalIntBinaryOverlay.GlobalIntFactory(stream, package, translationParams);
 }
 
 internal partial class GlobalShort_Registration :
     IBinaryFactory<GlobalShort>,
+    IBinaryOverlayFactory<IGlobalShortGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -941,10 +1142,12 @@ internal partial class GlobalShort_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalShort.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalShort(formKey, release.ToFallout3Release());
     GlobalShort IBinaryFactory<GlobalShort>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalShort.CreateFromBinary(frame, translationParams);
+    IGlobalShortGetter IBinaryOverlayFactory<IGlobalShortGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalShortBinaryOverlay.GlobalShortFactory(stream, package, translationParams);
 }
 
 internal partial class GlobalUnknown_Registration :
     IBinaryFactory<GlobalUnknown>,
+    IBinaryOverlayFactory<IGlobalUnknownGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -953,10 +1156,12 @@ internal partial class GlobalUnknown_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => GlobalUnknown.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalUnknown(formKey, release.ToFallout3Release());
     GlobalUnknown IBinaryFactory<GlobalUnknown>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalUnknown.CreateFromBinary(frame, translationParams);
+    IGlobalUnknownGetter IBinaryOverlayFactory<IGlobalUnknownGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalUnknownBinaryOverlay.GlobalUnknownFactory(stream, package, translationParams);
 }
 
 internal partial class Grass_Registration :
     IBinaryFactory<Grass>,
+    IBinaryOverlayFactory<IGrassGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -965,10 +1170,12 @@ internal partial class Grass_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Grass.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Grass(formKey, release.ToFallout3Release());
     Grass IBinaryFactory<Grass>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Grass.CreateFromBinary(frame, translationParams);
+    IGrassGetter IBinaryOverlayFactory<IGrassGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GrassBinaryOverlay.GrassFactory(stream, package, translationParams);
 }
 
 internal partial class Hair_Registration :
     IBinaryFactory<Hair>,
+    IBinaryOverlayFactory<IHairGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -977,23 +1184,30 @@ internal partial class Hair_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Hair.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hair(formKey, release.ToFallout3Release());
     Hair IBinaryFactory<Hair>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Hair.CreateFromBinary(frame, translationParams);
+    IHairGetter IBinaryOverlayFactory<IHairGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HairBinaryOverlay.HairFactory(stream, package, translationParams);
 }
 
 internal partial class HavokData_Registration :
     IBinaryFactory<HavokData>,
+    IBinaryOverlayFactory<IHavokDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     HavokData IBinaryFactory<HavokData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HavokData.CreateFromBinary(frame, translationParams);
+    IHavokDataGetter IBinaryOverlayFactory<IHavokDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HavokDataBinaryOverlay.HavokDataFactory(stream, package, translationParams);
 }
 
-internal partial class HeadData_Registration : IBinaryFactory<HeadData>
+internal partial class HeadData_Registration :
+    IBinaryFactory<HeadData>,
+    IBinaryOverlayFactory<IHeadDataGetter>
 {
     HeadData IBinaryFactory<HeadData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadData.CreateFromBinary(frame, translationParams);
+    IHeadDataGetter IBinaryOverlayFactory<IHeadDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadDataBinaryOverlay.HeadDataFactory(stream, package, translationParams);
 }
 
 internal partial class HeadPart_Registration :
     IBinaryFactory<HeadPart>,
+    IBinaryOverlayFactory<IHeadPartGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1002,15 +1216,20 @@ internal partial class HeadPart_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => HeadPart.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HeadPart(formKey, release.ToFallout3Release());
     HeadPart IBinaryFactory<HeadPart>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPart.CreateFromBinary(frame, translationParams);
+    IHeadPartGetter IBinaryOverlayFactory<IHeadPartGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadPartBinaryOverlay.HeadPartFactory(stream, package, translationParams);
 }
 
-internal partial class HeadPartItem_Registration : IBinaryFactory<HeadPartItem>
+internal partial class HeadPartItem_Registration :
+    IBinaryFactory<HeadPartItem>,
+    IBinaryOverlayFactory<IHeadPartItemGetter>
 {
     HeadPartItem IBinaryFactory<HeadPartItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPartItem.CreateFromBinary(frame, translationParams);
+    IHeadPartItemGetter IBinaryOverlayFactory<IHeadPartItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadPartItemBinaryOverlay.HeadPartItemFactory(stream, package, translationParams);
 }
 
 internal partial class HungerStage_Registration :
     IBinaryFactory<HungerStage>,
+    IBinaryOverlayFactory<IHungerStageGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1019,18 +1238,22 @@ internal partial class HungerStage_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => HungerStage.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HungerStage(formKey, release.ToFallout3Release());
     HungerStage IBinaryFactory<HungerStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HungerStage.CreateFromBinary(frame, translationParams);
+    IHungerStageGetter IBinaryOverlayFactory<IHungerStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HungerStageBinaryOverlay.HungerStageFactory(stream, package, translationParams);
 }
 
 internal partial class Icons_Registration :
     IBinaryFactory<Icons>,
+    IBinaryOverlayFactory<IIconsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     Icons IBinaryFactory<Icons>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Icons.CreateFromBinary(frame, translationParams);
+    IIconsGetter IBinaryOverlayFactory<IIconsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IconsBinaryOverlay.IconsFactory(stream, package, translationParams);
 }
 
 internal partial class IdleAnimation_Registration :
     IBinaryFactory<IdleAnimation>,
+    IBinaryOverlayFactory<IIdleAnimationGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1039,26 +1262,32 @@ internal partial class IdleAnimation_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleAnimation(formKey, release.ToFallout3Release());
     IdleAnimation IBinaryFactory<IdleAnimation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleAnimation.CreateFromBinary(frame, translationParams);
+    IIdleAnimationGetter IBinaryOverlayFactory<IIdleAnimationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IdleAnimationBinaryOverlay.IdleAnimationFactory(stream, package, translationParams);
 }
 
 internal partial class IdleAnimationData_Registration :
     IBinaryFactory<IdleAnimationData>,
+    IBinaryOverlayFactory<IIdleAnimationDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     IdleAnimationData IBinaryFactory<IdleAnimationData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleAnimationData.CreateFromBinary(frame, translationParams);
+    IIdleAnimationDataGetter IBinaryOverlayFactory<IIdleAnimationDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IdleAnimationDataBinaryOverlay.IdleAnimationDataFactory(stream, package, translationParams);
 }
 
 internal partial class IdleAnimationRelatedAnimations_Registration :
     IBinaryFactory<IdleAnimationRelatedAnimations>,
+    IBinaryOverlayFactory<IIdleAnimationRelatedAnimationsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     IdleAnimationRelatedAnimations IBinaryFactory<IdleAnimationRelatedAnimations>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleAnimationRelatedAnimations.CreateFromBinary(frame, translationParams);
+    IIdleAnimationRelatedAnimationsGetter IBinaryOverlayFactory<IIdleAnimationRelatedAnimationsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IdleAnimationRelatedAnimationsBinaryOverlay.IdleAnimationRelatedAnimationsFactory(stream, package, translationParams);
 }
 
 internal partial class IdleMarker_Registration :
     IBinaryFactory<IdleMarker>,
+    IBinaryOverlayFactory<IIdleMarkerGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1067,10 +1296,12 @@ internal partial class IdleMarker_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => IdleMarker.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleMarker(formKey, release.ToFallout3Release());
     IdleMarker IBinaryFactory<IdleMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleMarker.CreateFromBinary(frame, translationParams);
+    IIdleMarkerGetter IBinaryOverlayFactory<IIdleMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IdleMarkerBinaryOverlay.IdleMarkerFactory(stream, package, translationParams);
 }
 
 internal partial class ImageSpace_Registration :
     IBinaryFactory<ImageSpace>,
+    IBinaryOverlayFactory<IImageSpaceGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1079,10 +1310,12 @@ internal partial class ImageSpace_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpace.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpace(formKey, release.ToFallout3Release());
     ImageSpace IBinaryFactory<ImageSpace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpace.CreateFromBinary(frame, translationParams);
+    IImageSpaceGetter IBinaryOverlayFactory<IImageSpaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceBinaryOverlay.ImageSpaceFactory(stream, package, translationParams);
 }
 
 internal partial class ImageSpaceAdapter_Registration :
     IBinaryFactory<ImageSpaceAdapter>,
+    IBinaryOverlayFactory<IImageSpaceAdapterGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1091,10 +1324,12 @@ internal partial class ImageSpaceAdapter_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ImageSpaceAdapter.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpaceAdapter(formKey, release.ToFallout3Release());
     ImageSpaceAdapter IBinaryFactory<ImageSpaceAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceAdapter.CreateFromBinary(frame, translationParams);
+    IImageSpaceAdapterGetter IBinaryOverlayFactory<IImageSpaceAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceAdapterBinaryOverlay.ImageSpaceAdapterFactory(stream, package, translationParams);
 }
 
 internal partial class Impact_Registration :
     IBinaryFactory<Impact>,
+    IBinaryOverlayFactory<IImpactGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1103,10 +1338,12 @@ internal partial class Impact_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Impact.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Impact(formKey, release.ToFallout3Release());
     Impact IBinaryFactory<Impact>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Impact.CreateFromBinary(frame, translationParams);
+    IImpactGetter IBinaryOverlayFactory<IImpactGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImpactBinaryOverlay.ImpactFactory(stream, package, translationParams);
 }
 
 internal partial class ImpactDataSet_Registration :
     IBinaryFactory<ImpactDataSet>,
+    IBinaryOverlayFactory<IImpactDataSetGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1115,10 +1352,12 @@ internal partial class ImpactDataSet_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ImpactDataSet.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImpactDataSet(formKey, release.ToFallout3Release());
     ImpactDataSet IBinaryFactory<ImpactDataSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImpactDataSet.CreateFromBinary(frame, translationParams);
+    IImpactDataSetGetter IBinaryOverlayFactory<IImpactDataSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImpactDataSetBinaryOverlay.ImpactDataSetFactory(stream, package, translationParams);
 }
 
 internal partial class Ingestible_Registration :
     IBinaryFactory<Ingestible>,
+    IBinaryOverlayFactory<IIngestibleGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1127,10 +1366,12 @@ internal partial class Ingestible_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Ingestible.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingestible(formKey, release.ToFallout3Release());
     Ingestible IBinaryFactory<Ingestible>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ingestible.CreateFromBinary(frame, translationParams);
+    IIngestibleGetter IBinaryOverlayFactory<IIngestibleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IngestibleBinaryOverlay.IngestibleFactory(stream, package, translationParams);
 }
 
 internal partial class Ingredient_Registration :
     IBinaryFactory<Ingredient>,
+    IBinaryOverlayFactory<IIngredientGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1139,15 +1380,20 @@ internal partial class Ingredient_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Ingredient.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ingredient(formKey, release.ToFallout3Release());
     Ingredient IBinaryFactory<Ingredient>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ingredient.CreateFromBinary(frame, translationParams);
+    IIngredientGetter IBinaryOverlayFactory<IIngredientGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IngredientBinaryOverlay.IngredientFactory(stream, package, translationParams);
 }
 
-internal partial class IslandData_Registration : IBinaryFactory<IslandData>
+internal partial class IslandData_Registration :
+    IBinaryFactory<IslandData>,
+    IBinaryOverlayFactory<IIslandDataGetter>
 {
     IslandData IBinaryFactory<IslandData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IslandData.CreateFromBinary(frame, translationParams);
+    IIslandDataGetter IBinaryOverlayFactory<IIslandDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IslandDataBinaryOverlay.IslandDataFactory(stream, package, translationParams);
 }
 
 internal partial class ItemMod_Registration :
     IBinaryFactory<ItemMod>,
+    IBinaryOverlayFactory<IItemModGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1156,10 +1402,12 @@ internal partial class ItemMod_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ItemMod.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ItemMod(formKey, release.ToFallout3Release());
     ItemMod IBinaryFactory<ItemMod>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ItemMod.CreateFromBinary(frame, translationParams);
+    IItemModGetter IBinaryOverlayFactory<IItemModGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ItemModBinaryOverlay.ItemModFactory(stream, package, translationParams);
 }
 
 internal partial class Key_Registration :
     IBinaryFactory<Key>,
+    IBinaryOverlayFactory<IKeyGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1168,15 +1416,20 @@ internal partial class Key_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Key.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Key(formKey, release.ToFallout3Release());
     Key IBinaryFactory<Key>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Key.CreateFromBinary(frame, translationParams);
+    IKeyGetter IBinaryOverlayFactory<IKeyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => KeyBinaryOverlay.KeyFactory(stream, package, translationParams);
 }
 
-internal partial class KeyFrame_Registration : IBinaryFactory<KeyFrame>
+internal partial class KeyFrame_Registration :
+    IBinaryFactory<KeyFrame>,
+    IBinaryOverlayFactory<IKeyFrameGetter>
 {
     KeyFrame IBinaryFactory<KeyFrame>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => KeyFrame.CreateFromBinary(frame, translationParams);
+    IKeyFrameGetter IBinaryOverlayFactory<IKeyFrameGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => KeyFrameBinaryOverlay.KeyFrameFactory(stream, package, translationParams);
 }
 
 internal partial class Landscape_Registration :
     IBinaryFactory<Landscape>,
+    IBinaryOverlayFactory<ILandscapeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1185,10 +1438,12 @@ internal partial class Landscape_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Landscape.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Landscape(formKey, release.ToFallout3Release());
     Landscape IBinaryFactory<Landscape>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Landscape.CreateFromBinary(frame, translationParams);
+    ILandscapeGetter IBinaryOverlayFactory<ILandscapeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LandscapeBinaryOverlay.LandscapeFactory(stream, package, translationParams);
 }
 
 internal partial class LandscapeTexture_Registration :
     IBinaryFactory<LandscapeTexture>,
+    IBinaryOverlayFactory<ILandscapeTextureGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1197,26 +1452,32 @@ internal partial class LandscapeTexture_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => LandscapeTexture.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandscapeTexture(formKey, release.ToFallout3Release());
     LandscapeTexture IBinaryFactory<LandscapeTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandscapeTexture.CreateFromBinary(frame, translationParams);
+    ILandscapeTextureGetter IBinaryOverlayFactory<ILandscapeTextureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LandscapeTextureBinaryOverlay.LandscapeTextureFactory(stream, package, translationParams);
 }
 
 internal partial class LandscapeVertexHeightMap_Registration :
     IBinaryFactory<LandscapeVertexHeightMap>,
+    IBinaryOverlayFactory<ILandscapeVertexHeightMapGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LandscapeVertexHeightMap IBinaryFactory<LandscapeVertexHeightMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandscapeVertexHeightMap.CreateFromBinary(frame, translationParams);
+    ILandscapeVertexHeightMapGetter IBinaryOverlayFactory<ILandscapeVertexHeightMapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LandscapeVertexHeightMapBinaryOverlay.LandscapeVertexHeightMapFactory(stream, package, translationParams);
 }
 
 internal partial class LayerHeader_Registration :
     IBinaryFactory<LayerHeader>,
+    IBinaryOverlayFactory<ILayerHeaderGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LayerHeader IBinaryFactory<LayerHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LayerHeader.CreateFromBinary(frame, translationParams);
+    ILayerHeaderGetter IBinaryOverlayFactory<ILayerHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LayerHeaderBinaryOverlay.LayerHeaderFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledCreature_Registration :
     IBinaryFactory<LeveledCreature>,
+    IBinaryOverlayFactory<ILeveledCreatureGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1225,26 +1486,32 @@ internal partial class LeveledCreature_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledCreature.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledCreature(formKey, release.ToFallout3Release());
     LeveledCreature IBinaryFactory<LeveledCreature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledCreature.CreateFromBinary(frame, translationParams);
+    ILeveledCreatureGetter IBinaryOverlayFactory<ILeveledCreatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledCreatureBinaryOverlay.LeveledCreatureFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledCreatureEntry_Registration :
     IBinaryFactory<LeveledCreatureEntry>,
+    IBinaryOverlayFactory<ILeveledCreatureEntryGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LeveledCreatureEntry IBinaryFactory<LeveledCreatureEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledCreatureEntry.CreateFromBinary(frame, translationParams);
+    ILeveledCreatureEntryGetter IBinaryOverlayFactory<ILeveledCreatureEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledCreatureEntryBinaryOverlay.LeveledCreatureEntryFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledCreatureEntryData_Registration :
     IBinaryFactory<LeveledCreatureEntryData>,
+    IBinaryOverlayFactory<ILeveledCreatureEntryDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LeveledCreatureEntryData IBinaryFactory<LeveledCreatureEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledCreatureEntryData.CreateFromBinary(frame, translationParams);
+    ILeveledCreatureEntryDataGetter IBinaryOverlayFactory<ILeveledCreatureEntryDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledCreatureEntryDataBinaryOverlay.LeveledCreatureEntryDataFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledItem_Registration :
     IBinaryFactory<LeveledItem>,
+    IBinaryOverlayFactory<ILeveledItemGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1253,26 +1520,32 @@ internal partial class LeveledItem_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledItem.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledItem(formKey, release.ToFallout3Release());
     LeveledItem IBinaryFactory<LeveledItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItem.CreateFromBinary(frame, translationParams);
+    ILeveledItemGetter IBinaryOverlayFactory<ILeveledItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledItemBinaryOverlay.LeveledItemFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledItemEntry_Registration :
     IBinaryFactory<LeveledItemEntry>,
+    IBinaryOverlayFactory<ILeveledItemEntryGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LeveledItemEntry IBinaryFactory<LeveledItemEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItemEntry.CreateFromBinary(frame, translationParams);
+    ILeveledItemEntryGetter IBinaryOverlayFactory<ILeveledItemEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledItemEntryBinaryOverlay.LeveledItemEntryFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledItemEntryData_Registration :
     IBinaryFactory<LeveledItemEntryData>,
+    IBinaryOverlayFactory<ILeveledItemEntryDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LeveledItemEntryData IBinaryFactory<LeveledItemEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItemEntryData.CreateFromBinary(frame, translationParams);
+    ILeveledItemEntryDataGetter IBinaryOverlayFactory<ILeveledItemEntryDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledItemEntryDataBinaryOverlay.LeveledItemEntryDataFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledNpc_Registration :
     IBinaryFactory<LeveledNpc>,
+    IBinaryOverlayFactory<ILeveledNpcGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1281,26 +1554,32 @@ internal partial class LeveledNpc_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => LeveledNpc.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledNpc(formKey, release.ToFallout3Release());
     LeveledNpc IBinaryFactory<LeveledNpc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledNpc.CreateFromBinary(frame, translationParams);
+    ILeveledNpcGetter IBinaryOverlayFactory<ILeveledNpcGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledNpcBinaryOverlay.LeveledNpcFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledNpcEntry_Registration :
     IBinaryFactory<LeveledNpcEntry>,
+    IBinaryOverlayFactory<ILeveledNpcEntryGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LeveledNpcEntry IBinaryFactory<LeveledNpcEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledNpcEntry.CreateFromBinary(frame, translationParams);
+    ILeveledNpcEntryGetter IBinaryOverlayFactory<ILeveledNpcEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledNpcEntryBinaryOverlay.LeveledNpcEntryFactory(stream, package, translationParams);
 }
 
 internal partial class LeveledNpcEntryData_Registration :
     IBinaryFactory<LeveledNpcEntryData>,
+    IBinaryOverlayFactory<ILeveledNpcEntryDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LeveledNpcEntryData IBinaryFactory<LeveledNpcEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledNpcEntryData.CreateFromBinary(frame, translationParams);
+    ILeveledNpcEntryDataGetter IBinaryOverlayFactory<ILeveledNpcEntryDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledNpcEntryDataBinaryOverlay.LeveledNpcEntryDataFactory(stream, package, translationParams);
 }
 
 internal partial class Light_Registration :
     IBinaryFactory<Light>,
+    IBinaryOverlayFactory<ILightGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1309,10 +1588,12 @@ internal partial class Light_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Light.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Light(formKey, release.ToFallout3Release());
     Light IBinaryFactory<Light>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Light.CreateFromBinary(frame, translationParams);
+    ILightGetter IBinaryOverlayFactory<ILightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightBinaryOverlay.LightFactory(stream, package, translationParams);
 }
 
 internal partial class LightingTemplate_Registration :
     IBinaryFactory<LightingTemplate>,
+    IBinaryOverlayFactory<ILightingTemplateGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1321,31 +1602,40 @@ internal partial class LightingTemplate_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => LightingTemplate.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LightingTemplate(formKey, release.ToFallout3Release());
     LightingTemplate IBinaryFactory<LightingTemplate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightingTemplate.CreateFromBinary(frame, translationParams);
+    ILightingTemplateGetter IBinaryOverlayFactory<ILightingTemplateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightingTemplateBinaryOverlay.LightingTemplateFactory(stream, package, translationParams);
 }
 
 internal partial class LinkedDecal_Registration :
     IBinaryFactory<LinkedDecal>,
+    IBinaryOverlayFactory<ILinkedDecalGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LinkedDecal IBinaryFactory<LinkedDecal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedDecal.CreateFromBinary(frame, translationParams);
+    ILinkedDecalGetter IBinaryOverlayFactory<ILinkedDecalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedDecalBinaryOverlay.LinkedDecalFactory(stream, package, translationParams);
 }
 
-internal partial class LinkedOcclusionPlanes_Registration : IBinaryFactory<LinkedOcclusionPlanes>
+internal partial class LinkedOcclusionPlanes_Registration :
+    IBinaryFactory<LinkedOcclusionPlanes>,
+    IBinaryOverlayFactory<ILinkedOcclusionPlanesGetter>
 {
     LinkedOcclusionPlanes IBinaryFactory<LinkedOcclusionPlanes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedOcclusionPlanes.CreateFromBinary(frame, translationParams);
+    ILinkedOcclusionPlanesGetter IBinaryOverlayFactory<ILinkedOcclusionPlanesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedOcclusionPlanesBinaryOverlay.LinkedOcclusionPlanesFactory(stream, package, translationParams);
 }
 
 internal partial class LinkedReferenceColor_Registration :
     IBinaryFactory<LinkedReferenceColor>,
+    IBinaryOverlayFactory<ILinkedReferenceColorGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LinkedReferenceColor IBinaryFactory<LinkedReferenceColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedReferenceColor.CreateFromBinary(frame, translationParams);
+    ILinkedReferenceColorGetter IBinaryOverlayFactory<ILinkedReferenceColorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedReferenceColorBinaryOverlay.LinkedReferenceColorFactory(stream, package, translationParams);
 }
 
 internal partial class LoadScreen_Registration :
     IBinaryFactory<LoadScreen>,
+    IBinaryOverlayFactory<ILoadScreenGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1354,18 +1644,22 @@ internal partial class LoadScreen_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreen(formKey, release.ToFallout3Release());
     LoadScreen IBinaryFactory<LoadScreen>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreen.CreateFromBinary(frame, translationParams);
+    ILoadScreenGetter IBinaryOverlayFactory<ILoadScreenGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenBinaryOverlay.LoadScreenFactory(stream, package, translationParams);
 }
 
 internal partial class LoadScreenLocation_Registration :
     IBinaryFactory<LoadScreenLocation>,
+    IBinaryOverlayFactory<ILoadScreenLocationGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LoadScreenLocation IBinaryFactory<LoadScreenLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreenLocation.CreateFromBinary(frame, translationParams);
+    ILoadScreenLocationGetter IBinaryOverlayFactory<ILoadScreenLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenLocationBinaryOverlay.LoadScreenLocationFactory(stream, package, translationParams);
 }
 
 internal partial class LoadScreenType_Registration :
     IBinaryFactory<LoadScreenType>,
+    IBinaryOverlayFactory<ILoadScreenTypeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1374,31 +1668,40 @@ internal partial class LoadScreenType_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => LoadScreenType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreenType(formKey, release.ToFallout3Release());
     LoadScreenType IBinaryFactory<LoadScreenType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreenType.CreateFromBinary(frame, translationParams);
+    ILoadScreenTypeGetter IBinaryOverlayFactory<ILoadScreenTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenTypeBinaryOverlay.LoadScreenTypeFactory(stream, package, translationParams);
 }
 
-internal partial class LocalVariable_Registration : IBinaryFactory<LocalVariable>
+internal partial class LocalVariable_Registration :
+    IBinaryFactory<LocalVariable>,
+    IBinaryOverlayFactory<ILocalVariableGetter>
 {
     LocalVariable IBinaryFactory<LocalVariable>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocalVariable.CreateFromBinary(frame, translationParams);
+    ILocalVariableGetter IBinaryOverlayFactory<ILocalVariableGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocalVariableBinaryOverlay.LocalVariableFactory(stream, package, translationParams);
 }
 
 internal partial class LocalVariableData_Registration :
     IBinaryFactory<LocalVariableData>,
+    IBinaryOverlayFactory<ILocalVariableDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LocalVariableData IBinaryFactory<LocalVariableData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocalVariableData.CreateFromBinary(frame, translationParams);
+    ILocalVariableDataGetter IBinaryOverlayFactory<ILocalVariableDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocalVariableDataBinaryOverlay.LocalVariableDataFactory(stream, package, translationParams);
 }
 
 internal partial class LockData_Registration :
     IBinaryFactory<LockData>,
+    IBinaryOverlayFactory<ILockDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     LockData IBinaryFactory<LockData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LockData.CreateFromBinary(frame, translationParams);
+    ILockDataGetter IBinaryOverlayFactory<ILockDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LockDataBinaryOverlay.LockDataFactory(stream, package, translationParams);
 }
 
 internal partial class MagicEffect_Registration :
     IBinaryFactory<MagicEffect>,
+    IBinaryOverlayFactory<IMagicEffectGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1407,6 +1710,7 @@ internal partial class MagicEffect_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MagicEffect(formKey, release.ToFallout3Release());
     MagicEffect IBinaryFactory<MagicEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffect.CreateFromBinary(frame, translationParams);
+    IMagicEffectGetter IBinaryOverlayFactory<IMagicEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MagicEffectBinaryOverlay.MagicEffectFactory(stream, package, translationParams);
 }
 
 internal partial class MagicEffectArchetype_Registration : IBinaryFactory<MagicEffectArchetype>
@@ -1431,14 +1735,17 @@ internal partial class MagicEffectSummonCreatureArchetype_Registration : IBinary
 
 internal partial class MapMarker_Registration :
     IBinaryFactory<MapMarker>,
+    IBinaryOverlayFactory<IMapMarkerGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     MapMarker IBinaryFactory<MapMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MapMarker.CreateFromBinary(frame, translationParams);
+    IMapMarkerGetter IBinaryOverlayFactory<IMapMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MapMarkerBinaryOverlay.MapMarkerFactory(stream, package, translationParams);
 }
 
 internal partial class MediaLocationController_Registration :
     IBinaryFactory<MediaLocationController>,
+    IBinaryOverlayFactory<IMediaLocationControllerGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1447,10 +1754,12 @@ internal partial class MediaLocationController_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => MediaLocationController.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MediaLocationController(formKey, release.ToFallout3Release());
     MediaLocationController IBinaryFactory<MediaLocationController>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MediaLocationController.CreateFromBinary(frame, translationParams);
+    IMediaLocationControllerGetter IBinaryOverlayFactory<IMediaLocationControllerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MediaLocationControllerBinaryOverlay.MediaLocationControllerFactory(stream, package, translationParams);
 }
 
 internal partial class MediaSet_Registration :
     IBinaryFactory<MediaSet>,
+    IBinaryOverlayFactory<IMediaSetGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1459,10 +1768,12 @@ internal partial class MediaSet_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => MediaSet.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MediaSet(formKey, release.ToFallout3Release());
     MediaSet IBinaryFactory<MediaSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MediaSet.CreateFromBinary(frame, translationParams);
+    IMediaSetGetter IBinaryOverlayFactory<IMediaSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MediaSetBinaryOverlay.MediaSetFactory(stream, package, translationParams);
 }
 
 internal partial class MenuIcon_Registration :
     IBinaryFactory<MenuIcon>,
+    IBinaryOverlayFactory<IMenuIconGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1471,10 +1782,12 @@ internal partial class MenuIcon_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => MenuIcon.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MenuIcon(formKey, release.ToFallout3Release());
     MenuIcon IBinaryFactory<MenuIcon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MenuIcon.CreateFromBinary(frame, translationParams);
+    IMenuIconGetter IBinaryOverlayFactory<IMenuIconGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MenuIconBinaryOverlay.MenuIconFactory(stream, package, translationParams);
 }
 
 internal partial class Message_Registration :
     IBinaryFactory<Message>,
+    IBinaryOverlayFactory<IMessageGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1483,15 +1796,20 @@ internal partial class Message_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Message.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Message(formKey, release.ToFallout3Release());
     Message IBinaryFactory<Message>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Message.CreateFromBinary(frame, translationParams);
+    IMessageGetter IBinaryOverlayFactory<IMessageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MessageBinaryOverlay.MessageFactory(stream, package, translationParams);
 }
 
-internal partial class MessageButton_Registration : IBinaryFactory<MessageButton>
+internal partial class MessageButton_Registration :
+    IBinaryFactory<MessageButton>,
+    IBinaryOverlayFactory<IMessageButtonGetter>
 {
     MessageButton IBinaryFactory<MessageButton>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MessageButton.CreateFromBinary(frame, translationParams);
+    IMessageButtonGetter IBinaryOverlayFactory<IMessageButtonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MessageButtonBinaryOverlay.MessageButtonFactory(stream, package, translationParams);
 }
 
 internal partial class MiscItem_Registration :
     IBinaryFactory<MiscItem>,
+    IBinaryOverlayFactory<IMiscItemGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1500,23 +1818,30 @@ internal partial class MiscItem_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => MiscItem.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MiscItem(formKey, release.ToFallout3Release());
     MiscItem IBinaryFactory<MiscItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MiscItem.CreateFromBinary(frame, translationParams);
+    IMiscItemGetter IBinaryOverlayFactory<IMiscItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MiscItemBinaryOverlay.MiscItemFactory(stream, package, translationParams);
 }
 
-internal partial class Model_Registration : IBinaryFactory<Model>
+internal partial class Model_Registration :
+    IBinaryFactory<Model>,
+    IBinaryOverlayFactory<IModelGetter>
 {
     Model IBinaryFactory<Model>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Model.CreateFromBinary(frame, translationParams);
+    IModelGetter IBinaryOverlayFactory<IModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ModelBinaryOverlay.ModelFactory(stream, package, translationParams);
 }
 
 internal partial class ModStats_Registration :
     IBinaryFactory<ModStats>,
+    IBinaryOverlayFactory<IModStatsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ModStats IBinaryFactory<ModStats>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ModStats.CreateFromBinary(frame, translationParams);
+    IModStatsGetter IBinaryOverlayFactory<IModStatsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ModStatsBinaryOverlay.ModStatsFactory(stream, package, translationParams);
 }
 
 internal partial class MoveableStatic_Registration :
     IBinaryFactory<MoveableStatic>,
+    IBinaryOverlayFactory<IMoveableStaticGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1525,10 +1850,12 @@ internal partial class MoveableStatic_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MoveableStatic(formKey, release.ToFallout3Release());
     MoveableStatic IBinaryFactory<MoveableStatic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MoveableStatic.CreateFromBinary(frame, translationParams);
+    IMoveableStaticGetter IBinaryOverlayFactory<IMoveableStaticGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MoveableStaticBinaryOverlay.MoveableStaticFactory(stream, package, translationParams);
 }
 
 internal partial class MusicType_Registration :
     IBinaryFactory<MusicType>,
+    IBinaryOverlayFactory<IMusicTypeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1537,26 +1864,32 @@ internal partial class MusicType_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicType(formKey, release.ToFallout3Release());
     MusicType IBinaryFactory<MusicType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicType.CreateFromBinary(frame, translationParams);
+    IMusicTypeGetter IBinaryOverlayFactory<IMusicTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MusicTypeBinaryOverlay.MusicTypeFactory(stream, package, translationParams);
 }
 
 internal partial class NavigationConnectionInfo_Registration :
     IBinaryFactory<NavigationConnectionInfo>,
+    IBinaryOverlayFactory<INavigationConnectionInfoGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     NavigationConnectionInfo IBinaryFactory<NavigationConnectionInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationConnectionInfo.CreateFromBinary(frame, translationParams);
+    INavigationConnectionInfoGetter IBinaryOverlayFactory<INavigationConnectionInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationConnectionInfoBinaryOverlay.NavigationConnectionInfoFactory(stream, package, translationParams);
 }
 
 internal partial class NavigationDoorLink_Registration :
     IBinaryFactory<NavigationDoorLink>,
+    IBinaryOverlayFactory<INavigationDoorLinkGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     NavigationDoorLink IBinaryFactory<NavigationDoorLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationDoorLink.CreateFromBinary(frame, translationParams);
+    INavigationDoorLinkGetter IBinaryOverlayFactory<INavigationDoorLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationDoorLinkBinaryOverlay.NavigationDoorLinkFactory(stream, package, translationParams);
 }
 
 internal partial class NavigationMesh_Registration :
     IBinaryFactory<NavigationMesh>,
+    IBinaryOverlayFactory<INavigationMeshGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1565,26 +1898,32 @@ internal partial class NavigationMesh_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMesh(formKey, release.ToFallout3Release());
     NavigationMesh IBinaryFactory<NavigationMesh>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMesh.CreateFromBinary(frame, translationParams);
+    INavigationMeshGetter IBinaryOverlayFactory<INavigationMeshGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshBinaryOverlay.NavigationMeshFactory(stream, package, translationParams);
 }
 
 internal partial class NavigationMeshData_Registration :
     IBinaryFactory<NavigationMeshData>,
+    IBinaryOverlayFactory<INavigationMeshDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     NavigationMeshData IBinaryFactory<NavigationMeshData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshData.CreateFromBinary(frame, translationParams);
+    INavigationMeshDataGetter IBinaryOverlayFactory<INavigationMeshDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshDataBinaryOverlay.NavigationMeshDataFactory(stream, package, translationParams);
 }
 
 internal partial class NavigationMeshInfo_Registration :
     IBinaryFactory<NavigationMeshInfo>,
+    IBinaryOverlayFactory<INavigationMeshInfoGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     NavigationMeshInfo IBinaryFactory<NavigationMeshInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshInfo.CreateFromBinary(frame, translationParams);
+    INavigationMeshInfoGetter IBinaryOverlayFactory<INavigationMeshInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshInfoBinaryOverlay.NavigationMeshInfoFactory(stream, package, translationParams);
 }
 
 internal partial class NavigationMeshInfoMap_Registration :
     IBinaryFactory<NavigationMeshInfoMap>,
+    IBinaryOverlayFactory<INavigationMeshInfoMapGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1593,38 +1932,54 @@ internal partial class NavigationMeshInfoMap_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshInfoMap(formKey, release.ToFallout3Release());
     NavigationMeshInfoMap IBinaryFactory<NavigationMeshInfoMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshInfoMap.CreateFromBinary(frame, translationParams);
+    INavigationMeshInfoMapGetter IBinaryOverlayFactory<INavigationMeshInfoMapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshInfoMapBinaryOverlay.NavigationMeshInfoMapFactory(stream, package, translationParams);
 }
 
-internal partial class NavmeshDoorLink_Registration : IBinaryFactory<NavmeshDoorLink>
+internal partial class NavmeshDoorLink_Registration :
+    IBinaryFactory<NavmeshDoorLink>,
+    IBinaryOverlayFactory<INavmeshDoorLinkGetter>
 {
     NavmeshDoorLink IBinaryFactory<NavmeshDoorLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshDoorLink.CreateFromBinary(frame, translationParams);
+    INavmeshDoorLinkGetter IBinaryOverlayFactory<INavmeshDoorLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshDoorLinkBinaryOverlay.NavmeshDoorLinkFactory(stream, package, translationParams);
 }
 
-internal partial class NavmeshEdgeLink_Registration : IBinaryFactory<NavmeshEdgeLink>
+internal partial class NavmeshEdgeLink_Registration :
+    IBinaryFactory<NavmeshEdgeLink>,
+    IBinaryOverlayFactory<INavmeshEdgeLinkGetter>
 {
     NavmeshEdgeLink IBinaryFactory<NavmeshEdgeLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshEdgeLink.CreateFromBinary(frame, translationParams);
+    INavmeshEdgeLinkGetter IBinaryOverlayFactory<INavmeshEdgeLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshEdgeLinkBinaryOverlay.NavmeshEdgeLinkFactory(stream, package, translationParams);
 }
 
 internal partial class NavmeshGrid_Registration :
     IBinaryFactory<NavmeshGrid>,
+    IBinaryOverlayFactory<INavmeshGridGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     NavmeshGrid IBinaryFactory<NavmeshGrid>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshGrid.CreateFromBinary(frame, translationParams);
+    INavmeshGridGetter IBinaryOverlayFactory<INavmeshGridGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshGridBinaryOverlay.NavmeshGridFactory(stream, package, translationParams);
 }
 
-internal partial class NavmeshGridCell_Registration : IBinaryFactory<NavmeshGridCell>
+internal partial class NavmeshGridCell_Registration :
+    IBinaryFactory<NavmeshGridCell>,
+    IBinaryOverlayFactory<INavmeshGridCellGetter>
 {
     NavmeshGridCell IBinaryFactory<NavmeshGridCell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshGridCell.CreateFromBinary(frame, translationParams);
+    INavmeshGridCellGetter IBinaryOverlayFactory<INavmeshGridCellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshGridCellBinaryOverlay.NavmeshGridCellFactory(stream, package, translationParams);
 }
 
-internal partial class NavmeshTriangle_Registration : IBinaryFactory<NavmeshTriangle>
+internal partial class NavmeshTriangle_Registration :
+    IBinaryFactory<NavmeshTriangle>,
+    IBinaryOverlayFactory<INavmeshTriangleGetter>
 {
     NavmeshTriangle IBinaryFactory<NavmeshTriangle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshTriangle.CreateFromBinary(frame, translationParams);
+    INavmeshTriangleGetter IBinaryOverlayFactory<INavmeshTriangleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshTriangleBinaryOverlay.NavmeshTriangleFactory(stream, package, translationParams);
 }
 
 internal partial class Note_Registration :
     IBinaryFactory<Note>,
+    IBinaryOverlayFactory<INoteGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1633,20 +1988,28 @@ internal partial class Note_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Note.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Note(formKey, release.ToFallout3Release());
     Note IBinaryFactory<Note>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Note.CreateFromBinary(frame, translationParams);
+    INoteGetter IBinaryOverlayFactory<INoteGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteBinaryOverlay.NoteFactory(stream, package, translationParams);
 }
 
-internal partial class NoteStandard_Registration : IBinaryFactory<NoteStandard>
+internal partial class NoteStandard_Registration :
+    IBinaryFactory<NoteStandard>,
+    IBinaryOverlayFactory<INoteStandardGetter>
 {
     NoteStandard IBinaryFactory<NoteStandard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NoteStandard.CreateFromBinary(frame, translationParams);
+    INoteStandardGetter IBinaryOverlayFactory<INoteStandardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteStandardBinaryOverlay.NoteStandardFactory(stream, package, translationParams);
 }
 
-internal partial class NoteVoice_Registration : IBinaryFactory<NoteVoice>
+internal partial class NoteVoice_Registration :
+    IBinaryFactory<NoteVoice>,
+    IBinaryOverlayFactory<INoteVoiceGetter>
 {
     NoteVoice IBinaryFactory<NoteVoice>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NoteVoice.CreateFromBinary(frame, translationParams);
+    INoteVoiceGetter IBinaryOverlayFactory<INoteVoiceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteVoiceBinaryOverlay.NoteVoiceFactory(stream, package, translationParams);
 }
 
 internal partial class Npc_Registration :
     IBinaryFactory<Npc>,
+    IBinaryOverlayFactory<INpcGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1655,39 +2018,50 @@ internal partial class Npc_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToFallout3Release());
     Npc IBinaryFactory<Npc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Npc.CreateFromBinary(frame, translationParams);
+    INpcGetter IBinaryOverlayFactory<INpcGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcBinaryOverlay.NpcFactory(stream, package, translationParams);
 }
 
 internal partial class NpcAIData_Registration :
     IBinaryFactory<NpcAIData>,
+    IBinaryOverlayFactory<INpcAIDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     NpcAIData IBinaryFactory<NpcAIData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcAIData.CreateFromBinary(frame, translationParams);
+    INpcAIDataGetter IBinaryOverlayFactory<INpcAIDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcAIDataBinaryOverlay.NpcAIDataFactory(stream, package, translationParams);
 }
 
 internal partial class NpcConfiguration_Registration :
     IBinaryFactory<NpcConfiguration>,
+    IBinaryOverlayFactory<INpcConfigurationGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     NpcConfiguration IBinaryFactory<NpcConfiguration>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcConfiguration.CreateFromBinary(frame, translationParams);
+    INpcConfigurationGetter IBinaryOverlayFactory<INpcConfigurationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcConfigurationBinaryOverlay.NpcConfigurationFactory(stream, package, translationParams);
 }
 
-internal partial class NpcOwner_Registration : IBinaryFactory<NpcOwner>
+internal partial class NpcOwner_Registration :
+    IBinaryFactory<NpcOwner>,
+    IBinaryOverlayFactory<INpcOwnerGetter>
 {
     NpcOwner IBinaryFactory<NpcOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcOwner.CreateFromBinary(frame, translationParams);
+    INpcOwnerGetter IBinaryOverlayFactory<INpcOwnerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcOwnerBinaryOverlay.NpcOwnerFactory(stream, package, translationParams);
 }
 
 internal partial class ObjectBounds_Registration :
     IBinaryFactory<ObjectBounds>,
+    IBinaryOverlayFactory<IObjectBoundsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ObjectBounds IBinaryFactory<ObjectBounds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectBounds.CreateFromBinary(frame, translationParams);
+    IObjectBoundsGetter IBinaryOverlayFactory<IObjectBoundsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectBoundsBinaryOverlay.ObjectBoundsFactory(stream, package, translationParams);
 }
 
 internal partial class ObjectEffect_Registration :
     IBinaryFactory<ObjectEffect>,
+    IBinaryOverlayFactory<IObjectEffectGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1696,15 +2070,20 @@ internal partial class ObjectEffect_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => ObjectEffect.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectEffect(formKey, release.ToFallout3Release());
     ObjectEffect IBinaryFactory<ObjectEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectEffect.CreateFromBinary(frame, translationParams);
+    IObjectEffectGetter IBinaryOverlayFactory<IObjectEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectEffectBinaryOverlay.ObjectEffectFactory(stream, package, translationParams);
 }
 
-internal partial class Ownership_Registration : IBinaryFactory<Ownership>
+internal partial class Ownership_Registration :
+    IBinaryFactory<Ownership>,
+    IBinaryOverlayFactory<IOwnershipGetter>
 {
     Ownership IBinaryFactory<Ownership>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ownership.CreateFromBinary(frame, translationParams);
+    IOwnershipGetter IBinaryOverlayFactory<IOwnershipGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => OwnershipBinaryOverlay.OwnershipFactory(stream, package, translationParams);
 }
 
 internal partial class Package_Registration :
     IBinaryFactory<Package>,
+    IBinaryOverlayFactory<IPackageGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1713,140 +2092,213 @@ internal partial class Package_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Package.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Package(formKey, release.ToFallout3Release());
     Package IBinaryFactory<Package>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Package.CreateFromBinary(frame, translationParams);
+    IPackageGetter IBinaryOverlayFactory<IPackageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageBinaryOverlay.PackageFactory(stream, package, translationParams);
 }
 
-internal partial class PackageAccompany_Registration : IBinaryFactory<PackageAccompany>
+internal partial class PackageAccompany_Registration :
+    IBinaryFactory<PackageAccompany>,
+    IBinaryOverlayFactory<IPackageAccompanyGetter>
 {
     PackageAccompany IBinaryFactory<PackageAccompany>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageAccompany.CreateFromBinary(frame, translationParams);
+    IPackageAccompanyGetter IBinaryOverlayFactory<IPackageAccompanyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageAccompanyBinaryOverlay.PackageAccompanyFactory(stream, package, translationParams);
 }
 
-internal partial class PackageAmbush_Registration : IBinaryFactory<PackageAmbush>
+internal partial class PackageAmbush_Registration :
+    IBinaryFactory<PackageAmbush>,
+    IBinaryOverlayFactory<IPackageAmbushGetter>
 {
     PackageAmbush IBinaryFactory<PackageAmbush>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageAmbush.CreateFromBinary(frame, translationParams);
+    IPackageAmbushGetter IBinaryOverlayFactory<IPackageAmbushGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageAmbushBinaryOverlay.PackageAmbushFactory(stream, package, translationParams);
 }
 
-internal partial class PackageDialogue_Registration : IBinaryFactory<PackageDialogue>
+internal partial class PackageDialogue_Registration :
+    IBinaryFactory<PackageDialogue>,
+    IBinaryOverlayFactory<IPackageDialogueGetter>
 {
     PackageDialogue IBinaryFactory<PackageDialogue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDialogue.CreateFromBinary(frame, translationParams);
+    IPackageDialogueGetter IBinaryOverlayFactory<IPackageDialogueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageDialogueBinaryOverlay.PackageDialogueFactory(stream, package, translationParams);
 }
 
 internal partial class PackageDialogueData_Registration :
     IBinaryFactory<PackageDialogueData>,
+    IBinaryOverlayFactory<IPackageDialogueDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PackageDialogueData IBinaryFactory<PackageDialogueData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDialogueData.CreateFromBinary(frame, translationParams);
+    IPackageDialogueDataGetter IBinaryOverlayFactory<IPackageDialogueDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageDialogueDataBinaryOverlay.PackageDialogueDataFactory(stream, package, translationParams);
 }
 
-internal partial class PackageEat_Registration : IBinaryFactory<PackageEat>
+internal partial class PackageEat_Registration :
+    IBinaryFactory<PackageEat>,
+    IBinaryOverlayFactory<IPackageEatGetter>
 {
     PackageEat IBinaryFactory<PackageEat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageEat.CreateFromBinary(frame, translationParams);
+    IPackageEatGetter IBinaryOverlayFactory<IPackageEatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageEatBinaryOverlay.PackageEatFactory(stream, package, translationParams);
 }
 
-internal partial class PackageEscort_Registration : IBinaryFactory<PackageEscort>
+internal partial class PackageEscort_Registration :
+    IBinaryFactory<PackageEscort>,
+    IBinaryOverlayFactory<IPackageEscortGetter>
 {
     PackageEscort IBinaryFactory<PackageEscort>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageEscort.CreateFromBinary(frame, translationParams);
+    IPackageEscortGetter IBinaryOverlayFactory<IPackageEscortGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageEscortBinaryOverlay.PackageEscortFactory(stream, package, translationParams);
 }
 
 internal partial class PackageEvent_Registration :
     IBinaryFactory<PackageEvent>,
+    IBinaryOverlayFactory<IPackageEventGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PackageEvent IBinaryFactory<PackageEvent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageEvent.CreateFromBinary(frame, translationParams);
+    IPackageEventGetter IBinaryOverlayFactory<IPackageEventGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageEventBinaryOverlay.PackageEventFactory(stream, package, translationParams);
 }
 
-internal partial class PackageFind_Registration : IBinaryFactory<PackageFind>
+internal partial class PackageFind_Registration :
+    IBinaryFactory<PackageFind>,
+    IBinaryOverlayFactory<IPackageFindGetter>
 {
     PackageFind IBinaryFactory<PackageFind>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFind.CreateFromBinary(frame, translationParams);
+    IPackageFindGetter IBinaryOverlayFactory<IPackageFindGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageFindBinaryOverlay.PackageFindFactory(stream, package, translationParams);
 }
 
-internal partial class PackageFleeNotCombat_Registration : IBinaryFactory<PackageFleeNotCombat>
+internal partial class PackageFleeNotCombat_Registration :
+    IBinaryFactory<PackageFleeNotCombat>,
+    IBinaryOverlayFactory<IPackageFleeNotCombatGetter>
 {
     PackageFleeNotCombat IBinaryFactory<PackageFleeNotCombat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFleeNotCombat.CreateFromBinary(frame, translationParams);
+    IPackageFleeNotCombatGetter IBinaryOverlayFactory<IPackageFleeNotCombatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageFleeNotCombatBinaryOverlay.PackageFleeNotCombatFactory(stream, package, translationParams);
 }
 
-internal partial class PackageFollow_Registration : IBinaryFactory<PackageFollow>
+internal partial class PackageFollow_Registration :
+    IBinaryFactory<PackageFollow>,
+    IBinaryOverlayFactory<IPackageFollowGetter>
 {
     PackageFollow IBinaryFactory<PackageFollow>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFollow.CreateFromBinary(frame, translationParams);
+    IPackageFollowGetter IBinaryOverlayFactory<IPackageFollowGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageFollowBinaryOverlay.PackageFollowFactory(stream, package, translationParams);
 }
 
-internal partial class PackageGuard_Registration : IBinaryFactory<PackageGuard>
+internal partial class PackageGuard_Registration :
+    IBinaryFactory<PackageGuard>,
+    IBinaryOverlayFactory<IPackageGuardGetter>
 {
     PackageGuard IBinaryFactory<PackageGuard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageGuard.CreateFromBinary(frame, translationParams);
+    IPackageGuardGetter IBinaryOverlayFactory<IPackageGuardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageGuardBinaryOverlay.PackageGuardFactory(stream, package, translationParams);
 }
 
 internal partial class PackageIdles_Registration :
     IBinaryFactory<PackageIdles>,
+    IBinaryOverlayFactory<IPackageIdlesGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PackageIdles IBinaryFactory<PackageIdles>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageIdles.CreateFromBinary(frame, translationParams);
+    IPackageIdlesGetter IBinaryOverlayFactory<IPackageIdlesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageIdlesBinaryOverlay.PackageIdlesFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocation_Registration : IBinaryFactory<PackageLocation>
+internal partial class PackageLocation_Registration :
+    IBinaryFactory<PackageLocation>,
+    IBinaryOverlayFactory<IPackageLocationGetter>
 {
     PackageLocation IBinaryFactory<PackageLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocation.CreateFromBinary(frame, translationParams);
+    IPackageLocationGetter IBinaryOverlayFactory<IPackageLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationBinaryOverlay.PackageLocationFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationAtPackageLocation_Registration : IBinaryFactory<PackageLocationAtPackageLocation>
+internal partial class PackageLocationAtPackageLocation_Registration :
+    IBinaryFactory<PackageLocationAtPackageLocation>,
+    IBinaryOverlayFactory<IPackageLocationAtPackageLocationGetter>
 {
     PackageLocationAtPackageLocation IBinaryFactory<PackageLocationAtPackageLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationAtPackageLocation.CreateFromBinary(frame, translationParams);
+    IPackageLocationAtPackageLocationGetter IBinaryOverlayFactory<IPackageLocationAtPackageLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationAtPackageLocationBinaryOverlay.PackageLocationAtPackageLocationFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationCell_Registration : IBinaryFactory<PackageLocationCell>
+internal partial class PackageLocationCell_Registration :
+    IBinaryFactory<PackageLocationCell>,
+    IBinaryOverlayFactory<IPackageLocationCellGetter>
 {
     PackageLocationCell IBinaryFactory<PackageLocationCell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationCell.CreateFromBinary(frame, translationParams);
+    IPackageLocationCellGetter IBinaryOverlayFactory<IPackageLocationCellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationCellBinaryOverlay.PackageLocationCellFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationFallback_Registration : IBinaryFactory<PackageLocationFallback>
+internal partial class PackageLocationFallback_Registration :
+    IBinaryFactory<PackageLocationFallback>,
+    IBinaryOverlayFactory<IPackageLocationFallbackGetter>
 {
     PackageLocationFallback IBinaryFactory<PackageLocationFallback>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationFallback.CreateFromBinary(frame, translationParams);
+    IPackageLocationFallbackGetter IBinaryOverlayFactory<IPackageLocationFallbackGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationFallbackBinaryOverlay.PackageLocationFallbackFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationNearCurrentLocation_Registration : IBinaryFactory<PackageLocationNearCurrentLocation>
+internal partial class PackageLocationNearCurrentLocation_Registration :
+    IBinaryFactory<PackageLocationNearCurrentLocation>,
+    IBinaryOverlayFactory<IPackageLocationNearCurrentLocationGetter>
 {
     PackageLocationNearCurrentLocation IBinaryFactory<PackageLocationNearCurrentLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationNearCurrentLocation.CreateFromBinary(frame, translationParams);
+    IPackageLocationNearCurrentLocationGetter IBinaryOverlayFactory<IPackageLocationNearCurrentLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationNearCurrentLocationBinaryOverlay.PackageLocationNearCurrentLocationFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationNearEditorLocation_Registration : IBinaryFactory<PackageLocationNearEditorLocation>
+internal partial class PackageLocationNearEditorLocation_Registration :
+    IBinaryFactory<PackageLocationNearEditorLocation>,
+    IBinaryOverlayFactory<IPackageLocationNearEditorLocationGetter>
 {
     PackageLocationNearEditorLocation IBinaryFactory<PackageLocationNearEditorLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationNearEditorLocation.CreateFromBinary(frame, translationParams);
+    IPackageLocationNearEditorLocationGetter IBinaryOverlayFactory<IPackageLocationNearEditorLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationNearEditorLocationBinaryOverlay.PackageLocationNearEditorLocationFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationNearLinkedReference_Registration : IBinaryFactory<PackageLocationNearLinkedReference>
+internal partial class PackageLocationNearLinkedReference_Registration :
+    IBinaryFactory<PackageLocationNearLinkedReference>,
+    IBinaryOverlayFactory<IPackageLocationNearLinkedReferenceGetter>
 {
     PackageLocationNearLinkedReference IBinaryFactory<PackageLocationNearLinkedReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationNearLinkedReference.CreateFromBinary(frame, translationParams);
+    IPackageLocationNearLinkedReferenceGetter IBinaryOverlayFactory<IPackageLocationNearLinkedReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationNearLinkedReferenceBinaryOverlay.PackageLocationNearLinkedReferenceFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationObjectId_Registration : IBinaryFactory<PackageLocationObjectId>
+internal partial class PackageLocationObjectId_Registration :
+    IBinaryFactory<PackageLocationObjectId>,
+    IBinaryOverlayFactory<IPackageLocationObjectIdGetter>
 {
     PackageLocationObjectId IBinaryFactory<PackageLocationObjectId>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationObjectId.CreateFromBinary(frame, translationParams);
+    IPackageLocationObjectIdGetter IBinaryOverlayFactory<IPackageLocationObjectIdGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationObjectIdBinaryOverlay.PackageLocationObjectIdFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationObjectType_Registration : IBinaryFactory<PackageLocationObjectType>
+internal partial class PackageLocationObjectType_Registration :
+    IBinaryFactory<PackageLocationObjectType>,
+    IBinaryOverlayFactory<IPackageLocationObjectTypeGetter>
 {
     PackageLocationObjectType IBinaryFactory<PackageLocationObjectType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationObjectType.CreateFromBinary(frame, translationParams);
+    IPackageLocationObjectTypeGetter IBinaryOverlayFactory<IPackageLocationObjectTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationObjectTypeBinaryOverlay.PackageLocationObjectTypeFactory(stream, package, translationParams);
 }
 
-internal partial class PackageLocationReference_Registration : IBinaryFactory<PackageLocationReference>
+internal partial class PackageLocationReference_Registration :
+    IBinaryFactory<PackageLocationReference>,
+    IBinaryOverlayFactory<IPackageLocationReferenceGetter>
 {
     PackageLocationReference IBinaryFactory<PackageLocationReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocationReference.CreateFromBinary(frame, translationParams);
+    IPackageLocationReferenceGetter IBinaryOverlayFactory<IPackageLocationReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationReferenceBinaryOverlay.PackageLocationReferenceFactory(stream, package, translationParams);
 }
 
-internal partial class PackagePatrol_Registration : IBinaryFactory<PackagePatrol>
+internal partial class PackagePatrol_Registration :
+    IBinaryFactory<PackagePatrol>,
+    IBinaryOverlayFactory<IPackagePatrolGetter>
 {
     PackagePatrol IBinaryFactory<PackagePatrol>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackagePatrol.CreateFromBinary(frame, translationParams);
+    IPackagePatrolGetter IBinaryOverlayFactory<IPackagePatrolGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackagePatrolBinaryOverlay.PackagePatrolFactory(stream, package, translationParams);
 }
 
-internal partial class PackageSandbox_Registration : IBinaryFactory<PackageSandbox>
+internal partial class PackageSandbox_Registration :
+    IBinaryFactory<PackageSandbox>,
+    IBinaryOverlayFactory<IPackageSandboxGetter>
 {
     PackageSandbox IBinaryFactory<PackageSandbox>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageSandbox.CreateFromBinary(frame, translationParams);
+    IPackageSandboxGetter IBinaryOverlayFactory<IPackageSandboxGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageSandboxBinaryOverlay.PackageSandboxFactory(stream, package, translationParams);
 }
 
-internal partial class PackageSleep_Registration : IBinaryFactory<PackageSleep>
+internal partial class PackageSleep_Registration :
+    IBinaryFactory<PackageSleep>,
+    IBinaryOverlayFactory<IPackageSleepGetter>
 {
     PackageSleep IBinaryFactory<PackageSleep>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageSleep.CreateFromBinary(frame, translationParams);
+    IPackageSleepGetter IBinaryOverlayFactory<IPackageSleepGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageSleepBinaryOverlay.PackageSleepFactory(stream, package, translationParams);
 }
 
 internal partial class PackageTarget_Registration : IBinaryFactory<PackageTarget>
@@ -1854,74 +2306,109 @@ internal partial class PackageTarget_Registration : IBinaryFactory<PackageTarget
     PackageTarget IBinaryFactory<PackageTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTarget.CreateFromBinary(frame, translationParams);
 }
 
-internal partial class PackageTargetFallback_Registration : IBinaryFactory<PackageTargetFallback>
+internal partial class PackageTargetFallback_Registration :
+    IBinaryFactory<PackageTargetFallback>,
+    IBinaryOverlayFactory<IPackageTargetFallbackGetter>
 {
     PackageTargetFallback IBinaryFactory<PackageTargetFallback>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetFallback.CreateFromBinary(frame, translationParams);
+    IPackageTargetFallbackGetter IBinaryOverlayFactory<IPackageTargetFallbackGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetFallbackBinaryOverlay.PackageTargetFallbackFactory(stream, package, translationParams);
 }
 
-internal partial class PackageTargetLinkedReference_Registration : IBinaryFactory<PackageTargetLinkedReference>
+internal partial class PackageTargetLinkedReference_Registration :
+    IBinaryFactory<PackageTargetLinkedReference>,
+    IBinaryOverlayFactory<IPackageTargetLinkedReferenceGetter>
 {
     PackageTargetLinkedReference IBinaryFactory<PackageTargetLinkedReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetLinkedReference.CreateFromBinary(frame, translationParams);
+    IPackageTargetLinkedReferenceGetter IBinaryOverlayFactory<IPackageTargetLinkedReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetLinkedReferenceBinaryOverlay.PackageTargetLinkedReferenceFactory(stream, package, translationParams);
 }
 
-internal partial class PackageTargetObjectId_Registration : IBinaryFactory<PackageTargetObjectId>
+internal partial class PackageTargetObjectId_Registration :
+    IBinaryFactory<PackageTargetObjectId>,
+    IBinaryOverlayFactory<IPackageTargetObjectIdGetter>
 {
     PackageTargetObjectId IBinaryFactory<PackageTargetObjectId>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetObjectId.CreateFromBinary(frame, translationParams);
+    IPackageTargetObjectIdGetter IBinaryOverlayFactory<IPackageTargetObjectIdGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetObjectIdBinaryOverlay.PackageTargetObjectIdFactory(stream, package, translationParams);
 }
 
-internal partial class PackageTargetObjectType_Registration : IBinaryFactory<PackageTargetObjectType>
+internal partial class PackageTargetObjectType_Registration :
+    IBinaryFactory<PackageTargetObjectType>,
+    IBinaryOverlayFactory<IPackageTargetObjectTypeGetter>
 {
     PackageTargetObjectType IBinaryFactory<PackageTargetObjectType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetObjectType.CreateFromBinary(frame, translationParams);
+    IPackageTargetObjectTypeGetter IBinaryOverlayFactory<IPackageTargetObjectTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetObjectTypeBinaryOverlay.PackageTargetObjectTypeFactory(stream, package, translationParams);
 }
 
-internal partial class PackageTargetReference_Registration : IBinaryFactory<PackageTargetReference>
+internal partial class PackageTargetReference_Registration :
+    IBinaryFactory<PackageTargetReference>,
+    IBinaryOverlayFactory<IPackageTargetReferenceGetter>
 {
     PackageTargetReference IBinaryFactory<PackageTargetReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetReference.CreateFromBinary(frame, translationParams);
+    IPackageTargetReferenceGetter IBinaryOverlayFactory<IPackageTargetReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetReferenceBinaryOverlay.PackageTargetReferenceFactory(stream, package, translationParams);
 }
 
-internal partial class PackageTravel_Registration : IBinaryFactory<PackageTravel>
+internal partial class PackageTravel_Registration :
+    IBinaryFactory<PackageTravel>,
+    IBinaryOverlayFactory<IPackageTravelGetter>
 {
     PackageTravel IBinaryFactory<PackageTravel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTravel.CreateFromBinary(frame, translationParams);
+    IPackageTravelGetter IBinaryOverlayFactory<IPackageTravelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTravelBinaryOverlay.PackageTravelFactory(stream, package, translationParams);
 }
 
-internal partial class PackageUseItemAt_Registration : IBinaryFactory<PackageUseItemAt>
+internal partial class PackageUseItemAt_Registration :
+    IBinaryFactory<PackageUseItemAt>,
+    IBinaryOverlayFactory<IPackageUseItemAtGetter>
 {
     PackageUseItemAt IBinaryFactory<PackageUseItemAt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageUseItemAt.CreateFromBinary(frame, translationParams);
+    IPackageUseItemAtGetter IBinaryOverlayFactory<IPackageUseItemAtGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageUseItemAtBinaryOverlay.PackageUseItemAtFactory(stream, package, translationParams);
 }
 
-internal partial class PackageUseWeapon_Registration : IBinaryFactory<PackageUseWeapon>
+internal partial class PackageUseWeapon_Registration :
+    IBinaryFactory<PackageUseWeapon>,
+    IBinaryOverlayFactory<IPackageUseWeaponGetter>
 {
     PackageUseWeapon IBinaryFactory<PackageUseWeapon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageUseWeapon.CreateFromBinary(frame, translationParams);
+    IPackageUseWeaponGetter IBinaryOverlayFactory<IPackageUseWeaponGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageUseWeaponBinaryOverlay.PackageUseWeaponFactory(stream, package, translationParams);
 }
 
-internal partial class PackageWander_Registration : IBinaryFactory<PackageWander>
+internal partial class PackageWander_Registration :
+    IBinaryFactory<PackageWander>,
+    IBinaryOverlayFactory<IPackageWanderGetter>
 {
     PackageWander IBinaryFactory<PackageWander>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageWander.CreateFromBinary(frame, translationParams);
+    IPackageWanderGetter IBinaryOverlayFactory<IPackageWanderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageWanderBinaryOverlay.PackageWanderFactory(stream, package, translationParams);
 }
 
 internal partial class PackageWeaponData_Registration :
     IBinaryFactory<PackageWeaponData>,
+    IBinaryOverlayFactory<IPackageWeaponDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PackageWeaponData IBinaryFactory<PackageWeaponData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageWeaponData.CreateFromBinary(frame, translationParams);
+    IPackageWeaponDataGetter IBinaryOverlayFactory<IPackageWeaponDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageWeaponDataBinaryOverlay.PackageWeaponDataFactory(stream, package, translationParams);
 }
 
 internal partial class Patrol_Registration :
     IBinaryFactory<Patrol>,
+    IBinaryOverlayFactory<IPatrolGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     Patrol IBinaryFactory<Patrol>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Patrol.CreateFromBinary(frame, translationParams);
+    IPatrolGetter IBinaryOverlayFactory<IPatrolGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PatrolBinaryOverlay.PatrolFactory(stream, package, translationParams);
 }
 
-internal partial class PatrolData_Registration : IBinaryFactory<PatrolData>
+internal partial class PatrolData_Registration :
+    IBinaryFactory<PatrolData>,
+    IBinaryOverlayFactory<IPatrolDataGetter>
 {
     PatrolData IBinaryFactory<PatrolData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PatrolData.CreateFromBinary(frame, translationParams);
+    IPatrolDataGetter IBinaryOverlayFactory<IPatrolDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PatrolDataBinaryOverlay.PatrolDataFactory(stream, package, translationParams);
 }
 
 internal partial class Perk_Registration :
     IBinaryFactory<Perk>,
+    IBinaryOverlayFactory<IPerkGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -1930,82 +2417,102 @@ internal partial class Perk_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Perk.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Perk(formKey, release.ToFallout3Release());
     Perk IBinaryFactory<Perk>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Perk.CreateFromBinary(frame, translationParams);
+    IPerkGetter IBinaryOverlayFactory<IPerkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkBinaryOverlay.PerkFactory(stream, package, translationParams);
 }
 
 internal partial class PerkAbilityEffect_Registration :
     IBinaryFactory<PerkAbilityEffect>,
+    IBinaryOverlayFactory<IPerkAbilityEffectGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkAbilityEffect IBinaryFactory<PerkAbilityEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkAbilityEffect.CreateFromBinary(frame, translationParams);
+    IPerkAbilityEffectGetter IBinaryOverlayFactory<IPerkAbilityEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkAbilityEffectBinaryOverlay.PerkAbilityEffectFactory(stream, package, translationParams);
 }
 
 internal partial class PerkCondition_Registration :
     IBinaryFactory<PerkCondition>,
+    IBinaryOverlayFactory<IPerkConditionGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkCondition IBinaryFactory<PerkCondition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkCondition.CreateFromBinary(frame, translationParams);
+    IPerkConditionGetter IBinaryOverlayFactory<IPerkConditionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkConditionBinaryOverlay.PerkConditionFactory(stream, package, translationParams);
 }
 
 internal partial class PerkData_Registration :
     IBinaryFactory<PerkData>,
+    IBinaryOverlayFactory<IPerkDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkData IBinaryFactory<PerkData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkData.CreateFromBinary(frame, translationParams);
+    IPerkDataGetter IBinaryOverlayFactory<IPerkDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkDataBinaryOverlay.PerkDataFactory(stream, package, translationParams);
 }
 
 internal partial class PerkEntryPointAddActivateChoice_Registration :
     IBinaryFactory<PerkEntryPointAddActivateChoice>,
+    IBinaryOverlayFactory<IPerkEntryPointAddActivateChoiceGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkEntryPointAddActivateChoice IBinaryFactory<PerkEntryPointAddActivateChoice>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddActivateChoice.CreateFromBinary(frame, translationParams);
+    IPerkEntryPointAddActivateChoiceGetter IBinaryOverlayFactory<IPerkEntryPointAddActivateChoiceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointAddActivateChoiceBinaryOverlay.PerkEntryPointAddActivateChoiceFactory(stream, package, translationParams);
 }
 
 internal partial class PerkEntryPointAddLeveledItem_Registration :
     IBinaryFactory<PerkEntryPointAddLeveledItem>,
+    IBinaryOverlayFactory<IPerkEntryPointAddLeveledItemGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkEntryPointAddLeveledItem IBinaryFactory<PerkEntryPointAddLeveledItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddLeveledItem.CreateFromBinary(frame, translationParams);
+    IPerkEntryPointAddLeveledItemGetter IBinaryOverlayFactory<IPerkEntryPointAddLeveledItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointAddLeveledItemBinaryOverlay.PerkEntryPointAddLeveledItemFactory(stream, package, translationParams);
 }
 
 internal partial class PerkEntryPointAddRangeToValue_Registration :
     IBinaryFactory<PerkEntryPointAddRangeToValue>,
+    IBinaryOverlayFactory<IPerkEntryPointAddRangeToValueGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkEntryPointAddRangeToValue IBinaryFactory<PerkEntryPointAddRangeToValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddRangeToValue.CreateFromBinary(frame, translationParams);
+    IPerkEntryPointAddRangeToValueGetter IBinaryOverlayFactory<IPerkEntryPointAddRangeToValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointAddRangeToValueBinaryOverlay.PerkEntryPointAddRangeToValueFactory(stream, package, translationParams);
 }
 
 internal partial class PerkEntryPointModifyActorValue_Registration :
     IBinaryFactory<PerkEntryPointModifyActorValue>,
+    IBinaryOverlayFactory<IPerkEntryPointModifyActorValueGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkEntryPointModifyActorValue IBinaryFactory<PerkEntryPointModifyActorValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointModifyActorValue.CreateFromBinary(frame, translationParams);
+    IPerkEntryPointModifyActorValueGetter IBinaryOverlayFactory<IPerkEntryPointModifyActorValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointModifyActorValueBinaryOverlay.PerkEntryPointModifyActorValueFactory(stream, package, translationParams);
 }
 
 internal partial class PerkEntryPointModifyValue_Registration :
     IBinaryFactory<PerkEntryPointModifyValue>,
+    IBinaryOverlayFactory<IPerkEntryPointModifyValueGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkEntryPointModifyValue IBinaryFactory<PerkEntryPointModifyValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointModifyValue.CreateFromBinary(frame, translationParams);
+    IPerkEntryPointModifyValueGetter IBinaryOverlayFactory<IPerkEntryPointModifyValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointModifyValueBinaryOverlay.PerkEntryPointModifyValueFactory(stream, package, translationParams);
 }
 
 internal partial class PerkQuestEffect_Registration :
     IBinaryFactory<PerkQuestEffect>,
+    IBinaryOverlayFactory<IPerkQuestEffectGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PerkQuestEffect IBinaryFactory<PerkQuestEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkQuestEffect.CreateFromBinary(frame, translationParams);
+    IPerkQuestEffectGetter IBinaryOverlayFactory<IPerkQuestEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkQuestEffectBinaryOverlay.PerkQuestEffectFactory(stream, package, translationParams);
 }
 
 internal partial class PlaceableWater_Registration :
     IBinaryFactory<PlaceableWater>,
+    IBinaryOverlayFactory<IPlaceableWaterGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2014,10 +2521,12 @@ internal partial class PlaceableWater_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => PlaceableWater.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlaceableWater(formKey, release.ToFallout3Release());
     PlaceableWater IBinaryFactory<PlaceableWater>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlaceableWater.CreateFromBinary(frame, translationParams);
+    IPlaceableWaterGetter IBinaryOverlayFactory<IPlaceableWaterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlaceableWaterBinaryOverlay.PlaceableWaterFactory(stream, package, translationParams);
 }
 
 internal partial class PlacedBeam_Registration :
     IBinaryFactory<PlacedBeam>,
+    IBinaryOverlayFactory<IPlacedBeamGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2026,10 +2535,12 @@ internal partial class PlacedBeam_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedBeam.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBeam(formKey, release.ToFallout3Release());
     PlacedBeam IBinaryFactory<PlacedBeam>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedBeam.CreateFromBinary(frame, translationParams);
+    IPlacedBeamGetter IBinaryOverlayFactory<IPlacedBeamGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedBeamBinaryOverlay.PlacedBeamFactory(stream, package, translationParams);
 }
 
 internal partial class PlacedCreature_Registration :
     IBinaryFactory<PlacedCreature>,
+    IBinaryOverlayFactory<IPlacedCreatureGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2038,10 +2549,12 @@ internal partial class PlacedCreature_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedCreature.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedCreature(formKey, release.ToFallout3Release());
     PlacedCreature IBinaryFactory<PlacedCreature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedCreature.CreateFromBinary(frame, translationParams);
+    IPlacedCreatureGetter IBinaryOverlayFactory<IPlacedCreatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedCreatureBinaryOverlay.PlacedCreatureFactory(stream, package, translationParams);
 }
 
 internal partial class PlacedGrenade_Registration :
     IBinaryFactory<PlacedGrenade>,
+    IBinaryOverlayFactory<IPlacedGrenadeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2050,10 +2563,12 @@ internal partial class PlacedGrenade_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedGrenade.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedGrenade(formKey, release.ToFallout3Release());
     PlacedGrenade IBinaryFactory<PlacedGrenade>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedGrenade.CreateFromBinary(frame, translationParams);
+    IPlacedGrenadeGetter IBinaryOverlayFactory<IPlacedGrenadeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedGrenadeBinaryOverlay.PlacedGrenadeFactory(stream, package, translationParams);
 }
 
 internal partial class PlacedMissile_Registration :
     IBinaryFactory<PlacedMissile>,
+    IBinaryOverlayFactory<IPlacedMissileGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2062,10 +2577,12 @@ internal partial class PlacedMissile_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedMissile.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedMissile(formKey, release.ToFallout3Release());
     PlacedMissile IBinaryFactory<PlacedMissile>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedMissile.CreateFromBinary(frame, translationParams);
+    IPlacedMissileGetter IBinaryOverlayFactory<IPlacedMissileGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedMissileBinaryOverlay.PlacedMissileFactory(stream, package, translationParams);
 }
 
 internal partial class PlacedNpc_Registration :
     IBinaryFactory<PlacedNpc>,
+    IBinaryOverlayFactory<IPlacedNpcGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2074,10 +2591,12 @@ internal partial class PlacedNpc_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedNpc(formKey, release.ToFallout3Release());
     PlacedNpc IBinaryFactory<PlacedNpc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedNpc.CreateFromBinary(frame, translationParams);
+    IPlacedNpcGetter IBinaryOverlayFactory<IPlacedNpcGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedNpcBinaryOverlay.PlacedNpcFactory(stream, package, translationParams);
 }
 
 internal partial class PlacedObject_Registration :
     IBinaryFactory<PlacedObject>,
+    IBinaryOverlayFactory<IPlacedObjectGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2086,39 +2605,50 @@ internal partial class PlacedObject_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToFallout3Release());
     PlacedObject IBinaryFactory<PlacedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObject.CreateFromBinary(frame, translationParams);
+    IPlacedObjectGetter IBinaryOverlayFactory<IPlacedObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectBinaryOverlay.PlacedObjectFactory(stream, package, translationParams);
 }
 
 internal partial class PlacedPrimitive_Registration :
     IBinaryFactory<PlacedPrimitive>,
+    IBinaryOverlayFactory<IPlacedPrimitiveGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PlacedPrimitive IBinaryFactory<PlacedPrimitive>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedPrimitive.CreateFromBinary(frame, translationParams);
+    IPlacedPrimitiveGetter IBinaryOverlayFactory<IPlacedPrimitiveGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedPrimitiveBinaryOverlay.PlacedPrimitiveFactory(stream, package, translationParams);
 }
 
 internal partial class Placement_Registration :
     IBinaryFactory<Placement>,
+    IBinaryOverlayFactory<IPlacementGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     Placement IBinaryFactory<Placement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Placement.CreateFromBinary(frame, translationParams);
+    IPlacementGetter IBinaryOverlayFactory<IPlacementGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacementBinaryOverlay.PlacementFactory(stream, package, translationParams);
 }
 
 internal partial class PlayerSkills_Registration :
     IBinaryFactory<PlayerSkills>,
+    IBinaryOverlayFactory<IPlayerSkillsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     PlayerSkills IBinaryFactory<PlayerSkills>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlayerSkills.CreateFromBinary(frame, translationParams);
+    IPlayerSkillsGetter IBinaryOverlayFactory<IPlayerSkillsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlayerSkillsBinaryOverlay.PlayerSkillsFactory(stream, package, translationParams);
 }
 
-internal partial class Portal_Registration : IBinaryFactory<Portal>
+internal partial class Portal_Registration :
+    IBinaryFactory<Portal>,
+    IBinaryOverlayFactory<IPortalGetter>
 {
     Portal IBinaryFactory<Portal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Portal.CreateFromBinary(frame, translationParams);
+    IPortalGetter IBinaryOverlayFactory<IPortalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PortalBinaryOverlay.PortalFactory(stream, package, translationParams);
 }
 
 internal partial class Projectile_Registration :
     IBinaryFactory<Projectile>,
+    IBinaryOverlayFactory<IProjectileGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2127,10 +2657,12 @@ internal partial class Projectile_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Projectile.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Projectile(formKey, release.ToFallout3Release());
     Projectile IBinaryFactory<Projectile>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Projectile.CreateFromBinary(frame, translationParams);
+    IProjectileGetter IBinaryOverlayFactory<IProjectileGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ProjectileBinaryOverlay.ProjectileFactory(stream, package, translationParams);
 }
 
 internal partial class Quest_Registration :
     IBinaryFactory<Quest>,
+    IBinaryOverlayFactory<IQuestGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2139,47 +2671,60 @@ internal partial class Quest_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Quest(formKey, release.ToFallout3Release());
     Quest IBinaryFactory<Quest>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Quest.CreateFromBinary(frame, translationParams);
+    IQuestGetter IBinaryOverlayFactory<IQuestGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestBinaryOverlay.QuestFactory(stream, package, translationParams);
 }
 
 internal partial class QuestData_Registration :
     IBinaryFactory<QuestData>,
+    IBinaryOverlayFactory<IQuestDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     QuestData IBinaryFactory<QuestData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestData.CreateFromBinary(frame, translationParams);
+    IQuestDataGetter IBinaryOverlayFactory<IQuestDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestDataBinaryOverlay.QuestDataFactory(stream, package, translationParams);
 }
 
-internal partial class QuestLogEntry_Registration : IBinaryFactory<QuestLogEntry>
+internal partial class QuestLogEntry_Registration :
+    IBinaryFactory<QuestLogEntry>,
+    IBinaryOverlayFactory<IQuestLogEntryGetter>
 {
     QuestLogEntry IBinaryFactory<QuestLogEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestLogEntry.CreateFromBinary(frame, translationParams);
+    IQuestLogEntryGetter IBinaryOverlayFactory<IQuestLogEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestLogEntryBinaryOverlay.QuestLogEntryFactory(stream, package, translationParams);
 }
 
 internal partial class QuestObjective_Registration :
     IBinaryFactory<QuestObjective>,
+    IBinaryOverlayFactory<IQuestObjectiveGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     QuestObjective IBinaryFactory<QuestObjective>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestObjective.CreateFromBinary(frame, translationParams);
+    IQuestObjectiveGetter IBinaryOverlayFactory<IQuestObjectiveGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestObjectiveBinaryOverlay.QuestObjectiveFactory(stream, package, translationParams);
 }
 
 internal partial class QuestObjectiveTarget_Registration :
     IBinaryFactory<QuestObjectiveTarget>,
+    IBinaryOverlayFactory<IQuestObjectiveTargetGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     QuestObjectiveTarget IBinaryFactory<QuestObjectiveTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestObjectiveTarget.CreateFromBinary(frame, translationParams);
+    IQuestObjectiveTargetGetter IBinaryOverlayFactory<IQuestObjectiveTargetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestObjectiveTargetBinaryOverlay.QuestObjectiveTargetFactory(stream, package, translationParams);
 }
 
 internal partial class QuestStage_Registration :
     IBinaryFactory<QuestStage>,
+    IBinaryOverlayFactory<IQuestStageGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     QuestStage IBinaryFactory<QuestStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestStage.CreateFromBinary(frame, translationParams);
+    IQuestStageGetter IBinaryOverlayFactory<IQuestStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestStageBinaryOverlay.QuestStageFactory(stream, package, translationParams);
 }
 
 internal partial class Race_Registration :
     IBinaryFactory<Race>,
+    IBinaryOverlayFactory<IRaceGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2188,26 +2733,32 @@ internal partial class Race_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToFallout3Release());
     Race IBinaryFactory<Race>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Race.CreateFromBinary(frame, translationParams);
+    IRaceGetter IBinaryOverlayFactory<IRaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceBinaryOverlay.RaceFactory(stream, package, translationParams);
 }
 
 internal partial class RaceData_Registration :
     IBinaryFactory<RaceData>,
+    IBinaryOverlayFactory<IRaceDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RaceData IBinaryFactory<RaceData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceData.CreateFromBinary(frame, translationParams);
+    IRaceDataGetter IBinaryOverlayFactory<IRaceDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceDataBinaryOverlay.RaceDataFactory(stream, package, translationParams);
 }
 
 internal partial class RaceRelation_Registration :
     IBinaryFactory<RaceRelation>,
+    IBinaryOverlayFactory<IRaceRelationGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RaceRelation IBinaryFactory<RaceRelation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceRelation.CreateFromBinary(frame, translationParams);
+    IRaceRelationGetter IBinaryOverlayFactory<IRaceRelationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceRelationBinaryOverlay.RaceRelationFactory(stream, package, translationParams);
 }
 
 internal partial class RadiationStage_Registration :
     IBinaryFactory<RadiationStage>,
+    IBinaryOverlayFactory<IRadiationStageGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2216,18 +2767,22 @@ internal partial class RadiationStage_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => RadiationStage.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new RadiationStage(formKey, release.ToFallout3Release());
     RadiationStage IBinaryFactory<RadiationStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadiationStage.CreateFromBinary(frame, translationParams);
+    IRadiationStageGetter IBinaryOverlayFactory<IRadiationStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadiationStageBinaryOverlay.RadiationStageFactory(stream, package, translationParams);
 }
 
 internal partial class RadioData_Registration :
     IBinaryFactory<RadioData>,
+    IBinaryOverlayFactory<IRadioDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RadioData IBinaryFactory<RadioData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadioData.CreateFromBinary(frame, translationParams);
+    IRadioDataGetter IBinaryOverlayFactory<IRadioDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadioDataBinaryOverlay.RadioDataFactory(stream, package, translationParams);
 }
 
 internal partial class Ragdoll_Registration :
     IBinaryFactory<Ragdoll>,
+    IBinaryOverlayFactory<IRagdollGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2236,44 +2791,58 @@ internal partial class Ragdoll_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Ragdoll.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ragdoll(formKey, release.ToFallout3Release());
     Ragdoll IBinaryFactory<Ragdoll>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ragdoll.CreateFromBinary(frame, translationParams);
+    IRagdollGetter IBinaryOverlayFactory<IRagdollGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollBinaryOverlay.RagdollFactory(stream, package, translationParams);
 }
 
-internal partial class RagdollData_Registration : IBinaryFactory<RagdollData>
+internal partial class RagdollData_Registration :
+    IBinaryFactory<RagdollData>,
+    IBinaryOverlayFactory<IRagdollDataGetter>
 {
     RagdollData IBinaryFactory<RagdollData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RagdollData.CreateFromBinary(frame, translationParams);
+    IRagdollDataGetter IBinaryOverlayFactory<IRagdollDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollDataBinaryOverlay.RagdollDataFactory(stream, package, translationParams);
 }
 
 internal partial class RagdollFeedbackData_Registration :
     IBinaryFactory<RagdollFeedbackData>,
+    IBinaryOverlayFactory<IRagdollFeedbackDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RagdollFeedbackData IBinaryFactory<RagdollFeedbackData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RagdollFeedbackData.CreateFromBinary(frame, translationParams);
+    IRagdollFeedbackDataGetter IBinaryOverlayFactory<IRagdollFeedbackDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollFeedbackDataBinaryOverlay.RagdollFeedbackDataFactory(stream, package, translationParams);
 }
 
 internal partial class RagdollPoseMatchingData_Registration :
     IBinaryFactory<RagdollPoseMatchingData>,
+    IBinaryOverlayFactory<IRagdollPoseMatchingDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RagdollPoseMatchingData IBinaryFactory<RagdollPoseMatchingData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RagdollPoseMatchingData.CreateFromBinary(frame, translationParams);
+    IRagdollPoseMatchingDataGetter IBinaryOverlayFactory<IRagdollPoseMatchingDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollPoseMatchingDataBinaryOverlay.RagdollPoseMatchingDataFactory(stream, package, translationParams);
 }
 
-internal partial class Rank_Registration : IBinaryFactory<Rank>
+internal partial class Rank_Registration :
+    IBinaryFactory<Rank>,
+    IBinaryOverlayFactory<IRankGetter>
 {
     Rank IBinaryFactory<Rank>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Rank.CreateFromBinary(frame, translationParams);
+    IRankGetter IBinaryOverlayFactory<IRankGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RankBinaryOverlay.RankFactory(stream, package, translationParams);
 }
 
 internal partial class RankPlacement_Registration :
     IBinaryFactory<RankPlacement>,
+    IBinaryOverlayFactory<IRankPlacementGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RankPlacement IBinaryFactory<RankPlacement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RankPlacement.CreateFromBinary(frame, translationParams);
+    IRankPlacementGetter IBinaryOverlayFactory<IRankPlacementGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RankPlacementBinaryOverlay.RankPlacementFactory(stream, package, translationParams);
 }
 
 internal partial class Recipe_Registration :
     IBinaryFactory<Recipe>,
+    IBinaryOverlayFactory<IRecipeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2282,10 +2851,12 @@ internal partial class Recipe_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Recipe.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Recipe(formKey, release.ToFallout3Release());
     Recipe IBinaryFactory<Recipe>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Recipe.CreateFromBinary(frame, translationParams);
+    IRecipeGetter IBinaryOverlayFactory<IRecipeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RecipeBinaryOverlay.RecipeFactory(stream, package, translationParams);
 }
 
 internal partial class RecipeCategory_Registration :
     IBinaryFactory<RecipeCategory>,
+    IBinaryOverlayFactory<IRecipeCategoryGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2294,20 +2865,28 @@ internal partial class RecipeCategory_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => RecipeCategory.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new RecipeCategory(formKey, release.ToFallout3Release());
     RecipeCategory IBinaryFactory<RecipeCategory>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RecipeCategory.CreateFromBinary(frame, translationParams);
+    IRecipeCategoryGetter IBinaryOverlayFactory<IRecipeCategoryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RecipeCategoryBinaryOverlay.RecipeCategoryFactory(stream, package, translationParams);
 }
 
-internal partial class RecipeIngredient_Registration : IBinaryFactory<RecipeIngredient>
+internal partial class RecipeIngredient_Registration :
+    IBinaryFactory<RecipeIngredient>,
+    IBinaryOverlayFactory<IRecipeIngredientGetter>
 {
     RecipeIngredient IBinaryFactory<RecipeIngredient>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RecipeIngredient.CreateFromBinary(frame, translationParams);
+    IRecipeIngredientGetter IBinaryOverlayFactory<IRecipeIngredientGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RecipeIngredientBinaryOverlay.RecipeIngredientFactory(stream, package, translationParams);
 }
 
-internal partial class RecipeOutput_Registration : IBinaryFactory<RecipeOutput>
+internal partial class RecipeOutput_Registration :
+    IBinaryFactory<RecipeOutput>,
+    IBinaryOverlayFactory<IRecipeOutputGetter>
 {
     RecipeOutput IBinaryFactory<RecipeOutput>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RecipeOutput.CreateFromBinary(frame, translationParams);
+    IRecipeOutputGetter IBinaryOverlayFactory<IRecipeOutputGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RecipeOutputBinaryOverlay.RecipeOutputFactory(stream, package, translationParams);
 }
 
 internal partial class Region_Registration :
     IBinaryFactory<Region>,
+    IBinaryOverlayFactory<IRegionGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2316,11 +2895,15 @@ internal partial class Region_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Region.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Region(formKey, release.ToFallout3Release());
     Region IBinaryFactory<Region>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Region.CreateFromBinary(frame, translationParams);
+    IRegionGetter IBinaryOverlayFactory<IRegionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionBinaryOverlay.RegionFactory(stream, package, translationParams);
 }
 
-internal partial class RegionArea_Registration : IBinaryFactory<RegionArea>
+internal partial class RegionArea_Registration :
+    IBinaryFactory<RegionArea>,
+    IBinaryOverlayFactory<IRegionAreaGetter>
 {
     RegionArea IBinaryFactory<RegionArea>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionArea.CreateFromBinary(frame, translationParams);
+    IRegionAreaGetter IBinaryOverlayFactory<IRegionAreaGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionAreaBinaryOverlay.RegionAreaFactory(stream, package, translationParams);
 }
 
 internal partial class RegionData_Registration : ITriggeringRecordRegistration
@@ -2328,95 +2911,123 @@ internal partial class RegionData_Registration : ITriggeringRecordRegistration
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
 }
 
-internal partial class RegionGrass_Registration : IBinaryFactory<RegionGrass>
+internal partial class RegionGrass_Registration :
+    IBinaryFactory<RegionGrass>,
+    IBinaryOverlayFactory<IRegionGrassGetter>
 {
     RegionGrass IBinaryFactory<RegionGrass>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrass.CreateFromBinary(frame, translationParams);
+    IRegionGrassGetter IBinaryOverlayFactory<IRegionGrassGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionGrassBinaryOverlay.RegionGrassFactory(stream, package, translationParams);
 }
 
 internal partial class RegionGrasses_Registration :
     IBinaryFactory<RegionGrasses>,
+    IBinaryOverlayFactory<IRegionGrassesGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RegionGrasses IBinaryFactory<RegionGrasses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrasses.CreateFromBinary(frame, translationParams);
+    IRegionGrassesGetter IBinaryOverlayFactory<IRegionGrassesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionGrassesBinaryOverlay.RegionGrassesFactory(stream, package, translationParams);
 }
 
 internal partial class RegionImposters_Registration :
     IBinaryFactory<RegionImposters>,
+    IBinaryOverlayFactory<IRegionImpostersGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RegionImposters IBinaryFactory<RegionImposters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionImposters.CreateFromBinary(frame, translationParams);
+    IRegionImpostersGetter IBinaryOverlayFactory<IRegionImpostersGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionImpostersBinaryOverlay.RegionImpostersFactory(stream, package, translationParams);
 }
 
 internal partial class RegionLand_Registration :
     IBinaryFactory<RegionLand>,
+    IBinaryOverlayFactory<IRegionLandGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RegionLand IBinaryFactory<RegionLand>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionLand.CreateFromBinary(frame, translationParams);
+    IRegionLandGetter IBinaryOverlayFactory<IRegionLandGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionLandBinaryOverlay.RegionLandFactory(stream, package, translationParams);
 }
 
 internal partial class RegionMap_Registration :
     IBinaryFactory<RegionMap>,
+    IBinaryOverlayFactory<IRegionMapGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RegionMap IBinaryFactory<RegionMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionMap.CreateFromBinary(frame, translationParams);
+    IRegionMapGetter IBinaryOverlayFactory<IRegionMapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionMapBinaryOverlay.RegionMapFactory(stream, package, translationParams);
 }
 
-internal partial class RegionObject_Registration : IBinaryFactory<RegionObject>
+internal partial class RegionObject_Registration :
+    IBinaryFactory<RegionObject>,
+    IBinaryOverlayFactory<IRegionObjectGetter>
 {
     RegionObject IBinaryFactory<RegionObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionObject.CreateFromBinary(frame, translationParams);
+    IRegionObjectGetter IBinaryOverlayFactory<IRegionObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionObjectBinaryOverlay.RegionObjectFactory(stream, package, translationParams);
 }
 
 internal partial class RegionObjects_Registration :
     IBinaryFactory<RegionObjects>,
+    IBinaryOverlayFactory<IRegionObjectsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RegionObjects IBinaryFactory<RegionObjects>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionObjects.CreateFromBinary(frame, translationParams);
+    IRegionObjectsGetter IBinaryOverlayFactory<IRegionObjectsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionObjectsBinaryOverlay.RegionObjectsFactory(stream, package, translationParams);
 }
 
-internal partial class RegionSound_Registration : IBinaryFactory<RegionSound>
+internal partial class RegionSound_Registration :
+    IBinaryFactory<RegionSound>,
+    IBinaryOverlayFactory<IRegionSoundGetter>
 {
     RegionSound IBinaryFactory<RegionSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionSound.CreateFromBinary(frame, translationParams);
+    IRegionSoundGetter IBinaryOverlayFactory<IRegionSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionSoundBinaryOverlay.RegionSoundFactory(stream, package, translationParams);
 }
 
 internal partial class RegionSounds_Registration :
     IBinaryFactory<RegionSounds>,
+    IBinaryOverlayFactory<IRegionSoundsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RegionSounds IBinaryFactory<RegionSounds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionSounds.CreateFromBinary(frame, translationParams);
+    IRegionSoundsGetter IBinaryOverlayFactory<IRegionSoundsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionSoundsBinaryOverlay.RegionSoundsFactory(stream, package, translationParams);
 }
 
 internal partial class RegionWeather_Registration :
     IBinaryFactory<RegionWeather>,
+    IBinaryOverlayFactory<IRegionWeatherGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RegionWeather IBinaryFactory<RegionWeather>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionWeather.CreateFromBinary(frame, translationParams);
+    IRegionWeatherGetter IBinaryOverlayFactory<IRegionWeatherGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionWeatherBinaryOverlay.RegionWeatherFactory(stream, package, translationParams);
 }
 
 internal partial class RelatedWaters_Registration :
     IBinaryFactory<RelatedWaters>,
+    IBinaryOverlayFactory<IRelatedWatersGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RelatedWaters IBinaryFactory<RelatedWaters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RelatedWaters.CreateFromBinary(frame, translationParams);
+    IRelatedWatersGetter IBinaryOverlayFactory<IRelatedWatersGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RelatedWatersBinaryOverlay.RelatedWatersFactory(stream, package, translationParams);
 }
 
 internal partial class Relation_Registration :
     IBinaryFactory<Relation>,
+    IBinaryOverlayFactory<IRelationGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     Relation IBinaryFactory<Relation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Relation.CreateFromBinary(frame, translationParams);
+    IRelationGetter IBinaryOverlayFactory<IRelationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RelationBinaryOverlay.RelationFactory(stream, package, translationParams);
 }
 
 internal partial class Reputation_Registration :
     IBinaryFactory<Reputation>,
+    IBinaryOverlayFactory<IReputationGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2425,10 +3036,12 @@ internal partial class Reputation_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Reputation.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Reputation(formKey, release.ToFallout3Release());
     Reputation IBinaryFactory<Reputation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Reputation.CreateFromBinary(frame, translationParams);
+    IReputationGetter IBinaryOverlayFactory<IReputationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ReputationBinaryOverlay.ReputationFactory(stream, package, translationParams);
 }
 
 internal partial class Script_Registration :
     IBinaryFactory<Script>,
+    IBinaryOverlayFactory<IScriptGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2437,47 +3050,60 @@ internal partial class Script_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Script.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Script(formKey, release.ToFallout3Release());
     Script IBinaryFactory<Script>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Script.CreateFromBinary(frame, translationParams);
+    IScriptGetter IBinaryOverlayFactory<IScriptGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptBinaryOverlay.ScriptFactory(stream, package, translationParams);
 }
 
 internal partial class ScriptFields_Registration :
     IBinaryFactory<ScriptFields>,
+    IBinaryOverlayFactory<IScriptFieldsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ScriptFields IBinaryFactory<ScriptFields>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFields.CreateFromBinary(frame, translationParams);
+    IScriptFieldsGetter IBinaryOverlayFactory<IScriptFieldsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptFieldsBinaryOverlay.ScriptFieldsFactory(stream, package, translationParams);
 }
 
 internal partial class ScriptMetaSummary_Registration :
     IBinaryFactory<ScriptMetaSummary>,
+    IBinaryOverlayFactory<IScriptMetaSummaryGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ScriptMetaSummary IBinaryFactory<ScriptMetaSummary>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptMetaSummary.CreateFromBinary(frame, translationParams);
+    IScriptMetaSummaryGetter IBinaryOverlayFactory<IScriptMetaSummaryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptMetaSummaryBinaryOverlay.ScriptMetaSummaryFactory(stream, package, translationParams);
 }
 
 internal partial class ScriptObjectReference_Registration :
     IBinaryFactory<ScriptObjectReference>,
+    IBinaryOverlayFactory<IScriptObjectReferenceGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ScriptObjectReference IBinaryFactory<ScriptObjectReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptObjectReference.CreateFromBinary(frame, translationParams);
+    IScriptObjectReferenceGetter IBinaryOverlayFactory<IScriptObjectReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptObjectReferenceBinaryOverlay.ScriptObjectReferenceFactory(stream, package, translationParams);
 }
 
 internal partial class ScriptVariableReference_Registration :
     IBinaryFactory<ScriptVariableReference>,
+    IBinaryOverlayFactory<IScriptVariableReferenceGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     ScriptVariableReference IBinaryFactory<ScriptVariableReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptVariableReference.CreateFromBinary(frame, translationParams);
+    IScriptVariableReferenceGetter IBinaryOverlayFactory<IScriptVariableReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptVariableReferenceBinaryOverlay.ScriptVariableReferenceFactory(stream, package, translationParams);
 }
 
-internal partial class SkillBoost_Registration : IBinaryFactory<SkillBoost>
+internal partial class SkillBoost_Registration :
+    IBinaryFactory<SkillBoost>,
+    IBinaryOverlayFactory<ISkillBoostGetter>
 {
     SkillBoost IBinaryFactory<SkillBoost>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SkillBoost.CreateFromBinary(frame, translationParams);
+    ISkillBoostGetter IBinaryOverlayFactory<ISkillBoostGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SkillBoostBinaryOverlay.SkillBoostFactory(stream, package, translationParams);
 }
 
 internal partial class SleepDeprivationStage_Registration :
     IBinaryFactory<SleepDeprivationStage>,
+    IBinaryOverlayFactory<ISleepDeprivationStageGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2486,10 +3112,12 @@ internal partial class SleepDeprivationStage_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => SleepDeprivationStage.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SleepDeprivationStage(formKey, release.ToFallout3Release());
     SleepDeprivationStage IBinaryFactory<SleepDeprivationStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SleepDeprivationStage.CreateFromBinary(frame, translationParams);
+    ISleepDeprivationStageGetter IBinaryOverlayFactory<ISleepDeprivationStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SleepDeprivationStageBinaryOverlay.SleepDeprivationStageFactory(stream, package, translationParams);
 }
 
 internal partial class Sound_Registration :
     IBinaryFactory<Sound>,
+    IBinaryOverlayFactory<ISoundGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2498,23 +3126,30 @@ internal partial class Sound_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Sound.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Sound(formKey, release.ToFallout3Release());
     Sound IBinaryFactory<Sound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Sound.CreateFromBinary(frame, translationParams);
+    ISoundGetter IBinaryOverlayFactory<ISoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundBinaryOverlay.SoundFactory(stream, package, translationParams);
 }
 
-internal partial class SoundData_Registration : IBinaryFactory<SoundData>
+internal partial class SoundData_Registration :
+    IBinaryFactory<SoundData>,
+    IBinaryOverlayFactory<ISoundDataGetter>
 {
     SoundData IBinaryFactory<SoundData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundData.CreateFromBinary(frame, translationParams);
+    ISoundDataGetter IBinaryOverlayFactory<ISoundDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundDataBinaryOverlay.SoundDataFactory(stream, package, translationParams);
 }
 
 internal partial class SoundDataExtended_Registration :
     IBinaryFactory<SoundDataExtended>,
+    IBinaryOverlayFactory<ISoundDataExtendedGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     SoundDataExtended IBinaryFactory<SoundDataExtended>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundDataExtended.CreateFromBinary(frame, translationParams);
+    ISoundDataExtendedGetter IBinaryOverlayFactory<ISoundDataExtendedGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundDataExtendedBinaryOverlay.SoundDataExtendedFactory(stream, package, translationParams);
 }
 
 internal partial class Spell_Registration :
     IBinaryFactory<Spell>,
+    IBinaryOverlayFactory<ISpellGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2523,10 +3158,12 @@ internal partial class Spell_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Spell.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Spell(formKey, release.ToFallout3Release());
     Spell IBinaryFactory<Spell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Spell.CreateFromBinary(frame, translationParams);
+    ISpellGetter IBinaryOverlayFactory<ISpellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpellBinaryOverlay.SpellFactory(stream, package, translationParams);
 }
 
 internal partial class Static_Registration :
     IBinaryFactory<Static>,
+    IBinaryOverlayFactory<IStaticGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2535,10 +3172,12 @@ internal partial class Static_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Static.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Static(formKey, release.ToFallout3Release());
     Static IBinaryFactory<Static>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Static.CreateFromBinary(frame, translationParams);
+    IStaticGetter IBinaryOverlayFactory<IStaticGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StaticBinaryOverlay.StaticFactory(stream, package, translationParams);
 }
 
 internal partial class StaticCollection_Registration :
     IBinaryFactory<StaticCollection>,
+    IBinaryOverlayFactory<IStaticCollectionGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2547,20 +3186,28 @@ internal partial class StaticCollection_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => StaticCollection.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StaticCollection(formKey, release.ToFallout3Release());
     StaticCollection IBinaryFactory<StaticCollection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StaticCollection.CreateFromBinary(frame, translationParams);
+    IStaticCollectionGetter IBinaryOverlayFactory<IStaticCollectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StaticCollectionBinaryOverlay.StaticCollectionFactory(stream, package, translationParams);
 }
 
-internal partial class StaticPart_Registration : IBinaryFactory<StaticPart>
+internal partial class StaticPart_Registration :
+    IBinaryFactory<StaticPart>,
+    IBinaryOverlayFactory<IStaticPartGetter>
 {
     StaticPart IBinaryFactory<StaticPart>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StaticPart.CreateFromBinary(frame, translationParams);
+    IStaticPartGetter IBinaryOverlayFactory<IStaticPartGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StaticPartBinaryOverlay.StaticPartFactory(stream, package, translationParams);
 }
 
-internal partial class StaticPlacement_Registration : IBinaryFactory<StaticPlacement>
+internal partial class StaticPlacement_Registration :
+    IBinaryFactory<StaticPlacement>,
+    IBinaryOverlayFactory<IStaticPlacementGetter>
 {
     StaticPlacement IBinaryFactory<StaticPlacement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StaticPlacement.CreateFromBinary(frame, translationParams);
+    IStaticPlacementGetter IBinaryOverlayFactory<IStaticPlacementGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StaticPlacementBinaryOverlay.StaticPlacementFactory(stream, package, translationParams);
 }
 
 internal partial class TalkingActivator_Registration :
     IBinaryFactory<TalkingActivator>,
+    IBinaryOverlayFactory<ITalkingActivatorGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2569,18 +3216,22 @@ internal partial class TalkingActivator_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => TalkingActivator.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TalkingActivator(formKey, release.ToFallout3Release());
     TalkingActivator IBinaryFactory<TalkingActivator>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TalkingActivator.CreateFromBinary(frame, translationParams);
+    ITalkingActivatorGetter IBinaryOverlayFactory<ITalkingActivatorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TalkingActivatorBinaryOverlay.TalkingActivatorFactory(stream, package, translationParams);
 }
 
 internal partial class TeleportDestination_Registration :
     IBinaryFactory<TeleportDestination>,
+    IBinaryOverlayFactory<ITeleportDestinationGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     TeleportDestination IBinaryFactory<TeleportDestination>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TeleportDestination.CreateFromBinary(frame, translationParams);
+    ITeleportDestinationGetter IBinaryOverlayFactory<ITeleportDestinationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TeleportDestinationBinaryOverlay.TeleportDestinationFactory(stream, package, translationParams);
 }
 
 internal partial class Terminal_Registration :
     IBinaryFactory<Terminal>,
+    IBinaryOverlayFactory<ITerminalGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2589,15 +3240,20 @@ internal partial class Terminal_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Terminal.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Terminal(formKey, release.ToFallout3Release());
     Terminal IBinaryFactory<Terminal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Terminal.CreateFromBinary(frame, translationParams);
+    ITerminalGetter IBinaryOverlayFactory<ITerminalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalBinaryOverlay.TerminalFactory(stream, package, translationParams);
 }
 
-internal partial class TerminalMenuItem_Registration : IBinaryFactory<TerminalMenuItem>
+internal partial class TerminalMenuItem_Registration :
+    IBinaryFactory<TerminalMenuItem>,
+    IBinaryOverlayFactory<ITerminalMenuItemGetter>
 {
     TerminalMenuItem IBinaryFactory<TerminalMenuItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalMenuItem.CreateFromBinary(frame, translationParams);
+    ITerminalMenuItemGetter IBinaryOverlayFactory<ITerminalMenuItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalMenuItemBinaryOverlay.TerminalMenuItemFactory(stream, package, translationParams);
 }
 
 internal partial class TextureSet_Registration :
     IBinaryFactory<TextureSet>,
+    IBinaryOverlayFactory<ITextureSetGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2606,10 +3262,12 @@ internal partial class TextureSet_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => TextureSet.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TextureSet(formKey, release.ToFallout3Release());
     TextureSet IBinaryFactory<TextureSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TextureSet.CreateFromBinary(frame, translationParams);
+    ITextureSetGetter IBinaryOverlayFactory<ITextureSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TextureSetBinaryOverlay.TextureSetFactory(stream, package, translationParams);
 }
 
 internal partial class Tree_Registration :
     IBinaryFactory<Tree>,
+    IBinaryOverlayFactory<ITreeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2618,15 +3276,20 @@ internal partial class Tree_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Tree.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Tree(formKey, release.ToFallout3Release());
     Tree IBinaryFactory<Tree>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Tree.CreateFromBinary(frame, translationParams);
+    ITreeGetter IBinaryOverlayFactory<ITreeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TreeBinaryOverlay.TreeFactory(stream, package, translationParams);
 }
 
-internal partial class UntypedOwner_Registration : IBinaryFactory<UntypedOwner>
+internal partial class UntypedOwner_Registration :
+    IBinaryFactory<UntypedOwner>,
+    IBinaryOverlayFactory<IUntypedOwnerGetter>
 {
     UntypedOwner IBinaryFactory<UntypedOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UntypedOwner.CreateFromBinary(frame, translationParams);
+    IUntypedOwnerGetter IBinaryOverlayFactory<IUntypedOwnerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => UntypedOwnerBinaryOverlay.UntypedOwnerFactory(stream, package, translationParams);
 }
 
 internal partial class VoiceType_Registration :
     IBinaryFactory<VoiceType>,
+    IBinaryOverlayFactory<IVoiceTypeGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2635,10 +3298,12 @@ internal partial class VoiceType_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VoiceType(formKey, release.ToFallout3Release());
     VoiceType IBinaryFactory<VoiceType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VoiceType.CreateFromBinary(frame, translationParams);
+    IVoiceTypeGetter IBinaryOverlayFactory<IVoiceTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VoiceTypeBinaryOverlay.VoiceTypeFactory(stream, package, translationParams);
 }
 
 internal partial class Water_Registration :
     IBinaryFactory<Water>,
+    IBinaryOverlayFactory<IWaterGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2647,6 +3312,7 @@ internal partial class Water_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Water.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Water(formKey, release.ToFallout3Release());
     Water IBinaryFactory<Water>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Water.CreateFromBinary(frame, translationParams);
+    IWaterGetter IBinaryOverlayFactory<IWaterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterBinaryOverlay.WaterFactory(stream, package, translationParams);
 }
 
 internal partial class WaterData_Registration : IBinaryFactory<WaterData>
@@ -2656,14 +3322,17 @@ internal partial class WaterData_Registration : IBinaryFactory<WaterData>
 
 internal partial class WaterReflection_Registration :
     IBinaryFactory<WaterReflection>,
+    IBinaryOverlayFactory<IWaterReflectionGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WaterReflection IBinaryFactory<WaterReflection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterReflection.CreateFromBinary(frame, translationParams);
+    IWaterReflectionGetter IBinaryOverlayFactory<IWaterReflectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterReflectionBinaryOverlay.WaterReflectionFactory(stream, package, translationParams);
 }
 
 internal partial class Weapon_Registration :
     IBinaryFactory<Weapon>,
+    IBinaryOverlayFactory<IWeaponGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2672,18 +3341,22 @@ internal partial class Weapon_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Weapon.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weapon(formKey, release.ToFallout3Release());
     Weapon IBinaryFactory<Weapon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Weapon.CreateFromBinary(frame, translationParams);
+    IWeaponGetter IBinaryOverlayFactory<IWeaponGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponBinaryOverlay.WeaponFactory(stream, package, translationParams);
 }
 
 internal partial class WeaponVats_Registration :
     IBinaryFactory<WeaponVats>,
+    IBinaryOverlayFactory<IWeaponVatsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WeaponVats IBinaryFactory<WeaponVats>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponVats.CreateFromBinary(frame, translationParams);
+    IWeaponVatsGetter IBinaryOverlayFactory<IWeaponVatsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponVatsBinaryOverlay.WeaponVatsFactory(stream, package, translationParams);
 }
 
 internal partial class Weather_Registration :
     IBinaryFactory<Weather>,
+    IBinaryOverlayFactory<IWeatherGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2692,68 +3365,88 @@ internal partial class Weather_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToFallout3Release());
     Weather IBinaryFactory<Weather>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Weather.CreateFromBinary(frame, translationParams);
+    IWeatherGetter IBinaryOverlayFactory<IWeatherGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherBinaryOverlay.WeatherFactory(stream, package, translationParams);
 }
 
 internal partial class WeatherCloudLayerColors_Registration :
     IBinaryFactory<WeatherCloudLayerColors>,
+    IBinaryOverlayFactory<IWeatherCloudLayerColorsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WeatherCloudLayerColors IBinaryFactory<WeatherCloudLayerColors>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherCloudLayerColors.CreateFromBinary(frame, translationParams);
+    IWeatherCloudLayerColorsGetter IBinaryOverlayFactory<IWeatherCloudLayerColorsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherCloudLayerColorsBinaryOverlay.WeatherCloudLayerColorsFactory(stream, package, translationParams);
 }
 
 internal partial class WeatherCloudSpeeds_Registration :
     IBinaryFactory<WeatherCloudSpeeds>,
+    IBinaryOverlayFactory<IWeatherCloudSpeedsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WeatherCloudSpeeds IBinaryFactory<WeatherCloudSpeeds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherCloudSpeeds.CreateFromBinary(frame, translationParams);
+    IWeatherCloudSpeedsGetter IBinaryOverlayFactory<IWeatherCloudSpeedsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherCloudSpeedsBinaryOverlay.WeatherCloudSpeedsFactory(stream, package, translationParams);
 }
 
 internal partial class WeatherColors_Registration :
     IBinaryFactory<WeatherColors>,
+    IBinaryOverlayFactory<IWeatherColorsGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WeatherColors IBinaryFactory<WeatherColors>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherColors.CreateFromBinary(frame, translationParams);
+    IWeatherColorsGetter IBinaryOverlayFactory<IWeatherColorsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherColorsBinaryOverlay.WeatherColorsFactory(stream, package, translationParams);
 }
 
-internal partial class WeatherColorSet_Registration : IBinaryFactory<WeatherColorSet>
+internal partial class WeatherColorSet_Registration :
+    IBinaryFactory<WeatherColorSet>,
+    IBinaryOverlayFactory<IWeatherColorSetGetter>
 {
     WeatherColorSet IBinaryFactory<WeatherColorSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherColorSet.CreateFromBinary(frame, translationParams);
+    IWeatherColorSetGetter IBinaryOverlayFactory<IWeatherColorSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherColorSetBinaryOverlay.WeatherColorSetFactory(stream, package, translationParams);
 }
 
 internal partial class WeatherData_Registration :
     IBinaryFactory<WeatherData>,
+    IBinaryOverlayFactory<IWeatherDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WeatherData IBinaryFactory<WeatherData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherData.CreateFromBinary(frame, translationParams);
+    IWeatherDataGetter IBinaryOverlayFactory<IWeatherDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherDataBinaryOverlay.WeatherDataFactory(stream, package, translationParams);
 }
 
 internal partial class WeatherFogDistance_Registration :
     IBinaryFactory<WeatherFogDistance>,
+    IBinaryOverlayFactory<IWeatherFogDistanceGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WeatherFogDistance IBinaryFactory<WeatherFogDistance>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherFogDistance.CreateFromBinary(frame, translationParams);
+    IWeatherFogDistanceGetter IBinaryOverlayFactory<IWeatherFogDistanceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherFogDistanceBinaryOverlay.WeatherFogDistanceFactory(stream, package, translationParams);
 }
 
 internal partial class WeatherSound_Registration :
     IBinaryFactory<WeatherSound>,
+    IBinaryOverlayFactory<IWeatherSoundGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WeatherSound IBinaryFactory<WeatherSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherSound.CreateFromBinary(frame, translationParams);
+    IWeatherSoundGetter IBinaryOverlayFactory<IWeatherSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherSoundBinaryOverlay.WeatherSoundFactory(stream, package, translationParams);
 }
 
-internal partial class WeatherType_Registration : IBinaryFactory<WeatherType>
+internal partial class WeatherType_Registration :
+    IBinaryFactory<WeatherType>,
+    IBinaryOverlayFactory<IWeatherTypeGetter>
 {
     WeatherType IBinaryFactory<WeatherType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherType.CreateFromBinary(frame, translationParams);
+    IWeatherTypeGetter IBinaryOverlayFactory<IWeatherTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherTypeBinaryOverlay.WeatherTypeFactory(stream, package, translationParams);
 }
 
 internal partial class Worldspace_Registration :
     IBinaryFactory<Worldspace>,
+    IBinaryOverlayFactory<IWorldspaceGetter>,
     IGrupRecordRegistration,
     IMajorRecordInstantiator,
     ITriggeringRecordRegistration
@@ -2762,57 +3455,70 @@ internal partial class Worldspace_Registration :
     RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
     IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToFallout3Release());
     Worldspace IBinaryFactory<Worldspace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Worldspace.CreateFromBinary(frame, translationParams);
+    IWorldspaceGetter IBinaryOverlayFactory<IWorldspaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceBinaryOverlay.WorldspaceFactory(stream, package, translationParams);
 }
 
 internal partial class WorldspaceBlock_Registration :
     IBinaryFactory<WorldspaceBlock>,
+    IBinaryOverlayFactory<IWorldspaceBlockGetter>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WorldspaceBlock.GrupRecordType;
     WorldspaceBlock IBinaryFactory<WorldspaceBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceBlock.CreateFromBinary(frame, translationParams);
+    IWorldspaceBlockGetter IBinaryOverlayFactory<IWorldspaceBlockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceBlockBinaryOverlay.WorldspaceBlockFactory(stream, package, translationParams);
 }
 
 internal partial class WorldspaceImpactSwap_Registration :
     IBinaryFactory<WorldspaceImpactSwap>,
+    IBinaryOverlayFactory<IWorldspaceImpactSwapGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WorldspaceImpactSwap IBinaryFactory<WorldspaceImpactSwap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceImpactSwap.CreateFromBinary(frame, translationParams);
+    IWorldspaceImpactSwapGetter IBinaryOverlayFactory<IWorldspaceImpactSwapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceImpactSwapBinaryOverlay.WorldspaceImpactSwapFactory(stream, package, translationParams);
 }
 
 internal partial class WorldspaceLandData_Registration :
     IBinaryFactory<WorldspaceLandData>,
+    IBinaryOverlayFactory<IWorldspaceLandDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WorldspaceLandData IBinaryFactory<WorldspaceLandData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceLandData.CreateFromBinary(frame, translationParams);
+    IWorldspaceLandDataGetter IBinaryOverlayFactory<IWorldspaceLandDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceLandDataBinaryOverlay.WorldspaceLandDataFactory(stream, package, translationParams);
 }
 
 internal partial class WorldspaceMapData_Registration :
     IBinaryFactory<WorldspaceMapData>,
+    IBinaryOverlayFactory<IWorldspaceMapDataGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WorldspaceMapData IBinaryFactory<WorldspaceMapData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceMapData.CreateFromBinary(frame, translationParams);
+    IWorldspaceMapDataGetter IBinaryOverlayFactory<IWorldspaceMapDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceMapDataBinaryOverlay.WorldspaceMapDataFactory(stream, package, translationParams);
 }
 
 internal partial class WorldspaceParent_Registration :
     IBinaryFactory<WorldspaceParent>,
+    IBinaryOverlayFactory<IWorldspaceParentGetter>,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     WorldspaceParent IBinaryFactory<WorldspaceParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceParent.CreateFromBinary(frame, translationParams);
+    IWorldspaceParentGetter IBinaryOverlayFactory<IWorldspaceParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceParentBinaryOverlay.WorldspaceParentFactory(stream, package, translationParams);
 }
 
 internal partial class WorldspaceSubBlock_Registration :
     IBinaryFactory<WorldspaceSubBlock>,
+    IBinaryOverlayFactory<IWorldspaceSubBlockGetter>,
     IGrupRecordRegistration,
     ITriggeringRecordRegistration
 {
     RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
     RecordType IGrupRecordRegistration.GrupRecordType => WorldspaceSubBlock.GrupRecordType;
     WorldspaceSubBlock IBinaryFactory<WorldspaceSubBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceSubBlock.CreateFromBinary(frame, translationParams);
+    IWorldspaceSubBlockGetter IBinaryOverlayFactory<IWorldspaceSubBlockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceSubBlockBinaryOverlay.WorldspaceSubBlockFactory(stream, package, translationParams);
 }
 
