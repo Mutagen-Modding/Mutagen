@@ -1,6 +1,8 @@
 using Loqui;
 using Loqui.Generation;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
@@ -26,6 +28,8 @@ public class RegistrationCapabilitiesModule : GenerationModule
         ObjectGeneration.AddAutogenerationComment(sb);
         sb.AppendLine("#nullable enable");
         sb.AppendLine("using Mutagen.Bethesda.Plugins;");
+        sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Streams;");
+        sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Translations;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Internals;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Records;");
         sb.AppendLine();
@@ -85,6 +89,15 @@ public class RegistrationCapabilitiesModule : GenerationModule
             capabilities.Add(new(
                 nameof(IMajorRecordInstantiator),
                 $"{nameof(IMajorRecord)} {nameof(IMajorRecordInstantiator)}.{nameof(IMajorRecordInstantiator.Instantiate)}({nameof(FormKey)} formKey, {nameof(GameRelease)} release) => new {obj.Name}(formKey{releaseArg});"));
+        }
+        // Abstract objects with a hand-written factory implement it by hand. Generic registrations are
+        // emitted by Loqui without being partial, and generic objects are only ever created directly.
+        if (!obj.Abstract && obj.GetObjectType() != ObjectType.Mod && obj.Generics.Count == 0)
+        {
+            var binaryFactory = $"{nameof(IBinaryFactory<>)}<{obj.Name}>";
+            capabilities.Add(new(
+                binaryFactory,
+                $"{obj.Name} {binaryFactory}.CreateFromBinary({nameof(MutagenFrame)} frame, {nameof(TypedParseParams)} translationParams) => {obj.Name}.CreateFromBinary(frame, translationParams);"));
         }
         return capabilities;
     }
