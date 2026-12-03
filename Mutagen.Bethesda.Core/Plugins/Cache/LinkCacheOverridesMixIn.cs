@@ -34,6 +34,26 @@ public static class LinkCacheOverridesMixIn
 	}
 
 	/// <summary>
+	/// Gets all previous overrides of a record in the link cache, based on the specified override context and resolve target.
+	/// </summary>
+	/// <param name="cache">Link cache to search for previous overrides</param>
+	/// <param name="overrideContext">The context of an override of the record to start searching from in the direction specified by <see cref="target"/></param>
+	/// <param name="target">Resolution target to look up previous overrides from</param>
+	/// <typeparam name="TMod">The type of Mod to look up</typeparam>
+	/// <typeparam name="TModGetter">The getter type of Mod to look up</typeparam>
+	/// <typeparam name="TMajor">The type of Major Record to look up</typeparam>
+	/// <typeparam name="TMajorGetter">The getter type of Major Record to look up</typeparam>
+	/// <returns>Enumerable of all previous overrides of the record, based on the specified override context and resolve target</returns>
+	public static IEnumerable<IModContext<TMod, TModGetter, TMajor, TMajorGetter>> GetPreviousOverrideContexts<TMod, TModGetter, TMajor, TMajorGetter>(this ILinkCache<TMod, TModGetter> cache, IModContext<TMod, TModGetter, TMajor, TMajorGetter> overrideContext, ResolveTarget target = ResolveTarget.Winner)
+		where TMod : class, TModGetter, IMod
+		where TModGetter : class, IModGetter
+		where TMajor : class, TMajorGetter, IMajorRecord
+		where TMajorGetter : class, IMajorRecordGetter
+	{
+		return GetPreviousOverrideContexts<TMod, TModGetter, TMajor, TMajorGetter>(cache, (TMajor)overrideContext.Record, overrideContext.ModKey, target);
+	}
+
+	/// <summary>
 	/// Gets all previous overrides of a record in the link cache, based on the specified override mod key and resolve target.
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
@@ -160,6 +180,20 @@ public static class LinkCacheOverridesMixIn
 	}
 
 	/// <summary>
+	/// Gets all previous overrides of a record in the link cache, based on the specified override context and resolve target.
+	/// </summary>
+	/// <param name="cache">Link cache to search for previous overrides</param>
+	/// <param name="overrideContext">The context of an override of the record to start searching from in the direction specified by <see cref="target"/></param>
+	/// <param name="target">Resolution target to look up previous overrides from</param>
+	/// <typeparam name="TMajor">The type of Major Record to look up</typeparam>
+	/// <returns>Enumerable of all previous overrides of the record, based on the specified override context and resolve target</returns>
+	public static IEnumerable<IModContext<TMajor>> GetPreviousOverrideSimpleContexts<TMajor>(this ILinkCache cache, IModContext<TMajor> overrideContext, ResolveTarget target = ResolveTarget.Winner)
+		where TMajor : class, IMajorRecordGetter
+	{
+		return GetPreviousOverrideSimpleContexts(cache, overrideContext.Record, overrideContext.ModKey, target);
+	}
+
+	/// <summary>
 	/// Gets all previous overrides of a record in the link cache, based on the specified override mod key and resolve target.
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
@@ -259,6 +293,20 @@ public static class LinkCacheOverridesMixIn
 	{
 		return cache.GetPreviousOverrideSimpleContexts(record, overrideModKey, target)
 			.Select(x => x.Record);
+	}
+
+	/// <summary>
+	/// Gets all previous overrides of a record in the link cache, based on the specified override context and resolve target.
+	/// </summary>
+	/// <param name="cache">Link cache to search for previous overrides</param>
+	/// <param name="overrideContext">The context of an override of the record to start searching from in the direction specified by <see cref="target"/></param>
+	/// <param name="target">Resolution target to look up previous overrides from</param>
+	/// <typeparam name="TMajor">The type of Major Record to look up</typeparam>
+	/// <returns>Enumerable of all previous overrides of the record, based on the specified override context and resolve target</returns>
+	public static IEnumerable<TMajor> GetPreviousOverrides<TMajor>(this ILinkCache cache, IModContext<TMajor> overrideContext, ResolveTarget target = ResolveTarget.Winner)
+		where TMajor : class, IMajorRecordGetter
+	{
+		return GetPreviousOverrides(cache, overrideContext.Record, overrideContext.ModKey, target);
 	}
 
 	/// <summary>
