@@ -10,7 +10,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="record">The record for which to find previous overrides</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMod">The type of Mod to look up</typeparam>
 	/// <typeparam name="TModGetter">The getter type of Mod to look up</typeparam>
@@ -38,7 +38,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMod">The type of Mod to look up</typeparam>
 	/// <typeparam name="TModGetter">The getter type of Mod to look up</typeparam>
@@ -66,7 +66,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formLink">FormLink to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMod">The type of Mod to look up</typeparam>
 	/// <typeparam name="TModGetter">The getter type of Mod to look up</typeparam>
@@ -91,7 +91,7 @@ public static class LinkCacheOverridesMixIn
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
 	/// <param name="type">The type of record to look up</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMod">The type of Mod to look up</typeparam>
 	/// <typeparam name="TModGetter">The getter type of Mod to look up</typeparam>
@@ -115,7 +115,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMod">The type of Mod to look up</typeparam>
 	/// <typeparam name="TModGetter">The getter type of Mod to look up</typeparam>
@@ -142,7 +142,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="record">The record for which to find previous overrides</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMajor">The type of Major Record to look up</typeparam>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
@@ -164,7 +164,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMajor">The type of Major Record to look up</typeparam>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
@@ -186,7 +186,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formLink">FormLink to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
 	public static IEnumerable<IModContext<IMajorRecordGetter>> GetPreviousOverrideSimpleContexts(this ILinkCache cache, IFormLinkIdentifier formLink, ModKey overrideModKey, ResolveTarget target = ResolveTarget.Winner)
@@ -207,7 +207,7 @@ public static class LinkCacheOverridesMixIn
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
 	/// <param name="type">The type of record to look up</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
 	public static IEnumerable<IModContext<IMajorRecordGetter>> GetPreviousOverrideSimpleContexts(this ILinkCache cache, FormKey formKey, Type type, ModKey overrideModKey, ResolveTarget target = ResolveTarget.Winner)
@@ -227,7 +227,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
 	[Obsolete("This call is not as optimized as its generic typed counterpart.  Use as a last resort.")]
@@ -250,7 +250,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="record">The record for which to find previous overrides</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMajor">The type of Major Record to look up</typeparam>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
@@ -266,7 +266,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <typeparam name="TMajor">The type of Major Record to look up</typeparam>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
@@ -282,7 +282,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formLink">FormLink to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
 	public static IEnumerable<IMajorRecordGetter> GetPreviousOverrides(this ILinkCache cache, IFormLinkIdentifier formLink, ModKey overrideModKey, ResolveTarget target = ResolveTarget.Winner)
@@ -297,7 +297,7 @@ public static class LinkCacheOverridesMixIn
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
 	/// <param name="type">The type of record to look up</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
 	public static IEnumerable<IMajorRecordGetter> GetPreviousOverrides(this ILinkCache cache, FormKey formKey, Type type, ModKey overrideModKey, ResolveTarget target = ResolveTarget.Winner)
@@ -311,7 +311,7 @@ public static class LinkCacheOverridesMixIn
 	/// </summary>
 	/// <param name="cache">Link cache to search for previous overrides</param>
 	/// <param name="formKey">FormKey to find previous overrides for</param>
-	/// <param name="overrideModKey">The mod key of the override to start searching from</param>
+	/// <param name="overrideModKey">The mod key of an override of the record to start searching from in the direction specified by <see cref="target"/>. The record is assumed to be overridden in this mod</param>
 	/// <param name="target">Resolution target to look up previous overrides from</param>
 	/// <returns>Enumerable of all previous overrides of the record, based on the specified override mod key and resolve target</returns>
 	[Obsolete("This call is not as optimized as its generic typed counterpart.  Use as a last resort.")]
