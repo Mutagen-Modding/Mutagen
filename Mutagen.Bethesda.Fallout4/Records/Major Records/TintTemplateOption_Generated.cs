@@ -1533,7 +1533,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)TintTemplateOption_FieldIndex.Textures) ?? true))
             {
-                if (!lhs.Textures.SequenceEqual(rhs.Textures, (l, r) => string.Equals(l, r))) return false;
+                if (!lhs.Textures.SequenceEqual(rhs.Textures, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TintTemplateOption_FieldIndex.BlendOperation) ?? true))
             {
