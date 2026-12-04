@@ -521,10 +521,6 @@ public class Fallout4Processor : Processor
         MajorRecordFrame majorFrame,
         long fileOffset)
     {
-        foreach (var trda in majorFrame.FindEnumerateSubrecords(RecordTypes.TRDA))
-        {
-            ProcessFormIDOverflow(trda, fileOffset);
-        }
         foreach (var ctda in majorFrame.FindEnumerateSubrecords(RecordTypes.CTDA))
         {
             int i = BinaryPrimitives.ReadInt32LittleEndian(ctda.Content.Slice(12));
