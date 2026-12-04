@@ -459,8 +459,6 @@ public class SkyrimProcessor : Processor
         MajorRecordFrame majorFrame,
         long fileOffset)
     {
-        var sizeChange = 0;
-
         if (majorFrame.TryFindSubrecord(RecordTypes.DATA, out var dataRec))
         {
             ProcessZeroFloats(dataRec, fileOffset, 6);
@@ -479,23 +477,6 @@ public class SkyrimProcessor : Processor
             ProcessColorFloat(xprmRec, fileOffset, ref offset, alpha: false);
             ProcessZeroFloat(xprmRec, fileOffset, ref offset);
         }
-
-        if (majorFrame.TryFindSubrecord(RecordTypes.XRMR, out var xrmrRec))
-        {
-            if (xrmrRec.AsInt32() == 0)
-            {
-                Instructions.SetRemove(
-                    RangeInt64.FromLength(
-                        fileOffset + xrmrRec.Location,
-                        10));
-                sizeChange -= 10;
-            }
-        }
-
-        ProcessLengths(
-            majorFrame,
-            sizeChange,
-            fileOffset);
     }
 
     private void ProcessNavmeshes(
