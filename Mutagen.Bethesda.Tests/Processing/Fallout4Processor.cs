@@ -349,18 +349,6 @@ public class Fallout4Processor : Processor
         {
             ProcessFormIDOverflow(xlyr, fileOffset);
         }
-        if (majorFrame.TryFindSubrecord(RecordTypes.XRMR, out var xrmr)
-            && xrmr.AsInt32() == 0
-            && !majorFrame.TryFindSubrecord(RecordTypes.LNAM, out _)
-            && !majorFrame.TryFindSubrecord(RecordTypes.INAM, out _)
-            && !majorFrame.TryFindSubrecord(RecordTypes.XLRM, out _))
-        {
-            Instructions.SetRemove(RangeInt64.FromLength(fileOffset + xrmr.Location, xrmr.TotalLength));
-            ProcessLengths(
-                majorFrame,
-                -xrmr.TotalLength,
-                fileOffset);
-        } 
         if (majorFrame.TryFindSubrecord(RecordTypes.XOWN, out var xown)
             && xown.ContentLength == 12)
         {
