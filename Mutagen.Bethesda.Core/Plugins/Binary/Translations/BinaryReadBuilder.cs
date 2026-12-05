@@ -6,6 +6,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Cache.Internals.Implementations;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Order;
@@ -1584,7 +1585,7 @@ internal static class BinaryReadBuilderHelper
                 var masterFlags = p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey).ToList();
                 if (GameConstants.Get(p.GameRelease).SeparateMasterLoadOrders)
                 {
-                    mastersToOpen = AddMastersOfMasters(p.GameRelease, dataFolder.Value, fileSystem, mastersToOpen, masterFlags);
+                    AddMastersOfMasters(p.GameRelease, dataFolder.Value, fileSystem, mastersToOpen, masterFlags);
                 }
 
                 var loadParams = new BinaryReadParameters
@@ -1630,11 +1631,10 @@ internal static class BinaryReadBuilderHelper
     /// Opening that master needs their styles too, so this adds them to the end of masterFlags,
     /// reading each one's style from its file in the data folder.
     /// Existing entries, including known masters, are never replaced. <br />
-    /// A master whose own masters are in neither the data folder nor masterFlags cannot be opened,
-    /// so it is left out, the same as a master missing from the data folder.
+    /// A master whose own master is in neither the data folder nor masterFlags cannot be opened,
+    /// so this throws a MissingModException naming both files, as opening that master would.
     /// </summary>
-    /// <returns>The masters that can be opened</returns>
-    private static List<ModPath> AddMastersOfMasters(
+    private static void AddMastersOfMasters(
         GameRelease release,
         DirectoryPath dataFolder,
         IFileSystem fileSystem,
@@ -1642,12 +1642,10 @@ internal static class BinaryReadBuilderHelper
         List<IModMasterStyledGetter> masterFlags)
     {
         var listed = new HashSet<ModKey>(masterFlags.Select(x => x.ModKey));
-        var openable = new List<ModPath>();
         foreach (var modPath in mastersToOpen)
         {
             var header = ModHeaderFrame.FromPath(modPath, release, fileSystem);
             var masters = MasterReferenceCollection.FromModHeader(modPath.ModKey, header);
-            var allFound = true;
             foreach (var masterOfMaster in masters.Masters.Select(x => x.Master))
             {
                 if (listed.Contains(masterOfMaster)) continue;
@@ -1656,19 +1654,14 @@ internal static class BinaryReadBuilderHelper
                     Path.Combine(dataFolder, masterOfMaster.FileName));
                 if (!fileSystem.File.Exists(masterOfMasterPath.Path))
                 {
-                    allFound = false;
-                    continue;
+                    throw new MissingModException(
+                        masterOfMaster,
+                        $"{masterOfMaster}, a master of {modPath.ModKey}, was not found in the data folder or the known masters. " +
+                        $"Its master style is needed to open {modPath.ModKey}.");
                 }
                 masterFlags.Add(KeyedMasterStyle.FromPath(masterOfMasterPath, release, fileSystem));
                 listed.Add(masterOfMaster);
             }
-
-            if (allFound)
-            {
-                openable.Add(modPath);
-            }
         }
-
-        return openable;
     }
 }

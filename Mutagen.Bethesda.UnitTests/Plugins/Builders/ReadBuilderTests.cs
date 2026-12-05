@@ -9,6 +9,7 @@ using Mutagen.Bethesda.Testing.AutoData;
 using Noggog;
 using Noggog.Testing.Extensions;
 using Shouldly;
+using Fo4 = Mutagen.Bethesda.Fallout4;
 
 namespace Mutagen.Bethesda.UnitTests.Plugins.Builders;
 
@@ -533,16 +534,22 @@ public class ReadBuilderTests
             baseMasterKey, masterOfMasterKey, masterKey, modKey,
             MasterStyle.Medium);
 
-        var reimport = StarfieldMod.Create(StarfieldRelease.Starfield)
+        var builder = StarfieldMod.Create(StarfieldRelease.Starfield)
             .FromPath(setup.ModPath)
             .WithLoadOrderFromHeaderMasters()
             .WithDataFolder(existingDataDir)
             .WithFileSystem(fileSystem)
-            .Mutable()
-            .Construct();
+            .Mutable();
+        var reimport = builder.Construct();
         reimport.MasterReferences.Select(x => x.Master)
             .ShouldEqualEnumerable(masterKey);
         reimport.Weapons.Count.ShouldBe(2);
+
+        var linkCache = builder._param.Params.LinkCache;
+        linkCache.ShouldNotBeNull();
+        linkCache.TryResolve<IWeaponGetter>(setup.MasterWeapon.FormKey, out var resolved)
+            .ShouldBeTrue();
+        resolved!.EditorID.ShouldBe("MasterWeapon");
     }
 
     [Theory, MutagenAutoData]
@@ -577,7 +584,7 @@ public class ReadBuilderTests
     }
 
     [Theory, MutagenAutoData]
-    public void MastersOwnMasterMissingEverywhereSkipsThatMaster(
+    public void MastersOwnMasterMissingEverywhereThrows(
         IFileSystem fileSystem,
         ModKey baseMasterKey,
         ModKey masterOfMasterKey,
@@ -585,26 +592,81 @@ public class ReadBuilderTests
         ModKey modKey,
         DirectoryPath existingDataDir)
     {
-        // The master's own master is in neither the data folder nor the known masters.
-        // That master cannot be opened for the link cache, so it is left out,
-        // the same as a master file missing from the data folder.
-        // The mod itself still reads, as it only needs its own masters' styles.
+        // The master's own master is in neither the data folder nor the known masters,
+        // so the master cannot be opened.  The read fails up front, naming both files.
         var setup = WriteMasterOfMasterChain(
             fileSystem, existingDataDir,
             baseMasterKey, masterOfMasterKey, masterKey, modKey,
             MasterStyle.Medium,
             writeMasterOfMaster: false);
 
-        var builder = StarfieldMod.Create(StarfieldRelease.Starfield)
-            .FromPath(setup.ModPath)
-            .WithLoadOrderFromHeaderMasters()
+        var ex = Assert.Throws<MissingModException>(() =>
+        {
+            using var reimport = StarfieldMod.Create(StarfieldRelease.Starfield)
+                .FromPath(setup.ModPath)
+                .WithLoadOrderFromHeaderMasters()
+                .WithDataFolder(existingDataDir)
+                .WithFileSystem(fileSystem)
+                .Construct();
+        });
+        ex.Message.ShouldContain(masterOfMasterKey.FileName.ToString());
+        ex.Message.ShouldContain(masterKey.FileName.ToString());
+    }
+
+    [Theory, MutagenAutoData]
+    public void MastersOwnMasterMissingDoesNotAffectNonSeparatedGames(
+        IFileSystem fileSystem,
+        ModKey baseMasterKey,
+        ModKey masterOfMasterKey,
+        ModKey masterKey,
+        ModKey modKey,
+        DirectoryPath existingDataDir)
+    {
+        // Games without separated master load orders don't need master styles,
+        // so a master whose own master is missing still opens, as before
+        var baseMaster = new Fo4.Fallout4Mod(baseMasterKey, Fo4.Fallout4Release.Fallout4);
+        var baseWeapon = baseMaster.Weapons.AddNew();
+        baseMaster.BeginWrite
+            .ToPath(Path.Combine(existingDataDir, baseMasterKey.FileName))
+            .WithNoLoadOrder()
+            .WithFileSystem(fileSystem)
+            .Write();
+
+        // Not written to the data folder
+        var masterOfMaster = new Fo4.Fallout4Mod(masterOfMasterKey, Fo4.Fallout4Release.Fallout4);
+        var masterOfMasterWeapon = masterOfMaster.Weapons.AddNew();
+
+        var master = new Fo4.Fallout4Mod(masterKey, Fo4.Fallout4Release.Fallout4);
+        master.Weapons.GetOrAddAsOverride(baseWeapon);
+        master.Weapons.GetOrAddAsOverride(masterOfMasterWeapon);
+        var masterWeapon = master.Weapons.AddNew();
+        master.BeginWrite
+            .ToPath(Path.Combine(existingDataDir, masterKey.FileName))
+            .WithLoadOrder(baseMaster, masterOfMaster)
+            .WithFileSystem(fileSystem)
+            .Write();
+
+        var mod = new Fo4.Fallout4Mod(modKey, Fo4.Fallout4Release.Fallout4);
+        mod.Weapons.GetOrAddAsOverride(masterWeapon);
+        var modPath = Path.Combine(existingDataDir, modKey.FileName);
+        mod.BeginWrite
+            .ToPath(modPath)
+            .WithLoadOrder(master)
+            .WithFileSystem(fileSystem)
+            .Write();
+
+        var builder = Fo4.Fallout4Mod.Create(Fo4.Fallout4Release.Fallout4)
+            .FromPath(modPath)
+            .WithLoadOrder(baseMasterKey, masterKey, modKey)
             .WithDataFolder(existingDataDir)
             .WithFileSystem(fileSystem);
         using var reimport = builder.Construct();
 
         reimport.MasterReferences.Select(x => x.Master)
             .ShouldEqualEnumerable(masterKey);
-        reimport.Weapons.Count.ShouldBe(2);
-        builder._param.Params.LinkCache.ShouldBeNull();
+        var linkCache = builder._param.Params.LinkCache;
+        linkCache.ShouldNotBeNull();
+        linkCache.TryResolve<Fo4.IWeaponGetter>(masterWeapon.FormKey, out _)
+            .ShouldBeTrue();
     }
 }
