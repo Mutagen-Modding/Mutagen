@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CurrentFurnitureHasKeywordConditionData_Registration : IBinaryFactory<CurrentFurnitureHasKeywordConditionData>
+    {
+        CurrentFurnitureHasKeywordConditionData IBinaryFactory<CurrentFurnitureHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CurrentFurnitureHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

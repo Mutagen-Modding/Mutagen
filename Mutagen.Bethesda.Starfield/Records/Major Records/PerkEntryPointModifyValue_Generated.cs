@@ -1137,6 +1137,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PerkEntryPointModifyValue_Registration :
+        IBinaryFactory<PerkEntryPointModifyValue>,
+        IBinaryOverlayFactory<IPerkEntryPointModifyValueGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointModifyValue IBinaryFactory<PerkEntryPointModifyValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointModifyValue.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointModifyValueGetter IBinaryOverlayFactory<IPerkEntryPointModifyValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointModifyValueBinaryOverlay.PerkEntryPointModifyValueFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

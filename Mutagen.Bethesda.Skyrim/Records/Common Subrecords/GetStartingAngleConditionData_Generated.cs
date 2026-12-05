@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetStartingAngleConditionData_Registration : IBinaryFactory<GetStartingAngleConditionData>
+    {
+        GetStartingAngleConditionData IBinaryFactory<GetStartingAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStartingAngleConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

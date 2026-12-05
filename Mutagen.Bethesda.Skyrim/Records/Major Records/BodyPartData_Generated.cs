@@ -1565,6 +1565,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class BodyPartData_Registration :
+        IBinaryFactory<BodyPartData>,
+        IBinaryOverlayFactory<IBodyPartDataGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BodyPartData(formKey, release.ToSkyrimRelease());
+        BodyPartData IBinaryFactory<BodyPartData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPartData.CreateFromBinary(frame, translationParams);
+        IBodyPartDataGetter IBinaryOverlayFactory<IBodyPartDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyPartDataBinaryOverlay.BodyPartDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

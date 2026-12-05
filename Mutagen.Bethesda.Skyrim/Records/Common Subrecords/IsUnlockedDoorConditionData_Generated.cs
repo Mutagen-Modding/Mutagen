@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsUnlockedDoorConditionData_Registration : IBinaryFactory<IsUnlockedDoorConditionData>
+    {
+        IsUnlockedDoorConditionData IBinaryFactory<IsUnlockedDoorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsUnlockedDoorConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

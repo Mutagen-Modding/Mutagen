@@ -1674,6 +1674,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DestructionStage_Registration :
+        IBinaryFactory<DestructionStage>,
+        IBinaryOverlayFactory<IDestructionStageGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DestructionStage IBinaryFactory<DestructionStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructionStage.CreateFromBinary(frame, translationParams);
+        IDestructionStageGetter IBinaryOverlayFactory<IDestructionStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructionStageBinaryOverlay.DestructionStageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

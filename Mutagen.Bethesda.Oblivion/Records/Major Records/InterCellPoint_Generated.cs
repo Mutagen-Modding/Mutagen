@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class InterCellPoint_Registration :
+        IBinaryFactory<InterCellPoint>,
+        IBinaryOverlayFactory<IInterCellPointGetter>
+    {
+        InterCellPoint IBinaryFactory<InterCellPoint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => InterCellPoint.CreateFromBinary(frame, translationParams);
+        IInterCellPointGetter IBinaryOverlayFactory<IInterCellPointGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => InterCellPointBinaryOverlay.InterCellPointFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsCarryableConditionData_Registration : IBinaryFactory<IsCarryableConditionData>
+    {
+        IsCarryableConditionData IBinaryFactory<IsCarryableConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCarryableConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

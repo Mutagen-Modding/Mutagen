@@ -982,6 +982,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LightAnimFormComponent_Registration :
+        IBinaryFactory<LightAnimFormComponent>,
+        IBinaryOverlayFactory<ILightAnimFormComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LightAnimFormComponent IBinaryFactory<LightAnimFormComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightAnimFormComponent.CreateFromBinary(frame, translationParams);
+        ILightAnimFormComponentGetter IBinaryOverlayFactory<ILightAnimFormComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightAnimFormComponentBinaryOverlay.LightAnimFormComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

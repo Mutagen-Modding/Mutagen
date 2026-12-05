@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsInFurnitureStateConditionData_Registration : IBinaryFactory<IsInFurnitureStateConditionData>
+    {
+        IsInFurnitureStateConditionData IBinaryFactory<IsInFurnitureStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInFurnitureStateConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

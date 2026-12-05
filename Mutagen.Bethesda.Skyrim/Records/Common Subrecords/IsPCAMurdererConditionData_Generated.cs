@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsPCAMurdererConditionData_Registration : IBinaryFactory<IsPCAMurdererConditionData>
+    {
+        IsPCAMurdererConditionData IBinaryFactory<IsPCAMurdererConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPCAMurdererConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

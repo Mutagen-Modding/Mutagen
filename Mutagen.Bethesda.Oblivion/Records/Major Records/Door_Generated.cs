@@ -1872,6 +1872,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Door_Registration :
+        IBinaryFactory<Door>,
+        IBinaryOverlayFactory<IDoorGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Door.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Door(formKey, release.ToOblivionRelease());
+        Door IBinaryFactory<Door>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Door.CreateFromBinary(frame, translationParams);
+        IDoorGetter IBinaryOverlayFactory<IDoorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DoorBinaryOverlay.DoorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1533,6 +1533,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class CaravanDeck_Registration :
+        IBinaryFactory<CaravanDeck>,
+        IBinaryOverlayFactory<ICaravanDeckGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CaravanDeck.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanDeck(formKey, release.ToFallout3Release());
+        CaravanDeck IBinaryFactory<CaravanDeck>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CaravanDeck.CreateFromBinary(frame, translationParams);
+        ICaravanDeckGetter IBinaryOverlayFactory<ICaravanDeckGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CaravanDeckBinaryOverlay.CaravanDeckFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

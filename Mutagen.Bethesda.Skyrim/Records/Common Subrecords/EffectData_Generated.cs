@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EffectData_Registration :
+        IBinaryFactory<EffectData>,
+        IBinaryOverlayFactory<IEffectDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        EffectData IBinaryFactory<EffectData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectData.CreateFromBinary(frame, translationParams);
+        IEffectDataGetter IBinaryOverlayFactory<IEffectDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectDataBinaryOverlay.EffectDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

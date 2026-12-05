@@ -1773,6 +1773,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class StoryManagerQuestNode_Registration :
+        IBinaryFactory<StoryManagerQuestNode>,
+        IBinaryOverlayFactory<IStoryManagerQuestNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerQuestNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerQuestNode(formKey, release.ToFallout4Release());
+        StoryManagerQuestNode IBinaryFactory<StoryManagerQuestNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerQuestNode.CreateFromBinary(frame, translationParams);
+        IStoryManagerQuestNodeGetter IBinaryOverlayFactory<IStoryManagerQuestNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StoryManagerQuestNodeBinaryOverlay.StoryManagerQuestNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

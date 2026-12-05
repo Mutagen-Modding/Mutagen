@@ -1064,6 +1064,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PerkQuestEffect_Registration :
+        IBinaryFactory<PerkQuestEffect>,
+        IBinaryOverlayFactory<IPerkQuestEffectGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkQuestEffect IBinaryFactory<PerkQuestEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkQuestEffect.CreateFromBinary(frame, translationParams);
+        IPerkQuestEffectGetter IBinaryOverlayFactory<IPerkQuestEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkQuestEffectBinaryOverlay.PerkQuestEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

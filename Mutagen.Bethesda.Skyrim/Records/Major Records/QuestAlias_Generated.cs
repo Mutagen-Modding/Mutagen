@@ -3338,6 +3338,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class QuestAlias_Registration :
+        IBinaryFactory<QuestAlias>,
+        IBinaryOverlayFactory<IQuestAliasGetter>
+    {
+        QuestAlias IBinaryFactory<QuestAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestAlias.CreateFromBinary(frame, translationParams);
+        IQuestAliasGetter IBinaryOverlayFactory<IQuestAliasGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestAliasBinaryOverlay.QuestAliasFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

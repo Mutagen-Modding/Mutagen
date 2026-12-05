@@ -2083,6 +2083,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CameraShot_Registration :
+        IBinaryFactory<CameraShot>,
+        IBinaryOverlayFactory<ICameraShotGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CameraShot.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraShot(formKey, release.ToSkyrimRelease());
+        CameraShot IBinaryFactory<CameraShot>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CameraShot.CreateFromBinary(frame, translationParams);
+        ICameraShotGetter IBinaryOverlayFactory<ICameraShotGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CameraShotBinaryOverlay.CameraShotFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1420,6 +1420,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Debris_Registration :
+        IBinaryFactory<Debris>,
+        IBinaryOverlayFactory<IDebrisGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Debris.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Debris(formKey, release.ToStarfieldRelease());
+        Debris IBinaryFactory<Debris>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Debris.CreateFromBinary(frame, translationParams);
+        IDebrisGetter IBinaryOverlayFactory<IDebrisGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DebrisBinaryOverlay.DebrisFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

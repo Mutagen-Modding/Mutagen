@@ -1846,6 +1846,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PackageBranch_Registration :
+        IBinaryFactory<PackageBranch>,
+        IBinaryOverlayFactory<IPackageBranchGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageBranch IBinaryFactory<PackageBranch>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageBranch.CreateFromBinary(frame, translationParams);
+        IPackageBranchGetter IBinaryOverlayFactory<IPackageBranchGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageBranchBinaryOverlay.PackageBranchFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ActorPackageHasRandomConversationsFlagOnConditionData_Registration : IBinaryFactory<ActorPackageHasRandomConversationsFlagOnConditionData>
+    {
+        ActorPackageHasRandomConversationsFlagOnConditionData IBinaryFactory<ActorPackageHasRandomConversationsFlagOnConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorPackageHasRandomConversationsFlagOnConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

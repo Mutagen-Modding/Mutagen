@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EPModSkillUsage_IsAdvanceActionConditionData_Registration : IBinaryFactory<EPModSkillUsage_IsAdvanceActionConditionData>
+    {
+        EPModSkillUsage_IsAdvanceActionConditionData IBinaryFactory<EPModSkillUsage_IsAdvanceActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPModSkillUsage_IsAdvanceActionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

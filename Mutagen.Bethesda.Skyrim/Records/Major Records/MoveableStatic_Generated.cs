@@ -1883,6 +1883,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MoveableStatic_Registration :
+        IBinaryFactory<MoveableStatic>,
+        IBinaryOverlayFactory<IMoveableStaticGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MoveableStatic(formKey, release.ToSkyrimRelease());
+        MoveableStatic IBinaryFactory<MoveableStatic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MoveableStatic.CreateFromBinary(frame, translationParams);
+        IMoveableStaticGetter IBinaryOverlayFactory<IMoveableStaticGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MoveableStaticBinaryOverlay.MoveableStaticFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

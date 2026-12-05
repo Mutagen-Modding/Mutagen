@@ -1248,6 +1248,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LensFlareSpriteData_Registration :
+        IBinaryFactory<LensFlareSpriteData>,
+        IBinaryOverlayFactory<ILensFlareSpriteDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LensFlareSpriteData IBinaryFactory<LensFlareSpriteData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LensFlareSpriteData.CreateFromBinary(frame, translationParams);
+        ILensFlareSpriteDataGetter IBinaryOverlayFactory<ILensFlareSpriteDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LensFlareSpriteDataBinaryOverlay.LensFlareSpriteDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1173,6 +1173,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class RegionSounds_Registration :
+        IBinaryFactory<RegionSounds>,
+        IBinaryOverlayFactory<IRegionSoundsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionSounds IBinaryFactory<RegionSounds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionSounds.CreateFromBinary(frame, translationParams);
+        IRegionSoundsGetter IBinaryOverlayFactory<IRegionSoundsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionSoundsBinaryOverlay.RegionSoundsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

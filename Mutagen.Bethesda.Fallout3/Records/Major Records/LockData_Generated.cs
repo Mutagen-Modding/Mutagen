@@ -1235,6 +1235,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class LockData_Registration :
+        IBinaryFactory<LockData>,
+        IBinaryOverlayFactory<ILockDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LockData IBinaryFactory<LockData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LockData.CreateFromBinary(frame, translationParams);
+        ILockDataGetter IBinaryOverlayFactory<ILockDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LockDataBinaryOverlay.LockDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

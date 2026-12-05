@@ -1219,6 +1219,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class RadioReceiver_Registration :
+        IBinaryFactory<RadioReceiver>,
+        IBinaryOverlayFactory<IRadioReceiverGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RadioReceiver IBinaryFactory<RadioReceiver>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadioReceiver.CreateFromBinary(frame, translationParams);
+        IRadioReceiverGetter IBinaryOverlayFactory<IRadioReceiverGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadioReceiverBinaryOverlay.RadioReceiverFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

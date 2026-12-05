@@ -341,6 +341,13 @@
         <Compile Include="Plugins\Implicit\ImplicitRegistration.cs" />
         <Compile Include="Plugins\Internals\RecordCollection.cs" />
         <Compile Include="Plugins\Internals\RecordTriggerSpecs.cs" />
+        <Compile Include="Plugins\Internals\ITriggeringRecordRegistration.cs" />
+        <Compile Include="Plugins\Internals\IGrupRecordRegistration.cs" />
+        <Compile Include="Plugins\Internals\IMajorRecordInstantiator.cs" />
+        <Compile Include="Plugins\Internals\IBinaryFactory.cs" />
+        <Compile Include="Plugins\Internals\IBinaryOverlayFactory.cs" />
+        <Compile Include="Plugins\Internals\ISubgroupRegistration.cs" />
+        <Compile Include="Plugins\Internals\RegistrationCapability.cs" />
         <Compile Include="Plugins\IO\DI\AssociatedFilesLocator.cs" />
         <Compile Include="Plugins\IO\DI\ModFilesMover.cs" />
         <Compile Include="Plugins\IO\AssociatedModFileCategory.cs" />

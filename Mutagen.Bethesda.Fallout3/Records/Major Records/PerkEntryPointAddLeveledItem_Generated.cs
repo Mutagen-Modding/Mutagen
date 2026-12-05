@@ -1071,6 +1071,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PerkEntryPointAddLeveledItem_Registration :
+        IBinaryFactory<PerkEntryPointAddLeveledItem>,
+        IBinaryOverlayFactory<IPerkEntryPointAddLeveledItemGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointAddLeveledItem IBinaryFactory<PerkEntryPointAddLeveledItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddLeveledItem.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointAddLeveledItemGetter IBinaryOverlayFactory<IPerkEntryPointAddLeveledItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointAddLeveledItemBinaryOverlay.PerkEntryPointAddLeveledItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

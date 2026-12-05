@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetConcussedConditionData_Registration : IBinaryFactory<GetConcussedConditionData>
+    {
+        GetConcussedConditionData IBinaryFactory<GetConcussedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetConcussedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -2069,6 +2069,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpeechChallenge_Registration :
+        IBinaryFactory<SpeechChallenge>,
+        IBinaryOverlayFactory<ISpeechChallengeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SpeechChallenge.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SpeechChallenge(formKey, release.ToStarfieldRelease());
+        SpeechChallenge IBinaryFactory<SpeechChallenge>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpeechChallenge.CreateFromBinary(frame, translationParams);
+        ISpeechChallengeGetter IBinaryOverlayFactory<ISpeechChallengeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpeechChallengeBinaryOverlay.SpeechChallengeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

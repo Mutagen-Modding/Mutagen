@@ -1086,6 +1086,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NoteStandard_Registration :
+        IBinaryFactory<NoteStandard>,
+        IBinaryOverlayFactory<INoteStandardGetter>
+    {
+        NoteStandard IBinaryFactory<NoteStandard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NoteStandard.CreateFromBinary(frame, translationParams);
+        INoteStandardGetter IBinaryOverlayFactory<INoteStandardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteStandardBinaryOverlay.NoteStandardFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

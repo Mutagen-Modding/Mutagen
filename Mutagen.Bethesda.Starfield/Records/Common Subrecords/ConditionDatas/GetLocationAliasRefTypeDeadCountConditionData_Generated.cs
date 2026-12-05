@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetLocationAliasRefTypeDeadCountConditionData_Registration : IBinaryFactory<GetLocationAliasRefTypeDeadCountConditionData>
+    {
+        GetLocationAliasRefTypeDeadCountConditionData IBinaryFactory<GetLocationAliasRefTypeDeadCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLocationAliasRefTypeDeadCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

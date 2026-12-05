@@ -2818,6 +2818,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class MediaLocationController_Registration :
+        IBinaryFactory<MediaLocationController>,
+        IBinaryOverlayFactory<IMediaLocationControllerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MediaLocationController.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MediaLocationController(formKey, release.ToFallout3Release());
+        MediaLocationController IBinaryFactory<MediaLocationController>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MediaLocationController.CreateFromBinary(frame, translationParams);
+        IMediaLocationControllerGetter IBinaryOverlayFactory<IMediaLocationControllerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MediaLocationControllerBinaryOverlay.MediaLocationControllerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

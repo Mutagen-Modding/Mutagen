@@ -1384,6 +1384,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SecondaryDamageList_Registration :
+        IBinaryFactory<SecondaryDamageList>,
+        IBinaryOverlayFactory<ISecondaryDamageListGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SecondaryDamageList.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SecondaryDamageList(formKey, release.ToStarfieldRelease());
+        SecondaryDamageList IBinaryFactory<SecondaryDamageList>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SecondaryDamageList.CreateFromBinary(frame, translationParams);
+        ISecondaryDamageListGetter IBinaryOverlayFactory<ISecondaryDamageListGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SecondaryDamageListBinaryOverlay.SecondaryDamageListFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ObjectBounds_Registration :
+        IBinaryFactory<ObjectBounds>,
+        IBinaryOverlayFactory<IObjectBoundsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ObjectBounds IBinaryFactory<ObjectBounds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectBounds.CreateFromBinary(frame, translationParams);
+        IObjectBoundsGetter IBinaryOverlayFactory<IObjectBoundsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectBoundsBinaryOverlay.ObjectBoundsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

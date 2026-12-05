@@ -1468,6 +1468,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Model_Registration :
+        IBinaryFactory<Model>,
+        IBinaryOverlayFactory<IModelGetter>
+    {
+        Model IBinaryFactory<Model>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Model.CreateFromBinary(frame, translationParams);
+        IModelGetter IBinaryOverlayFactory<IModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ModelBinaryOverlay.ModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

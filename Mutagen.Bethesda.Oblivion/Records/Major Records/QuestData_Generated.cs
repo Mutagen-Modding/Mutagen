@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class QuestData_Registration :
+        IBinaryFactory<QuestData>,
+        IBinaryOverlayFactory<IQuestDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestData IBinaryFactory<QuestData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestData.CreateFromBinary(frame, translationParams);
+        IQuestDataGetter IBinaryOverlayFactory<IQuestDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestDataBinaryOverlay.QuestDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

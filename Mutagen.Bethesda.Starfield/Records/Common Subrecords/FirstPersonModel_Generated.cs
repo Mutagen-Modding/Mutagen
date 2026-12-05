@@ -1170,6 +1170,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FirstPersonModel_Registration :
+        IBinaryFactory<FirstPersonModel>,
+        IBinaryOverlayFactory<IFirstPersonModelGetter>
+    {
+        FirstPersonModel IBinaryFactory<FirstPersonModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FirstPersonModel.CreateFromBinary(frame, translationParams);
+        IFirstPersonModelGetter IBinaryOverlayFactory<IFirstPersonModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FirstPersonModelBinaryOverlay.FirstPersonModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

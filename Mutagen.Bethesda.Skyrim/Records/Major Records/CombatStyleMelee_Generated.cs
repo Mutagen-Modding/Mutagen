@@ -1358,6 +1358,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CombatStyleMelee_Registration :
+        IBinaryFactory<CombatStyleMelee>,
+        IBinaryOverlayFactory<ICombatStyleMeleeGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CombatStyleMelee IBinaryFactory<CombatStyleMelee>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleMelee.CreateFromBinary(frame, translationParams);
+        ICombatStyleMeleeGetter IBinaryOverlayFactory<ICombatStyleMeleeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleMeleeBinaryOverlay.CombatStyleMeleeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

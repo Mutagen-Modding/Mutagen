@@ -1145,6 +1145,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class AIPackageSchedule_Registration :
+        IBinaryFactory<AIPackageSchedule>,
+        IBinaryOverlayFactory<IAIPackageScheduleGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AIPackageSchedule IBinaryFactory<AIPackageSchedule>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AIPackageSchedule.CreateFromBinary(frame, translationParams);
+        IAIPackageScheduleGetter IBinaryOverlayFactory<IAIPackageScheduleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AIPackageScheduleBinaryOverlay.AIPackageScheduleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

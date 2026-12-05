@@ -1021,6 +1021,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ActorReaction_Registration :
+        IBinaryFactory<ActorReaction>,
+        IBinaryOverlayFactory<IActorReactionGetter>
+    {
+        ActorReaction IBinaryFactory<ActorReaction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorReaction.CreateFromBinary(frame, translationParams);
+        IActorReactionGetter IBinaryOverlayFactory<IActorReactionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActorReactionBinaryOverlay.ActorReactionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GalaxyData_Registration :
+        IBinaryFactory<GalaxyData>,
+        IBinaryOverlayFactory<IGalaxyDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        GalaxyData IBinaryFactory<GalaxyData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GalaxyData.CreateFromBinary(frame, translationParams);
+        IGalaxyDataGetter IBinaryOverlayFactory<IGalaxyDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GalaxyDataBinaryOverlay.GalaxyDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

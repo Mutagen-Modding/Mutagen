@@ -1571,6 +1571,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class BodyPartData_Registration :
+        IBinaryFactory<BodyPartData>,
+        IBinaryOverlayFactory<IBodyPartDataGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => BodyPartData.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BodyPartData(formKey, release.ToFallout3Release());
+        BodyPartData IBinaryFactory<BodyPartData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPartData.CreateFromBinary(frame, translationParams);
+        IBodyPartDataGetter IBinaryOverlayFactory<IBodyPartDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyPartDataBinaryOverlay.BodyPartDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

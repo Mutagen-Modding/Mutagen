@@ -2127,6 +2127,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class LoadScreenType_Registration :
+        IBinaryFactory<LoadScreenType>,
+        IBinaryOverlayFactory<ILoadScreenTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LoadScreenType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreenType(formKey, release.ToFallout3Release());
+        LoadScreenType IBinaryFactory<LoadScreenType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreenType.CreateFromBinary(frame, translationParams);
+        ILoadScreenTypeGetter IBinaryOverlayFactory<ILoadScreenTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenTypeBinaryOverlay.LoadScreenTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

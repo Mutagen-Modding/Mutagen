@@ -2617,6 +2617,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class MagicEffect_Registration :
+        IBinaryFactory<MagicEffect>,
+        IBinaryOverlayFactory<IMagicEffectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MagicEffect.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MagicEffect(formKey, release.ToFallout3Release());
+        MagicEffect IBinaryFactory<MagicEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffect.CreateFromBinary(frame, translationParams);
+        IMagicEffectGetter IBinaryOverlayFactory<IMagicEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MagicEffectBinaryOverlay.MagicEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

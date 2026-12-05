@@ -1066,6 +1066,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SplineConnection_Registration :
+        IBinaryFactory<SplineConnection>,
+        IBinaryOverlayFactory<ISplineConnectionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SplineConnection IBinaryFactory<SplineConnection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SplineConnection.CreateFromBinary(frame, translationParams);
+        ISplineConnectionGetter IBinaryOverlayFactory<ISplineConnectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SplineConnectionBinaryOverlay.SplineConnectionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

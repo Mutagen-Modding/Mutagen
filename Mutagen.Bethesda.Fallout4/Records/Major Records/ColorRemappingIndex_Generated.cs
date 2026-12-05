@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ColorRemappingIndex_Registration :
+        IBinaryFactory<ColorRemappingIndex>,
+        IBinaryOverlayFactory<IColorRemappingIndexGetter>
+    {
+        ColorRemappingIndex IBinaryFactory<ColorRemappingIndex>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ColorRemappingIndex.CreateFromBinary(frame, translationParams);
+        IColorRemappingIndexGetter IBinaryOverlayFactory<IColorRemappingIndexGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ColorRemappingIndexBinaryOverlay.ColorRemappingIndexFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

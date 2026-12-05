@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ConstructibleRequiredPerk_Registration :
+        IBinaryFactory<ConstructibleRequiredPerk>,
+        IBinaryOverlayFactory<IConstructibleRequiredPerkGetter>
+    {
+        ConstructibleRequiredPerk IBinaryFactory<ConstructibleRequiredPerk>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConstructibleRequiredPerk.CreateFromBinary(frame, translationParams);
+        IConstructibleRequiredPerkGetter IBinaryOverlayFactory<IConstructibleRequiredPerkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConstructibleRequiredPerkBinaryOverlay.ConstructibleRequiredPerkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1144,6 +1144,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LensFlareSprite_Registration :
+        IBinaryFactory<LensFlareSprite>,
+        IBinaryOverlayFactory<ILensFlareSpriteGetter>
+    {
+        LensFlareSprite IBinaryFactory<LensFlareSprite>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LensFlareSprite.CreateFromBinary(frame, translationParams);
+        ILensFlareSpriteGetter IBinaryOverlayFactory<ILensFlareSpriteGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LensFlareSpriteBinaryOverlay.LensFlareSpriteFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

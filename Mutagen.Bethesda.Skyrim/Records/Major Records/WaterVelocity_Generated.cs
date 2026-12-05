@@ -1102,6 +1102,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WaterVelocity_Registration :
+        IBinaryFactory<WaterVelocity>,
+        IBinaryOverlayFactory<IWaterVelocityGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WaterVelocity IBinaryFactory<WaterVelocity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterVelocity.CreateFromBinary(frame, translationParams);
+        IWaterVelocityGetter IBinaryOverlayFactory<IWaterVelocityGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterVelocityBinaryOverlay.WaterVelocityFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

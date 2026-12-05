@@ -1501,6 +1501,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LayeredMaterialSwap_Registration :
+        IBinaryFactory<LayeredMaterialSwap>,
+        IBinaryOverlayFactory<ILayeredMaterialSwapGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LayeredMaterialSwap.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LayeredMaterialSwap(formKey, release.ToStarfieldRelease());
+        LayeredMaterialSwap IBinaryFactory<LayeredMaterialSwap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LayeredMaterialSwap.CreateFromBinary(frame, translationParams);
+        ILayeredMaterialSwapGetter IBinaryOverlayFactory<ILayeredMaterialSwapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LayeredMaterialSwapBinaryOverlay.LayeredMaterialSwapFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

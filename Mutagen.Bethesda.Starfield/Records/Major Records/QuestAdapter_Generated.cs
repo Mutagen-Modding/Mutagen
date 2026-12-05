@@ -1464,6 +1464,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class QuestAdapter_Registration :
+        IBinaryFactory<QuestAdapter>,
+        IBinaryOverlayFactory<IQuestAdapterGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestAdapter IBinaryFactory<QuestAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestAdapter.CreateFromBinary(frame, translationParams);
+        IQuestAdapterGetter IBinaryOverlayFactory<IQuestAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestAdapterBinaryOverlay.QuestAdapterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

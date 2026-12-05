@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsInCriticalStageConditionData_Registration : IBinaryFactory<IsInCriticalStageConditionData>
+    {
+        IsInCriticalStageConditionData IBinaryFactory<IsInCriticalStageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInCriticalStageConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

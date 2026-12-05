@@ -1089,6 +1089,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FurnitureInstanceNamingRules_Registration :
+        IBinaryFactory<FurnitureInstanceNamingRules>,
+        IBinaryOverlayFactory<IFurnitureInstanceNamingRulesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FurnitureInstanceNamingRules IBinaryFactory<FurnitureInstanceNamingRules>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureInstanceNamingRules.CreateFromBinary(frame, translationParams);
+        IFurnitureInstanceNamingRulesGetter IBinaryOverlayFactory<IFurnitureInstanceNamingRulesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FurnitureInstanceNamingRulesBinaryOverlay.FurnitureInstanceNamingRulesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

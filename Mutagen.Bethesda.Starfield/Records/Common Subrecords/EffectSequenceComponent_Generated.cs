@@ -982,6 +982,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class EffectSequenceComponent_Registration :
+        IBinaryFactory<EffectSequenceComponent>,
+        IBinaryOverlayFactory<IEffectSequenceComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        EffectSequenceComponent IBinaryFactory<EffectSequenceComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectSequenceComponent.CreateFromBinary(frame, translationParams);
+        IEffectSequenceComponentGetter IBinaryOverlayFactory<IEffectSequenceComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectSequenceComponentBinaryOverlay.EffectSequenceComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

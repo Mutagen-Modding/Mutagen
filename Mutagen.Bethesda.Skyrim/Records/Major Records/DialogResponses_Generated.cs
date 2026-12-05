@@ -2762,6 +2762,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class DialogResponses_Registration :
+        IBinaryFactory<DialogResponses>,
+        IBinaryOverlayFactory<IDialogResponsesGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogResponses(formKey, release.ToSkyrimRelease());
+        DialogResponses IBinaryFactory<DialogResponses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponses.CreateFromBinary(frame, translationParams);
+        IDialogResponsesGetter IBinaryOverlayFactory<IDialogResponsesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponsesBinaryOverlay.DialogResponsesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

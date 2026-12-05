@@ -1069,6 +1069,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class LocalVariable_Registration :
+        IBinaryFactory<LocalVariable>,
+        IBinaryOverlayFactory<ILocalVariableGetter>
+    {
+        LocalVariable IBinaryFactory<LocalVariable>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocalVariable.CreateFromBinary(frame, translationParams);
+        ILocalVariableGetter IBinaryOverlayFactory<ILocalVariableGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocalVariableBinaryOverlay.LocalVariableFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPlayerSteadyingWeaponConditionData_Registration : IBinaryFactory<IsPlayerSteadyingWeaponConditionData>
+    {
+        IsPlayerSteadyingWeaponConditionData IBinaryFactory<IsPlayerSteadyingWeaponConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerSteadyingWeaponConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

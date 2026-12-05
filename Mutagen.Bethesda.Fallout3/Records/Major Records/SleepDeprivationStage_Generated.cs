@@ -1317,6 +1317,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class SleepDeprivationStage_Registration :
+        IBinaryFactory<SleepDeprivationStage>,
+        IBinaryOverlayFactory<ISleepDeprivationStageGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SleepDeprivationStage.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SleepDeprivationStage(formKey, release.ToFallout3Release());
+        SleepDeprivationStage IBinaryFactory<SleepDeprivationStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SleepDeprivationStage.CreateFromBinary(frame, translationParams);
+        ISleepDeprivationStageGetter IBinaryOverlayFactory<ISleepDeprivationStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SleepDeprivationStageBinaryOverlay.SleepDeprivationStageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

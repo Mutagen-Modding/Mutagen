@@ -1013,6 +1013,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PackageTargetUnknown_Registration :
+        IBinaryFactory<PackageTargetUnknown>,
+        IBinaryOverlayFactory<IPackageTargetUnknownGetter>
+    {
+        PackageTargetUnknown IBinaryFactory<PackageTargetUnknown>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetUnknown.CreateFromBinary(frame, translationParams);
+        IPackageTargetUnknownGetter IBinaryOverlayFactory<IPackageTargetUnknownGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetUnknownBinaryOverlay.PackageTargetUnknownFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

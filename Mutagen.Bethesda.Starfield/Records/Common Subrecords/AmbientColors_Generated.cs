@@ -1186,6 +1186,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AmbientColors_Registration :
+        IBinaryFactory<AmbientColors>,
+        IBinaryOverlayFactory<IAmbientColorsGetter>
+    {
+        AmbientColors IBinaryFactory<AmbientColors>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmbientColors.CreateFromBinary(frame, translationParams);
+        IAmbientColorsGetter IBinaryOverlayFactory<IAmbientColorsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmbientColorsBinaryOverlay.AmbientColorsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

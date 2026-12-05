@@ -1298,6 +1298,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class VendorValues_Registration :
+        IBinaryFactory<VendorValues>,
+        IBinaryOverlayFactory<IVendorValuesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        VendorValues IBinaryFactory<VendorValues>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VendorValues.CreateFromBinary(frame, translationParams);
+        IVendorValuesGetter IBinaryOverlayFactory<IVendorValuesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VendorValuesBinaryOverlay.VendorValuesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

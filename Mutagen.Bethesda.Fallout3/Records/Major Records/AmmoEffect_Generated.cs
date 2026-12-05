@@ -1461,6 +1461,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class AmmoEffect_Registration :
+        IBinaryFactory<AmmoEffect>,
+        IBinaryOverlayFactory<IAmmoEffectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AmmoEffect.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AmmoEffect(formKey, release.ToFallout3Release());
+        AmmoEffect IBinaryFactory<AmmoEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmmoEffect.CreateFromBinary(frame, translationParams);
+        IAmmoEffectGetter IBinaryOverlayFactory<IAmmoEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmmoEffectBinaryOverlay.AmmoEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

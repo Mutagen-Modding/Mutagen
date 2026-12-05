@@ -1082,6 +1082,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class NpcSoundTypes_Registration :
+        IBinaryFactory<NpcSoundTypes>,
+        IBinaryOverlayFactory<INpcSoundTypesGetter>
+    {
+        NpcSoundTypes IBinaryFactory<NpcSoundTypes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcSoundTypes.CreateFromBinary(frame, translationParams);
+        INpcSoundTypesGetter IBinaryOverlayFactory<INpcSoundTypesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcSoundTypesBinaryOverlay.NpcSoundTypesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

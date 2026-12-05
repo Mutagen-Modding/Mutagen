@@ -1663,6 +1663,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RaceData_Registration :
+        IBinaryFactory<RaceData>,
+        IBinaryOverlayFactory<IRaceDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RaceData IBinaryFactory<RaceData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceData.CreateFromBinary(frame, translationParams);
+        IRaceDataGetter IBinaryOverlayFactory<IRaceDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceDataBinaryOverlay.RaceDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

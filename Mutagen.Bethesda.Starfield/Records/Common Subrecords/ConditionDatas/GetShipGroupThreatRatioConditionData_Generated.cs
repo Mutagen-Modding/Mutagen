@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetShipGroupThreatRatioConditionData_Registration : IBinaryFactory<GetShipGroupThreatRatioConditionData>
+    {
+        GetShipGroupThreatRatioConditionData IBinaryFactory<GetShipGroupThreatRatioConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetShipGroupThreatRatioConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

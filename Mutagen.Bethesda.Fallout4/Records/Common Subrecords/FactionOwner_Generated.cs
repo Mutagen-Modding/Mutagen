@@ -1026,6 +1026,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class FactionOwner_Registration :
+        IBinaryFactory<FactionOwner>,
+        IBinaryOverlayFactory<IFactionOwnerGetter>
+    {
+        FactionOwner IBinaryFactory<FactionOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FactionOwner.CreateFromBinary(frame, translationParams);
+        IFactionOwnerGetter IBinaryOverlayFactory<IFactionOwnerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FactionOwnerBinaryOverlay.FactionOwnerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

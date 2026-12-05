@@ -1078,6 +1078,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RelatedWaters_Registration :
+        IBinaryFactory<RelatedWaters>,
+        IBinaryOverlayFactory<IRelatedWatersGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RelatedWaters IBinaryFactory<RelatedWaters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RelatedWaters.CreateFromBinary(frame, translationParams);
+        IRelatedWatersGetter IBinaryOverlayFactory<IRelatedWatersGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RelatedWatersBinaryOverlay.RelatedWatersFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

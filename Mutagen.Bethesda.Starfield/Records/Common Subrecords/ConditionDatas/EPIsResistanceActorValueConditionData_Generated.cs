@@ -1191,6 +1191,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class EPIsResistanceActorValueConditionData_Registration : IBinaryFactory<EPIsResistanceActorValueConditionData>
+    {
+        EPIsResistanceActorValueConditionData IBinaryFactory<EPIsResistanceActorValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPIsResistanceActorValueConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

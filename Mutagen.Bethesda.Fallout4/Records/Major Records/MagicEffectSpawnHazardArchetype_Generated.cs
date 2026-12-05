@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MagicEffectSpawnHazardArchetype_Registration : IBinaryFactory<MagicEffectSpawnHazardArchetype>
+    {
+        MagicEffectSpawnHazardArchetype IBinaryFactory<MagicEffectSpawnHazardArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSpawnHazardArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

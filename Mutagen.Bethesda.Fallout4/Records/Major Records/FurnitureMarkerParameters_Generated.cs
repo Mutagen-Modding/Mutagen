@@ -1269,6 +1269,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class FurnitureMarkerParameters_Registration : IBinaryFactory<FurnitureMarkerParameters>
+    {
+        FurnitureMarkerParameters IBinaryFactory<FurnitureMarkerParameters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureMarkerParameters.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

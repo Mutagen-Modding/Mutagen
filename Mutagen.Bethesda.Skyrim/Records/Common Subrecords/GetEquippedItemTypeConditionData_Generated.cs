@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetEquippedItemTypeConditionData_Registration : IBinaryFactory<GetEquippedItemTypeConditionData>
+    {
+        GetEquippedItemTypeConditionData IBinaryFactory<GetEquippedItemTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetEquippedItemTypeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

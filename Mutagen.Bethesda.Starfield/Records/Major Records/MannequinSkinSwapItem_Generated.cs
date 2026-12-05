@@ -1028,6 +1028,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MannequinSkinSwapItem_Registration :
+        IBinaryFactory<MannequinSkinSwapItem>,
+        IBinaryOverlayFactory<IMannequinSkinSwapItemGetter>
+    {
+        MannequinSkinSwapItem IBinaryFactory<MannequinSkinSwapItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MannequinSkinSwapItem.CreateFromBinary(frame, translationParams);
+        IMannequinSkinSwapItemGetter IBinaryOverlayFactory<IMannequinSkinSwapItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MannequinSkinSwapItemBinaryOverlay.MannequinSkinSwapItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

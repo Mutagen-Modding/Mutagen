@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ImageSpaceCinematic_Registration :
+        IBinaryFactory<ImageSpaceCinematic>,
+        IBinaryOverlayFactory<IImageSpaceCinematicGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ImageSpaceCinematic IBinaryFactory<ImageSpaceCinematic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceCinematic.CreateFromBinary(frame, translationParams);
+        IImageSpaceCinematicGetter IBinaryOverlayFactory<IImageSpaceCinematicGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceCinematicBinaryOverlay.ImageSpaceCinematicFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

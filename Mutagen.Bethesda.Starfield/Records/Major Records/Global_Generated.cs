@@ -1631,6 +1631,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Global_Registration :
+        IBinaryFactory<Global>,
+        IBinaryOverlayFactory<IGlobalGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Global.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Global(formKey, release.ToStarfieldRelease());
+        Global IBinaryFactory<Global>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Global.CreateFromBinary(frame, translationParams);
+        IGlobalGetter IBinaryOverlayFactory<IGlobalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalBinaryOverlay.GlobalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

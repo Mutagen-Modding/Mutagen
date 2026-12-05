@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocationKeyword_Registration :
+        IBinaryFactory<LocationKeyword>,
+        IBinaryOverlayFactory<ILocationKeywordGetter>
+    {
+        LocationKeyword IBinaryFactory<LocationKeyword>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationKeyword.CreateFromBinary(frame, translationParams);
+        ILocationKeywordGetter IBinaryOverlayFactory<ILocationKeywordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationKeywordBinaryOverlay.LocationKeywordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

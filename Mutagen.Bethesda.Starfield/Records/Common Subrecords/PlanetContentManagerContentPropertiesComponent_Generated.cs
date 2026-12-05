@@ -1996,6 +1996,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetContentManagerContentPropertiesComponent_Registration :
+        IBinaryFactory<PlanetContentManagerContentPropertiesComponent>,
+        IBinaryOverlayFactory<IPlanetContentManagerContentPropertiesComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlanetContentManagerContentPropertiesComponent IBinaryFactory<PlanetContentManagerContentPropertiesComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetContentManagerContentPropertiesComponent.CreateFromBinary(frame, translationParams);
+        IPlanetContentManagerContentPropertiesComponentGetter IBinaryOverlayFactory<IPlanetContentManagerContentPropertiesComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetContentManagerContentPropertiesComponentBinaryOverlay.PlanetContentManagerContentPropertiesComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

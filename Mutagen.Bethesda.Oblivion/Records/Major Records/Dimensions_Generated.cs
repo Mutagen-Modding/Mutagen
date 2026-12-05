@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Dimensions_Registration :
+        IBinaryFactory<Dimensions>,
+        IBinaryOverlayFactory<IDimensionsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Dimensions IBinaryFactory<Dimensions>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Dimensions.CreateFromBinary(frame, translationParams);
+        IDimensionsGetter IBinaryOverlayFactory<IDimensionsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DimensionsBinaryOverlay.DimensionsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

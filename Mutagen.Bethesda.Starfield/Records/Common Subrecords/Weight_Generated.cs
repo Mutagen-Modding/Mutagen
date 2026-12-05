@@ -1032,6 +1032,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Weight_Registration :
+        IBinaryFactory<Weight>,
+        IBinaryOverlayFactory<IWeightGetter>
+    {
+        Weight IBinaryFactory<Weight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Weight.CreateFromBinary(frame, translationParams);
+        IWeightGetter IBinaryOverlayFactory<IWeightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeightBinaryOverlay.WeightFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

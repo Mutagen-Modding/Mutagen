@@ -1258,6 +1258,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class VoiceType_Registration :
+        IBinaryFactory<VoiceType>,
+        IBinaryOverlayFactory<IVoiceTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VoiceType(formKey, release.ToFallout3Release());
+        VoiceType IBinaryFactory<VoiceType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VoiceType.CreateFromBinary(frame, translationParams);
+        IVoiceTypeGetter IBinaryOverlayFactory<IVoiceTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VoiceTypeBinaryOverlay.VoiceTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

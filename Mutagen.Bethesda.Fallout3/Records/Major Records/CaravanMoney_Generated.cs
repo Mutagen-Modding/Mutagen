@@ -1910,6 +1910,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class CaravanMoney_Registration :
+        IBinaryFactory<CaravanMoney>,
+        IBinaryOverlayFactory<ICaravanMoneyGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CaravanMoney.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanMoney(formKey, release.ToFallout3Release());
+        CaravanMoney IBinaryFactory<CaravanMoney>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CaravanMoney.CreateFromBinary(frame, translationParams);
+        ICaravanMoneyGetter IBinaryOverlayFactory<ICaravanMoneyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CaravanMoneyBinaryOverlay.CaravanMoneyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

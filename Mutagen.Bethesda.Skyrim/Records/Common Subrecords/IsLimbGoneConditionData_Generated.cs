@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsLimbGoneConditionData_Registration : IBinaryFactory<IsLimbGoneConditionData>
+    {
+        IsLimbGoneConditionData IBinaryFactory<IsLimbGoneConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLimbGoneConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

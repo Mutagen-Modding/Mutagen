@@ -1130,6 +1130,17 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageTarget_Registration : IBinaryFactory<PackageTarget>
+    {
+        PackageTarget IBinaryFactory<PackageTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTarget.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

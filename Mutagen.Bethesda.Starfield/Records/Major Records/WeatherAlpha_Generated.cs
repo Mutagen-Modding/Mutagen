@@ -1295,6 +1295,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WeatherAlpha_Registration :
+        IBinaryFactory<WeatherAlpha>,
+        IBinaryOverlayFactory<IWeatherAlphaGetter>
+    {
+        WeatherAlpha IBinaryFactory<WeatherAlpha>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherAlpha.CreateFromBinary(frame, translationParams);
+        IWeatherAlphaGetter IBinaryOverlayFactory<IWeatherAlphaGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherAlphaBinaryOverlay.WeatherAlphaFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

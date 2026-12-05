@@ -1243,6 +1243,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class QuestFragmentAlias_Registration :
+        IBinaryFactory<QuestFragmentAlias>,
+        IBinaryOverlayFactory<IQuestFragmentAliasGetter>
+    {
+        QuestFragmentAlias IBinaryFactory<QuestFragmentAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestFragmentAlias.CreateFromBinary(frame, translationParams);
+        IQuestFragmentAliasGetter IBinaryOverlayFactory<IQuestFragmentAliasGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestFragmentAliasBinaryOverlay.QuestFragmentAliasFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

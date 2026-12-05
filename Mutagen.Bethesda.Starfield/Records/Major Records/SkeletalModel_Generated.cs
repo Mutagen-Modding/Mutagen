@@ -1263,6 +1263,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SkeletalModel_Registration :
+        IBinaryFactory<SkeletalModel>,
+        IBinaryOverlayFactory<ISkeletalModelGetter>
+    {
+        SkeletalModel IBinaryFactory<SkeletalModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SkeletalModel.CreateFromBinary(frame, translationParams);
+        ISkeletalModelGetter IBinaryOverlayFactory<ISkeletalModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SkeletalModelBinaryOverlay.SkeletalModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

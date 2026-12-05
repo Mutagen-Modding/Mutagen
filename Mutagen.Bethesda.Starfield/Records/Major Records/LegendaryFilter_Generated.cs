@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LegendaryFilter_Registration :
+        IBinaryFactory<LegendaryFilter>,
+        IBinaryOverlayFactory<ILegendaryFilterGetter>
+    {
+        LegendaryFilter IBinaryFactory<LegendaryFilter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LegendaryFilter.CreateFromBinary(frame, translationParams);
+        ILegendaryFilterGetter IBinaryOverlayFactory<ILegendaryFilterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LegendaryFilterBinaryOverlay.LegendaryFilterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

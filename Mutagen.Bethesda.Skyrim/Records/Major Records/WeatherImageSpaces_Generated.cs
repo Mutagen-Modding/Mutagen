@@ -1138,6 +1138,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WeatherImageSpaces_Registration :
+        IBinaryFactory<WeatherImageSpaces>,
+        IBinaryOverlayFactory<IWeatherImageSpacesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeatherImageSpaces IBinaryFactory<WeatherImageSpaces>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherImageSpaces.CreateFromBinary(frame, translationParams);
+        IWeatherImageSpacesGetter IBinaryOverlayFactory<IWeatherImageSpacesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherImageSpacesBinaryOverlay.WeatherImageSpacesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

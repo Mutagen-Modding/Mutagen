@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetBiomeMaskValueConditionData_Registration : IBinaryFactory<GetBiomeMaskValueConditionData>
+    {
+        GetBiomeMaskValueConditionData IBinaryFactory<GetBiomeMaskValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetBiomeMaskValueConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

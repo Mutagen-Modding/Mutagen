@@ -1211,6 +1211,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WeatherCloudLayerColors_Registration :
+        IBinaryFactory<WeatherCloudLayerColors>,
+        IBinaryOverlayFactory<IWeatherCloudLayerColorsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeatherCloudLayerColors IBinaryFactory<WeatherCloudLayerColors>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherCloudLayerColors.CreateFromBinary(frame, translationParams);
+        IWeatherCloudLayerColorsGetter IBinaryOverlayFactory<IWeatherCloudLayerColorsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherCloudLayerColorsBinaryOverlay.WeatherCloudLayerColorsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

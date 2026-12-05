@@ -983,6 +983,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpaceshipAIActorComponent_Registration :
+        IBinaryFactory<SpaceshipAIActorComponent>,
+        IBinaryOverlayFactory<ISpaceshipAIActorComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SpaceshipAIActorComponent IBinaryFactory<SpaceshipAIActorComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpaceshipAIActorComponent.CreateFromBinary(frame, translationParams);
+        ISpaceshipAIActorComponentGetter IBinaryOverlayFactory<ISpaceshipAIActorComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpaceshipAIActorComponentBinaryOverlay.SpaceshipAIActorComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

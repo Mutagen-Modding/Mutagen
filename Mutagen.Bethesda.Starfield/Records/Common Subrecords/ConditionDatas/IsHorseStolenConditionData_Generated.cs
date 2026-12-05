@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsHorseStolenConditionData_Registration : IBinaryFactory<IsHorseStolenConditionData>
+    {
+        IsHorseStolenConditionData IBinaryFactory<IsHorseStolenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsHorseStolenConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

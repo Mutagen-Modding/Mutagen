@@ -1016,6 +1016,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SceneCollectionItem_Registration :
+        IBinaryFactory<SceneCollectionItem>,
+        IBinaryOverlayFactory<ISceneCollectionItemGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SceneCollectionItem IBinaryFactory<SceneCollectionItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneCollectionItem.CreateFromBinary(frame, translationParams);
+        ISceneCollectionItemGetter IBinaryOverlayFactory<ISceneCollectionItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneCollectionItemBinaryOverlay.SceneCollectionItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsWarningAboutConditionData_Registration : IBinaryFactory<IsWarningAboutConditionData>
+    {
+        IsWarningAboutConditionData IBinaryFactory<IsWarningAboutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWarningAboutConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

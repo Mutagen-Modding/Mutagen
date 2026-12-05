@@ -2,6 +2,7 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Skyrim;
 
@@ -41,6 +42,11 @@ public partial class GameSetting : IGameSettingCommon
     }
 }
 
+partial class GameSetting_Registration : IBinaryFactory<GameSetting>
+{
+    GameSetting IBinaryFactory<GameSetting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSetting.CreateFromBinary(frame, translationParams);
+}
+
 partial class GameSettingBinaryOverlay
 {
     public static IGameSettingGetter GameSettingFactory(
@@ -67,4 +73,8 @@ partial class GameSettingBinaryOverlay
                 throw new ArgumentException($"Unknown game type: {settingType.Value}");
         }
     }
+}
+partial class GameSetting_Registration : IBinaryOverlayFactory<IGameSettingGetter>
+{
+    IGameSettingGetter IBinaryOverlayFactory<IGameSettingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingBinaryOverlay.GameSettingFactory(stream, package, translationParams);
 }

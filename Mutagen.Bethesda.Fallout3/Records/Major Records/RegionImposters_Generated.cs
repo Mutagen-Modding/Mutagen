@@ -1112,6 +1112,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RegionImposters_Registration :
+        IBinaryFactory<RegionImposters>,
+        IBinaryOverlayFactory<IRegionImpostersGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionImposters IBinaryFactory<RegionImposters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionImposters.CreateFromBinary(frame, translationParams);
+        IRegionImpostersGetter IBinaryOverlayFactory<IRegionImpostersGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionImpostersBinaryOverlay.RegionImpostersFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

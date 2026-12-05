@@ -1115,6 +1115,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RegionWeather_Registration :
+        IBinaryFactory<RegionWeather>,
+        IBinaryOverlayFactory<IRegionWeatherGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionWeather IBinaryFactory<RegionWeather>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionWeather.CreateFromBinary(frame, translationParams);
+        IRegionWeatherGetter IBinaryOverlayFactory<IRegionWeatherGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionWeatherBinaryOverlay.RegionWeatherFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1761,6 +1761,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class AIPackage_Registration :
+        IBinaryFactory<AIPackage>,
+        IBinaryOverlayFactory<IAIPackageGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AIPackage.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AIPackage(formKey, release.ToOblivionRelease());
+        AIPackage IBinaryFactory<AIPackage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AIPackage.CreateFromBinary(frame, translationParams);
+        IAIPackageGetter IBinaryOverlayFactory<IAIPackageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AIPackageBinaryOverlay.AIPackageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

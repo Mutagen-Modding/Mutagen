@@ -1685,6 +1685,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Zoom_Registration :
+        IBinaryFactory<Zoom>,
+        IBinaryOverlayFactory<IZoomGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Zoom.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Zoom(formKey, release.ToStarfieldRelease());
+        Zoom IBinaryFactory<Zoom>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Zoom.CreateFromBinary(frame, translationParams);
+        IZoomGetter IBinaryOverlayFactory<IZoomGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ZoomBinaryOverlay.ZoomFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

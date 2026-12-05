@@ -1032,6 +1032,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavmeshWaypoint_Registration :
+        IBinaryFactory<NavmeshWaypoint>,
+        IBinaryOverlayFactory<INavmeshWaypointGetter>
+    {
+        NavmeshWaypoint IBinaryFactory<NavmeshWaypoint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshWaypoint.CreateFromBinary(frame, translationParams);
+        INavmeshWaypointGetter IBinaryOverlayFactory<INavmeshWaypointGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshWaypointBinaryOverlay.NavmeshWaypointFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

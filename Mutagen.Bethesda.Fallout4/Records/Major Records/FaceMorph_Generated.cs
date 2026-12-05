@@ -1050,6 +1050,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class FaceMorph_Registration :
+        IBinaryFactory<FaceMorph>,
+        IBinaryOverlayFactory<IFaceMorphGetter>
+    {
+        FaceMorph IBinaryFactory<FaceMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceMorph.CreateFromBinary(frame, translationParams);
+        IFaceMorphGetter IBinaryOverlayFactory<IFaceMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FaceMorphBinaryOverlay.FaceMorphFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

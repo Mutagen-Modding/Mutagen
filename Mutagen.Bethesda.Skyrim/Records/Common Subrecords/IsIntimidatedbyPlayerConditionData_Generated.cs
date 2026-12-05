@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsIntimidatedbyPlayerConditionData_Registration : IBinaryFactory<IsIntimidatedbyPlayerConditionData>
+    {
+        IsIntimidatedbyPlayerConditionData IBinaryFactory<IsIntimidatedbyPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsIntimidatedbyPlayerConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

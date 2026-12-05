@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetIsUsedItemTypeConditionData_Registration : IBinaryFactory<GetIsUsedItemTypeConditionData>
+    {
+        GetIsUsedItemTypeConditionData IBinaryFactory<GetIsUsedItemTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsUsedItemTypeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

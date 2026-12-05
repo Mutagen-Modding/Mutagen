@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsInDialogueWithPlayerConditionData_Registration : IBinaryFactory<IsInDialogueWithPlayerConditionData>
+    {
+        IsInDialogueWithPlayerConditionData IBinaryFactory<IsInDialogueWithPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInDialogueWithPlayerConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

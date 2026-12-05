@@ -1185,6 +1185,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavmeshTriangle_Registration :
+        IBinaryFactory<NavmeshTriangle>,
+        IBinaryOverlayFactory<INavmeshTriangleGetter>
+    {
+        NavmeshTriangle IBinaryFactory<NavmeshTriangle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshTriangle.CreateFromBinary(frame, translationParams);
+        INavmeshTriangleGetter IBinaryOverlayFactory<INavmeshTriangleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshTriangleBinaryOverlay.NavmeshTriangleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

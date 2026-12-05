@@ -1282,6 +1282,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VolumetricLighting_Registration :
+        IBinaryFactory<VolumetricLighting>,
+        IBinaryOverlayFactory<IVolumetricLightingGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => VolumetricLighting.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VolumetricLighting(formKey, release.ToStarfieldRelease());
+        VolumetricLighting IBinaryFactory<VolumetricLighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VolumetricLighting.CreateFromBinary(frame, translationParams);
+        IVolumetricLightingGetter IBinaryOverlayFactory<IVolumetricLightingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VolumetricLightingBinaryOverlay.VolumetricLightingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

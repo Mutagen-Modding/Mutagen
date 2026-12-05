@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsSnowingConditionData_Registration : IBinaryFactory<IsSnowingConditionData>
+    {
+        IsSnowingConditionData IBinaryFactory<IsSnowingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSnowingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

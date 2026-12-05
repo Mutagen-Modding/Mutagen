@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LevelMinusPCLevelConditionData_Registration : IBinaryFactory<LevelMinusPCLevelConditionData>
+    {
+        LevelMinusPCLevelConditionData IBinaryFactory<LevelMinusPCLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LevelMinusPCLevelConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HasPerkSkillGroupConditionData_Registration : IBinaryFactory<HasPerkSkillGroupConditionData>
+    {
+        HasPerkSkillGroupConditionData IBinaryFactory<HasPerkSkillGroupConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasPerkSkillGroupConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

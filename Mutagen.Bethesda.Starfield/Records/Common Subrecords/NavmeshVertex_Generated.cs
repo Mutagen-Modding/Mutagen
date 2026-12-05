@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavmeshVertex_Registration :
+        IBinaryFactory<NavmeshVertex>,
+        IBinaryOverlayFactory<INavmeshVertexGetter>
+    {
+        NavmeshVertex IBinaryFactory<NavmeshVertex>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshVertex.CreateFromBinary(frame, translationParams);
+        INavmeshVertexGetter IBinaryOverlayFactory<INavmeshVertexGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshVertexBinaryOverlay.NavmeshVertexFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

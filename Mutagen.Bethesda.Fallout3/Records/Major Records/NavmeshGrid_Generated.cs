@@ -1306,6 +1306,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavmeshGrid_Registration :
+        IBinaryFactory<NavmeshGrid>,
+        IBinaryOverlayFactory<INavmeshGridGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavmeshGrid IBinaryFactory<NavmeshGrid>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshGrid.CreateFromBinary(frame, translationParams);
+        INavmeshGridGetter IBinaryOverlayFactory<INavmeshGridGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshGridBinaryOverlay.NavmeshGridFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

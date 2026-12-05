@@ -1113,6 +1113,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SnapTemplateRnamTraversal_Registration :
+        IBinaryFactory<SnapTemplateRnamTraversal>,
+        IBinaryOverlayFactory<ISnapTemplateRnamTraversalGetter>
+    {
+        SnapTemplateRnamTraversal IBinaryFactory<SnapTemplateRnamTraversal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SnapTemplateRnamTraversal.CreateFromBinary(frame, translationParams);
+        ISnapTemplateRnamTraversalGetter IBinaryOverlayFactory<ISnapTemplateRnamTraversalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SnapTemplateRnamTraversalBinaryOverlay.SnapTemplateRnamTraversalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

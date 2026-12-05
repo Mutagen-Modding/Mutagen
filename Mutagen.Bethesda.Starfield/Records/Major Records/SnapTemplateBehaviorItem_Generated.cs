@@ -1314,6 +1314,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SnapTemplateBehaviorItem_Registration :
+        IBinaryFactory<SnapTemplateBehaviorItem>,
+        IBinaryOverlayFactory<ISnapTemplateBehaviorItemGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SnapTemplateBehaviorItem IBinaryFactory<SnapTemplateBehaviorItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SnapTemplateBehaviorItem.CreateFromBinary(frame, translationParams);
+        ISnapTemplateBehaviorItemGetter IBinaryOverlayFactory<ISnapTemplateBehaviorItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SnapTemplateBehaviorItemBinaryOverlay.SnapTemplateBehaviorItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

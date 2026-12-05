@@ -1066,6 +1066,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class WaterReflection_Registration :
+        IBinaryFactory<WaterReflection>,
+        IBinaryOverlayFactory<IWaterReflectionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WaterReflection IBinaryFactory<WaterReflection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterReflection.CreateFromBinary(frame, translationParams);
+        IWaterReflectionGetter IBinaryOverlayFactory<IWaterReflectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterReflectionBinaryOverlay.WaterReflectionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

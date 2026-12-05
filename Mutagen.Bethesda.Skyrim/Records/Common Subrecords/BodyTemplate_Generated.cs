@@ -1108,6 +1108,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class BodyTemplate_Registration :
+        IBinaryFactory<BodyTemplate>,
+        IBinaryOverlayFactory<IBodyTemplateGetter>
+    {
+        BodyTemplate IBinaryFactory<BodyTemplate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyTemplate.CreateFromBinary(frame, translationParams);
+        IBodyTemplateGetter IBinaryOverlayFactory<IBodyTemplateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyTemplateBinaryOverlay.BodyTemplateFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

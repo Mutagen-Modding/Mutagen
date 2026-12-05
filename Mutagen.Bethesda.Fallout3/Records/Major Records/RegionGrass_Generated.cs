@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RegionGrass_Registration :
+        IBinaryFactory<RegionGrass>,
+        IBinaryOverlayFactory<IRegionGrassGetter>
+    {
+        RegionGrass IBinaryFactory<RegionGrass>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrass.CreateFromBinary(frame, translationParams);
+        IRegionGrassGetter IBinaryOverlayFactory<IRegionGrassGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionGrassBinaryOverlay.RegionGrassFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

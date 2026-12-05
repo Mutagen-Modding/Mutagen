@@ -1057,6 +1057,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class RaceMovementType_Registration :
+        IBinaryFactory<RaceMovementType>,
+        IBinaryOverlayFactory<IRaceMovementTypeGetter>
+    {
+        RaceMovementType IBinaryFactory<RaceMovementType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceMovementType.CreateFromBinary(frame, translationParams);
+        IRaceMovementTypeGetter IBinaryOverlayFactory<IRaceMovementTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceMovementTypeBinaryOverlay.RaceMovementTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

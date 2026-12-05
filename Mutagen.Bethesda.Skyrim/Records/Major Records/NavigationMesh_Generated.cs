@@ -1550,6 +1550,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class NavigationMesh_Registration :
+        IBinaryFactory<NavigationMesh>,
+        IBinaryOverlayFactory<INavigationMeshGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMesh(formKey, release.ToSkyrimRelease());
+        NavigationMesh IBinaryFactory<NavigationMesh>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMesh.CreateFromBinary(frame, translationParams);
+        INavigationMeshGetter IBinaryOverlayFactory<INavigationMeshGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshBinaryOverlay.NavigationMeshFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

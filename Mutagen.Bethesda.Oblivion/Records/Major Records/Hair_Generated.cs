@@ -1506,6 +1506,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Hair_Registration :
+        IBinaryFactory<Hair>,
+        IBinaryOverlayFactory<IHairGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Hair.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hair(formKey, release.ToOblivionRelease());
+        Hair IBinaryFactory<Hair>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Hair.CreateFromBinary(frame, translationParams);
+        IHairGetter IBinaryOverlayFactory<IHairGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HairBinaryOverlay.HairFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

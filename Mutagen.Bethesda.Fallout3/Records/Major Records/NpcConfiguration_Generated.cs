@@ -1400,6 +1400,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NpcConfiguration_Registration :
+        IBinaryFactory<NpcConfiguration>,
+        IBinaryOverlayFactory<INpcConfigurationGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcConfiguration IBinaryFactory<NpcConfiguration>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcConfiguration.CreateFromBinary(frame, translationParams);
+        INpcConfigurationGetter IBinaryOverlayFactory<INpcConfigurationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcConfigurationBinaryOverlay.NpcConfigurationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1265,6 +1265,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class VoiceType_Registration :
+        IBinaryFactory<VoiceType>,
+        IBinaryOverlayFactory<IVoiceTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => VoiceType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new VoiceType(formKey, release.ToSkyrimRelease());
+        VoiceType IBinaryFactory<VoiceType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VoiceType.CreateFromBinary(frame, translationParams);
+        IVoiceTypeGetter IBinaryOverlayFactory<IVoiceTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VoiceTypeBinaryOverlay.VoiceTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

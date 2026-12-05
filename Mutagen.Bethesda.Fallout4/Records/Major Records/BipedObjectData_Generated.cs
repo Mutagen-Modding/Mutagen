@@ -1012,6 +1012,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class BipedObjectData_Registration :
+        IBinaryFactory<BipedObjectData>,
+        IBinaryOverlayFactory<IBipedObjectDataGetter>
+    {
+        BipedObjectData IBinaryFactory<BipedObjectData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BipedObjectData.CreateFromBinary(frame, translationParams);
+        IBipedObjectDataGetter IBinaryOverlayFactory<IBipedObjectDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BipedObjectDataBinaryOverlay.BipedObjectDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

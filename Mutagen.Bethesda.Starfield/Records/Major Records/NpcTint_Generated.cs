@@ -1202,6 +1202,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcTint_Registration :
+        IBinaryFactory<NpcTint>,
+        IBinaryOverlayFactory<INpcTintGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcTint IBinaryFactory<NpcTint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcTint.CreateFromBinary(frame, translationParams);
+        INpcTintGetter IBinaryOverlayFactory<INpcTintGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcTintBinaryOverlay.NpcTintFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

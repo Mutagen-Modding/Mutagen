@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HasAssociationTypeConditionData_Registration : IBinaryFactory<HasAssociationTypeConditionData>
+    {
+        HasAssociationTypeConditionData IBinaryFactory<HasAssociationTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasAssociationTypeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class BookPerk_Registration :
+        IBinaryFactory<BookPerk>,
+        IBinaryOverlayFactory<IBookPerkGetter>
+    {
+        BookPerk IBinaryFactory<BookPerk>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookPerk.CreateFromBinary(frame, translationParams);
+        IBookPerkGetter IBinaryOverlayFactory<IBookPerkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BookPerkBinaryOverlay.BookPerkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1131,6 +1131,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SoundOutputChannels_Registration :
+        IBinaryFactory<SoundOutputChannels>,
+        IBinaryOverlayFactory<ISoundOutputChannelsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SoundOutputChannels IBinaryFactory<SoundOutputChannels>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundOutputChannels.CreateFromBinary(frame, translationParams);
+        ISoundOutputChannelsGetter IBinaryOverlayFactory<ISoundOutputChannelsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundOutputChannelsBinaryOverlay.SoundOutputChannelsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

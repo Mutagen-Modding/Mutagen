@@ -1433,6 +1433,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Condition_Registration :
+        IBinaryFactory<Condition>,
+        IBinaryOverlayFactory<IConditionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Condition IBinaryFactory<Condition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Condition.CreateFromBinary(frame, translationParams);
+        IConditionGetter IBinaryOverlayFactory<IConditionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConditionBinaryOverlay.ConditionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

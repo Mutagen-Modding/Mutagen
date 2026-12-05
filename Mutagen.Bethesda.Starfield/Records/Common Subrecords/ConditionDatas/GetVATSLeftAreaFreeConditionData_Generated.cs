@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetVATSLeftAreaFreeConditionData_Registration : IBinaryFactory<GetVATSLeftAreaFreeConditionData>
+    {
+        GetVATSLeftAreaFreeConditionData IBinaryFactory<GetVATSLeftAreaFreeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSLeftAreaFreeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

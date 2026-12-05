@@ -2095,6 +2095,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectVolumeData_Registration :
+        IBinaryFactory<PlacedObjectVolumeData>,
+        IBinaryOverlayFactory<IPlacedObjectVolumeDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectVolumeData IBinaryFactory<PlacedObjectVolumeData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectVolumeData.CreateFromBinary(frame, translationParams);
+        IPlacedObjectVolumeDataGetter IBinaryOverlayFactory<IPlacedObjectVolumeDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectVolumeDataBinaryOverlay.PlacedObjectVolumeDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

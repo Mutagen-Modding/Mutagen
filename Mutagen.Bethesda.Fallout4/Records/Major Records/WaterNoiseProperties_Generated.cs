@@ -1234,6 +1234,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class WaterNoiseProperties_Registration :
+        IBinaryFactory<WaterNoiseProperties>,
+        IBinaryOverlayFactory<IWaterNoisePropertiesGetter>
+    {
+        WaterNoiseProperties IBinaryFactory<WaterNoiseProperties>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterNoiseProperties.CreateFromBinary(frame, translationParams);
+        IWaterNoisePropertiesGetter IBinaryOverlayFactory<IWaterNoisePropertiesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterNoisePropertiesBinaryOverlay.WaterNoisePropertiesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

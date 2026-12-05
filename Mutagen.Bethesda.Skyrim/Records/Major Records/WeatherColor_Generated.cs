@@ -1084,6 +1084,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WeatherColor_Registration :
+        IBinaryFactory<WeatherColor>,
+        IBinaryOverlayFactory<IWeatherColorGetter>
+    {
+        WeatherColor IBinaryFactory<WeatherColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherColor.CreateFromBinary(frame, translationParams);
+        IWeatherColorGetter IBinaryOverlayFactory<IWeatherColorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherColorBinaryOverlay.WeatherColorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

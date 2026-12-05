@@ -1502,6 +1502,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DynamicAttentuationValues_Registration :
+        IBinaryFactory<DynamicAttentuationValues>,
+        IBinaryOverlayFactory<IDynamicAttentuationValuesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DynamicAttentuationValues IBinaryFactory<DynamicAttentuationValues>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DynamicAttentuationValues.CreateFromBinary(frame, translationParams);
+        IDynamicAttentuationValuesGetter IBinaryOverlayFactory<IDynamicAttentuationValuesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DynamicAttentuationValuesBinaryOverlay.DynamicAttentuationValuesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

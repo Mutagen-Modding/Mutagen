@@ -1275,6 +1275,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class TintGroup_Registration :
+        IBinaryFactory<TintGroup>,
+        IBinaryOverlayFactory<ITintGroupGetter>
+    {
+        TintGroup IBinaryFactory<TintGroup>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintGroup.CreateFromBinary(frame, translationParams);
+        ITintGroupGetter IBinaryOverlayFactory<ITintGroupGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TintGroupBinaryOverlay.TintGroupFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

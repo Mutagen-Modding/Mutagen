@@ -1133,6 +1133,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class QuestLocationAliasALPS_Registration :
+        IBinaryFactory<QuestLocationAliasALPS>,
+        IBinaryOverlayFactory<IQuestLocationAliasALPSGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestLocationAliasALPS IBinaryFactory<QuestLocationAliasALPS>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestLocationAliasALPS.CreateFromBinary(frame, translationParams);
+        IQuestLocationAliasALPSGetter IBinaryOverlayFactory<IQuestLocationAliasALPSGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestLocationAliasALPSBinaryOverlay.QuestLocationAliasALPSFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

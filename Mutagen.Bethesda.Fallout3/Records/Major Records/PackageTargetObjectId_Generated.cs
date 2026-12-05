@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageTargetObjectId_Registration :
+        IBinaryFactory<PackageTargetObjectId>,
+        IBinaryOverlayFactory<IPackageTargetObjectIdGetter>
+    {
+        PackageTargetObjectId IBinaryFactory<PackageTargetObjectId>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetObjectId.CreateFromBinary(frame, translationParams);
+        IPackageTargetObjectIdGetter IBinaryOverlayFactory<IPackageTargetObjectIdGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetObjectIdBinaryOverlay.PackageTargetObjectIdFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

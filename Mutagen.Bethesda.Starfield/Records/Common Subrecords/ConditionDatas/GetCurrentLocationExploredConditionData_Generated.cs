@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCurrentLocationExploredConditionData_Registration : IBinaryFactory<GetCurrentLocationExploredConditionData>
+    {
+        GetCurrentLocationExploredConditionData IBinaryFactory<GetCurrentLocationExploredConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentLocationExploredConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

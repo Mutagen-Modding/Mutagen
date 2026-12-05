@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LinkedAlias_Registration :
+        IBinaryFactory<LinkedAlias>,
+        IBinaryOverlayFactory<ILinkedAliasGetter>
+    {
+        LinkedAlias IBinaryFactory<LinkedAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedAlias.CreateFromBinary(frame, translationParams);
+        ILinkedAliasGetter IBinaryOverlayFactory<ILinkedAliasGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedAliasBinaryOverlay.LinkedAliasFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

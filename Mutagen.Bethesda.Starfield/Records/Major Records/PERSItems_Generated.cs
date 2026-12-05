@@ -1047,6 +1047,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PERSItems_Registration :
+        IBinaryFactory<PERSItems>,
+        IBinaryOverlayFactory<IPERSItemsGetter>
+    {
+        PERSItems IBinaryFactory<PERSItems>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PERSItems.CreateFromBinary(frame, translationParams);
+        IPERSItemsGetter IBinaryOverlayFactory<IPERSItemsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PERSItemsBinaryOverlay.PERSItemsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

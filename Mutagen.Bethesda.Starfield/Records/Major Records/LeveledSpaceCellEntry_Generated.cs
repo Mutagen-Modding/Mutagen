@@ -1383,6 +1383,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LeveledSpaceCellEntry_Registration :
+        IBinaryFactory<LeveledSpaceCellEntry>,
+        IBinaryOverlayFactory<ILeveledSpaceCellEntryGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LeveledSpaceCellEntry IBinaryFactory<LeveledSpaceCellEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledSpaceCellEntry.CreateFromBinary(frame, translationParams);
+        ILeveledSpaceCellEntryGetter IBinaryOverlayFactory<ILeveledSpaceCellEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledSpaceCellEntryBinaryOverlay.LeveledSpaceCellEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

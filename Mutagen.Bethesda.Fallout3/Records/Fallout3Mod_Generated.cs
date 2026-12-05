@@ -17666,6 +17666,14 @@ namespace Mutagen.Bethesda.Fallout3
     }
 
 }
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Fallout3Mod_Registration : ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    }
+}
+
 #endregion
 
 #region Binary Translation

@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageSleep_Registration :
+        IBinaryFactory<PackageSleep>,
+        IBinaryOverlayFactory<IPackageSleepGetter>
+    {
+        PackageSleep IBinaryFactory<PackageSleep>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageSleep.CreateFromBinary(frame, translationParams);
+        IPackageSleepGetter IBinaryOverlayFactory<IPackageSleepGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageSleepBinaryOverlay.PackageSleepFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

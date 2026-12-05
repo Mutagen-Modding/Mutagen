@@ -1213,6 +1213,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavigationMeshData_Registration :
+        IBinaryFactory<NavigationMeshData>,
+        IBinaryOverlayFactory<INavigationMeshDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavigationMeshData IBinaryFactory<NavigationMeshData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshData.CreateFromBinary(frame, translationParams);
+        INavigationMeshDataGetter IBinaryOverlayFactory<INavigationMeshDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshDataBinaryOverlay.NavigationMeshDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

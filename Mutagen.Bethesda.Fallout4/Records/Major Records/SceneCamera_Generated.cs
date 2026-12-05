@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SceneCamera_Registration :
+        IBinaryFactory<SceneCamera>,
+        IBinaryOverlayFactory<ISceneCameraGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SceneCamera IBinaryFactory<SceneCamera>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneCamera.CreateFromBinary(frame, translationParams);
+        ISceneCameraGetter IBinaryOverlayFactory<ISceneCameraGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneCameraBinaryOverlay.SceneCameraFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

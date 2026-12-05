@@ -2318,6 +2318,24 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class StarfieldModHeader_Registration :
+        IBinaryFactory<StarfieldModHeader>,
+        IBinaryOverlayFactory<IStarfieldModHeaderGetter>,
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => StarfieldModHeader.GrupRecordType;
+        StarfieldModHeader IBinaryFactory<StarfieldModHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StarfieldModHeader.CreateFromBinary(frame, translationParams);
+        IStarfieldModHeaderGetter IBinaryOverlayFactory<IStarfieldModHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StarfieldModHeaderBinaryOverlay.StarfieldModHeaderFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

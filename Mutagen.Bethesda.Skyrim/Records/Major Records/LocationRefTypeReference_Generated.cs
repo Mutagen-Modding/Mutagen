@@ -1118,6 +1118,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocationRefTypeReference_Registration :
+        IBinaryFactory<LocationRefTypeReference>,
+        IBinaryOverlayFactory<ILocationRefTypeReferenceGetter>
+    {
+        LocationRefTypeReference IBinaryFactory<LocationRefTypeReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationRefTypeReference.CreateFromBinary(frame, translationParams);
+        ILocationRefTypeReferenceGetter IBinaryOverlayFactory<ILocationRefTypeReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationRefTypeReferenceBinaryOverlay.LocationRefTypeReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1713,6 +1713,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MorphableObject_Registration :
+        IBinaryFactory<MorphableObject>,
+        IBinaryOverlayFactory<IMorphableObjectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MorphableObject.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MorphableObject(formKey, release.ToStarfieldRelease());
+        MorphableObject IBinaryFactory<MorphableObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MorphableObject.CreateFromBinary(frame, translationParams);
+        IMorphableObjectGetter IBinaryOverlayFactory<IMorphableObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MorphableObjectBinaryOverlay.MorphableObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

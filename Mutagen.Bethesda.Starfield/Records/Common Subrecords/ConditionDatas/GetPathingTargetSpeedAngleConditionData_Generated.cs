@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetPathingTargetSpeedAngleConditionData_Registration : IBinaryFactory<GetPathingTargetSpeedAngleConditionData>
+    {
+        GetPathingTargetSpeedAngleConditionData IBinaryFactory<GetPathingTargetSpeedAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingTargetSpeedAngleConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

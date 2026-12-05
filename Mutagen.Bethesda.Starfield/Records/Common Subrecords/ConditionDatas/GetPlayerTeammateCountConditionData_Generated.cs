@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetPlayerTeammateCountConditionData_Registration : IBinaryFactory<GetPlayerTeammateCountConditionData>
+    {
+        GetPlayerTeammateCountConditionData IBinaryFactory<GetPlayerTeammateCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerTeammateCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

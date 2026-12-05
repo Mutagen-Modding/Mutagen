@@ -1170,6 +1170,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Destructible_Registration :
+        IBinaryFactory<Destructible>,
+        IBinaryOverlayFactory<IDestructibleGetter>
+    {
+        Destructible IBinaryFactory<Destructible>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Destructible.CreateFromBinary(frame, translationParams);
+        IDestructibleGetter IBinaryOverlayFactory<IDestructibleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructibleBinaryOverlay.DestructibleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

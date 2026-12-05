@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsStaggeredConditionData_Registration : IBinaryFactory<IsStaggeredConditionData>
+    {
+        IsStaggeredConditionData IBinaryFactory<IsStaggeredConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsStaggeredConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

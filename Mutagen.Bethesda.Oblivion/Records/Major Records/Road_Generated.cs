@@ -1360,6 +1360,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Road_Registration :
+        IBinaryFactory<Road>,
+        IBinaryOverlayFactory<IRoadGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Road.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Road(formKey, release.ToOblivionRelease());
+        Road IBinaryFactory<Road>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Road.CreateFromBinary(frame, translationParams);
+        IRoadGetter IBinaryOverlayFactory<IRoadGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RoadBinaryOverlay.RoadFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

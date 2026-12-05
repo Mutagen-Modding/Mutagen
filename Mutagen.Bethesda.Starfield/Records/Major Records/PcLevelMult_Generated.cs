@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PcLevelMult_Registration :
+        IBinaryFactory<PcLevelMult>,
+        IBinaryOverlayFactory<IPcLevelMultGetter>
+    {
+        PcLevelMult IBinaryFactory<PcLevelMult>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PcLevelMult.CreateFromBinary(frame, translationParams);
+        IPcLevelMultGetter IBinaryOverlayFactory<IPcLevelMultGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PcLevelMultBinaryOverlay.PcLevelMultFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

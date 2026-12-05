@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCombatDialogueDataIntConditionData_Registration : IBinaryFactory<GetCombatDialogueDataIntConditionData>
+    {
+        GetCombatDialogueDataIntConditionData IBinaryFactory<GetCombatDialogueDataIntConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCombatDialogueDataIntConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

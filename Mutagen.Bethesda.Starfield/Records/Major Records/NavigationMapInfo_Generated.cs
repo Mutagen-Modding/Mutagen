@@ -1566,6 +1566,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavigationMapInfo_Registration :
+        IBinaryFactory<NavigationMapInfo>,
+        IBinaryOverlayFactory<INavigationMapInfoGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavigationMapInfo IBinaryFactory<NavigationMapInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfo.CreateFromBinary(frame, translationParams);
+        INavigationMapInfoGetter IBinaryOverlayFactory<INavigationMapInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMapInfoBinaryOverlay.NavigationMapInfoFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

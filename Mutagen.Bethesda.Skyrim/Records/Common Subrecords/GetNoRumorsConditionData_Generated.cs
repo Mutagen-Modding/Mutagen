@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetNoRumorsConditionData_Registration : IBinaryFactory<GetNoRumorsConditionData>
+    {
+        GetNoRumorsConditionData IBinaryFactory<GetNoRumorsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetNoRumorsConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

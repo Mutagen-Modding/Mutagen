@@ -1569,6 +1569,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FloraModification_Registration :
+        IBinaryFactory<FloraModification>,
+        IBinaryOverlayFactory<IFloraModificationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => FloraModification.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FloraModification(formKey, release.ToStarfieldRelease());
+        FloraModification IBinaryFactory<FloraModification>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FloraModification.CreateFromBinary(frame, translationParams);
+        IFloraModificationGetter IBinaryOverlayFactory<IFloraModificationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FloraModificationBinaryOverlay.FloraModificationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

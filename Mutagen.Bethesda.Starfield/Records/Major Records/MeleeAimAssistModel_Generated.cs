@@ -1620,6 +1620,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MeleeAimAssistModel_Registration :
+        IBinaryFactory<MeleeAimAssistModel>,
+        IBinaryOverlayFactory<IMeleeAimAssistModelGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MeleeAimAssistModel.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MeleeAimAssistModel(formKey, release.ToStarfieldRelease());
+        MeleeAimAssistModel IBinaryFactory<MeleeAimAssistModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MeleeAimAssistModel.CreateFromBinary(frame, translationParams);
+        IMeleeAimAssistModelGetter IBinaryOverlayFactory<IMeleeAimAssistModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MeleeAimAssistModelBinaryOverlay.MeleeAimAssistModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

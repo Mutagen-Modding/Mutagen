@@ -1205,6 +1205,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LightData_Registration :
+        IBinaryFactory<LightData>,
+        IBinaryOverlayFactory<ILightDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LightData IBinaryFactory<LightData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightData.CreateFromBinary(frame, translationParams);
+        ILightDataGetter IBinaryOverlayFactory<ILightDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightDataBinaryOverlay.LightDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

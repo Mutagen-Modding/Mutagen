@@ -1073,6 +1073,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class StoryManagerQuest_Registration :
+        IBinaryFactory<StoryManagerQuest>,
+        IBinaryOverlayFactory<IStoryManagerQuestGetter>
+    {
+        StoryManagerQuest IBinaryFactory<StoryManagerQuest>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerQuest.CreateFromBinary(frame, translationParams);
+        IStoryManagerQuestGetter IBinaryOverlayFactory<IStoryManagerQuestGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StoryManagerQuestBinaryOverlay.StoryManagerQuestFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

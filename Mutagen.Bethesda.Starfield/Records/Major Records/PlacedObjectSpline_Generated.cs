@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectSpline_Registration :
+        IBinaryFactory<PlacedObjectSpline>,
+        IBinaryOverlayFactory<IPlacedObjectSplineGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectSpline IBinaryFactory<PlacedObjectSpline>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectSpline.CreateFromBinary(frame, translationParams);
+        IPlacedObjectSplineGetter IBinaryOverlayFactory<IPlacedObjectSplineGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectSplineBinaryOverlay.PlacedObjectSplineFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

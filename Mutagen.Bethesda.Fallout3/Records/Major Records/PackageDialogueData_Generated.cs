@@ -1274,6 +1274,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageDialogueData_Registration :
+        IBinaryFactory<PackageDialogueData>,
+        IBinaryOverlayFactory<IPackageDialogueDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageDialogueData IBinaryFactory<PackageDialogueData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDialogueData.CreateFromBinary(frame, translationParams);
+        IPackageDialogueDataGetter IBinaryOverlayFactory<IPackageDialogueDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageDialogueDataBinaryOverlay.PackageDialogueDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

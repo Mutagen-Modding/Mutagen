@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetWantBlockingConditionData_Registration : IBinaryFactory<GetWantBlockingConditionData>
+    {
+        GetWantBlockingConditionData IBinaryFactory<GetWantBlockingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWantBlockingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

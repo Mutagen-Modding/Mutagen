@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectProjectedDecal_Registration :
+        IBinaryFactory<PlacedObjectProjectedDecal>,
+        IBinaryOverlayFactory<IPlacedObjectProjectedDecalGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectProjectedDecal IBinaryFactory<PlacedObjectProjectedDecal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectProjectedDecal.CreateFromBinary(frame, translationParams);
+        IPlacedObjectProjectedDecalGetter IBinaryOverlayFactory<IPlacedObjectProjectedDecalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectProjectedDecalBinaryOverlay.PlacedObjectProjectedDecalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1364,6 +1364,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CombatStyleFlight_Registration :
+        IBinaryFactory<CombatStyleFlight>,
+        IBinaryOverlayFactory<ICombatStyleFlightGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CombatStyleFlight IBinaryFactory<CombatStyleFlight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleFlight.CreateFromBinary(frame, translationParams);
+        ICombatStyleFlightGetter IBinaryOverlayFactory<ICombatStyleFlightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleFlightBinaryOverlay.CombatStyleFlightFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

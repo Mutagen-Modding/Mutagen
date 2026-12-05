@@ -1231,6 +1231,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcFLEE_Registration :
+        IBinaryFactory<NpcFLEE>,
+        IBinaryOverlayFactory<INpcFLEEGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcFLEE IBinaryFactory<NpcFLEE>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcFLEE.CreateFromBinary(frame, translationParams);
+        INpcFLEEGetter IBinaryOverlayFactory<INpcFLEEGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcFLEEBinaryOverlay.NpcFLEEFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsWeaponMagicOutConditionData_Registration : IBinaryFactory<IsWeaponMagicOutConditionData>
+    {
+        IsWeaponMagicOutConditionData IBinaryFactory<IsWeaponMagicOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWeaponMagicOutConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

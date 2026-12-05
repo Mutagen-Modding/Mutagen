@@ -1163,6 +1163,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HeadTracking_Registration :
+        IBinaryFactory<HeadTracking>,
+        IBinaryOverlayFactory<IHeadTrackingGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        HeadTracking IBinaryFactory<HeadTracking>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadTracking.CreateFromBinary(frame, translationParams);
+        IHeadTrackingGetter IBinaryOverlayFactory<IHeadTrackingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadTrackingBinaryOverlay.HeadTrackingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

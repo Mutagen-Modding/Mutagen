@@ -1044,6 +1044,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class APackageData_Registration :
+        IBinaryFactory<APackageData>,
+        IBinaryOverlayFactory<IAPackageDataGetter>
+    {
+        APackageData IBinaryFactory<APackageData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => APackageData.CreateFromBinary(frame, translationParams);
+        IAPackageDataGetter IBinaryOverlayFactory<IAPackageDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => APackageDataBinaryOverlay.APackageDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

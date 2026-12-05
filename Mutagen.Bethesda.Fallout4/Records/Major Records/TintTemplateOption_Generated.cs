@@ -1826,6 +1826,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class TintTemplateOption_Registration :
+        IBinaryFactory<TintTemplateOption>,
+        IBinaryOverlayFactory<ITintTemplateOptionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TintTemplateOption IBinaryFactory<TintTemplateOption>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintTemplateOption.CreateFromBinary(frame, translationParams);
+        ITintTemplateOptionGetter IBinaryOverlayFactory<ITintTemplateOptionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TintTemplateOptionBinaryOverlay.TintTemplateOptionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

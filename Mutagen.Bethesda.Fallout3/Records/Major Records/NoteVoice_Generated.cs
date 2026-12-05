@@ -1041,6 +1041,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NoteVoice_Registration :
+        IBinaryFactory<NoteVoice>,
+        IBinaryOverlayFactory<INoteVoiceGetter>
+    {
+        NoteVoice IBinaryFactory<NoteVoice>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NoteVoice.CreateFromBinary(frame, translationParams);
+        INoteVoiceGetter IBinaryOverlayFactory<INoteVoiceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteVoiceBinaryOverlay.NoteVoiceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

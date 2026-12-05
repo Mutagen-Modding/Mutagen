@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PerkScriptFlag_Registration :
+        IBinaryFactory<PerkScriptFlag>,
+        IBinaryOverlayFactory<IPerkScriptFlagGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkScriptFlag IBinaryFactory<PerkScriptFlag>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkScriptFlag.CreateFromBinary(frame, translationParams);
+        IPerkScriptFlagGetter IBinaryOverlayFactory<IPerkScriptFlagGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkScriptFlagBinaryOverlay.PerkScriptFlagFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

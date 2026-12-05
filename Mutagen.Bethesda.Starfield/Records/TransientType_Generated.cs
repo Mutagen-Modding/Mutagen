@@ -1111,6 +1111,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TransientType_Registration :
+        IBinaryFactory<TransientType>,
+        IBinaryOverlayFactory<ITransientTypeGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TransientType IBinaryFactory<TransientType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TransientType.CreateFromBinary(frame, translationParams);
+        ITransientTypeGetter IBinaryOverlayFactory<ITransientTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TransientTypeBinaryOverlay.TransientTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

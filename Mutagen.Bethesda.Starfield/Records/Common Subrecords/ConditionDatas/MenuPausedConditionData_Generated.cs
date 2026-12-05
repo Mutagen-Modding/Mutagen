@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MenuPausedConditionData_Registration : IBinaryFactory<MenuPausedConditionData>
+    {
+        MenuPausedConditionData IBinaryFactory<MenuPausedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MenuPausedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

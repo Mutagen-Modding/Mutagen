@@ -1041,6 +1041,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ConstructibleCreatedObjectCount_Registration : IBinaryFactory<ConstructibleCreatedObjectCount>
+    {
+        ConstructibleCreatedObjectCount IBinaryFactory<ConstructibleCreatedObjectCount>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConstructibleCreatedObjectCount.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

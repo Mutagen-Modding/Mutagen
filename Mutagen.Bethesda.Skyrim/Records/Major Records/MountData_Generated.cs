@@ -1032,6 +1032,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MountData_Registration :
+        IBinaryFactory<MountData>,
+        IBinaryOverlayFactory<IMountDataGetter>
+    {
+        MountData IBinaryFactory<MountData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MountData.CreateFromBinary(frame, translationParams);
+        IMountDataGetter IBinaryOverlayFactory<IMountDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MountDataBinaryOverlay.MountDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

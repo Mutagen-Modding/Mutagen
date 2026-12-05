@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetGlobalValueConditionData_Registration : IBinaryFactory<GetGlobalValueConditionData>
+    {
+        GetGlobalValueConditionData IBinaryFactory<GetGlobalValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGlobalValueConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

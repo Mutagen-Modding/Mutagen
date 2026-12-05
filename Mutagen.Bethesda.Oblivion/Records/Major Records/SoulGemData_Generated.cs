@@ -995,6 +995,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class SoulGemData_Registration :
+        IBinaryFactory<SoulGemData>,
+        IBinaryOverlayFactory<ISoulGemDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SoulGemData IBinaryFactory<SoulGemData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoulGemData.CreateFromBinary(frame, translationParams);
+        ISoulGemDataGetter IBinaryOverlayFactory<ISoulGemDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoulGemDataBinaryOverlay.SoulGemDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

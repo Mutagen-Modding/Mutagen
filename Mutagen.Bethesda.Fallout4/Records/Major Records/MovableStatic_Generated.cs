@@ -2454,6 +2454,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MovableStatic_Registration :
+        IBinaryFactory<MovableStatic>,
+        IBinaryOverlayFactory<IMovableStaticGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MovableStatic.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MovableStatic(formKey, release.ToFallout4Release());
+        MovableStatic IBinaryFactory<MovableStatic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MovableStatic.CreateFromBinary(frame, translationParams);
+        IMovableStaticGetter IBinaryOverlayFactory<IMovableStaticGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MovableStaticBinaryOverlay.MovableStaticFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

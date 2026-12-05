@@ -943,6 +943,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class LandscapeMPCD_Registration :
+        IBinaryFactory<LandscapeMPCD>,
+        IBinaryOverlayFactory<ILandscapeMPCDGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LandscapeMPCD IBinaryFactory<LandscapeMPCD>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandscapeMPCD.CreateFromBinary(frame, translationParams);
+        ILandscapeMPCDGetter IBinaryOverlayFactory<ILandscapeMPCDGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LandscapeMPCDBinaryOverlay.LandscapeMPCDFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetSleepingConditionData_Registration : IBinaryFactory<GetSleepingConditionData>
+    {
+        GetSleepingConditionData IBinaryFactory<GetSleepingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSleepingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

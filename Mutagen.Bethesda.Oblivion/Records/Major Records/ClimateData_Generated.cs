@@ -1248,6 +1248,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class ClimateData_Registration :
+        IBinaryFactory<ClimateData>,
+        IBinaryOverlayFactory<IClimateDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ClimateData IBinaryFactory<ClimateData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ClimateData.CreateFromBinary(frame, translationParams);
+        IClimateDataGetter IBinaryOverlayFactory<IClimateDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClimateDataBinaryOverlay.ClimateDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

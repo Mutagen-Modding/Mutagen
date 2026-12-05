@@ -1151,6 +1151,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FurnitureMarkerParameters_Registration :
+        IBinaryFactory<FurnitureMarkerParameters>,
+        IBinaryOverlayFactory<IFurnitureMarkerParametersGetter>
+    {
+        FurnitureMarkerParameters IBinaryFactory<FurnitureMarkerParameters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureMarkerParameters.CreateFromBinary(frame, translationParams);
+        IFurnitureMarkerParametersGetter IBinaryOverlayFactory<IFurnitureMarkerParametersGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FurnitureMarkerParametersBinaryOverlay.FurnitureMarkerParametersFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

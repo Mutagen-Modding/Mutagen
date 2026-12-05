@@ -1015,6 +1015,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RecipeOutput_Registration :
+        IBinaryFactory<RecipeOutput>,
+        IBinaryOverlayFactory<IRecipeOutputGetter>
+    {
+        RecipeOutput IBinaryFactory<RecipeOutput>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RecipeOutput.CreateFromBinary(frame, translationParams);
+        IRecipeOutputGetter IBinaryOverlayFactory<IRecipeOutputGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RecipeOutputBinaryOverlay.RecipeOutputFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

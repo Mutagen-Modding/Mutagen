@@ -1803,6 +1803,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PhotoModeFeature_Registration :
+        IBinaryFactory<PhotoModeFeature>,
+        IBinaryOverlayFactory<IPhotoModeFeatureGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PhotoModeFeature.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PhotoModeFeature(formKey, release.ToStarfieldRelease());
+        PhotoModeFeature IBinaryFactory<PhotoModeFeature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PhotoModeFeature.CreateFromBinary(frame, translationParams);
+        IPhotoModeFeatureGetter IBinaryOverlayFactory<IPhotoModeFeatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PhotoModeFeatureBinaryOverlay.PhotoModeFeatureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

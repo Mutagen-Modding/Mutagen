@@ -1067,6 +1067,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LocationCellUnique_Registration :
+        IBinaryFactory<LocationCellUnique>,
+        IBinaryOverlayFactory<ILocationCellUniqueGetter>
+    {
+        LocationCellUnique IBinaryFactory<LocationCellUnique>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationCellUnique.CreateFromBinary(frame, translationParams);
+        ILocationCellUniqueGetter IBinaryOverlayFactory<ILocationCellUniqueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationCellUniqueBinaryOverlay.LocationCellUniqueFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1422,6 +1422,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SunPreset_Registration :
+        IBinaryFactory<SunPreset>,
+        IBinaryOverlayFactory<ISunPresetGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SunPreset.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SunPreset(formKey, release.ToStarfieldRelease());
+        SunPreset IBinaryFactory<SunPreset>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SunPreset.CreateFromBinary(frame, translationParams);
+        ISunPresetGetter IBinaryOverlayFactory<ISunPresetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SunPresetBinaryOverlay.SunPresetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

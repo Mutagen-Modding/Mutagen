@@ -1423,6 +1423,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ColorRecord_Registration :
+        IBinaryFactory<ColorRecord>,
+        IBinaryOverlayFactory<IColorRecordGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ColorRecord.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ColorRecord(formKey, release.ToSkyrimRelease());
+        ColorRecord IBinaryFactory<ColorRecord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ColorRecord.CreateFromBinary(frame, translationParams);
+        IColorRecordGetter IBinaryOverlayFactory<IColorRecordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ColorRecordBinaryOverlay.ColorRecordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1676,6 +1676,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SoundKeywordMapping_Registration :
+        IBinaryFactory<SoundKeywordMapping>,
+        IBinaryOverlayFactory<ISoundKeywordMappingGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SoundKeywordMapping.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundKeywordMapping(formKey, release.ToStarfieldRelease());
+        SoundKeywordMapping IBinaryFactory<SoundKeywordMapping>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundKeywordMapping.CreateFromBinary(frame, translationParams);
+        ISoundKeywordMappingGetter IBinaryOverlayFactory<ISoundKeywordMappingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundKeywordMappingBinaryOverlay.SoundKeywordMappingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

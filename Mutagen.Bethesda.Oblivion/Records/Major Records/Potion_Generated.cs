@@ -1846,6 +1846,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Potion_Registration :
+        IBinaryFactory<Potion>,
+        IBinaryOverlayFactory<IPotionGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Potion.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Potion(formKey, release.ToOblivionRelease());
+        Potion IBinaryFactory<Potion>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Potion.CreateFromBinary(frame, translationParams);
+        IPotionGetter IBinaryOverlayFactory<IPotionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PotionBinaryOverlay.PotionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

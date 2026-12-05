@@ -2614,6 +2614,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SnapTemplateNode_Registration :
+        IBinaryFactory<SnapTemplateNode>,
+        IBinaryOverlayFactory<ISnapTemplateNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplateNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SnapTemplateNode(formKey, release.ToStarfieldRelease());
+        SnapTemplateNode IBinaryFactory<SnapTemplateNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SnapTemplateNode.CreateFromBinary(frame, translationParams);
+        ISnapTemplateNodeGetter IBinaryOverlayFactory<ISnapTemplateNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SnapTemplateNodeBinaryOverlay.SnapTemplateNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

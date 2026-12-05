@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetHealthPercentageConditionData_Registration : IBinaryFactory<GetHealthPercentageConditionData>
+    {
+        GetHealthPercentageConditionData IBinaryFactory<GetHealthPercentageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHealthPercentageConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

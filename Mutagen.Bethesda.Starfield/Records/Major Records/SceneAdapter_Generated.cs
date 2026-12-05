@@ -1047,6 +1047,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SceneAdapter_Registration :
+        IBinaryFactory<SceneAdapter>,
+        IBinaryOverlayFactory<ISceneAdapterGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SceneAdapter IBinaryFactory<SceneAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneAdapter.CreateFromBinary(frame, translationParams);
+        ISceneAdapterGetter IBinaryOverlayFactory<ISceneAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneAdapterBinaryOverlay.SceneAdapterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

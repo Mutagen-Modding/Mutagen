@@ -1669,6 +1669,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class CollisionLayer_Registration :
+        IBinaryFactory<CollisionLayer>,
+        IBinaryOverlayFactory<ICollisionLayerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CollisionLayer.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CollisionLayer(formKey, release.ToFallout4Release());
+        CollisionLayer IBinaryFactory<CollisionLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CollisionLayer.CreateFromBinary(frame, translationParams);
+        ICollisionLayerGetter IBinaryOverlayFactory<ICollisionLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CollisionLayerBinaryOverlay.CollisionLayerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

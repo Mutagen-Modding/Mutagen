@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class FogDistance_Registration :
+        IBinaryFactory<FogDistance>,
+        IBinaryOverlayFactory<IFogDistanceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FogDistance IBinaryFactory<FogDistance>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FogDistance.CreateFromBinary(frame, translationParams);
+        IFogDistanceGetter IBinaryOverlayFactory<IFogDistanceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FogDistanceBinaryOverlay.FogDistanceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

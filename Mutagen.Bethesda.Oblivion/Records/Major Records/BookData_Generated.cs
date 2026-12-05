@@ -1100,6 +1100,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class BookData_Registration :
+        IBinaryFactory<BookData>,
+        IBinaryOverlayFactory<IBookDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BookData IBinaryFactory<BookData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookData.CreateFromBinary(frame, translationParams);
+        IBookDataGetter IBinaryOverlayFactory<IBookDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BookDataBinaryOverlay.BookDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

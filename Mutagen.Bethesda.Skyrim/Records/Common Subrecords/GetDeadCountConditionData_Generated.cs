@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetDeadCountConditionData_Registration : IBinaryFactory<GetDeadCountConditionData>
+    {
+        GetDeadCountConditionData IBinaryFactory<GetDeadCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDeadCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

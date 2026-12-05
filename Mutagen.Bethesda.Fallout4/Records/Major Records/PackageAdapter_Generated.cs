@@ -1047,6 +1047,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PackageAdapter_Registration :
+        IBinaryFactory<PackageAdapter>,
+        IBinaryOverlayFactory<IPackageAdapterGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageAdapter IBinaryFactory<PackageAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageAdapter.CreateFromBinary(frame, translationParams);
+        IPackageAdapterGetter IBinaryOverlayFactory<IPackageAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageAdapterBinaryOverlay.PackageAdapterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

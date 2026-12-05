@@ -1028,6 +1028,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectCurrentZoneCell_Registration :
+        IBinaryFactory<PlacedObjectCurrentZoneCell>,
+        IBinaryOverlayFactory<IPlacedObjectCurrentZoneCellGetter>
+    {
+        PlacedObjectCurrentZoneCell IBinaryFactory<PlacedObjectCurrentZoneCell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectCurrentZoneCell.CreateFromBinary(frame, translationParams);
+        IPlacedObjectCurrentZoneCellGetter IBinaryOverlayFactory<IPlacedObjectCurrentZoneCellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectCurrentZoneCellBinaryOverlay.PlacedObjectCurrentZoneCellFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

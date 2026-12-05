@@ -29712,6 +29712,14 @@ namespace Mutagen.Bethesda.Starfield
     }
 
 }
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class StarfieldMod_Registration : ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    }
+}
+
 #endregion
 
 #region Binary Translation

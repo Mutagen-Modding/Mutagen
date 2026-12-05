@@ -1098,6 +1098,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class AlchemicalApparatusData_Registration :
+        IBinaryFactory<AlchemicalApparatusData>,
+        IBinaryOverlayFactory<IAlchemicalApparatusDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AlchemicalApparatusData IBinaryFactory<AlchemicalApparatusData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlchemicalApparatusData.CreateFromBinary(frame, translationParams);
+        IAlchemicalApparatusDataGetter IBinaryOverlayFactory<IAlchemicalApparatusDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AlchemicalApparatusDataBinaryOverlay.AlchemicalApparatusDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

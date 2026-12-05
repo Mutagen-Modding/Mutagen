@@ -1515,6 +1515,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PlacedBarrier_Registration :
+        IBinaryFactory<PlacedBarrier>,
+        IBinaryOverlayFactory<IPlacedBarrierGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedBarrier.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBarrier(formKey, release.ToFallout4Release());
+        PlacedBarrier IBinaryFactory<PlacedBarrier>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedBarrier.CreateFromBinary(frame, translationParams);
+        IPlacedBarrierGetter IBinaryOverlayFactory<IPlacedBarrierGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedBarrierBinaryOverlay.PlacedBarrierFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

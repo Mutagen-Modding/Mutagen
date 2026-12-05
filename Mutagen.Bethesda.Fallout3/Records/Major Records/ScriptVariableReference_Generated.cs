@@ -958,6 +958,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ScriptVariableReference_Registration :
+        IBinaryFactory<ScriptVariableReference>,
+        IBinaryOverlayFactory<IScriptVariableReferenceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ScriptVariableReference IBinaryFactory<ScriptVariableReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptVariableReference.CreateFromBinary(frame, translationParams);
+        IScriptVariableReferenceGetter IBinaryOverlayFactory<IScriptVariableReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptVariableReferenceBinaryOverlay.ScriptVariableReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

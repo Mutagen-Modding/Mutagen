@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetShouldAttackConditionData_Registration : IBinaryFactory<GetShouldAttackConditionData>
+    {
+        GetShouldAttackConditionData IBinaryFactory<GetShouldAttackConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetShouldAttackConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

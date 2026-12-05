@@ -1154,6 +1154,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CombatStyleCloseRange_Registration :
+        IBinaryFactory<CombatStyleCloseRange>,
+        IBinaryOverlayFactory<ICombatStyleCloseRangeGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CombatStyleCloseRange IBinaryFactory<CombatStyleCloseRange>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleCloseRange.CreateFromBinary(frame, translationParams);
+        ICombatStyleCloseRangeGetter IBinaryOverlayFactory<ICombatStyleCloseRangeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleCloseRangeBinaryOverlay.CombatStyleCloseRangeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

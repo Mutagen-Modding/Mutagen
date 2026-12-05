@@ -1655,6 +1655,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RagdollFeedbackData_Registration :
+        IBinaryFactory<RagdollFeedbackData>,
+        IBinaryOverlayFactory<IRagdollFeedbackDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RagdollFeedbackData IBinaryFactory<RagdollFeedbackData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RagdollFeedbackData.CreateFromBinary(frame, translationParams);
+        IRagdollFeedbackDataGetter IBinaryOverlayFactory<IRagdollFeedbackDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollFeedbackDataBinaryOverlay.RagdollFeedbackDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

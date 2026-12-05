@@ -1029,6 +1029,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SceneActionTypicalType_Registration :
+        IBinaryFactory<SceneActionTypicalType>,
+        IBinaryOverlayFactory<ISceneActionTypicalTypeGetter>
+    {
+        SceneActionTypicalType IBinaryFactory<SceneActionTypicalType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneActionTypicalType.CreateFromBinary(frame, translationParams);
+        ISceneActionTypicalTypeGetter IBinaryOverlayFactory<ISceneActionTypicalTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneActionTypicalTypeBinaryOverlay.SceneActionTypicalTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

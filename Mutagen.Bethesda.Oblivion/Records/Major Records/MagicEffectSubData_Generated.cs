@@ -1289,6 +1289,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class MagicEffectSubData_Registration :
+        IBinaryFactory<MagicEffectSubData>,
+        IBinaryOverlayFactory<IMagicEffectSubDataGetter>
+    {
+        MagicEffectSubData IBinaryFactory<MagicEffectSubData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSubData.CreateFromBinary(frame, translationParams);
+        IMagicEffectSubDataGetter IBinaryOverlayFactory<IMagicEffectSubDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MagicEffectSubDataBinaryOverlay.MagicEffectSubDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

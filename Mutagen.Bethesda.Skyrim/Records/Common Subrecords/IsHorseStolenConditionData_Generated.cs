@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsHorseStolenConditionData_Registration : IBinaryFactory<IsHorseStolenConditionData>
+    {
+        IsHorseStolenConditionData IBinaryFactory<IsHorseStolenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsHorseStolenConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

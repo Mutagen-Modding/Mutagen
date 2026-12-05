@@ -1228,6 +1228,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WeatherMagic_Registration :
+        IBinaryFactory<WeatherMagic>,
+        IBinaryOverlayFactory<IWeatherMagicGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeatherMagic IBinaryFactory<WeatherMagic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherMagic.CreateFromBinary(frame, translationParams);
+        IWeatherMagicGetter IBinaryOverlayFactory<IWeatherMagicGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherMagicBinaryOverlay.WeatherMagicFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

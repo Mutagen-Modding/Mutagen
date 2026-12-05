@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetIsCreatureConditionData_Registration : IBinaryFactory<GetIsCreatureConditionData>
+    {
+        GetIsCreatureConditionData IBinaryFactory<GetIsCreatureConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCreatureConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

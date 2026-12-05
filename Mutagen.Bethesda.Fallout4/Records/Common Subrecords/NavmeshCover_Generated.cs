@@ -1032,6 +1032,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NavmeshCover_Registration :
+        IBinaryFactory<NavmeshCover>,
+        IBinaryOverlayFactory<INavmeshCoverGetter>
+    {
+        NavmeshCover IBinaryFactory<NavmeshCover>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshCover.CreateFromBinary(frame, translationParams);
+        INavmeshCoverGetter IBinaryOverlayFactory<INavmeshCoverGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshCoverBinaryOverlay.NavmeshCoverFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetVampireFeedConditionData_Registration : IBinaryFactory<GetVampireFeedConditionData>
+    {
+        GetVampireFeedConditionData IBinaryFactory<GetVampireFeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVampireFeedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

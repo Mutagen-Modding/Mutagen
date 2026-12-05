@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetCombatGroupMemberCountConditionData_Registration : IBinaryFactory<GetCombatGroupMemberCountConditionData>
+    {
+        GetCombatGroupMemberCountConditionData IBinaryFactory<GetCombatGroupMemberCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCombatGroupMemberCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

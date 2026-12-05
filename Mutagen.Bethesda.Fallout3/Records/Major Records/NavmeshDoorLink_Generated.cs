@@ -1049,6 +1049,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavmeshDoorLink_Registration :
+        IBinaryFactory<NavmeshDoorLink>,
+        IBinaryOverlayFactory<INavmeshDoorLinkGetter>
+    {
+        NavmeshDoorLink IBinaryFactory<NavmeshDoorLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshDoorLink.CreateFromBinary(frame, translationParams);
+        INavmeshDoorLinkGetter IBinaryOverlayFactory<INavmeshDoorLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshDoorLinkBinaryOverlay.NavmeshDoorLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

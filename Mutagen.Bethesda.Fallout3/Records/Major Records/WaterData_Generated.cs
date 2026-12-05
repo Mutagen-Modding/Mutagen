@@ -3516,6 +3516,17 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WaterData_Registration : IBinaryFactory<WaterData>
+    {
+        WaterData IBinaryFactory<WaterData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

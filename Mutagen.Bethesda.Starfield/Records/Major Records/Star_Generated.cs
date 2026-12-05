@@ -2017,6 +2017,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Star_Registration :
+        IBinaryFactory<Star>,
+        IBinaryOverlayFactory<IStarGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Star.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Star(formKey, release.ToStarfieldRelease());
+        Star IBinaryFactory<Star>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Star.CreateFromBinary(frame, translationParams);
+        IStarGetter IBinaryOverlayFactory<IStarGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StarBinaryOverlay.StarFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

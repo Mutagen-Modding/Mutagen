@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VehicleAudioRule_Registration :
+        IBinaryFactory<VehicleAudioRule>,
+        IBinaryOverlayFactory<IVehicleAudioRuleGetter>
+    {
+        VehicleAudioRule IBinaryFactory<VehicleAudioRule>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VehicleAudioRule.CreateFromBinary(frame, translationParams);
+        IVehicleAudioRuleGetter IBinaryOverlayFactory<IVehicleAudioRuleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VehicleAudioRuleBinaryOverlay.VehicleAudioRuleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

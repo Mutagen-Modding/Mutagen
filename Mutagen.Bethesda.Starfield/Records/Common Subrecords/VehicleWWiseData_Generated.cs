@@ -1749,6 +1749,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VehicleWWiseData_Registration :
+        IBinaryFactory<VehicleWWiseData>,
+        IBinaryOverlayFactory<IVehicleWWiseDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        VehicleWWiseData IBinaryFactory<VehicleWWiseData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VehicleWWiseData.CreateFromBinary(frame, translationParams);
+        IVehicleWWiseDataGetter IBinaryOverlayFactory<IVehicleWWiseDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VehicleWWiseDataBinaryOverlay.VehicleWWiseDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

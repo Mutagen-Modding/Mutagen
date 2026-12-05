@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CanHaveFlamesConditionData_Registration : IBinaryFactory<CanHaveFlamesConditionData>
+    {
+        CanHaveFlamesConditionData IBinaryFactory<CanHaveFlamesConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CanHaveFlamesConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

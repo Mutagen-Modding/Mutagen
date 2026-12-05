@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MagicEffectPeakValueModArchetype_Registration : IBinaryFactory<MagicEffectPeakValueModArchetype>
+    {
+        MagicEffectPeakValueModArchetype IBinaryFactory<MagicEffectPeakValueModArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectPeakValueModArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

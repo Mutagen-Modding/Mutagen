@@ -1695,6 +1695,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class SkillRecord_Registration :
+        IBinaryFactory<SkillRecord>,
+        IBinaryOverlayFactory<ISkillRecordGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SkillRecord.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SkillRecord(formKey, release.ToOblivionRelease());
+        SkillRecord IBinaryFactory<SkillRecord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SkillRecord.CreateFromBinary(frame, translationParams);
+        ISkillRecordGetter IBinaryOverlayFactory<ISkillRecordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SkillRecordBinaryOverlay.SkillRecordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

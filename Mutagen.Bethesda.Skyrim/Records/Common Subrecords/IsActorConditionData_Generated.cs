@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsActorConditionData_Registration : IBinaryFactory<IsActorConditionData>
+    {
+        IsActorConditionData IBinaryFactory<IsActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsActorConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

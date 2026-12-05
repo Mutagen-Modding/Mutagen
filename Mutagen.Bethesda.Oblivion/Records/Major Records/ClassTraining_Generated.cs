@@ -1039,6 +1039,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class ClassTraining_Registration :
+        IBinaryFactory<ClassTraining>,
+        IBinaryOverlayFactory<IClassTrainingGetter>
+    {
+        ClassTraining IBinaryFactory<ClassTraining>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ClassTraining.CreateFromBinary(frame, translationParams);
+        IClassTrainingGetter IBinaryOverlayFactory<IClassTrainingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClassTrainingBinaryOverlay.ClassTrainingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

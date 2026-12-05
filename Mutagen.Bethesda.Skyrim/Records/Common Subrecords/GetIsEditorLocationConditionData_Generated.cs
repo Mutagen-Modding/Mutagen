@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetIsEditorLocationConditionData_Registration : IBinaryFactory<GetIsEditorLocationConditionData>
+    {
+        GetIsEditorLocationConditionData IBinaryFactory<GetIsEditorLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsEditorLocationConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

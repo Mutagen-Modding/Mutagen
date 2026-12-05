@@ -1,6 +1,6 @@
 using Loqui;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
-using Noggog.Utility;
+using Mutagen.Bethesda.Plugins.Internals;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
@@ -13,31 +13,9 @@ internal sealed class LoquiBinaryTranslation<T>
     public delegate T CreateFunc(
         MutagenFrame reader,
         TypedParseParams translationParams);
-    public static readonly CreateFunc CREATE = GetCreateFunc();
+    public static readonly CreateFunc CREATE = RegistrationCapability.Get<IBinaryFactory<T>, T>().CreateFromBinary;
 
     #region Parse
-    private static CreateFunc GetCreateFunc()
-    {
-        var tType = typeof(T);
-        var method = tType.GetMethods()
-            .Where((methodInfo) => methodInfo.Name.Equals("CreateFromBinary"))
-            .Where((methodInfo) => methodInfo.IsStatic
-                                   && methodInfo.IsPublic)
-            .Where((methodInfo) => methodInfo.ReturnType.Equals(tType))
-            .Where((methodInfo) => methodInfo.GetParameters().Length == 2)
-            .Where((methodInfo) => methodInfo.GetParameters()[0].ParameterType.Equals(typeof(MutagenFrame)))
-            .Where((methodInfo) => methodInfo.GetParameters()[1].ParameterType.Equals(typeof(TypedParseParams)))
-            .FirstOrDefault();
-        if (method != null)
-        {
-            return DelegateBuilder.BuildDelegate<CreateFunc>(method);
-        }
-        else
-        {
-            throw new ArgumentException();
-        }
-    }
-
     [DebuggerStepThrough]
     public bool Parse(
         MutagenFrame frame,

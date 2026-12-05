@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPCIsRaceConditionData_Registration : IBinaryFactory<GetPCIsRaceConditionData>
+    {
+        GetPCIsRaceConditionData IBinaryFactory<GetPCIsRaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCIsRaceConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

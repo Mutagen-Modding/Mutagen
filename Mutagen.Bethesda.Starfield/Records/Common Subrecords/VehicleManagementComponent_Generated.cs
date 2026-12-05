@@ -896,6 +896,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VehicleManagementComponent_Registration :
+        IBinaryFactory<VehicleManagementComponent>,
+        IBinaryOverlayFactory<IVehicleManagementComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        VehicleManagementComponent IBinaryFactory<VehicleManagementComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VehicleManagementComponent.CreateFromBinary(frame, translationParams);
+        IVehicleManagementComponentGetter IBinaryOverlayFactory<IVehicleManagementComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VehicleManagementComponentBinaryOverlay.VehicleManagementComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

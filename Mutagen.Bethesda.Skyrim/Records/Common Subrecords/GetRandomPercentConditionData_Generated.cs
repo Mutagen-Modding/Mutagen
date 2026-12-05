@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetRandomPercentConditionData_Registration : IBinaryFactory<GetRandomPercentConditionData>
+    {
+        GetRandomPercentConditionData IBinaryFactory<GetRandomPercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRandomPercentConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

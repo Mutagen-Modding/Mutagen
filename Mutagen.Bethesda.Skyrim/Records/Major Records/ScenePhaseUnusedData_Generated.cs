@@ -1240,6 +1240,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ScenePhaseUnusedData_Registration :
+        IBinaryFactory<ScenePhaseUnusedData>,
+        IBinaryOverlayFactory<IScenePhaseUnusedDataGetter>
+    {
+        ScenePhaseUnusedData IBinaryFactory<ScenePhaseUnusedData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScenePhaseUnusedData.CreateFromBinary(frame, translationParams);
+        IScenePhaseUnusedDataGetter IBinaryOverlayFactory<IScenePhaseUnusedDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScenePhaseUnusedDataBinaryOverlay.ScenePhaseUnusedDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

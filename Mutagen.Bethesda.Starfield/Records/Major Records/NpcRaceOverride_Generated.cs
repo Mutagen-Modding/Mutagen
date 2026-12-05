@@ -1699,6 +1699,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcRaceOverride_Registration :
+        IBinaryFactory<NpcRaceOverride>,
+        IBinaryOverlayFactory<INpcRaceOverrideGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcRaceOverride IBinaryFactory<NpcRaceOverride>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverride.CreateFromBinary(frame, translationParams);
+        INpcRaceOverrideGetter IBinaryOverlayFactory<INpcRaceOverrideGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideBinaryOverlay.NpcRaceOverrideFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

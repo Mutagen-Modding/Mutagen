@@ -1539,6 +1539,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ActorValuePerkNode_Registration :
+        IBinaryFactory<ActorValuePerkNode>,
+        IBinaryOverlayFactory<IActorValuePerkNodeGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ActorValuePerkNode IBinaryFactory<ActorValuePerkNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorValuePerkNode.CreateFromBinary(frame, translationParams);
+        IActorValuePerkNodeGetter IBinaryOverlayFactory<IActorValuePerkNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActorValuePerkNodeBinaryOverlay.ActorValuePerkNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

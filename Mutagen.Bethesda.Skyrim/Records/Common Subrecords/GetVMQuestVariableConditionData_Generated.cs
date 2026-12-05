@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetVMQuestVariableConditionData_Registration : IBinaryFactory<GetVMQuestVariableConditionData>
+    {
+        GetVMQuestVariableConditionData IBinaryFactory<GetVMQuestVariableConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVMQuestVariableConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

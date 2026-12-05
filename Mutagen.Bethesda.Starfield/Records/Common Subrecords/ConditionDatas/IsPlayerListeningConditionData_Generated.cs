@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPlayerListeningConditionData_Registration : IBinaryFactory<IsPlayerListeningConditionData>
+    {
+        IsPlayerListeningConditionData IBinaryFactory<IsPlayerListeningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerListeningConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

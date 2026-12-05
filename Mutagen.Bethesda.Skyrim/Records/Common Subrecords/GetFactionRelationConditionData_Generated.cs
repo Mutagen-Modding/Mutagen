@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetFactionRelationConditionData_Registration : IBinaryFactory<GetFactionRelationConditionData>
+    {
+        GetFactionRelationConditionData IBinaryFactory<GetFactionRelationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFactionRelationConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

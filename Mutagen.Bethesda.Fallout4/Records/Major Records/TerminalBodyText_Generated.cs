@@ -1121,6 +1121,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class TerminalBodyText_Registration :
+        IBinaryFactory<TerminalBodyText>,
+        IBinaryOverlayFactory<ITerminalBodyTextGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TerminalBodyText IBinaryFactory<TerminalBodyText>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalBodyText.CreateFromBinary(frame, translationParams);
+        ITerminalBodyTextGetter IBinaryOverlayFactory<ITerminalBodyTextGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalBodyTextBinaryOverlay.TerminalBodyTextFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

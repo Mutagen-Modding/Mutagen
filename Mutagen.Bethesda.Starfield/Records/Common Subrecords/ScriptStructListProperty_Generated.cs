@@ -1094,6 +1094,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ScriptStructListProperty_Registration :
+        IBinaryFactory<ScriptStructListProperty>,
+        IBinaryOverlayFactory<IScriptStructListPropertyGetter>
+    {
+        ScriptStructListProperty IBinaryFactory<ScriptStructListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptStructListProperty.CreateFromBinary(frame, translationParams);
+        IScriptStructListPropertyGetter IBinaryOverlayFactory<IScriptStructListPropertyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptStructListPropertyBinaryOverlay.ScriptStructListPropertyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

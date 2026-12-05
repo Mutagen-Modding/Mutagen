@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsInFavorStateConditionData_Registration : IBinaryFactory<IsInFavorStateConditionData>
+    {
+        IsInFavorStateConditionData IBinaryFactory<IsInFavorStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInFavorStateConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

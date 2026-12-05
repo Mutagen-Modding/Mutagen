@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetActorValuePercentConditionData_Registration : IBinaryFactory<GetActorValuePercentConditionData>
+    {
+        GetActorValuePercentConditionData IBinaryFactory<GetActorValuePercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorValuePercentConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

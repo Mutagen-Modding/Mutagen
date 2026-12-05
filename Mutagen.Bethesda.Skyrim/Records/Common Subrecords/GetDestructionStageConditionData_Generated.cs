@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetDestructionStageConditionData_Registration : IBinaryFactory<GetDestructionStageConditionData>
+    {
+        GetDestructionStageConditionData IBinaryFactory<GetDestructionStageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDestructionStageConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

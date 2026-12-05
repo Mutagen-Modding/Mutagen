@@ -1444,6 +1444,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavigationConnectionInfo_Registration :
+        IBinaryFactory<NavigationConnectionInfo>,
+        IBinaryOverlayFactory<INavigationConnectionInfoGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavigationConnectionInfo IBinaryFactory<NavigationConnectionInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationConnectionInfo.CreateFromBinary(frame, translationParams);
+        INavigationConnectionInfoGetter IBinaryOverlayFactory<INavigationConnectionInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationConnectionInfoBinaryOverlay.NavigationConnectionInfoFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

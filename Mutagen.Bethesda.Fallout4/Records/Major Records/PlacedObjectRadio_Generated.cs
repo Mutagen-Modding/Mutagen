@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PlacedObjectRadio_Registration :
+        IBinaryFactory<PlacedObjectRadio>,
+        IBinaryOverlayFactory<IPlacedObjectRadioGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectRadio IBinaryFactory<PlacedObjectRadio>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectRadio.CreateFromBinary(frame, translationParams);
+        IPlacedObjectRadioGetter IBinaryOverlayFactory<IPlacedObjectRadioGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectRadioBinaryOverlay.PlacedObjectRadioFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EPAlchemyGetMakingPoisonConditionData_Registration : IBinaryFactory<EPAlchemyGetMakingPoisonConditionData>
+    {
+        EPAlchemyGetMakingPoisonConditionData IBinaryFactory<EPAlchemyGetMakingPoisonConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPAlchemyGetMakingPoisonConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1013,6 +1013,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class RaceHeadPart_Registration :
+        IBinaryFactory<RaceHeadPart>,
+        IBinaryOverlayFactory<IRaceHeadPartGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RaceHeadPart IBinaryFactory<RaceHeadPart>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceHeadPart.CreateFromBinary(frame, translationParams);
+        IRaceHeadPartGetter IBinaryOverlayFactory<IRaceHeadPartGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceHeadPartBinaryOverlay.RaceHeadPartFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

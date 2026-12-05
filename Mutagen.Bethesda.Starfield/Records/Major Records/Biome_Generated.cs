@@ -4092,6 +4092,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Biome_Registration :
+        IBinaryFactory<Biome>,
+        IBinaryOverlayFactory<IBiomeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Biome.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Biome(formKey, release.ToStarfieldRelease());
+        Biome IBinaryFactory<Biome>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Biome.CreateFromBinary(frame, translationParams);
+        IBiomeGetter IBinaryOverlayFactory<IBiomeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeBinaryOverlay.BiomeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

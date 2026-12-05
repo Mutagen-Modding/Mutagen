@@ -1010,6 +1010,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class CreatureSoundItem_Registration :
+        IBinaryFactory<CreatureSoundItem>,
+        IBinaryOverlayFactory<ICreatureSoundItemGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CreatureSoundItem IBinaryFactory<CreatureSoundItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureSoundItem.CreateFromBinary(frame, translationParams);
+        ICreatureSoundItemGetter IBinaryOverlayFactory<ICreatureSoundItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureSoundItemBinaryOverlay.CreatureSoundItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

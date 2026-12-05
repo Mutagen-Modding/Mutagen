@@ -1349,6 +1349,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RagdollPoseMatchingData_Registration :
+        IBinaryFactory<RagdollPoseMatchingData>,
+        IBinaryOverlayFactory<IRagdollPoseMatchingDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RagdollPoseMatchingData IBinaryFactory<RagdollPoseMatchingData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RagdollPoseMatchingData.CreateFromBinary(frame, translationParams);
+        IRagdollPoseMatchingDataGetter IBinaryOverlayFactory<IRagdollPoseMatchingDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollPoseMatchingDataBinaryOverlay.RagdollPoseMatchingDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

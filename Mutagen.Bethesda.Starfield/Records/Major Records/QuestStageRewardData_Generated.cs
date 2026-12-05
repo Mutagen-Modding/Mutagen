@@ -1364,6 +1364,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class QuestStageRewardData_Registration :
+        IBinaryFactory<QuestStageRewardData>,
+        IBinaryOverlayFactory<IQuestStageRewardDataGetter>
+    {
+        QuestStageRewardData IBinaryFactory<QuestStageRewardData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestStageRewardData.CreateFromBinary(frame, translationParams);
+        IQuestStageRewardDataGetter IBinaryOverlayFactory<IQuestStageRewardDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestStageRewardDataBinaryOverlay.QuestStageRewardDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

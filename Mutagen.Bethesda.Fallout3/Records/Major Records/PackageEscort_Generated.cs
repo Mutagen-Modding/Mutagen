@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageEscort_Registration :
+        IBinaryFactory<PackageEscort>,
+        IBinaryOverlayFactory<IPackageEscortGetter>
+    {
+        PackageEscort IBinaryFactory<PackageEscort>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageEscort.CreateFromBinary(frame, translationParams);
+        IPackageEscortGetter IBinaryOverlayFactory<IPackageEscortGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageEscortBinaryOverlay.PackageEscortFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

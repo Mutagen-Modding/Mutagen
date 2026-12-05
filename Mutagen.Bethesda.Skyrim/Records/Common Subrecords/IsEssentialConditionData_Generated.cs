@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsEssentialConditionData_Registration : IBinaryFactory<IsEssentialConditionData>
+    {
+        IsEssentialConditionData IBinaryFactory<IsEssentialConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsEssentialConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

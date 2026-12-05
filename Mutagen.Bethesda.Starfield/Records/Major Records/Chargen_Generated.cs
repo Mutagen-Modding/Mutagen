@@ -1623,6 +1623,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Chargen_Registration :
+        IBinaryFactory<Chargen>,
+        IBinaryOverlayFactory<IChargenGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Chargen IBinaryFactory<Chargen>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Chargen.CreateFromBinary(frame, translationParams);
+        IChargenGetter IBinaryOverlayFactory<IChargenGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ChargenBinaryOverlay.ChargenFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

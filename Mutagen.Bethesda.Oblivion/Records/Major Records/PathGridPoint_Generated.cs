@@ -1195,6 +1195,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class PathGridPoint_Registration :
+        IBinaryFactory<PathGridPoint>,
+        IBinaryOverlayFactory<IPathGridPointGetter>
+    {
+        PathGridPoint IBinaryFactory<PathGridPoint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PathGridPoint.CreateFromBinary(frame, translationParams);
+        IPathGridPointGetter IBinaryOverlayFactory<IPathGridPointGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PathGridPointBinaryOverlay.PathGridPointFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

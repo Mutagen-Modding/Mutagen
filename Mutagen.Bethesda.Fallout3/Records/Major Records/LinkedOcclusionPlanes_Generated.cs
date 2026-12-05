@@ -1127,6 +1127,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class LinkedOcclusionPlanes_Registration :
+        IBinaryFactory<LinkedOcclusionPlanes>,
+        IBinaryOverlayFactory<ILinkedOcclusionPlanesGetter>
+    {
+        LinkedOcclusionPlanes IBinaryFactory<LinkedOcclusionPlanes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedOcclusionPlanes.CreateFromBinary(frame, translationParams);
+        ILinkedOcclusionPlanesGetter IBinaryOverlayFactory<ILinkedOcclusionPlanesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedOcclusionPlanesBinaryOverlay.LinkedOcclusionPlanesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

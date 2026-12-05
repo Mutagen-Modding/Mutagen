@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SameFactionConditionData_Registration : IBinaryFactory<SameFactionConditionData>
+    {
+        SameFactionConditionData IBinaryFactory<SameFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameFactionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1192,6 +1192,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SimpleModel_Registration :
+        IBinaryFactory<SimpleModel>,
+        IBinaryOverlayFactory<ISimpleModelGetter>
+    {
+        SimpleModel IBinaryFactory<SimpleModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SimpleModel.CreateFromBinary(frame, translationParams);
+        ISimpleModelGetter IBinaryOverlayFactory<ISimpleModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SimpleModelBinaryOverlay.SimpleModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

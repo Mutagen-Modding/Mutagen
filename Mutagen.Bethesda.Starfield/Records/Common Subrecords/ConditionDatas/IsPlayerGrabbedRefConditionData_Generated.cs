@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPlayerGrabbedRefConditionData_Registration : IBinaryFactory<IsPlayerGrabbedRefConditionData>
+    {
+        IsPlayerGrabbedRefConditionData IBinaryFactory<IsPlayerGrabbedRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerGrabbedRefConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

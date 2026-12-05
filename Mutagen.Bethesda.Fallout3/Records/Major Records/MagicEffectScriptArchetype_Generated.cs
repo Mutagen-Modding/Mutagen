@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class MagicEffectScriptArchetype_Registration : IBinaryFactory<MagicEffectScriptArchetype>
+    {
+        MagicEffectScriptArchetype IBinaryFactory<MagicEffectScriptArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectScriptArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

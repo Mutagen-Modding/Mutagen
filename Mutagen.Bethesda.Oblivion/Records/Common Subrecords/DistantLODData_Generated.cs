@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class DistantLODData_Registration :
+        IBinaryFactory<DistantLODData>,
+        IBinaryOverlayFactory<IDistantLODDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DistantLODData IBinaryFactory<DistantLODData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DistantLODData.CreateFromBinary(frame, translationParams);
+        IDistantLODDataGetter IBinaryOverlayFactory<IDistantLODDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DistantLODDataBinaryOverlay.DistantLODDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

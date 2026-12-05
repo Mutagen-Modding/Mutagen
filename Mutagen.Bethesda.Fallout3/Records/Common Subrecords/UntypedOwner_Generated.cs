@@ -1035,6 +1035,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class UntypedOwner_Registration :
+        IBinaryFactory<UntypedOwner>,
+        IBinaryOverlayFactory<IUntypedOwnerGetter>
+    {
+        UntypedOwner IBinaryFactory<UntypedOwner>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UntypedOwner.CreateFromBinary(frame, translationParams);
+        IUntypedOwnerGetter IBinaryOverlayFactory<IUntypedOwnerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => UntypedOwnerBinaryOverlay.UntypedOwnerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

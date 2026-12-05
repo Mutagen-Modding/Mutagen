@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class WeaponDamageType_Registration :
+        IBinaryFactory<WeaponDamageType>,
+        IBinaryOverlayFactory<IWeaponDamageTypeGetter>
+    {
+        WeaponDamageType IBinaryFactory<WeaponDamageType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponDamageType.CreateFromBinary(frame, translationParams);
+        IWeaponDamageTypeGetter IBinaryOverlayFactory<IWeaponDamageTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponDamageTypeBinaryOverlay.WeaponDamageTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

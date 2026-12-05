@@ -1198,6 +1198,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class FurnitureMarker_Registration :
+        IBinaryFactory<FurnitureMarker>,
+        IBinaryOverlayFactory<IFurnitureMarkerGetter>
+    {
+        FurnitureMarker IBinaryFactory<FurnitureMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureMarker.CreateFromBinary(frame, translationParams);
+        IFurnitureMarkerGetter IBinaryOverlayFactory<IFurnitureMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FurnitureMarkerBinaryOverlay.FurnitureMarkerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

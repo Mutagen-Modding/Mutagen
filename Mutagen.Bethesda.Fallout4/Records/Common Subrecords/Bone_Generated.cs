@@ -1206,6 +1206,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Bone_Registration :
+        IBinaryFactory<Bone>,
+        IBinaryOverlayFactory<IBoneGetter>
+    {
+        Bone IBinaryFactory<Bone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Bone.CreateFromBinary(frame, translationParams);
+        IBoneGetter IBinaryOverlayFactory<IBoneGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoneBinaryOverlay.BoneFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

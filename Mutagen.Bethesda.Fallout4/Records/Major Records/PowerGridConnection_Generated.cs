@@ -1078,6 +1078,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PowerGridConnection_Registration :
+        IBinaryFactory<PowerGridConnection>,
+        IBinaryOverlayFactory<IPowerGridConnectionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PowerGridConnection IBinaryFactory<PowerGridConnection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PowerGridConnection.CreateFromBinary(frame, translationParams);
+        IPowerGridConnectionGetter IBinaryOverlayFactory<IPowerGridConnectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PowerGridConnectionBinaryOverlay.PowerGridConnectionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

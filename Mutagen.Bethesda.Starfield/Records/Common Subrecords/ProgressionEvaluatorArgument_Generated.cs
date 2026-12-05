@@ -1165,6 +1165,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ProgressionEvaluatorArgument_Registration :
+        IBinaryFactory<ProgressionEvaluatorArgument>,
+        IBinaryOverlayFactory<IProgressionEvaluatorArgumentGetter>
+    {
+        ProgressionEvaluatorArgument IBinaryFactory<ProgressionEvaluatorArgument>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ProgressionEvaluatorArgument.CreateFromBinary(frame, translationParams);
+        IProgressionEvaluatorArgumentGetter IBinaryOverlayFactory<IProgressionEvaluatorArgumentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ProgressionEvaluatorArgumentBinaryOverlay.ProgressionEvaluatorArgumentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
