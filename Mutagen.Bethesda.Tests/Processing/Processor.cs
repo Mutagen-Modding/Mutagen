@@ -279,9 +279,12 @@ public abstract class Processor
         return true;
     }
 
-    public void ProcessFormIDOverflow(ReadOnlySpan<byte> span, ref long offsetLoc)
+    public void ProcessFormIDOverflow(ReadOnlySpan<byte> span, ref long offsetLoc, bool maxIsNone = false)
     {
-        var formID = new FormID(span.UInt32());
+        var raw = span.UInt32();
+        // FFFFFFFF is a None reference on maxIsNone fields, and round-trips as-is
+        if (maxIsNone && raw == uint.MaxValue) return;
+        var formID = new FormID(raw);
         if (!CheckIsFormIDOverflow(formID)) return;
         // Need to zero out master
         Instructions.SetSubstitution(
@@ -295,19 +298,19 @@ public abstract class Processor
         return FormID.Factory(MasterStyle.Full, _numMasters, formId.FullId);
     }
 
-    public bool ProcessFormIDOverflow(SubrecordPinFrame pin, long offsetLoc, ref int loc)
+    public bool ProcessFormIDOverflow(SubrecordPinFrame pin, long offsetLoc, ref int loc, bool maxIsNone = false)
     {
         if (loc >= pin.ContentLength) return false;
         long longLoc = offsetLoc + pin.Location + pin.HeaderLength + loc;
-        ProcessFormIDOverflow(pin.Content.Slice(loc), ref longLoc);
+        ProcessFormIDOverflow(pin.Content.Slice(loc), ref longLoc, maxIsNone);
         loc += 4;
         return true;
     }
 
-    public bool ProcessFormIDOverflow(SubrecordPinFrame pin, long offsetLoc)
+    public bool ProcessFormIDOverflow(SubrecordPinFrame pin, long offsetLoc, bool maxIsNone = false)
     {
         int loc = 0;
-        return ProcessFormIDOverflow(pin, offsetLoc, ref loc);
+        return ProcessFormIDOverflow(pin, offsetLoc, ref loc, maxIsNone);
     }
 
     public bool ProcessFormIDOverflows(SubrecordPinFrame pin, long offsetLoc, ref int loc, int amount)

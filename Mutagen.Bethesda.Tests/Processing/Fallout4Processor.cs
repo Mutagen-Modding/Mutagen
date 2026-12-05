@@ -523,7 +523,7 @@ public class Fallout4Processor : Processor
     {
         foreach (var trda in majorFrame.FindEnumerateSubrecords(RecordTypes.TRDA))
         {
-            ProcessFormIDOverflow(trda, fileOffset);
+            ProcessFormIDOverflow(trda, fileOffset, maxIsNone: true);
         }
         foreach (var ctda in majorFrame.FindEnumerateSubrecords(RecordTypes.CTDA))
         {
