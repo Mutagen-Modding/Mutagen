@@ -1840,7 +1840,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.SoundFiles) ?? true))
             {
-                if (!lhs.SoundFiles.SequenceEqual(rhs.SoundFiles, (l, r) => string.Equals(l, r))) return false;
+                if (!lhs.SoundFiles.SequenceEqual(rhs.SoundFiles, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.OutputModel) ?? true))
             {
