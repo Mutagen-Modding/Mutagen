@@ -1109,6 +1109,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class RegionArea_Registration :
+        IBinaryFactory<RegionArea>,
+        IBinaryOverlayFactory<IRegionAreaGetter>
+    {
+        RegionArea IBinaryFactory<RegionArea>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionArea.CreateFromBinary(frame, translationParams);
+        IRegionAreaGetter IBinaryOverlayFactory<IRegionAreaGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionAreaBinaryOverlay.RegionAreaFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

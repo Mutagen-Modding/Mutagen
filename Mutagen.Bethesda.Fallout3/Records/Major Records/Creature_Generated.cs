@@ -4146,6 +4146,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Creature_Registration :
+        IBinaryFactory<Creature>,
+        IBinaryOverlayFactory<ICreatureGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Creature.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Creature(formKey, release.ToFallout3Release());
+        Creature IBinaryFactory<Creature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Creature.CreateFromBinary(frame, translationParams);
+        ICreatureGetter IBinaryOverlayFactory<ICreatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureBinaryOverlay.CreatureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

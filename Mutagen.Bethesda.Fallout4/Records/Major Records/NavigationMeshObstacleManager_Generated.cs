@@ -1420,6 +1420,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NavigationMeshObstacleManager_Registration :
+        IBinaryFactory<NavigationMeshObstacleManager>,
+        IBinaryOverlayFactory<INavigationMeshObstacleManagerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshObstacleManager.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshObstacleManager(formKey, release.ToFallout4Release());
+        NavigationMeshObstacleManager IBinaryFactory<NavigationMeshObstacleManager>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshObstacleManager.CreateFromBinary(frame, translationParams);
+        INavigationMeshObstacleManagerGetter IBinaryOverlayFactory<INavigationMeshObstacleManagerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshObstacleManagerBinaryOverlay.NavigationMeshObstacleManagerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

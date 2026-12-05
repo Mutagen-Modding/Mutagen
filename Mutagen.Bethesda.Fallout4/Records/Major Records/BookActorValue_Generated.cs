@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class BookActorValue_Registration :
+        IBinaryFactory<BookActorValue>,
+        IBinaryOverlayFactory<IBookActorValueGetter>
+    {
+        BookActorValue IBinaryFactory<BookActorValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookActorValue.CreateFromBinary(frame, translationParams);
+        IBookActorValueGetter IBinaryOverlayFactory<IBookActorValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BookActorValueBinaryOverlay.BookActorValueFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

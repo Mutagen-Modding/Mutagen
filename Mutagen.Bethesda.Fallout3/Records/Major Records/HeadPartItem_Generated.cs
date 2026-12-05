@@ -1302,6 +1302,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class HeadPartItem_Registration :
+        IBinaryFactory<HeadPartItem>,
+        IBinaryOverlayFactory<IHeadPartItemGetter>
+    {
+        HeadPartItem IBinaryFactory<HeadPartItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPartItem.CreateFromBinary(frame, translationParams);
+        IHeadPartItemGetter IBinaryOverlayFactory<IHeadPartItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadPartItemBinaryOverlay.HeadPartItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

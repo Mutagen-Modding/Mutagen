@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetSKSEVersionConditionData_Registration : IBinaryFactory<GetSKSEVersionConditionData>
+    {
+        GetSKSEVersionConditionData IBinaryFactory<GetSKSEVersionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSKSEVersionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

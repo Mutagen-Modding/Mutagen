@@ -1009,6 +1009,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class CellExteriorLod_Registration :
+        IBinaryFactory<CellExteriorLod>,
+        IBinaryOverlayFactory<ICellExteriorLodGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CellExteriorLod IBinaryFactory<CellExteriorLod>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellExteriorLod.CreateFromBinary(frame, translationParams);
+        ICellExteriorLodGetter IBinaryOverlayFactory<ICellExteriorLodGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellExteriorLodBinaryOverlay.CellExteriorLodFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

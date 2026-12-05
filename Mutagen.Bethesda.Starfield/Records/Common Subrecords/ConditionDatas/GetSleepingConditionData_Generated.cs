@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetSleepingConditionData_Registration : IBinaryFactory<GetSleepingConditionData>
+    {
+        GetSleepingConditionData IBinaryFactory<GetSleepingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSleepingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

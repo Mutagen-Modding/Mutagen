@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsWardStateConditionData_Registration : IBinaryFactory<IsWardStateConditionData>
+    {
+        IsWardStateConditionData IBinaryFactory<IsWardStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWardStateConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

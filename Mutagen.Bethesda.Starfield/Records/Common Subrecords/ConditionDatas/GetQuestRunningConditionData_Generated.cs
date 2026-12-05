@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetQuestRunningConditionData_Registration : IBinaryFactory<GetQuestRunningConditionData>
+    {
+        GetQuestRunningConditionData IBinaryFactory<GetQuestRunningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetQuestRunningConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1646,6 +1646,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Keyword_Registration :
+        IBinaryFactory<Keyword>,
+        IBinaryOverlayFactory<IKeywordGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Keyword.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Keyword(formKey, release.ToFallout4Release());
+        Keyword IBinaryFactory<Keyword>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Keyword.CreateFromBinary(frame, translationParams);
+        IKeywordGetter IBinaryOverlayFactory<IKeywordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => KeywordBinaryOverlay.KeywordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

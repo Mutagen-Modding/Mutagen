@@ -1043,6 +1043,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SnapParentNodeEntry_Registration :
+        IBinaryFactory<SnapParentNodeEntry>,
+        IBinaryOverlayFactory<ISnapParentNodeEntryGetter>
+    {
+        SnapParentNodeEntry IBinaryFactory<SnapParentNodeEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SnapParentNodeEntry.CreateFromBinary(frame, translationParams);
+        ISnapParentNodeEntryGetter IBinaryOverlayFactory<ISnapParentNodeEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SnapParentNodeEntryBinaryOverlay.SnapParentNodeEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsCloserToAThanBConditionData_Registration : IBinaryFactory<IsCloserToAThanBConditionData>
+    {
+        IsCloserToAThanBConditionData IBinaryFactory<IsCloserToAThanBConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCloserToAThanBConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

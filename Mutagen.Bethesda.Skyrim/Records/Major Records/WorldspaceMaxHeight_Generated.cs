@@ -1051,6 +1051,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WorldspaceMaxHeight_Registration :
+        IBinaryFactory<WorldspaceMaxHeight>,
+        IBinaryOverlayFactory<IWorldspaceMaxHeightGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorldspaceMaxHeight IBinaryFactory<WorldspaceMaxHeight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceMaxHeight.CreateFromBinary(frame, translationParams);
+        IWorldspaceMaxHeightGetter IBinaryOverlayFactory<IWorldspaceMaxHeightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceMaxHeightBinaryOverlay.WorldspaceMaxHeightFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

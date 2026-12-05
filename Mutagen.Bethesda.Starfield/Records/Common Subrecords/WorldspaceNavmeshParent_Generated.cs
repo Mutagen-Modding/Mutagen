@@ -1026,6 +1026,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WorldspaceNavmeshParent_Registration :
+        IBinaryFactory<WorldspaceNavmeshParent>,
+        IBinaryOverlayFactory<IWorldspaceNavmeshParentGetter>
+    {
+        WorldspaceNavmeshParent IBinaryFactory<WorldspaceNavmeshParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceNavmeshParent.CreateFromBinary(frame, translationParams);
+        IWorldspaceNavmeshParentGetter IBinaryOverlayFactory<IWorldspaceNavmeshParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceNavmeshParentBinaryOverlay.WorldspaceNavmeshParentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

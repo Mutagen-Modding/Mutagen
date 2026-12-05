@@ -1130,6 +1130,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LocationTargetRadius_Registration : IBinaryFactory<LocationTargetRadius>
+    {
+        LocationTargetRadius IBinaryFactory<LocationTargetRadius>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationTargetRadius.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

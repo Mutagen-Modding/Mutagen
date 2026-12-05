@@ -962,6 +962,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DistantLod_Registration :
+        IBinaryFactory<DistantLod>,
+        IBinaryOverlayFactory<IDistantLodGetter>
+    {
+        DistantLod IBinaryFactory<DistantLod>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DistantLod.CreateFromBinary(frame, translationParams);
+        IDistantLodGetter IBinaryOverlayFactory<IDistantLodGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DistantLodBinaryOverlay.DistantLodFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

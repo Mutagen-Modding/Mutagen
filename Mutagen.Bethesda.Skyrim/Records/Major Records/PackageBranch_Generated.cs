@@ -1845,6 +1845,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PackageBranch_Registration :
+        IBinaryFactory<PackageBranch>,
+        IBinaryOverlayFactory<IPackageBranchGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageBranch IBinaryFactory<PackageBranch>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageBranch.CreateFromBinary(frame, translationParams);
+        IPackageBranchGetter IBinaryOverlayFactory<IPackageBranchGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageBranchBinaryOverlay.PackageBranchFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

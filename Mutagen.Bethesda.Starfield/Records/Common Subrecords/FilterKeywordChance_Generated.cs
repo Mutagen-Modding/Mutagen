@@ -1049,6 +1049,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FilterKeywordChance_Registration :
+        IBinaryFactory<FilterKeywordChance>,
+        IBinaryOverlayFactory<IFilterKeywordChanceGetter>
+    {
+        FilterKeywordChance IBinaryFactory<FilterKeywordChance>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FilterKeywordChance.CreateFromBinary(frame, translationParams);
+        IFilterKeywordChanceGetter IBinaryOverlayFactory<IFilterKeywordChanceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FilterKeywordChanceBinaryOverlay.FilterKeywordChanceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

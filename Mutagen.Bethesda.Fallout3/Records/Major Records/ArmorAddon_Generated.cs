@@ -2671,6 +2671,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ArmorAddon_Registration :
+        IBinaryFactory<ArmorAddon>,
+        IBinaryOverlayFactory<IArmorAddonGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToFallout3Release());
+        ArmorAddon IBinaryFactory<ArmorAddon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddon.CreateFromBinary(frame, translationParams);
+        IArmorAddonGetter IBinaryOverlayFactory<IArmorAddonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonBinaryOverlay.ArmorAddonFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

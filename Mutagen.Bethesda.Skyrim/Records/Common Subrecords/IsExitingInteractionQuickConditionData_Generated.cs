@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsExitingInteractionQuickConditionData_Registration : IBinaryFactory<IsExitingInteractionQuickConditionData>
+    {
+        IsExitingInteractionQuickConditionData IBinaryFactory<IsExitingInteractionQuickConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsExitingInteractionQuickConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

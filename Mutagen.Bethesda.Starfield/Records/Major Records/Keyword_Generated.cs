@@ -2060,6 +2060,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Keyword_Registration :
+        IBinaryFactory<Keyword>,
+        IBinaryOverlayFactory<IKeywordGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Keyword.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Keyword(formKey, release.ToStarfieldRelease());
+        Keyword IBinaryFactory<Keyword>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Keyword.CreateFromBinary(frame, translationParams);
+        IKeywordGetter IBinaryOverlayFactory<IKeywordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => KeywordBinaryOverlay.KeywordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

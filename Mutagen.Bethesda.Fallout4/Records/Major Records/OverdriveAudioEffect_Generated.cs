@@ -1110,6 +1110,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class OverdriveAudioEffect_Registration :
+        IBinaryFactory<OverdriveAudioEffect>,
+        IBinaryOverlayFactory<IOverdriveAudioEffectGetter>
+    {
+        OverdriveAudioEffect IBinaryFactory<OverdriveAudioEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => OverdriveAudioEffect.CreateFromBinary(frame, translationParams);
+        IOverdriveAudioEffectGetter IBinaryOverlayFactory<IOverdriveAudioEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => OverdriveAudioEffectBinaryOverlay.OverdriveAudioEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

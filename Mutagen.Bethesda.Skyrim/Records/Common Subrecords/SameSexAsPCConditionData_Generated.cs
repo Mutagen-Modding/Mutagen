@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SameSexAsPCConditionData_Registration : IBinaryFactory<SameSexAsPCConditionData>
+    {
+        SameSexAsPCConditionData IBinaryFactory<SameSexAsPCConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SameSexAsPCConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

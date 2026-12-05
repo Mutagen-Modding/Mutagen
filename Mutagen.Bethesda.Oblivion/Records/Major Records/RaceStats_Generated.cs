@@ -1287,6 +1287,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class RaceStats_Registration :
+        IBinaryFactory<RaceStats>,
+        IBinaryOverlayFactory<IRaceStatsGetter>
+    {
+        RaceStats IBinaryFactory<RaceStats>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceStats.CreateFromBinary(frame, translationParams);
+        IRaceStatsGetter IBinaryOverlayFactory<IRaceStatsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceStatsBinaryOverlay.RaceStatsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1077,6 +1077,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PerkEntryPointSetText_Registration :
+        IBinaryFactory<PerkEntryPointSetText>,
+        IBinaryOverlayFactory<IPerkEntryPointSetTextGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointSetText IBinaryFactory<PerkEntryPointSetText>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointSetText.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointSetTextGetter IBinaryOverlayFactory<IPerkEntryPointSetTextGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointSetTextBinaryOverlay.PerkEntryPointSetTextFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

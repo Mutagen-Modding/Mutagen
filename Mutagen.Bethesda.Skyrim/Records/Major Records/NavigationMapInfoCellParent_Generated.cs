@@ -1026,6 +1026,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class NavigationMapInfoCellParent_Registration :
+        IBinaryFactory<NavigationMapInfoCellParent>,
+        IBinaryOverlayFactory<INavigationMapInfoCellParentGetter>
+    {
+        NavigationMapInfoCellParent IBinaryFactory<NavigationMapInfoCellParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfoCellParent.CreateFromBinary(frame, translationParams);
+        INavigationMapInfoCellParentGetter IBinaryOverlayFactory<INavigationMapInfoCellParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMapInfoCellParentBinaryOverlay.NavigationMapInfoCellParentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

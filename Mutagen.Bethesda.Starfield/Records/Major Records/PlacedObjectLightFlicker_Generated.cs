@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectLightFlicker_Registration :
+        IBinaryFactory<PlacedObjectLightFlicker>,
+        IBinaryOverlayFactory<IPlacedObjectLightFlickerGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectLightFlicker IBinaryFactory<PlacedObjectLightFlicker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectLightFlicker.CreateFromBinary(frame, translationParams);
+        IPlacedObjectLightFlickerGetter IBinaryOverlayFactory<IPlacedObjectLightFlickerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectLightFlickerBinaryOverlay.PlacedObjectLightFlickerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

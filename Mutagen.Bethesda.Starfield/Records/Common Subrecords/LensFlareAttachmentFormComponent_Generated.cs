@@ -982,6 +982,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LensFlareAttachmentFormComponent_Registration :
+        IBinaryFactory<LensFlareAttachmentFormComponent>,
+        IBinaryOverlayFactory<ILensFlareAttachmentFormComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LensFlareAttachmentFormComponent IBinaryFactory<LensFlareAttachmentFormComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LensFlareAttachmentFormComponent.CreateFromBinary(frame, translationParams);
+        ILensFlareAttachmentFormComponentGetter IBinaryOverlayFactory<ILensFlareAttachmentFormComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LensFlareAttachmentFormComponentBinaryOverlay.LensFlareAttachmentFormComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

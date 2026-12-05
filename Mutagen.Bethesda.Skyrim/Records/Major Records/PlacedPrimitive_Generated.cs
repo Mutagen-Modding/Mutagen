@@ -1095,6 +1095,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PlacedPrimitive_Registration :
+        IBinaryFactory<PlacedPrimitive>,
+        IBinaryOverlayFactory<IPlacedPrimitiveGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedPrimitive IBinaryFactory<PlacedPrimitive>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedPrimitive.CreateFromBinary(frame, translationParams);
+        IPlacedPrimitiveGetter IBinaryOverlayFactory<IPlacedPrimitiveGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedPrimitiveBinaryOverlay.PlacedPrimitiveFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

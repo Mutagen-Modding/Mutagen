@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FurnitureMarkerEntryPoints_Registration :
+        IBinaryFactory<FurnitureMarkerEntryPoints>,
+        IBinaryOverlayFactory<IFurnitureMarkerEntryPointsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FurnitureMarkerEntryPoints IBinaryFactory<FurnitureMarkerEntryPoints>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureMarkerEntryPoints.CreateFromBinary(frame, translationParams);
+        IFurnitureMarkerEntryPointsGetter IBinaryOverlayFactory<IFurnitureMarkerEntryPointsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FurnitureMarkerEntryPointsBinaryOverlay.FurnitureMarkerEntryPointsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

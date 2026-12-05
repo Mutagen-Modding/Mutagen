@@ -1515,6 +1515,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PlacedCone_Registration :
+        IBinaryFactory<PlacedCone>,
+        IBinaryOverlayFactory<IPlacedConeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedCone.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedCone(formKey, release.ToFallout4Release());
+        PlacedCone IBinaryFactory<PlacedCone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedCone.CreateFromBinary(frame, translationParams);
+        IPlacedConeGetter IBinaryOverlayFactory<IPlacedConeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedConeBinaryOverlay.PlacedConeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

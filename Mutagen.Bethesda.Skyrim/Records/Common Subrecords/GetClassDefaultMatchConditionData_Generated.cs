@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetClassDefaultMatchConditionData_Registration : IBinaryFactory<GetClassDefaultMatchConditionData>
+    {
+        GetClassDefaultMatchConditionData IBinaryFactory<GetClassDefaultMatchConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetClassDefaultMatchConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

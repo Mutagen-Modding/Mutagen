@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetLockedConditionData_Registration : IBinaryFactory<GetLockedConditionData>
+    {
+        GetLockedConditionData IBinaryFactory<GetLockedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLockedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

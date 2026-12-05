@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetResourceScarcityConditionData_Registration : IBinaryFactory<GetResourceScarcityConditionData>
+    {
+        GetResourceScarcityConditionData IBinaryFactory<GetResourceScarcityConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetResourceScarcityConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

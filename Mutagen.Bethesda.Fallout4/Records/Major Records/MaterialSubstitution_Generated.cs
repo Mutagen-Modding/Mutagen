@@ -1166,6 +1166,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MaterialSubstitution_Registration :
+        IBinaryFactory<MaterialSubstitution>,
+        IBinaryOverlayFactory<IMaterialSubstitutionGetter>
+    {
+        MaterialSubstitution IBinaryFactory<MaterialSubstitution>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MaterialSubstitution.CreateFromBinary(frame, translationParams);
+        IMaterialSubstitutionGetter IBinaryOverlayFactory<IMaterialSubstitutionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MaterialSubstitutionBinaryOverlay.MaterialSubstitutionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

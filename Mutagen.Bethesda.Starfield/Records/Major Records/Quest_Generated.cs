@@ -6178,6 +6178,29 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Quest_Registration :
+        IBinaryFactory<Quest>,
+        IBinaryOverlayFactory<IQuestGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ISubgroupRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Quest.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Quest(formKey, release.ToStarfieldRelease());
+        Quest IBinaryFactory<Quest>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Quest.CreateFromBinary(frame, translationParams);
+        IQuestGetter IBinaryOverlayFactory<IQuestGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestBinaryOverlay.QuestFactory(stream, package, translationParams);
+        IReadOnlyCollection<int> ISubgroupRegistration.SubgroupTypes => SubgroupTypes;
+        void ISubgroupRegistration.ParseSubgroups(MutagenFrame frame, IMajorRecord record) => QuestBinaryCreateTranslation.ParseSubgroupsLogic(frame, (IQuestInternal)record);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

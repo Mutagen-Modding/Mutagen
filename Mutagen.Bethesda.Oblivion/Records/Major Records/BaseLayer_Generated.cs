@@ -1005,6 +1005,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class BaseLayer_Registration :
+        IBinaryFactory<BaseLayer>,
+        IBinaryOverlayFactory<IBaseLayerGetter>
+    {
+        BaseLayer IBinaryFactory<BaseLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BaseLayer.CreateFromBinary(frame, translationParams);
+        IBaseLayerGetter IBinaryOverlayFactory<IBaseLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BaseLayerBinaryOverlay.BaseLayerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

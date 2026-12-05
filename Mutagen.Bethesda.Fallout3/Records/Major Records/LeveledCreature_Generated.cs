@@ -1720,6 +1720,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class LeveledCreature_Registration :
+        IBinaryFactory<LeveledCreature>,
+        IBinaryOverlayFactory<ILeveledCreatureGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LeveledCreature.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledCreature(formKey, release.ToFallout3Release());
+        LeveledCreature IBinaryFactory<LeveledCreature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledCreature.CreateFromBinary(frame, translationParams);
+        ILeveledCreatureGetter IBinaryOverlayFactory<ILeveledCreatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledCreatureBinaryOverlay.LeveledCreatureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetLastPlayerActionConditionData_Registration : IBinaryFactory<GetLastPlayerActionConditionData>
+    {
+        GetLastPlayerActionConditionData IBinaryFactory<GetLastPlayerActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLastPlayerActionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

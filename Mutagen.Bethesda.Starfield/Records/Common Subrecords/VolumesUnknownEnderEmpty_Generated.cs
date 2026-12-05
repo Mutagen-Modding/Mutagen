@@ -879,6 +879,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VolumesUnknownEnderEmpty_Registration :
+        IBinaryFactory<VolumesUnknownEnderEmpty>,
+        IBinaryOverlayFactory<IVolumesUnknownEnderEmptyGetter>
+    {
+        VolumesUnknownEnderEmpty IBinaryFactory<VolumesUnknownEnderEmpty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VolumesUnknownEnderEmpty.CreateFromBinary(frame, translationParams);
+        IVolumesUnknownEnderEmptyGetter IBinaryOverlayFactory<IVolumesUnknownEnderEmptyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VolumesUnknownEnderEmptyBinaryOverlay.VolumesUnknownEnderEmptyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

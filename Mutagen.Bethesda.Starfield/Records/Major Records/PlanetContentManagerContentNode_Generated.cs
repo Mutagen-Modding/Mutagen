@@ -1869,6 +1869,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetContentManagerContentNode_Registration :
+        IBinaryFactory<PlanetContentManagerContentNode>,
+        IBinaryOverlayFactory<IPlanetContentManagerContentNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerContentNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlanetContentManagerContentNode(formKey, release.ToStarfieldRelease());
+        PlanetContentManagerContentNode IBinaryFactory<PlanetContentManagerContentNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetContentManagerContentNode.CreateFromBinary(frame, translationParams);
+        IPlanetContentManagerContentNodeGetter IBinaryOverlayFactory<IPlanetContentManagerContentNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetContentManagerContentNodeBinaryOverlay.PlanetContentManagerContentNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

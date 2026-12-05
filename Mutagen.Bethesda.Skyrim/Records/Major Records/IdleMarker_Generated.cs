@@ -1810,6 +1810,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IdleMarker_Registration :
+        IBinaryFactory<IdleMarker>,
+        IBinaryOverlayFactory<IIdleMarkerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => IdleMarker.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleMarker(formKey, release.ToSkyrimRelease());
+        IdleMarker IBinaryFactory<IdleMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleMarker.CreateFromBinary(frame, translationParams);
+        IIdleMarkerGetter IBinaryOverlayFactory<IIdleMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IdleMarkerBinaryOverlay.IdleMarkerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1354,6 +1354,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class GlobalFloat_Registration :
+        IBinaryFactory<GlobalFloat>,
+        IBinaryOverlayFactory<IGlobalFloatGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GlobalFloat.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalFloat(formKey, release.ToFallout3Release());
+        GlobalFloat IBinaryFactory<GlobalFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalFloat.CreateFromBinary(frame, translationParams);
+        IGlobalFloatGetter IBinaryOverlayFactory<IGlobalFloatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalFloatBinaryOverlay.GlobalFloatFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1229,6 +1229,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PreferredPathing_Registration :
+        IBinaryFactory<PreferredPathing>,
+        IBinaryOverlayFactory<IPreferredPathingGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PreferredPathing IBinaryFactory<PreferredPathing>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PreferredPathing.CreateFromBinary(frame, translationParams);
+        IPreferredPathingGetter IBinaryOverlayFactory<IPreferredPathingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PreferredPathingBinaryOverlay.PreferredPathingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -2066,6 +2066,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Climate_Registration :
+        IBinaryFactory<Climate>,
+        IBinaryOverlayFactory<IClimateGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToFallout4Release());
+        Climate IBinaryFactory<Climate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Climate.CreateFromBinary(frame, translationParams);
+        IClimateGetter IBinaryOverlayFactory<IClimateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClimateBinaryOverlay.ClimateFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

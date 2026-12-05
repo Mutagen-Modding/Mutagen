@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetGroupTargetCountConditionData_Registration : IBinaryFactory<GetGroupTargetCountConditionData>
+    {
+        GetGroupTargetCountConditionData IBinaryFactory<GetGroupTargetCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGroupTargetCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

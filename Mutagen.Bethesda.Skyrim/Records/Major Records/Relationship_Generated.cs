@@ -1563,6 +1563,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Relationship_Registration :
+        IBinaryFactory<Relationship>,
+        IBinaryOverlayFactory<IRelationshipGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Relationship.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Relationship(formKey, release.ToSkyrimRelease());
+        Relationship IBinaryFactory<Relationship>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Relationship.CreateFromBinary(frame, translationParams);
+        IRelationshipGetter IBinaryOverlayFactory<IRelationshipGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RelationshipBinaryOverlay.RelationshipFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

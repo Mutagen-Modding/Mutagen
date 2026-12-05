@@ -1083,6 +1083,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetModelComponentXMPMSubItem_Registration :
+        IBinaryFactory<PlanetModelComponentXMPMSubItem>,
+        IBinaryOverlayFactory<IPlanetModelComponentXMPMSubItemGetter>
+    {
+        PlanetModelComponentXMPMSubItem IBinaryFactory<PlanetModelComponentXMPMSubItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetModelComponentXMPMSubItem.CreateFromBinary(frame, translationParams);
+        IPlanetModelComponentXMPMSubItemGetter IBinaryOverlayFactory<IPlanetModelComponentXMPMSubItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetModelComponentXMPMSubItemBinaryOverlay.PlanetModelComponentXMPMSubItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

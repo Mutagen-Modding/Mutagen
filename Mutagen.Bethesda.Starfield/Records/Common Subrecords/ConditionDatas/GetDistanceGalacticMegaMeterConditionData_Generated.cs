@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetDistanceGalacticMegaMeterConditionData_Registration : IBinaryFactory<GetDistanceGalacticMegaMeterConditionData>
+    {
+        GetDistanceGalacticMegaMeterConditionData IBinaryFactory<GetDistanceGalacticMegaMeterConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDistanceGalacticMegaMeterConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

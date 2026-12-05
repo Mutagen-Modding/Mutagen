@@ -1001,6 +1001,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SurfacePatternStyleConfig_Registration :
+        IBinaryFactory<SurfacePatternStyleConfig>,
+        IBinaryOverlayFactory<ISurfacePatternStyleConfigGetter>
+    {
+        SurfacePatternStyleConfig IBinaryFactory<SurfacePatternStyleConfig>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SurfacePatternStyleConfig.CreateFromBinary(frame, translationParams);
+        ISurfacePatternStyleConfigGetter IBinaryOverlayFactory<ISurfacePatternStyleConfigGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SurfacePatternStyleConfigBinaryOverlay.SurfacePatternStyleConfigFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

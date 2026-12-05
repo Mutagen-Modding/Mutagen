@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetRestrainedConditionData_Registration : IBinaryFactory<GetRestrainedConditionData>
+    {
+        GetRestrainedConditionData IBinaryFactory<GetRestrainedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRestrainedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

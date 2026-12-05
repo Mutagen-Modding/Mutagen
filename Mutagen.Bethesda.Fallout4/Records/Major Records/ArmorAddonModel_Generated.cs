@@ -1015,6 +1015,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ArmorAddonModel_Registration :
+        IBinaryFactory<ArmorAddonModel>,
+        IBinaryOverlayFactory<IArmorAddonModelGetter>
+    {
+        ArmorAddonModel IBinaryFactory<ArmorAddonModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddonModel.CreateFromBinary(frame, translationParams);
+        IArmorAddonModelGetter IBinaryOverlayFactory<IArmorAddonModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonModelBinaryOverlay.ArmorAddonModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

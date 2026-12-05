@@ -960,6 +960,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MagicEffectEnhanceWeaponArchetype_Registration : IBinaryFactory<MagicEffectEnhanceWeaponArchetype>
+    {
+        MagicEffectEnhanceWeaponArchetype IBinaryFactory<MagicEffectEnhanceWeaponArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectEnhanceWeaponArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

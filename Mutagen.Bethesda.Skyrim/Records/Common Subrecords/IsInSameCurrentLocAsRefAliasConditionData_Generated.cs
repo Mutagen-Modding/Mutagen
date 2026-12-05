@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsInSameCurrentLocAsRefAliasConditionData_Registration : IBinaryFactory<IsInSameCurrentLocAsRefAliasConditionData>
+    {
+        IsInSameCurrentLocAsRefAliasConditionData IBinaryFactory<IsInSameCurrentLocAsRefAliasConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInSameCurrentLocAsRefAliasConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

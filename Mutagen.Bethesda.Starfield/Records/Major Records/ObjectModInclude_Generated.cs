@@ -1100,6 +1100,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ObjectModInclude_Registration :
+        IBinaryFactory<ObjectModInclude>,
+        IBinaryOverlayFactory<IObjectModIncludeGetter>
+    {
+        ObjectModInclude IBinaryFactory<ObjectModInclude>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectModInclude.CreateFromBinary(frame, translationParams);
+        IObjectModIncludeGetter IBinaryOverlayFactory<IObjectModIncludeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectModIncludeBinaryOverlay.ObjectModIncludeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

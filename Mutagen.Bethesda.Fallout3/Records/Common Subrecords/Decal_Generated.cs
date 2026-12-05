@@ -1452,6 +1452,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Decal_Registration :
+        IBinaryFactory<Decal>,
+        IBinaryOverlayFactory<IDecalGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Decal IBinaryFactory<Decal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Decal.CreateFromBinary(frame, translationParams);
+        IDecalGetter IBinaryOverlayFactory<IDecalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DecalBinaryOverlay.DecalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

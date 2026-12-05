@@ -1365,6 +1365,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class GameSettingUInt_Registration :
+        IBinaryFactory<GameSettingUInt>,
+        IBinaryOverlayFactory<IGameSettingUIntGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GameSettingUInt.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingUInt(formKey, release.ToFallout4Release());
+        GameSettingUInt IBinaryFactory<GameSettingUInt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingUInt.CreateFromBinary(frame, translationParams);
+        IGameSettingUIntGetter IBinaryOverlayFactory<IGameSettingUIntGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingUIntBinaryOverlay.GameSettingUIntFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

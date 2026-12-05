@@ -2543,6 +2543,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ShaderParticleGeometry_Registration :
+        IBinaryFactory<ShaderParticleGeometry>,
+        IBinaryOverlayFactory<IShaderParticleGeometryGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ShaderParticleGeometry.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ShaderParticleGeometry(formKey, release.ToFallout4Release());
+        ShaderParticleGeometry IBinaryFactory<ShaderParticleGeometry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ShaderParticleGeometry.CreateFromBinary(frame, translationParams);
+        IShaderParticleGeometryGetter IBinaryOverlayFactory<IShaderParticleGeometryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ShaderParticleGeometryBinaryOverlay.ShaderParticleGeometryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

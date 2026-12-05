@@ -1421,6 +1421,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class AssociationType_Registration :
+        IBinaryFactory<AssociationType>,
+        IBinaryOverlayFactory<IAssociationTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AssociationType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AssociationType(formKey, release.ToFallout4Release());
+        AssociationType IBinaryFactory<AssociationType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AssociationType.CreateFromBinary(frame, translationParams);
+        IAssociationTypeGetter IBinaryOverlayFactory<IAssociationTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AssociationTypeBinaryOverlay.AssociationTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

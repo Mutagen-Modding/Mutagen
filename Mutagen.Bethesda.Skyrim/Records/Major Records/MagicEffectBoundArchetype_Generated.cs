@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MagicEffectBoundArchetype_Registration : IBinaryFactory<MagicEffectBoundArchetype>
+    {
+        MagicEffectBoundArchetype IBinaryFactory<MagicEffectBoundArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectBoundArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

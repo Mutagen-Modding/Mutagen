@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PersistentActorReference_Registration :
+        IBinaryFactory<PersistentActorReference>,
+        IBinaryOverlayFactory<IPersistentActorReferenceGetter>
+    {
+        PersistentActorReference IBinaryFactory<PersistentActorReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PersistentActorReference.CreateFromBinary(frame, translationParams);
+        IPersistentActorReferenceGetter IBinaryOverlayFactory<IPersistentActorReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PersistentActorReferenceBinaryOverlay.PersistentActorReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

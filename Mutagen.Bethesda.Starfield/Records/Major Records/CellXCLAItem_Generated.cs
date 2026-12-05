@@ -1001,6 +1001,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CellXCLAItem_Registration :
+        IBinaryFactory<CellXCLAItem>,
+        IBinaryOverlayFactory<ICellXCLAItemGetter>
+    {
+        CellXCLAItem IBinaryFactory<CellXCLAItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellXCLAItem.CreateFromBinary(frame, translationParams);
+        ICellXCLAItemGetter IBinaryOverlayFactory<ICellXCLAItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellXCLAItemBinaryOverlay.CellXCLAItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

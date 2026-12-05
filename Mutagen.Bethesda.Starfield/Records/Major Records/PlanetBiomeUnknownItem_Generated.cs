@@ -1083,6 +1083,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetBiomeUnknownItem_Registration :
+        IBinaryFactory<PlanetBiomeUnknownItem>,
+        IBinaryOverlayFactory<IPlanetBiomeUnknownItemGetter>
+    {
+        PlanetBiomeUnknownItem IBinaryFactory<PlanetBiomeUnknownItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetBiomeUnknownItem.CreateFromBinary(frame, translationParams);
+        IPlanetBiomeUnknownItemGetter IBinaryOverlayFactory<IPlanetBiomeUnknownItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetBiomeUnknownItemBinaryOverlay.PlanetBiomeUnknownItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

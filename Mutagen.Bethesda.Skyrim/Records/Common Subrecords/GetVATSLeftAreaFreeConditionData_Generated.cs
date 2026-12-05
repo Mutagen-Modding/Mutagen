@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetVATSLeftAreaFreeConditionData_Registration : IBinaryFactory<GetVATSLeftAreaFreeConditionData>
+    {
+        GetVATSLeftAreaFreeConditionData IBinaryFactory<GetVATSLeftAreaFreeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSLeftAreaFreeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

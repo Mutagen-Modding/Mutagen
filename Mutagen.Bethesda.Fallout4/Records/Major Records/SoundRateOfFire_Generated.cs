@@ -1054,6 +1054,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SoundRateOfFire_Registration :
+        IBinaryFactory<SoundRateOfFire>,
+        IBinaryOverlayFactory<ISoundRateOfFireGetter>
+    {
+        SoundRateOfFire IBinaryFactory<SoundRateOfFire>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundRateOfFire.CreateFromBinary(frame, translationParams);
+        ISoundRateOfFireGetter IBinaryOverlayFactory<ISoundRateOfFireGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundRateOfFireBinaryOverlay.SoundRateOfFireFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

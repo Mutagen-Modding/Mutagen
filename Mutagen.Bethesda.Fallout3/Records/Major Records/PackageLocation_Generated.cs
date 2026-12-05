@@ -1022,6 +1022,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageLocation_Registration :
+        IBinaryFactory<PackageLocation>,
+        IBinaryOverlayFactory<IPackageLocationGetter>
+    {
+        PackageLocation IBinaryFactory<PackageLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageLocation.CreateFromBinary(frame, translationParams);
+        IPackageLocationGetter IBinaryOverlayFactory<IPackageLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageLocationBinaryOverlay.PackageLocationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

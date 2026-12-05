@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetFriendHitConditionData_Registration : IBinaryFactory<GetFriendHitConditionData>
+    {
+        GetFriendHitConditionData IBinaryFactory<GetFriendHitConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFriendHitConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

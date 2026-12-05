@@ -2204,6 +2204,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ItemMod_Registration :
+        IBinaryFactory<ItemMod>,
+        IBinaryOverlayFactory<IItemModGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ItemMod.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ItemMod(formKey, release.ToFallout3Release());
+        ItemMod IBinaryFactory<ItemMod>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ItemMod.CreateFromBinary(frame, translationParams);
+        IItemModGetter IBinaryOverlayFactory<IItemModGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ItemModBinaryOverlay.ItemModFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

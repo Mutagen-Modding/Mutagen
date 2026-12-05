@@ -1380,6 +1380,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CriticalData_Registration :
+        IBinaryFactory<CriticalData>,
+        IBinaryOverlayFactory<ICriticalDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CriticalData IBinaryFactory<CriticalData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CriticalData.CreateFromBinary(frame, translationParams);
+        ICriticalDataGetter IBinaryOverlayFactory<ICriticalDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CriticalDataBinaryOverlay.CriticalDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

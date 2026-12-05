@@ -1465,6 +1465,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class EffectShader_Registration :
+        IBinaryFactory<EffectShader>,
+        IBinaryOverlayFactory<IEffectShaderGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => EffectShader.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EffectShader(formKey, release.ToFallout3Release());
+        EffectShader IBinaryFactory<EffectShader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectShader.CreateFromBinary(frame, translationParams);
+        IEffectShaderGetter IBinaryOverlayFactory<IEffectShaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectShaderBinaryOverlay.EffectShaderFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

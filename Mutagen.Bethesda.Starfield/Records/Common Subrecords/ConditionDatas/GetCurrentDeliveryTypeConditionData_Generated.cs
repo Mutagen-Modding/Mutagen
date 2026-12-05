@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCurrentDeliveryTypeConditionData_Registration : IBinaryFactory<GetCurrentDeliveryTypeConditionData>
+    {
+        GetCurrentDeliveryTypeConditionData IBinaryFactory<GetCurrentDeliveryTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentDeliveryTypeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

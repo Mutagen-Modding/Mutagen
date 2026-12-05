@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageFind_Registration :
+        IBinaryFactory<PackageFind>,
+        IBinaryOverlayFactory<IPackageFindGetter>
+    {
+        PackageFind IBinaryFactory<PackageFind>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFind.CreateFromBinary(frame, translationParams);
+        IPackageFindGetter IBinaryOverlayFactory<IPackageFindGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageFindBinaryOverlay.PackageFindFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class QualityUpgradeComponent_Registration :
+        IBinaryFactory<QualityUpgradeComponent>,
+        IBinaryOverlayFactory<IQualityUpgradeComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QualityUpgradeComponent IBinaryFactory<QualityUpgradeComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QualityUpgradeComponent.CreateFromBinary(frame, translationParams);
+        IQualityUpgradeComponentGetter IBinaryOverlayFactory<IQualityUpgradeComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QualityUpgradeComponentBinaryOverlay.QualityUpgradeComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

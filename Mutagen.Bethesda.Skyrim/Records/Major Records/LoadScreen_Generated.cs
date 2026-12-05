@@ -2023,6 +2023,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LoadScreen_Registration :
+        IBinaryFactory<LoadScreen>,
+        IBinaryOverlayFactory<ILoadScreenGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LoadScreen.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LoadScreen(formKey, release.ToSkyrimRelease());
+        LoadScreen IBinaryFactory<LoadScreen>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreen.CreateFromBinary(frame, translationParams);
+        ILoadScreenGetter IBinaryOverlayFactory<ILoadScreenGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenBinaryOverlay.LoadScreenFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

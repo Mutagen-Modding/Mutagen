@@ -1114,6 +1114,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class TeleportDestination_Registration :
+        IBinaryFactory<TeleportDestination>,
+        IBinaryOverlayFactory<ITeleportDestinationGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TeleportDestination IBinaryFactory<TeleportDestination>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TeleportDestination.CreateFromBinary(frame, translationParams);
+        ITeleportDestinationGetter IBinaryOverlayFactory<ITeleportDestinationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TeleportDestinationBinaryOverlay.TeleportDestinationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

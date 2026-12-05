@@ -1672,6 +1672,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class GodRays_Registration :
+        IBinaryFactory<GodRays>,
+        IBinaryOverlayFactory<IGodRaysGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GodRays.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GodRays(formKey, release.ToFallout4Release());
+        GodRays IBinaryFactory<GodRays>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GodRays.CreateFromBinary(frame, translationParams);
+        IGodRaysGetter IBinaryOverlayFactory<IGodRaysGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GodRaysBinaryOverlay.GodRaysFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

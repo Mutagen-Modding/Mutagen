@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetHeadingAngleConditionData_Registration : IBinaryFactory<GetHeadingAngleConditionData>
+    {
+        GetHeadingAngleConditionData IBinaryFactory<GetHeadingAngleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHeadingAngleConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

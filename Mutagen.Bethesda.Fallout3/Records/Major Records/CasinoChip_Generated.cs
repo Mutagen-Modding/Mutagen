@@ -1977,6 +1977,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class CasinoChip_Registration :
+        IBinaryFactory<CasinoChip>,
+        IBinaryOverlayFactory<ICasinoChipGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CasinoChip.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CasinoChip(formKey, release.ToFallout3Release());
+        CasinoChip IBinaryFactory<CasinoChip>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CasinoChip.CreateFromBinary(frame, translationParams);
+        ICasinoChipGetter IBinaryOverlayFactory<ICasinoChipGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CasinoChipBinaryOverlay.CasinoChipFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1559,6 +1559,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Transform_Registration :
+        IBinaryFactory<Transform>,
+        IBinaryOverlayFactory<ITransformGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Transform.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Transform(formKey, release.ToFallout4Release());
+        Transform IBinaryFactory<Transform>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Transform.CreateFromBinary(frame, translationParams);
+        ITransformGetter IBinaryOverlayFactory<ITransformGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TransformBinaryOverlay.TransformFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1340,6 +1340,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class GameSettingInt_Registration :
+        IBinaryFactory<GameSettingInt>,
+        IBinaryOverlayFactory<IGameSettingIntGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GameSettingInt.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingInt(formKey, release.ToOblivionRelease());
+        GameSettingInt IBinaryFactory<GameSettingInt>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingInt.CreateFromBinary(frame, translationParams);
+        IGameSettingIntGetter IBinaryOverlayFactory<IGameSettingIntGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingIntBinaryOverlay.GameSettingIntFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

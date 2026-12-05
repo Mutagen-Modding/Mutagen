@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetDistanceFromLocationWithKeywordConditionData_Registration : IBinaryFactory<GetDistanceFromLocationWithKeywordConditionData>
+    {
+        GetDistanceFromLocationWithKeywordConditionData IBinaryFactory<GetDistanceFromLocationWithKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDistanceFromLocationWithKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

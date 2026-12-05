@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CanFlyHereConditionData_Registration : IBinaryFactory<CanFlyHereConditionData>
+    {
+        CanFlyHereConditionData IBinaryFactory<CanFlyHereConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CanFlyHereConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

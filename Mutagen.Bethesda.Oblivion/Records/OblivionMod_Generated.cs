@@ -10588,6 +10588,14 @@ namespace Mutagen.Bethesda.Oblivion
     }
 
 }
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class OblivionMod_Registration : ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    }
+}
+
 #endregion
 
 #region Binary Translation

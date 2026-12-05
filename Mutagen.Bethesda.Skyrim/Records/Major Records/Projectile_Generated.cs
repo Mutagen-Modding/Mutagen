@@ -3296,6 +3296,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Projectile_Registration :
+        IBinaryFactory<Projectile>,
+        IBinaryOverlayFactory<IProjectileGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Projectile.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Projectile(formKey, release.ToSkyrimRelease());
+        Projectile IBinaryFactory<Projectile>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Projectile.CreateFromBinary(frame, translationParams);
+        IProjectileGetter IBinaryOverlayFactory<IProjectileGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ProjectileBinaryOverlay.ProjectileFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

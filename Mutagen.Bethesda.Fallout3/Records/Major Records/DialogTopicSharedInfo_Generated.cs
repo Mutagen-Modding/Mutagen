@@ -1016,6 +1016,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class DialogTopicSharedInfo_Registration :
+        IBinaryFactory<DialogTopicSharedInfo>,
+        IBinaryOverlayFactory<IDialogTopicSharedInfoGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DialogTopicSharedInfo IBinaryFactory<DialogTopicSharedInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogTopicSharedInfo.CreateFromBinary(frame, translationParams);
+        IDialogTopicSharedInfoGetter IBinaryOverlayFactory<IDialogTopicSharedInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogTopicSharedInfoBinaryOverlay.DialogTopicSharedInfoFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1024,6 +1024,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ExternalDataSource_Registration :
+        IBinaryFactory<ExternalDataSource>,
+        IBinaryOverlayFactory<IExternalDataSourceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ExternalDataSource IBinaryFactory<ExternalDataSource>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExternalDataSource.CreateFromBinary(frame, translationParams);
+        IExternalDataSourceGetter IBinaryOverlayFactory<IExternalDataSourceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ExternalDataSourceBinaryOverlay.ExternalDataSourceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

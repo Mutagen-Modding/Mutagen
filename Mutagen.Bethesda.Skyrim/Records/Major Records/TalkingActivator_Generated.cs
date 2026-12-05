@@ -2346,6 +2346,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class TalkingActivator_Registration :
+        IBinaryFactory<TalkingActivator>,
+        IBinaryOverlayFactory<ITalkingActivatorGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => TalkingActivator.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TalkingActivator(formKey, release.ToSkyrimRelease());
+        TalkingActivator IBinaryFactory<TalkingActivator>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TalkingActivator.CreateFromBinary(frame, translationParams);
+        ITalkingActivatorGetter IBinaryOverlayFactory<ITalkingActivatorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TalkingActivatorBinaryOverlay.TalkingActivatorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

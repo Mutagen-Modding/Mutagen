@@ -983,6 +983,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AddToInventoryOnDestroyComponent_Registration :
+        IBinaryFactory<AddToInventoryOnDestroyComponent>,
+        IBinaryOverlayFactory<IAddToInventoryOnDestroyComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AddToInventoryOnDestroyComponent IBinaryFactory<AddToInventoryOnDestroyComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AddToInventoryOnDestroyComponent.CreateFromBinary(frame, translationParams);
+        IAddToInventoryOnDestroyComponentGetter IBinaryOverlayFactory<IAddToInventoryOnDestroyComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AddToInventoryOnDestroyComponentBinaryOverlay.AddToInventoryOnDestroyComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

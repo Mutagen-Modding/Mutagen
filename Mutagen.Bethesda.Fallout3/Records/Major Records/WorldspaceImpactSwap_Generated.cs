@@ -1069,6 +1069,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WorldspaceImpactSwap_Registration :
+        IBinaryFactory<WorldspaceImpactSwap>,
+        IBinaryOverlayFactory<IWorldspaceImpactSwapGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorldspaceImpactSwap IBinaryFactory<WorldspaceImpactSwap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceImpactSwap.CreateFromBinary(frame, translationParams);
+        IWorldspaceImpactSwapGetter IBinaryOverlayFactory<IWorldspaceImpactSwapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceImpactSwapBinaryOverlay.WorldspaceImpactSwapFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

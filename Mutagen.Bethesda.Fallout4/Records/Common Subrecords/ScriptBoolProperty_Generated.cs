@@ -971,6 +971,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ScriptBoolProperty_Registration :
+        IBinaryFactory<ScriptBoolProperty>,
+        IBinaryOverlayFactory<IScriptBoolPropertyGetter>
+    {
+        ScriptBoolProperty IBinaryFactory<ScriptBoolProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptBoolProperty.CreateFromBinary(frame, translationParams);
+        IScriptBoolPropertyGetter IBinaryOverlayFactory<IScriptBoolPropertyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptBoolPropertyBinaryOverlay.ScriptBoolPropertyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

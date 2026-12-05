@@ -993,6 +993,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcMorphBlend_Registration :
+        IBinaryFactory<NpcMorphBlend>,
+        IBinaryOverlayFactory<INpcMorphBlendGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcMorphBlend IBinaryFactory<NpcMorphBlend>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcMorphBlend.CreateFromBinary(frame, translationParams);
+        INpcMorphBlendGetter IBinaryOverlayFactory<INpcMorphBlendGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcMorphBlendBinaryOverlay.NpcMorphBlendFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

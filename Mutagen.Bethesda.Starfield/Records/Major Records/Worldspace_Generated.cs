@@ -5804,6 +5804,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Worldspace_Registration :
+        IBinaryFactory<Worldspace>,
+        IBinaryOverlayFactory<IWorldspaceGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToStarfieldRelease());
+        Worldspace IBinaryFactory<Worldspace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Worldspace.CreateFromBinary(frame, translationParams);
+        IWorldspaceGetter IBinaryOverlayFactory<IWorldspaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceBinaryOverlay.WorldspaceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

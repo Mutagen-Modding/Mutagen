@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class HasBeenEatenConditionData_Registration : IBinaryFactory<HasBeenEatenConditionData>
+    {
+        HasBeenEatenConditionData IBinaryFactory<HasBeenEatenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasBeenEatenConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

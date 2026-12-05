@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SurfacePatternRarityConfig_Registration :
+        IBinaryFactory<SurfacePatternRarityConfig>,
+        IBinaryOverlayFactory<ISurfacePatternRarityConfigGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SurfacePatternRarityConfig IBinaryFactory<SurfacePatternRarityConfig>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SurfacePatternRarityConfig.CreateFromBinary(frame, translationParams);
+        ISurfacePatternRarityConfigGetter IBinaryOverlayFactory<ISurfacePatternRarityConfigGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SurfacePatternRarityConfigBinaryOverlay.SurfacePatternRarityConfigFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

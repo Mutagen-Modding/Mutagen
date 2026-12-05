@@ -2764,6 +2764,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Explosion_Registration :
+        IBinaryFactory<Explosion>,
+        IBinaryOverlayFactory<IExplosionGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Explosion.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Explosion(formKey, release.ToFallout4Release());
+        Explosion IBinaryFactory<Explosion>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Explosion.CreateFromBinary(frame, translationParams);
+        IExplosionGetter IBinaryOverlayFactory<IExplosionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ExplosionBinaryOverlay.ExplosionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

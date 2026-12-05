@@ -1239,6 +1239,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PatrolData_Registration :
+        IBinaryFactory<PatrolData>,
+        IBinaryOverlayFactory<IPatrolDataGetter>
+    {
+        PatrolData IBinaryFactory<PatrolData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PatrolData.CreateFromBinary(frame, translationParams);
+        IPatrolDataGetter IBinaryOverlayFactory<IPatrolDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PatrolDataBinaryOverlay.PatrolDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

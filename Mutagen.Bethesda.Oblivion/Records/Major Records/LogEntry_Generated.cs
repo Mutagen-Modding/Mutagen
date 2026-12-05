@@ -1280,6 +1280,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class LogEntry_Registration :
+        IBinaryFactory<LogEntry>,
+        IBinaryOverlayFactory<ILogEntryGetter>
+    {
+        LogEntry IBinaryFactory<LogEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LogEntry.CreateFromBinary(frame, translationParams);
+        ILogEntryGetter IBinaryOverlayFactory<ILogEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LogEntryBinaryOverlay.LogEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

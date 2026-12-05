@@ -1600,6 +1600,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MusicType_Registration :
+        IBinaryFactory<MusicType>,
+        IBinaryOverlayFactory<IMusicTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicType(formKey, release.ToSkyrimRelease());
+        MusicType IBinaryFactory<MusicType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicType.CreateFromBinary(frame, translationParams);
+        IMusicTypeGetter IBinaryOverlayFactory<IMusicTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MusicTypeBinaryOverlay.MusicTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

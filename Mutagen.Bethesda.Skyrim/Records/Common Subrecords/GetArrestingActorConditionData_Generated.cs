@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetArrestingActorConditionData_Registration : IBinaryFactory<GetArrestingActorConditionData>
+    {
+        GetArrestingActorConditionData IBinaryFactory<GetArrestingActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetArrestingActorConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1026,6 +1026,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SurfaceTreePatternSwapInfoComponent_Registration :
+        IBinaryFactory<SurfaceTreePatternSwapInfoComponent>,
+        IBinaryOverlayFactory<ISurfaceTreePatternSwapInfoComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SurfaceTreePatternSwapInfoComponent IBinaryFactory<SurfaceTreePatternSwapInfoComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SurfaceTreePatternSwapInfoComponent.CreateFromBinary(frame, translationParams);
+        ISurfaceTreePatternSwapInfoComponentGetter IBinaryOverlayFactory<ISurfaceTreePatternSwapInfoComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SurfaceTreePatternSwapInfoComponentBinaryOverlay.SurfaceTreePatternSwapInfoComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

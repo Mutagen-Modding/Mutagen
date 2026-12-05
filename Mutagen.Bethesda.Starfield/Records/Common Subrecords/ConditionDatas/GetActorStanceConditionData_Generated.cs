@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetActorStanceConditionData_Registration : IBinaryFactory<GetActorStanceConditionData>
+    {
+        GetActorStanceConditionData IBinaryFactory<GetActorStanceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorStanceConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

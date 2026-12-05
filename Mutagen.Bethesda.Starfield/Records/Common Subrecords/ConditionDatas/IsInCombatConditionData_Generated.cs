@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsInCombatConditionData_Registration : IBinaryFactory<IsInCombatConditionData>
+    {
+        IsInCombatConditionData IBinaryFactory<IsInCombatConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInCombatConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

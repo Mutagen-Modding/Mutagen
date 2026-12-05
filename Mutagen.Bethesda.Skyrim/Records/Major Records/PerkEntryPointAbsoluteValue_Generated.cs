@@ -1068,6 +1068,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PerkEntryPointAbsoluteValue_Registration :
+        IBinaryFactory<PerkEntryPointAbsoluteValue>,
+        IBinaryOverlayFactory<IPerkEntryPointAbsoluteValueGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointAbsoluteValue IBinaryFactory<PerkEntryPointAbsoluteValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAbsoluteValue.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointAbsoluteValueGetter IBinaryOverlayFactory<IPerkEntryPointAbsoluteValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointAbsoluteValueBinaryOverlay.PerkEntryPointAbsoluteValueFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

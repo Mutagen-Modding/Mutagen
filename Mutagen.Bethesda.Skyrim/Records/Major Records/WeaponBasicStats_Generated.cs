@@ -1046,6 +1046,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WeaponBasicStats_Registration :
+        IBinaryFactory<WeaponBasicStats>,
+        IBinaryOverlayFactory<IWeaponBasicStatsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeaponBasicStats IBinaryFactory<WeaponBasicStats>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponBasicStats.CreateFromBinary(frame, translationParams);
+        IWeaponBasicStatsGetter IBinaryOverlayFactory<IWeaponBasicStatsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponBasicStatsBinaryOverlay.WeaponBasicStatsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

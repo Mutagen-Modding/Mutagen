@@ -2219,6 +2219,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Impact_Registration :
+        IBinaryFactory<Impact>,
+        IBinaryOverlayFactory<IImpactGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Impact.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Impact(formKey, release.ToSkyrimRelease());
+        Impact IBinaryFactory<Impact>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Impact.CreateFromBinary(frame, translationParams);
+        IImpactGetter IBinaryOverlayFactory<IImpactGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImpactBinaryOverlay.ImpactFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -6223,6 +6223,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PlacedObject_Registration :
+        IBinaryFactory<PlacedObject>,
+        IBinaryOverlayFactory<IPlacedObjectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToSkyrimRelease());
+        PlacedObject IBinaryFactory<PlacedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObject.CreateFromBinary(frame, translationParams);
+        IPlacedObjectGetter IBinaryOverlayFactory<IPlacedObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectBinaryOverlay.PlacedObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

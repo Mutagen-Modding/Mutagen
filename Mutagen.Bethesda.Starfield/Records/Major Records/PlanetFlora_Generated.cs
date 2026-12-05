@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetFlora_Registration :
+        IBinaryFactory<PlanetFlora>,
+        IBinaryOverlayFactory<IPlanetFloraGetter>
+    {
+        PlanetFlora IBinaryFactory<PlanetFlora>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetFlora.CreateFromBinary(frame, translationParams);
+        IPlanetFloraGetter IBinaryOverlayFactory<IPlanetFloraGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetFloraBinaryOverlay.PlanetFloraFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

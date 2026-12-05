@@ -2301,6 +2301,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Perk_Registration :
+        IBinaryFactory<Perk>,
+        IBinaryOverlayFactory<IPerkGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Perk.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Perk(formKey, release.ToStarfieldRelease());
+        Perk IBinaryFactory<Perk>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Perk.CreateFromBinary(frame, translationParams);
+        IPerkGetter IBinaryOverlayFactory<IPerkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkBinaryOverlay.PerkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

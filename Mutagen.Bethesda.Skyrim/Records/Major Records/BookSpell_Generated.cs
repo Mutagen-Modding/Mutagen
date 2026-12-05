@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class BookSpell_Registration :
+        IBinaryFactory<BookSpell>,
+        IBinaryOverlayFactory<IBookSpellGetter>
+    {
+        BookSpell IBinaryFactory<BookSpell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookSpell.CreateFromBinary(frame, translationParams);
+        IBookSpellGetter IBinaryOverlayFactory<IBookSpellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BookSpellBinaryOverlay.BookSpellFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

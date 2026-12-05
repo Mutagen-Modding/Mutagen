@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetOffersServicesNowConditionData_Registration : IBinaryFactory<GetOffersServicesNowConditionData>
+    {
+        GetOffersServicesNowConditionData IBinaryFactory<GetOffersServicesNowConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetOffersServicesNowConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

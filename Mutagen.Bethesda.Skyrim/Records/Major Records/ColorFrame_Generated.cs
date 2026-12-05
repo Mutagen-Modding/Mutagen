@@ -982,6 +982,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ColorFrame_Registration :
+        IBinaryFactory<ColorFrame>,
+        IBinaryOverlayFactory<IColorFrameGetter>
+    {
+        ColorFrame IBinaryFactory<ColorFrame>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ColorFrame.CreateFromBinary(frame, translationParams);
+        IColorFrameGetter IBinaryOverlayFactory<IColorFrameGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ColorFrameBinaryOverlay.ColorFrameFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

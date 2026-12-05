@@ -1092,6 +1092,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class GetEventData_Registration :
+        IBinaryFactory<GetEventData>,
+        IBinaryOverlayFactory<IGetEventDataGetter>
+    {
+        GetEventData IBinaryFactory<GetEventData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetEventData.CreateFromBinary(frame, translationParams);
+        IGetEventDataGetter IBinaryOverlayFactory<IGetEventDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GetEventDataBinaryOverlay.GetEventDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

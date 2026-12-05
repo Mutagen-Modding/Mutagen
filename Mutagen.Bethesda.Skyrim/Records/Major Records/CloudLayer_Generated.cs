@@ -1247,6 +1247,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CloudLayer_Registration :
+        IBinaryFactory<CloudLayer>,
+        IBinaryOverlayFactory<ICloudLayerGetter>
+    {
+        CloudLayer IBinaryFactory<CloudLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CloudLayer.CreateFromBinary(frame, translationParams);
+        ICloudLayerGetter IBinaryOverlayFactory<ICloudLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CloudLayerBinaryOverlay.CloudLayerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

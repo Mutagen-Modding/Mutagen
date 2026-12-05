@@ -1257,6 +1257,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ImageSpaceDepthOfField_Registration :
+        IBinaryFactory<ImageSpaceDepthOfField>,
+        IBinaryOverlayFactory<IImageSpaceDepthOfFieldGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ImageSpaceDepthOfField IBinaryFactory<ImageSpaceDepthOfField>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceDepthOfField.CreateFromBinary(frame, translationParams);
+        IImageSpaceDepthOfFieldGetter IBinaryOverlayFactory<IImageSpaceDepthOfFieldGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceDepthOfFieldBinaryOverlay.ImageSpaceDepthOfFieldFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

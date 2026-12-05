@@ -2518,6 +2518,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Scene_Registration :
+        IBinaryFactory<Scene>,
+        IBinaryOverlayFactory<ISceneGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Scene.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scene(formKey, release.ToSkyrimRelease());
+        Scene IBinaryFactory<Scene>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Scene.CreateFromBinary(frame, translationParams);
+        ISceneGetter IBinaryOverlayFactory<ISceneGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneBinaryOverlay.SceneFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

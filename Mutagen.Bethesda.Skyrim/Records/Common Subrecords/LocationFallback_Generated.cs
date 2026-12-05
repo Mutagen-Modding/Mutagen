@@ -1009,6 +1009,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocationFallback_Registration :
+        IBinaryFactory<LocationFallback>,
+        IBinaryOverlayFactory<ILocationFallbackGetter>
+    {
+        LocationFallback IBinaryFactory<LocationFallback>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationFallback.CreateFromBinary(frame, translationParams);
+        ILocationFallbackGetter IBinaryOverlayFactory<ILocationFallbackGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationFallbackBinaryOverlay.LocationFallbackFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

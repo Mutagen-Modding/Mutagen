@@ -1009,6 +1009,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class HolotapeProgram_Registration :
+        IBinaryFactory<HolotapeProgram>,
+        IBinaryOverlayFactory<IHolotapeProgramGetter>
+    {
+        HolotapeProgram IBinaryFactory<HolotapeProgram>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HolotapeProgram.CreateFromBinary(frame, translationParams);
+        IHolotapeProgramGetter IBinaryOverlayFactory<IHolotapeProgramGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HolotapeProgramBinaryOverlay.HolotapeProgramFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

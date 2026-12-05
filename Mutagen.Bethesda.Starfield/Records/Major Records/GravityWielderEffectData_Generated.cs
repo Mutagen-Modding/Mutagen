@@ -1282,6 +1282,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GravityWielderEffectData_Registration :
+        IBinaryFactory<GravityWielderEffectData>,
+        IBinaryOverlayFactory<IGravityWielderEffectDataGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GravityWielderEffectData.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GravityWielderEffectData(formKey, release.ToStarfieldRelease());
+        GravityWielderEffectData IBinaryFactory<GravityWielderEffectData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GravityWielderEffectData.CreateFromBinary(frame, translationParams);
+        IGravityWielderEffectDataGetter IBinaryOverlayFactory<IGravityWielderEffectDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GravityWielderEffectDataBinaryOverlay.GravityWielderEffectDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

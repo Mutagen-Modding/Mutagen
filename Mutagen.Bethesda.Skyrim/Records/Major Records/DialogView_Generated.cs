@@ -1740,6 +1740,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class DialogView_Registration :
+        IBinaryFactory<DialogView>,
+        IBinaryOverlayFactory<IDialogViewGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DialogView.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogView(formKey, release.ToSkyrimRelease());
+        DialogView IBinaryFactory<DialogView>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogView.CreateFromBinary(frame, translationParams);
+        IDialogViewGetter IBinaryOverlayFactory<IDialogViewGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogViewBinaryOverlay.DialogViewFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

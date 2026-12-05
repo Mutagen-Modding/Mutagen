@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class MapData_Registration :
+        IBinaryFactory<MapData>,
+        IBinaryOverlayFactory<IMapDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        MapData IBinaryFactory<MapData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MapData.CreateFromBinary(frame, translationParams);
+        IMapDataGetter IBinaryOverlayFactory<IMapDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MapDataBinaryOverlay.MapDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

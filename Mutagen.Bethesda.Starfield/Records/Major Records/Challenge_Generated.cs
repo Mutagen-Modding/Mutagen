@@ -1430,6 +1430,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Challenge_Registration :
+        IBinaryFactory<Challenge>,
+        IBinaryOverlayFactory<IChallengeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Challenge.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Challenge(formKey, release.ToStarfieldRelease());
+        Challenge IBinaryFactory<Challenge>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Challenge.CreateFromBinary(frame, translationParams);
+        IChallengeGetter IBinaryOverlayFactory<IChallengeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ChallengeBinaryOverlay.ChallengeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

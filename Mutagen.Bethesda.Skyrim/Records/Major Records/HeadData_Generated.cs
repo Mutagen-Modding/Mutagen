@@ -2060,6 +2060,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class HeadData_Registration :
+        IBinaryFactory<HeadData>,
+        IBinaryOverlayFactory<IHeadDataGetter>
+    {
+        HeadData IBinaryFactory<HeadData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadData.CreateFromBinary(frame, translationParams);
+        IHeadDataGetter IBinaryOverlayFactory<IHeadDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadDataBinaryOverlay.HeadDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

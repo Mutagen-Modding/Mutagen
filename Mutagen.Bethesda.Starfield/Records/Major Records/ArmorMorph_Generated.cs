@@ -1021,6 +1021,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ArmorMorph_Registration :
+        IBinaryFactory<ArmorMorph>,
+        IBinaryOverlayFactory<IArmorMorphGetter>
+    {
+        ArmorMorph IBinaryFactory<ArmorMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorMorph.CreateFromBinary(frame, translationParams);
+        IArmorMorphGetter IBinaryOverlayFactory<IArmorMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorMorphBinaryOverlay.ArmorMorphFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

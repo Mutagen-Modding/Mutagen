@@ -6903,6 +6903,5 @@
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
     <Compile Include="StarfieldGameModule_Generated.cs" />
-    <Compile Include="StarfieldRegistrationCapabilities_Generated.cs" />
   </ItemGroup>
 </Project>

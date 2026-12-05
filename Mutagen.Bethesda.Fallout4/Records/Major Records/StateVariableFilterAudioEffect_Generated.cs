@@ -1059,6 +1059,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class StateVariableFilterAudioEffect_Registration :
+        IBinaryFactory<StateVariableFilterAudioEffect>,
+        IBinaryOverlayFactory<IStateVariableFilterAudioEffectGetter>
+    {
+        StateVariableFilterAudioEffect IBinaryFactory<StateVariableFilterAudioEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StateVariableFilterAudioEffect.CreateFromBinary(frame, translationParams);
+        IStateVariableFilterAudioEffectGetter IBinaryOverlayFactory<IStateVariableFilterAudioEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StateVariableFilterAudioEffectBinaryOverlay.StateVariableFilterAudioEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

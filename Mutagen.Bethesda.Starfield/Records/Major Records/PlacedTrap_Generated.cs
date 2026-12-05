@@ -1475,6 +1475,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedTrap_Registration :
+        IBinaryFactory<PlacedTrap>,
+        IBinaryOverlayFactory<IPlacedTrapGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedTrap.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedTrap(formKey, release.ToStarfieldRelease());
+        PlacedTrap IBinaryFactory<PlacedTrap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedTrap.CreateFromBinary(frame, translationParams);
+        IPlacedTrapGetter IBinaryOverlayFactory<IPlacedTrapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedTrapBinaryOverlay.PlacedTrapFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

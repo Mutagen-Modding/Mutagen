@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsStartingActionConditionData_Registration : IBinaryFactory<IsStartingActionConditionData>
+    {
+        IsStartingActionConditionData IBinaryFactory<IsStartingActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsStartingActionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

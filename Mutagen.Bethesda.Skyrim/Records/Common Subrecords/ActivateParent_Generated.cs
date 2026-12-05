@@ -1009,6 +1009,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ActivateParent_Registration :
+        IBinaryFactory<ActivateParent>,
+        IBinaryOverlayFactory<IActivateParentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ActivateParent IBinaryFactory<ActivateParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActivateParent.CreateFromBinary(frame, translationParams);
+        IActivateParentGetter IBinaryOverlayFactory<IActivateParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActivateParentBinaryOverlay.ActivateParentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

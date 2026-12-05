@@ -1457,6 +1457,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NpcAIData_Registration :
+        IBinaryFactory<NpcAIData>,
+        IBinaryOverlayFactory<INpcAIDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcAIData IBinaryFactory<NpcAIData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcAIData.CreateFromBinary(frame, translationParams);
+        INpcAIDataGetter IBinaryOverlayFactory<INpcAIDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcAIDataBinaryOverlay.NpcAIDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -2003,6 +2003,24 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WorldspaceBlock_Registration :
+        IBinaryFactory<WorldspaceBlock>,
+        IBinaryOverlayFactory<IWorldspaceBlockGetter>,
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => WorldspaceBlock.GrupRecordType;
+        WorldspaceBlock IBinaryFactory<WorldspaceBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceBlock.CreateFromBinary(frame, translationParams);
+        IWorldspaceBlockGetter IBinaryOverlayFactory<IWorldspaceBlockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceBlockBinaryOverlay.WorldspaceBlockFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1270,6 +1270,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DisplayCaseComponent_Registration :
+        IBinaryFactory<DisplayCaseComponent>,
+        IBinaryOverlayFactory<IDisplayCaseComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DisplayCaseComponent IBinaryFactory<DisplayCaseComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DisplayCaseComponent.CreateFromBinary(frame, translationParams);
+        IDisplayCaseComponentGetter IBinaryOverlayFactory<IDisplayCaseComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DisplayCaseComponentBinaryOverlay.DisplayCaseComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

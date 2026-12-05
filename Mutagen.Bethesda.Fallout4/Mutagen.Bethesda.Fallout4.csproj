@@ -2512,7 +2512,6 @@
       <DependentUpon>ExtraData.xml</DependentUpon>
     </Compile>
     <Compile Include="Fallout4GameModule_Generated.cs" />
-    <Compile Include="Fallout4RegistrationCapabilities_Generated.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />

@@ -1239,6 +1239,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class RegionGrasses_Registration :
+        IBinaryFactory<RegionGrasses>,
+        IBinaryOverlayFactory<IRegionGrassesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionGrasses IBinaryFactory<RegionGrasses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrasses.CreateFromBinary(frame, translationParams);
+        IRegionGrassesGetter IBinaryOverlayFactory<IRegionGrassesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionGrassesBinaryOverlay.RegionGrassesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

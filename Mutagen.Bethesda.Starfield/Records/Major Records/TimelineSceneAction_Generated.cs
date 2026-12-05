@@ -1246,6 +1246,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TimelineSceneAction_Registration :
+        IBinaryFactory<TimelineSceneAction>,
+        IBinaryOverlayFactory<ITimelineSceneActionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TimelineSceneAction IBinaryFactory<TimelineSceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TimelineSceneAction.CreateFromBinary(frame, translationParams);
+        ITimelineSceneActionGetter IBinaryOverlayFactory<ITimelineSceneActionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TimelineSceneActionBinaryOverlay.TimelineSceneActionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

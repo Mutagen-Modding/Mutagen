@@ -1940,6 +1940,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FormList_Registration :
+        IBinaryFactory<FormList>,
+        IBinaryOverlayFactory<IFormListGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => FormList.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FormList(formKey, release.ToStarfieldRelease());
+        FormList IBinaryFactory<FormList>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FormList.CreateFromBinary(frame, translationParams);
+        IFormListGetter IBinaryOverlayFactory<IFormListGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FormListBinaryOverlay.FormListFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

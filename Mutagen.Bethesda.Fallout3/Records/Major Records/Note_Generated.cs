@@ -2170,6 +2170,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Note_Registration :
+        IBinaryFactory<Note>,
+        IBinaryOverlayFactory<INoteGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Note.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Note(formKey, release.ToFallout3Release());
+        Note IBinaryFactory<Note>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Note.CreateFromBinary(frame, translationParams);
+        INoteGetter IBinaryOverlayFactory<INoteGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteBinaryOverlay.NoteFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

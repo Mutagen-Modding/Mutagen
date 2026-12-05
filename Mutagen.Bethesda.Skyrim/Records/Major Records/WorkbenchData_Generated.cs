@@ -998,6 +998,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WorkbenchData_Registration :
+        IBinaryFactory<WorkbenchData>,
+        IBinaryOverlayFactory<IWorkbenchDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorkbenchData IBinaryFactory<WorkbenchData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorkbenchData.CreateFromBinary(frame, translationParams);
+        IWorkbenchDataGetter IBinaryOverlayFactory<IWorkbenchDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorkbenchDataBinaryOverlay.WorkbenchDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

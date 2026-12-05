@@ -1447,6 +1447,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Eyes_Registration :
+        IBinaryFactory<Eyes>,
+        IBinaryOverlayFactory<IEyesGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Eyes.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Eyes(formKey, release.ToFallout3Release());
+        Eyes IBinaryFactory<Eyes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Eyes.CreateFromBinary(frame, translationParams);
+        IEyesGetter IBinaryOverlayFactory<IEyesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EyesBinaryOverlay.EyesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

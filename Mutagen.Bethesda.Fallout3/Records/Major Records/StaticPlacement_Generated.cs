@@ -1035,6 +1035,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class StaticPlacement_Registration :
+        IBinaryFactory<StaticPlacement>,
+        IBinaryOverlayFactory<IStaticPlacementGetter>
+    {
+        StaticPlacement IBinaryFactory<StaticPlacement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StaticPlacement.CreateFromBinary(frame, translationParams);
+        IStaticPlacementGetter IBinaryOverlayFactory<IStaticPlacementGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StaticPlacementBinaryOverlay.StaticPlacementFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

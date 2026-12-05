@@ -1233,6 +1233,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ChargenAndSkintones_Registration :
+        IBinaryFactory<ChargenAndSkintones>,
+        IBinaryOverlayFactory<IChargenAndSkintonesGetter>
+    {
+        ChargenAndSkintones IBinaryFactory<ChargenAndSkintones>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ChargenAndSkintones.CreateFromBinary(frame, translationParams);
+        IChargenAndSkintonesGetter IBinaryOverlayFactory<IChargenAndSkintonesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ChargenAndSkintonesBinaryOverlay.ChargenAndSkintonesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1618,6 +1618,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Miscellaneous_Registration :
+        IBinaryFactory<Miscellaneous>,
+        IBinaryOverlayFactory<IMiscellaneousGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Miscellaneous.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Miscellaneous(formKey, release.ToOblivionRelease());
+        Miscellaneous IBinaryFactory<Miscellaneous>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Miscellaneous.CreateFromBinary(frame, translationParams);
+        IMiscellaneousGetter IBinaryOverlayFactory<IMiscellaneousGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MiscellaneousBinaryOverlay.MiscellaneousFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

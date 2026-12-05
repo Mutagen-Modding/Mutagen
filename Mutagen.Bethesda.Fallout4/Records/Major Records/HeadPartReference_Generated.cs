@@ -1015,6 +1015,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class HeadPartReference_Registration :
+        IBinaryFactory<HeadPartReference>,
+        IBinaryOverlayFactory<IHeadPartReferenceGetter>
+    {
+        HeadPartReference IBinaryFactory<HeadPartReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPartReference.CreateFromBinary(frame, translationParams);
+        IHeadPartReferenceGetter IBinaryOverlayFactory<IHeadPartReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadPartReferenceBinaryOverlay.HeadPartReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class OffsetRotation_Registration :
+        IBinaryFactory<OffsetRotation>,
+        IBinaryOverlayFactory<IOffsetRotationGetter>
+    {
+        OffsetRotation IBinaryFactory<OffsetRotation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => OffsetRotation.CreateFromBinary(frame, translationParams);
+        IOffsetRotationGetter IBinaryOverlayFactory<IOffsetRotationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => OffsetRotationBinaryOverlay.OffsetRotationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

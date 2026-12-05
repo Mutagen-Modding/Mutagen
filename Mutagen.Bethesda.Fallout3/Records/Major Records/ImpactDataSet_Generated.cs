@@ -1984,6 +1984,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ImpactDataSet_Registration :
+        IBinaryFactory<ImpactDataSet>,
+        IBinaryOverlayFactory<IImpactDataSetGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ImpactDataSet.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImpactDataSet(formKey, release.ToFallout3Release());
+        ImpactDataSet IBinaryFactory<ImpactDataSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImpactDataSet.CreateFromBinary(frame, translationParams);
+        IImpactDataSetGetter IBinaryOverlayFactory<IImpactDataSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImpactDataSetBinaryOverlay.ImpactDataSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

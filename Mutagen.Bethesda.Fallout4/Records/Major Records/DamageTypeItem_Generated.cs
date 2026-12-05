@@ -1018,6 +1018,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DamageTypeItem_Registration :
+        IBinaryFactory<DamageTypeItem>,
+        IBinaryOverlayFactory<IDamageTypeItemGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DamageTypeItem IBinaryFactory<DamageTypeItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DamageTypeItem.CreateFromBinary(frame, translationParams);
+        IDamageTypeItemGetter IBinaryOverlayFactory<IDamageTypeItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DamageTypeItemBinaryOverlay.DamageTypeItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

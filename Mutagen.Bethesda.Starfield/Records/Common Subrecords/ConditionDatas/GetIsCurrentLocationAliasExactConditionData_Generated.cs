@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetIsCurrentLocationAliasExactConditionData_Registration : IBinaryFactory<GetIsCurrentLocationAliasExactConditionData>
+    {
+        GetIsCurrentLocationAliasExactConditionData IBinaryFactory<GetIsCurrentLocationAliasExactConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCurrentLocationAliasExactConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

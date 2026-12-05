@@ -1185,6 +1185,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AreaLight_Registration :
+        IBinaryFactory<AreaLight>,
+        IBinaryOverlayFactory<IAreaLightGetter>
+    {
+        AreaLight IBinaryFactory<AreaLight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AreaLight.CreateFromBinary(frame, translationParams);
+        IAreaLightGetter IBinaryOverlayFactory<IAreaLightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AreaLightBinaryOverlay.AreaLightFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

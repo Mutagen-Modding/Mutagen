@@ -1233,6 +1233,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ModelBodyTexture_Registration :
+        IBinaryFactory<ModelBodyTexture>,
+        IBinaryOverlayFactory<IModelBodyTextureGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ModelBodyTexture IBinaryFactory<ModelBodyTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ModelBodyTexture.CreateFromBinary(frame, translationParams);
+        IModelBodyTextureGetter IBinaryOverlayFactory<IModelBodyTextureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ModelBodyTextureBinaryOverlay.ModelBodyTextureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

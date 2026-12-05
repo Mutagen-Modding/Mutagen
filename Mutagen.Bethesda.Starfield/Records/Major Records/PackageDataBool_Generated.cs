@@ -982,6 +982,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PackageDataBool_Registration :
+        IBinaryFactory<PackageDataBool>,
+        IBinaryOverlayFactory<IPackageDataBoolGetter>
+    {
+        PackageDataBool IBinaryFactory<PackageDataBool>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataBool.CreateFromBinary(frame, translationParams);
+        IPackageDataBoolGetter IBinaryOverlayFactory<IPackageDataBoolGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageDataBoolBinaryOverlay.PackageDataBoolFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

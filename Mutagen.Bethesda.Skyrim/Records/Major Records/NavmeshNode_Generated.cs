@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class NavmeshNode_Registration :
+        IBinaryFactory<NavmeshNode>,
+        IBinaryOverlayFactory<INavmeshNodeGetter>
+    {
+        NavmeshNode IBinaryFactory<NavmeshNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshNode.CreateFromBinary(frame, translationParams);
+        INavmeshNodeGetter IBinaryOverlayFactory<INavmeshNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshNodeBinaryOverlay.NavmeshNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

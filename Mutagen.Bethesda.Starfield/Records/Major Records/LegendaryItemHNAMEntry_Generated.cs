@@ -1049,6 +1049,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LegendaryItemHNAMEntry_Registration :
+        IBinaryFactory<LegendaryItemHNAMEntry>,
+        IBinaryOverlayFactory<ILegendaryItemHNAMEntryGetter>
+    {
+        LegendaryItemHNAMEntry IBinaryFactory<LegendaryItemHNAMEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LegendaryItemHNAMEntry.CreateFromBinary(frame, translationParams);
+        ILegendaryItemHNAMEntryGetter IBinaryOverlayFactory<ILegendaryItemHNAMEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LegendaryItemHNAMEntryBinaryOverlay.LegendaryItemHNAMEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

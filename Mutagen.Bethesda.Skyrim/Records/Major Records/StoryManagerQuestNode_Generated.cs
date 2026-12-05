@@ -1715,6 +1715,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class StoryManagerQuestNode_Registration :
+        IBinaryFactory<StoryManagerQuestNode>,
+        IBinaryOverlayFactory<IStoryManagerQuestNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerQuestNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerQuestNode(formKey, release.ToSkyrimRelease());
+        StoryManagerQuestNode IBinaryFactory<StoryManagerQuestNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerQuestNode.CreateFromBinary(frame, translationParams);
+        IStoryManagerQuestNodeGetter IBinaryOverlayFactory<IStoryManagerQuestNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StoryManagerQuestNodeBinaryOverlay.StoryManagerQuestNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

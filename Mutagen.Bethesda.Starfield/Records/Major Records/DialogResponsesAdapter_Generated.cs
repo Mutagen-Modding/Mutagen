@@ -1047,6 +1047,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DialogResponsesAdapter_Registration :
+        IBinaryFactory<DialogResponsesAdapter>,
+        IBinaryOverlayFactory<IDialogResponsesAdapterGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DialogResponsesAdapter IBinaryFactory<DialogResponsesAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponsesAdapter.CreateFromBinary(frame, translationParams);
+        IDialogResponsesAdapterGetter IBinaryOverlayFactory<IDialogResponsesAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponsesAdapterBinaryOverlay.DialogResponsesAdapterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

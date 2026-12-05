@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcRaceOverrideUnarmedWeapon_Registration :
+        IBinaryFactory<NpcRaceOverrideUnarmedWeapon>,
+        IBinaryOverlayFactory<INpcRaceOverrideUnarmedWeaponGetter>
+    {
+        NpcRaceOverrideUnarmedWeapon IBinaryFactory<NpcRaceOverrideUnarmedWeapon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideUnarmedWeapon.CreateFromBinary(frame, translationParams);
+        INpcRaceOverrideUnarmedWeaponGetter IBinaryOverlayFactory<INpcRaceOverrideUnarmedWeaponGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideUnarmedWeaponBinaryOverlay.NpcRaceOverrideUnarmedWeaponFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

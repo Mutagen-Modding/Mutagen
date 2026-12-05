@@ -982,6 +982,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MaterialPropertyComponent_Registration :
+        IBinaryFactory<MaterialPropertyComponent>,
+        IBinaryOverlayFactory<IMaterialPropertyComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        MaterialPropertyComponent IBinaryFactory<MaterialPropertyComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MaterialPropertyComponent.CreateFromBinary(frame, translationParams);
+        IMaterialPropertyComponentGetter IBinaryOverlayFactory<IMaterialPropertyComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MaterialPropertyComponentBinaryOverlay.MaterialPropertyComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

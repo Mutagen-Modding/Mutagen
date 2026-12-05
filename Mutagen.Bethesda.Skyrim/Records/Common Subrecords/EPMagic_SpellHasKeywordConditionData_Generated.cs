@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EPMagic_SpellHasKeywordConditionData_Registration : IBinaryFactory<EPMagic_SpellHasKeywordConditionData>
+    {
+        EPMagic_SpellHasKeywordConditionData IBinaryFactory<EPMagic_SpellHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPMagic_SpellHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

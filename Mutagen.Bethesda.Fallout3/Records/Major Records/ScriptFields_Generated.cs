@@ -1426,6 +1426,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ScriptFields_Registration :
+        IBinaryFactory<ScriptFields>,
+        IBinaryOverlayFactory<IScriptFieldsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ScriptFields IBinaryFactory<ScriptFields>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFields.CreateFromBinary(frame, translationParams);
+        IScriptFieldsGetter IBinaryOverlayFactory<IScriptFieldsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptFieldsBinaryOverlay.ScriptFieldsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

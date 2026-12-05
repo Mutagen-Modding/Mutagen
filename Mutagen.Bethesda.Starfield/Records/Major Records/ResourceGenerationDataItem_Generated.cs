@@ -1018,6 +1018,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ResourceGenerationDataItem_Registration :
+        IBinaryFactory<ResourceGenerationDataItem>,
+        IBinaryOverlayFactory<IResourceGenerationDataItemGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ResourceGenerationDataItem IBinaryFactory<ResourceGenerationDataItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ResourceGenerationDataItem.CreateFromBinary(frame, translationParams);
+        IResourceGenerationDataItemGetter IBinaryOverlayFactory<IResourceGenerationDataItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ResourceGenerationDataItemBinaryOverlay.ResourceGenerationDataItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetLockedConditionData_Registration : IBinaryFactory<GetLockedConditionData>
+    {
+        GetLockedConditionData IBinaryFactory<GetLockedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLockedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

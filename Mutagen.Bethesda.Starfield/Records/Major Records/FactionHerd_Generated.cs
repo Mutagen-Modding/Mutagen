@@ -1145,6 +1145,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FactionHerd_Registration :
+        IBinaryFactory<FactionHerd>,
+        IBinaryOverlayFactory<IFactionHerdGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FactionHerd IBinaryFactory<FactionHerd>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FactionHerd.CreateFromBinary(frame, translationParams);
+        IFactionHerdGetter IBinaryOverlayFactory<IFactionHerdGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FactionHerdBinaryOverlay.FactionHerdFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

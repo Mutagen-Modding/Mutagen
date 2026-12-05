@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetCurrentAIProcedureConditionData_Registration : IBinaryFactory<GetCurrentAIProcedureConditionData>
+    {
+        GetCurrentAIProcedureConditionData IBinaryFactory<GetCurrentAIProcedureConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentAIProcedureConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

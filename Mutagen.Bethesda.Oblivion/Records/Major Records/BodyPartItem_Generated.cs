@@ -1001,6 +1001,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class BodyPartItem_Registration :
+        IBinaryFactory<BodyPartItem>,
+        IBinaryOverlayFactory<IBodyPartItemGetter>
+    {
+        BodyPartItem IBinaryFactory<BodyPartItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyPartItem.CreateFromBinary(frame, translationParams);
+        IBodyPartItemGetter IBinaryOverlayFactory<IBodyPartItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyPartItemBinaryOverlay.BodyPartItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

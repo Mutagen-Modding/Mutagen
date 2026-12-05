@@ -21909,6 +21909,14 @@ namespace Mutagen.Bethesda.Fallout4
     }
 
 }
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Fallout4Mod_Registration : ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    }
+}
+
 #endregion
 
 #region Binary Translation

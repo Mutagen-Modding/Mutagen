@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class LocationKeyword_Registration :
+        IBinaryFactory<LocationKeyword>,
+        IBinaryOverlayFactory<ILocationKeywordGetter>
+    {
+        LocationKeyword IBinaryFactory<LocationKeyword>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationKeyword.CreateFromBinary(frame, translationParams);
+        ILocationKeywordGetter IBinaryOverlayFactory<ILocationKeywordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationKeywordBinaryOverlay.LocationKeywordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

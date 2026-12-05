@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetTotalPersuasionNumberConditionData_Registration : IBinaryFactory<GetTotalPersuasionNumberConditionData>
+    {
+        GetTotalPersuasionNumberConditionData IBinaryFactory<GetTotalPersuasionNumberConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTotalPersuasionNumberConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

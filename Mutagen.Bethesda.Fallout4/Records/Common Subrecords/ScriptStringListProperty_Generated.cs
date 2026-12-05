@@ -1075,6 +1075,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ScriptStringListProperty_Registration :
+        IBinaryFactory<ScriptStringListProperty>,
+        IBinaryOverlayFactory<IScriptStringListPropertyGetter>
+    {
+        ScriptStringListProperty IBinaryFactory<ScriptStringListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptStringListProperty.CreateFromBinary(frame, translationParams);
+        IScriptStringListPropertyGetter IBinaryOverlayFactory<IScriptStringListPropertyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptStringListPropertyBinaryOverlay.ScriptStringListPropertyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

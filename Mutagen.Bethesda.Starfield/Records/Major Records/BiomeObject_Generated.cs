@@ -1017,6 +1017,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeObject_Registration :
+        IBinaryFactory<BiomeObject>,
+        IBinaryOverlayFactory<IBiomeObjectGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BiomeObject IBinaryFactory<BiomeObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeObject.CreateFromBinary(frame, translationParams);
+        IBiomeObjectGetter IBinaryOverlayFactory<IBiomeObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeObjectBinaryOverlay.BiomeObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

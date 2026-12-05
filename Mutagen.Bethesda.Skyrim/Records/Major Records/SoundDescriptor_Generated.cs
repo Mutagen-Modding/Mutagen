@@ -2256,6 +2256,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SoundDescriptor_Registration :
+        IBinaryFactory<SoundDescriptor>,
+        IBinaryOverlayFactory<ISoundDescriptorGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SoundDescriptor.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundDescriptor(formKey, release.ToSkyrimRelease());
+        SoundDescriptor IBinaryFactory<SoundDescriptor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundDescriptor.CreateFromBinary(frame, translationParams);
+        ISoundDescriptorGetter IBinaryOverlayFactory<ISoundDescriptorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundDescriptorBinaryOverlay.SoundDescriptorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

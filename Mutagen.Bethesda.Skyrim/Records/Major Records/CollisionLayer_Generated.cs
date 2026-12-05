@@ -1669,6 +1669,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CollisionLayer_Registration :
+        IBinaryFactory<CollisionLayer>,
+        IBinaryOverlayFactory<ICollisionLayerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CollisionLayer.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CollisionLayer(formKey, release.ToSkyrimRelease());
+        CollisionLayer IBinaryFactory<CollisionLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CollisionLayer.CreateFromBinary(frame, translationParams);
+        ICollisionLayerGetter IBinaryOverlayFactory<ICollisionLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CollisionLayerBinaryOverlay.CollisionLayerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

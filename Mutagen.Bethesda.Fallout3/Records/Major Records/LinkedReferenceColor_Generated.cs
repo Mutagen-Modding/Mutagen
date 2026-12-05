@@ -993,6 +993,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class LinkedReferenceColor_Registration :
+        IBinaryFactory<LinkedReferenceColor>,
+        IBinaryOverlayFactory<ILinkedReferenceColorGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LinkedReferenceColor IBinaryFactory<LinkedReferenceColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedReferenceColor.CreateFromBinary(frame, translationParams);
+        ILinkedReferenceColorGetter IBinaryOverlayFactory<ILinkedReferenceColorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedReferenceColorBinaryOverlay.LinkedReferenceColorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

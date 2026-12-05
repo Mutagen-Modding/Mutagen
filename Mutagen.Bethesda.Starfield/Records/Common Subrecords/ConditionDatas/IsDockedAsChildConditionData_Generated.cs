@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsDockedAsChildConditionData_Registration : IBinaryFactory<IsDockedAsChildConditionData>
+    {
+        IsDockedAsChildConditionData IBinaryFactory<IsDockedAsChildConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsDockedAsChildConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

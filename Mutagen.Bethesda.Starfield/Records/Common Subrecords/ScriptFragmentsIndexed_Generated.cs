@@ -1188,6 +1188,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ScriptFragmentsIndexed_Registration :
+        IBinaryFactory<ScriptFragmentsIndexed>,
+        IBinaryOverlayFactory<IScriptFragmentsIndexedGetter>
+    {
+        ScriptFragmentsIndexed IBinaryFactory<ScriptFragmentsIndexed>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFragmentsIndexed.CreateFromBinary(frame, translationParams);
+        IScriptFragmentsIndexedGetter IBinaryOverlayFactory<IScriptFragmentsIndexedGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptFragmentsIndexedBinaryOverlay.ScriptFragmentsIndexedFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

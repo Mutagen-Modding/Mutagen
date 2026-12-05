@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetRefTypeAliveCountConditionData_Registration : IBinaryFactory<GetRefTypeAliveCountConditionData>
+    {
+        GetRefTypeAliveCountConditionData IBinaryFactory<GetRefTypeAliveCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetRefTypeAliveCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetTimeDeadConditionData_Registration : IBinaryFactory<GetTimeDeadConditionData>
+    {
+        GetTimeDeadConditionData IBinaryFactory<GetTimeDeadConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTimeDeadConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

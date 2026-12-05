@@ -1072,6 +1072,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpaceshipWeaponBindingsComponent_Registration :
+        IBinaryFactory<SpaceshipWeaponBindingsComponent>,
+        IBinaryOverlayFactory<ISpaceshipWeaponBindingsComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SpaceshipWeaponBindingsComponent IBinaryFactory<SpaceshipWeaponBindingsComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpaceshipWeaponBindingsComponent.CreateFromBinary(frame, translationParams);
+        ISpaceshipWeaponBindingsComponentGetter IBinaryOverlayFactory<ISpaceshipWeaponBindingsComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpaceshipWeaponBindingsComponentBinaryOverlay.SpaceshipWeaponBindingsComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

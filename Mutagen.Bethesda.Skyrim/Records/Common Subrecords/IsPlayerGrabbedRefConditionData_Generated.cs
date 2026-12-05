@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsPlayerGrabbedRefConditionData_Registration : IBinaryFactory<IsPlayerGrabbedRefConditionData>
+    {
+        IsPlayerGrabbedRefConditionData IBinaryFactory<IsPlayerGrabbedRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerGrabbedRefConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

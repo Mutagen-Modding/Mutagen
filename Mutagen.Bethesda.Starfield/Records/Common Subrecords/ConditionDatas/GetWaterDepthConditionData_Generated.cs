@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetWaterDepthConditionData_Registration : IBinaryFactory<GetWaterDepthConditionData>
+    {
+        GetWaterDepthConditionData IBinaryFactory<GetWaterDepthConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWaterDepthConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

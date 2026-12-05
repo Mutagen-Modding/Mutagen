@@ -1422,6 +1422,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WeatherSetting_Registration :
+        IBinaryFactory<WeatherSetting>,
+        IBinaryOverlayFactory<IWeatherSettingGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => WeatherSetting.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WeatherSetting(formKey, release.ToStarfieldRelease());
+        WeatherSetting IBinaryFactory<WeatherSetting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherSetting.CreateFromBinary(frame, translationParams);
+        IWeatherSettingGetter IBinaryOverlayFactory<IWeatherSettingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherSettingBinaryOverlay.WeatherSettingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

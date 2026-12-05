@@ -957,6 +957,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NoteProgram_Registration :
+        IBinaryFactory<NoteProgram>,
+        IBinaryOverlayFactory<INoteProgramGetter>
+    {
+        NoteProgram IBinaryFactory<NoteProgram>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NoteProgram.CreateFromBinary(frame, translationParams);
+        INoteProgramGetter IBinaryOverlayFactory<INoteProgramGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteProgramBinaryOverlay.NoteProgramFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsRecoilingConditionData_Registration : IBinaryFactory<IsRecoilingConditionData>
+    {
+        IsRecoilingConditionData IBinaryFactory<IsRecoilingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRecoilingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

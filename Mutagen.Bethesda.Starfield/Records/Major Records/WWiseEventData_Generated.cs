@@ -1526,6 +1526,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WWiseEventData_Registration :
+        IBinaryFactory<WWiseEventData>,
+        IBinaryOverlayFactory<IWWiseEventDataGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => WWiseEventData.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WWiseEventData(formKey, release.ToStarfieldRelease());
+        WWiseEventData IBinaryFactory<WWiseEventData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WWiseEventData.CreateFromBinary(frame, translationParams);
+        IWWiseEventDataGetter IBinaryOverlayFactory<IWWiseEventDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WWiseEventDataBinaryOverlay.WWiseEventDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

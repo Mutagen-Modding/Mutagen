@@ -1119,6 +1119,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class CreatureSound_Registration :
+        IBinaryFactory<CreatureSound>,
+        IBinaryOverlayFactory<ICreatureSoundGetter>
+    {
+        CreatureSound IBinaryFactory<CreatureSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureSound.CreateFromBinary(frame, translationParams);
+        ICreatureSoundGetter IBinaryOverlayFactory<ICreatureSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureSoundBinaryOverlay.CreatureSoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

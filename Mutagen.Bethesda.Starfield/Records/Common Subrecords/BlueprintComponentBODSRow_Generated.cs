@@ -1047,6 +1047,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BlueprintComponentBODSRow_Registration :
+        IBinaryFactory<BlueprintComponentBODSRow>,
+        IBinaryOverlayFactory<IBlueprintComponentBODSRowGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BlueprintComponentBODSRow IBinaryFactory<BlueprintComponentBODSRow>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BlueprintComponentBODSRow.CreateFromBinary(frame, translationParams);
+        IBlueprintComponentBODSRowGetter IBinaryOverlayFactory<IBlueprintComponentBODSRowGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BlueprintComponentBODSRowBinaryOverlay.BlueprintComponentBODSRowFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

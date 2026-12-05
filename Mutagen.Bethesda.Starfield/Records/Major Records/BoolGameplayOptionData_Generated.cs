@@ -1024,6 +1024,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BoolGameplayOptionData_Registration :
+        IBinaryFactory<BoolGameplayOptionData>,
+        IBinaryOverlayFactory<IBoolGameplayOptionDataGetter>
+    {
+        BoolGameplayOptionData IBinaryFactory<BoolGameplayOptionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BoolGameplayOptionData.CreateFromBinary(frame, translationParams);
+        IBoolGameplayOptionDataGetter IBinaryOverlayFactory<IBoolGameplayOptionDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoolGameplayOptionDataBinaryOverlay.BoolGameplayOptionDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

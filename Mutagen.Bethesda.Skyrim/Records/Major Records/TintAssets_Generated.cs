@@ -1339,6 +1339,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class TintAssets_Registration :
+        IBinaryFactory<TintAssets>,
+        IBinaryOverlayFactory<ITintAssetsGetter>
+    {
+        TintAssets IBinaryFactory<TintAssets>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintAssets.CreateFromBinary(frame, translationParams);
+        ITintAssetsGetter IBinaryOverlayFactory<ITintAssetsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TintAssetsBinaryOverlay.TintAssetsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

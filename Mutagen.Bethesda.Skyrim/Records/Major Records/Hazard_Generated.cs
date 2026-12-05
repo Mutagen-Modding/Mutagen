@@ -2220,6 +2220,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Hazard_Registration :
+        IBinaryFactory<Hazard>,
+        IBinaryOverlayFactory<IHazardGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Hazard.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Hazard(formKey, release.ToSkyrimRelease());
+        Hazard IBinaryFactory<Hazard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Hazard.CreateFromBinary(frame, translationParams);
+        IHazardGetter IBinaryOverlayFactory<IHazardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HazardBinaryOverlay.HazardFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

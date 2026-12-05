@@ -2168,6 +2168,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BendableSpline_Registration :
+        IBinaryFactory<BendableSpline>,
+        IBinaryOverlayFactory<IBendableSplineGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => BendableSpline.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BendableSpline(formKey, release.ToStarfieldRelease());
+        BendableSpline IBinaryFactory<BendableSpline>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BendableSpline.CreateFromBinary(frame, translationParams);
+        IBendableSplineGetter IBinaryOverlayFactory<IBendableSplineGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BendableSplineBinaryOverlay.BendableSplineFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AttachParentArrayComponent_Registration :
+        IBinaryFactory<AttachParentArrayComponent>,
+        IBinaryOverlayFactory<IAttachParentArrayComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AttachParentArrayComponent IBinaryFactory<AttachParentArrayComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AttachParentArrayComponent.CreateFromBinary(frame, translationParams);
+        IAttachParentArrayComponentGetter IBinaryOverlayFactory<IAttachParentArrayComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AttachParentArrayComponentBinaryOverlay.AttachParentArrayComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

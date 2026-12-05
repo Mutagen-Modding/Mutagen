@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class AnimationChangeThresholds_Registration :
+        IBinaryFactory<AnimationChangeThresholds>,
+        IBinaryOverlayFactory<IAnimationChangeThresholdsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AnimationChangeThresholds IBinaryFactory<AnimationChangeThresholds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AnimationChangeThresholds.CreateFromBinary(frame, translationParams);
+        IAnimationChangeThresholdsGetter IBinaryOverlayFactory<IAnimationChangeThresholdsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AnimationChangeThresholdsBinaryOverlay.AnimationChangeThresholdsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

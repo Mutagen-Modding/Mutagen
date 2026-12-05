@@ -1221,6 +1221,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class WaterVelocity_Registration :
+        IBinaryFactory<WaterVelocity>,
+        IBinaryOverlayFactory<IWaterVelocityGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WaterVelocity IBinaryFactory<WaterVelocity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterVelocity.CreateFromBinary(frame, translationParams);
+        IWaterVelocityGetter IBinaryOverlayFactory<IWaterVelocityGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterVelocityBinaryOverlay.WaterVelocityFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

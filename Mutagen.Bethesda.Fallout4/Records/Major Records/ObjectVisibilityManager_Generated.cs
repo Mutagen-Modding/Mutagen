@@ -1383,6 +1383,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ObjectVisibilityManager_Registration :
+        IBinaryFactory<ObjectVisibilityManager>,
+        IBinaryOverlayFactory<IObjectVisibilityManagerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ObjectVisibilityManager.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ObjectVisibilityManager(formKey, release.ToFallout4Release());
+        ObjectVisibilityManager IBinaryFactory<ObjectVisibilityManager>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectVisibilityManager.CreateFromBinary(frame, translationParams);
+        IObjectVisibilityManagerGetter IBinaryOverlayFactory<IObjectVisibilityManagerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectVisibilityManagerBinaryOverlay.ObjectVisibilityManagerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

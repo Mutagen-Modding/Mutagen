@@ -1072,6 +1072,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcSound_Registration :
+        IBinaryFactory<NpcSound>,
+        IBinaryOverlayFactory<INpcSoundGetter>
+    {
+        NpcSound IBinaryFactory<NpcSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcSound.CreateFromBinary(frame, translationParams);
+        INpcSoundGetter IBinaryOverlayFactory<INpcSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcSoundBinaryOverlay.NpcSoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

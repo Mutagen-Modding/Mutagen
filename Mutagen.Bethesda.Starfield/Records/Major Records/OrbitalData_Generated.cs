@@ -1604,6 +1604,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class OrbitalData_Registration :
+        IBinaryFactory<OrbitalData>,
+        IBinaryOverlayFactory<IOrbitalDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        OrbitalData IBinaryFactory<OrbitalData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => OrbitalData.CreateFromBinary(frame, translationParams);
+        IOrbitalDataGetter IBinaryOverlayFactory<IOrbitalDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => OrbitalDataBinaryOverlay.OrbitalDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

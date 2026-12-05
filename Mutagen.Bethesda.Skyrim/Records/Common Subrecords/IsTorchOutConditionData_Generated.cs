@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsTorchOutConditionData_Registration : IBinaryFactory<IsTorchOutConditionData>
+    {
+        IsTorchOutConditionData IBinaryFactory<IsTorchOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTorchOutConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

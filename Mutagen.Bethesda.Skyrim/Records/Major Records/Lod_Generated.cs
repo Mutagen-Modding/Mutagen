@@ -1135,6 +1135,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Lod_Registration :
+        IBinaryFactory<Lod>,
+        IBinaryOverlayFactory<ILodGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Lod IBinaryFactory<Lod>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Lod.CreateFromBinary(frame, translationParams);
+        ILodGetter IBinaryOverlayFactory<ILodGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LodBinaryOverlay.LodFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

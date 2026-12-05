@@ -1541,6 +1541,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BlockEditorMetaDataComponent_Registration :
+        IBinaryFactory<BlockEditorMetaDataComponent>,
+        IBinaryOverlayFactory<IBlockEditorMetaDataComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BlockEditorMetaDataComponent IBinaryFactory<BlockEditorMetaDataComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BlockEditorMetaDataComponent.CreateFromBinary(frame, translationParams);
+        IBlockEditorMetaDataComponentGetter IBinaryOverlayFactory<IBlockEditorMetaDataComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BlockEditorMetaDataComponentBinaryOverlay.BlockEditorMetaDataComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

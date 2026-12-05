@@ -1066,6 +1066,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PowerLink_Registration :
+        IBinaryFactory<PowerLink>,
+        IBinaryOverlayFactory<IPowerLinkGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PowerLink IBinaryFactory<PowerLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PowerLink.CreateFromBinary(frame, translationParams);
+        IPowerLinkGetter IBinaryOverlayFactory<IPowerLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PowerLinkBinaryOverlay.PowerLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

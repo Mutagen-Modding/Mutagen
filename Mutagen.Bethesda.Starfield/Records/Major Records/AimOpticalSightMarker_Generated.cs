@@ -2172,6 +2172,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AimOpticalSightMarker_Registration :
+        IBinaryFactory<AimOpticalSightMarker>,
+        IBinaryOverlayFactory<IAimOpticalSightMarkerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AimOpticalSightMarker.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AimOpticalSightMarker(formKey, release.ToStarfieldRelease());
+        AimOpticalSightMarker IBinaryFactory<AimOpticalSightMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AimOpticalSightMarker.CreateFromBinary(frame, translationParams);
+        IAimOpticalSightMarkerGetter IBinaryOverlayFactory<IAimOpticalSightMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AimOpticalSightMarkerBinaryOverlay.AimOpticalSightMarkerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

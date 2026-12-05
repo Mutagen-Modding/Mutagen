@@ -1134,6 +1134,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PerkScriptFragment_Registration :
+        IBinaryFactory<PerkScriptFragment>,
+        IBinaryOverlayFactory<IPerkScriptFragmentGetter>
+    {
+        PerkScriptFragment IBinaryFactory<PerkScriptFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkScriptFragment.CreateFromBinary(frame, translationParams);
+        IPerkScriptFragmentGetter IBinaryOverlayFactory<IPerkScriptFragmentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkScriptFragmentBinaryOverlay.PerkScriptFragmentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

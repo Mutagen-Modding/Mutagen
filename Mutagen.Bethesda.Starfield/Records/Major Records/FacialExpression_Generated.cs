@@ -1480,6 +1480,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FacialExpression_Registration :
+        IBinaryFactory<FacialExpression>,
+        IBinaryOverlayFactory<IFacialExpressionGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => FacialExpression.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FacialExpression(formKey, release.ToStarfieldRelease());
+        FacialExpression IBinaryFactory<FacialExpression>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FacialExpression.CreateFromBinary(frame, translationParams);
+        IFacialExpressionGetter IBinaryOverlayFactory<IFacialExpressionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FacialExpressionBinaryOverlay.FacialExpressionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

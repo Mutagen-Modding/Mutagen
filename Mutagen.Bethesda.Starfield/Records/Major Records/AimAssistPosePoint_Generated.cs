@@ -1117,6 +1117,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AimAssistPosePoint_Registration :
+        IBinaryFactory<AimAssistPosePoint>,
+        IBinaryOverlayFactory<IAimAssistPosePointGetter>
+    {
+        AimAssistPosePoint IBinaryFactory<AimAssistPosePoint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AimAssistPosePoint.CreateFromBinary(frame, translationParams);
+        IAimAssistPosePointGetter IBinaryOverlayFactory<IAimAssistPosePointGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AimAssistPosePointBinaryOverlay.AimAssistPosePointFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

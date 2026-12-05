@@ -2659,6 +2659,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class FaceFxPhonemes_Registration :
+        IBinaryFactory<FaceFxPhonemes>,
+        IBinaryOverlayFactory<IFaceFxPhonemesGetter>
+    {
+        FaceFxPhonemes IBinaryFactory<FaceFxPhonemes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceFxPhonemes.CreateFromBinary(frame, translationParams);
+        IFaceFxPhonemesGetter IBinaryOverlayFactory<IFaceFxPhonemesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FaceFxPhonemesBinaryOverlay.FaceFxPhonemesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

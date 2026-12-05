@@ -1952,6 +1952,24 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SkyrimModHeader_Registration :
+        IBinaryFactory<SkyrimModHeader>,
+        IBinaryOverlayFactory<ISkyrimModHeaderGetter>,
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SkyrimModHeader.GrupRecordType;
+        SkyrimModHeader IBinaryFactory<SkyrimModHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SkyrimModHeader.CreateFromBinary(frame, translationParams);
+        ISkyrimModHeaderGetter IBinaryOverlayFactory<ISkyrimModHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SkyrimModHeaderBinaryOverlay.SkyrimModHeaderFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

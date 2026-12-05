@@ -1532,6 +1532,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Reputation_Registration :
+        IBinaryFactory<Reputation>,
+        IBinaryOverlayFactory<IReputationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Reputation.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Reputation(formKey, release.ToFallout3Release());
+        Reputation IBinaryFactory<Reputation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Reputation.CreateFromBinary(frame, translationParams);
+        IReputationGetter IBinaryOverlayFactory<IReputationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ReputationBinaryOverlay.ReputationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

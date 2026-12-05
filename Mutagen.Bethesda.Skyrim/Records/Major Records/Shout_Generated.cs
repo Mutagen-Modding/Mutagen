@@ -1628,6 +1628,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Shout_Registration :
+        IBinaryFactory<Shout>,
+        IBinaryOverlayFactory<IShoutGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Shout.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Shout(formKey, release.ToSkyrimRelease());
+        Shout IBinaryFactory<Shout>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Shout.CreateFromBinary(frame, translationParams);
+        IShoutGetter IBinaryOverlayFactory<IShoutGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ShoutBinaryOverlay.ShoutFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

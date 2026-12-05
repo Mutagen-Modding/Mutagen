@@ -952,6 +952,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BookTeachesNothing_Registration :
+        IBinaryFactory<BookTeachesNothing>,
+        IBinaryOverlayFactory<IBookTeachesNothingGetter>
+    {
+        BookTeachesNothing IBinaryFactory<BookTeachesNothing>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookTeachesNothing.CreateFromBinary(frame, translationParams);
+        IBookTeachesNothingGetter IBinaryOverlayFactory<IBookTeachesNothingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BookTeachesNothingBinaryOverlay.BookTeachesNothingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

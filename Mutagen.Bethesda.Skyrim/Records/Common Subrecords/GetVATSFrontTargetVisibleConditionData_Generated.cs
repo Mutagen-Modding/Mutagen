@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetVATSFrontTargetVisibleConditionData_Registration : IBinaryFactory<GetVATSFrontTargetVisibleConditionData>
+    {
+        GetVATSFrontTargetVisibleConditionData IBinaryFactory<GetVATSFrontTargetVisibleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSFrontTargetVisibleConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1102,6 +1102,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PreCutMapEntry_Registration :
+        IBinaryFactory<PreCutMapEntry>,
+        IBinaryOverlayFactory<IPreCutMapEntryGetter>
+    {
+        PreCutMapEntry IBinaryFactory<PreCutMapEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PreCutMapEntry.CreateFromBinary(frame, translationParams);
+        IPreCutMapEntryGetter IBinaryOverlayFactory<IPreCutMapEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PreCutMapEntryBinaryOverlay.PreCutMapEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

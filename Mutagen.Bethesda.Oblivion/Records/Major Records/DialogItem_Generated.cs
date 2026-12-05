@@ -2390,6 +2390,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class DialogItem_Registration :
+        IBinaryFactory<DialogItem>,
+        IBinaryOverlayFactory<IDialogItemGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DialogItem.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogItem(formKey, release.ToOblivionRelease());
+        DialogItem IBinaryFactory<DialogItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogItem.CreateFromBinary(frame, translationParams);
+        IDialogItemGetter IBinaryOverlayFactory<IDialogItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogItemBinaryOverlay.DialogItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

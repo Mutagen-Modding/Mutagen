@@ -1440,6 +1440,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeDistantView_Registration :
+        IBinaryFactory<BiomeDistantView>,
+        IBinaryOverlayFactory<IBiomeDistantViewGetter>
+    {
+        BiomeDistantView IBinaryFactory<BiomeDistantView>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeDistantView.CreateFromBinary(frame, translationParams);
+        IBiomeDistantViewGetter IBinaryOverlayFactory<IBiomeDistantViewGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeDistantViewBinaryOverlay.BiomeDistantViewFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

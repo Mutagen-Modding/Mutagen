@@ -1907,6 +1907,24 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Fallout3ModHeader_Registration :
+        IBinaryFactory<Fallout3ModHeader>,
+        IBinaryOverlayFactory<IFallout3ModHeaderGetter>,
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Fallout3ModHeader.GrupRecordType;
+        Fallout3ModHeader IBinaryFactory<Fallout3ModHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Fallout3ModHeader.CreateFromBinary(frame, translationParams);
+        IFallout3ModHeaderGetter IBinaryOverlayFactory<IFallout3ModHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => Fallout3ModHeaderBinaryOverlay.Fallout3ModHeaderFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

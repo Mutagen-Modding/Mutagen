@@ -1144,6 +1144,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class RoadPoint_Registration :
+        IBinaryFactory<RoadPoint>,
+        IBinaryOverlayFactory<IRoadPointGetter>
+    {
+        RoadPoint IBinaryFactory<RoadPoint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RoadPoint.CreateFromBinary(frame, translationParams);
+        IRoadPointGetter IBinaryOverlayFactory<IRoadPointGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RoadPointBinaryOverlay.RoadPointFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

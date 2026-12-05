@@ -982,6 +982,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LodOwnerComponent_Registration :
+        IBinaryFactory<LodOwnerComponent>,
+        IBinaryOverlayFactory<ILodOwnerComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LodOwnerComponent IBinaryFactory<LodOwnerComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LodOwnerComponent.CreateFromBinary(frame, translationParams);
+        ILodOwnerComponentGetter IBinaryOverlayFactory<ILodOwnerComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LodOwnerComponentBinaryOverlay.LodOwnerComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

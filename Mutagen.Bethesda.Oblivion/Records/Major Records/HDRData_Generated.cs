@@ -1604,6 +1604,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class HDRData_Registration :
+        IBinaryFactory<HDRData>,
+        IBinaryOverlayFactory<IHDRDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        HDRData IBinaryFactory<HDRData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HDRData.CreateFromBinary(frame, translationParams);
+        IHDRDataGetter IBinaryOverlayFactory<IHDRDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HDRDataBinaryOverlay.HDRDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -3013,6 +3013,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Scroll_Registration :
+        IBinaryFactory<Scroll>,
+        IBinaryOverlayFactory<IScrollGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Scroll.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scroll(formKey, release.ToSkyrimRelease());
+        Scroll IBinaryFactory<Scroll>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Scroll.CreateFromBinary(frame, translationParams);
+        IScrollGetter IBinaryOverlayFactory<IScrollGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScrollBinaryOverlay.ScrollFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

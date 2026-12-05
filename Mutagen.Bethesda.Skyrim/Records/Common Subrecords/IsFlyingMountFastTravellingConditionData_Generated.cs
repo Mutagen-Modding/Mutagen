@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsFlyingMountFastTravellingConditionData_Registration : IBinaryFactory<IsFlyingMountFastTravellingConditionData>
+    {
+        IsFlyingMountFastTravellingConditionData IBinaryFactory<IsFlyingMountFastTravellingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFlyingMountFastTravellingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

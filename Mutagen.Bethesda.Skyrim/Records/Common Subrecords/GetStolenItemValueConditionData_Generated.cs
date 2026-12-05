@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetStolenItemValueConditionData_Registration : IBinaryFactory<GetStolenItemValueConditionData>
+    {
+        GetStolenItemValueConditionData IBinaryFactory<GetStolenItemValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStolenItemValueConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

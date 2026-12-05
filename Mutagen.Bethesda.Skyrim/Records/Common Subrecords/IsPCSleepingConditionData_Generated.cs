@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsPCSleepingConditionData_Registration : IBinaryFactory<IsPCSleepingConditionData>
+    {
+        IsPCSleepingConditionData IBinaryFactory<IsPCSleepingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPCSleepingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -983,6 +983,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SoundTagComponent_Registration :
+        IBinaryFactory<SoundTagComponent>,
+        IBinaryOverlayFactory<ISoundTagComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SoundTagComponent IBinaryFactory<SoundTagComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundTagComponent.CreateFromBinary(frame, translationParams);
+        ISoundTagComponentGetter IBinaryOverlayFactory<ISoundTagComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundTagComponentBinaryOverlay.SoundTagComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

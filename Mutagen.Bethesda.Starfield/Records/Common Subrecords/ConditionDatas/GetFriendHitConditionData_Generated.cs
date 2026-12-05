@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetFriendHitConditionData_Registration : IBinaryFactory<GetFriendHitConditionData>
+    {
+        GetFriendHitConditionData IBinaryFactory<GetFriendHitConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFriendHitConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

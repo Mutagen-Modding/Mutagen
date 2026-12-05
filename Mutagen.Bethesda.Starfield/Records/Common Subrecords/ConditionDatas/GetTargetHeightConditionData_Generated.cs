@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetTargetHeightConditionData_Registration : IBinaryFactory<GetTargetHeightConditionData>
+    {
+        GetTargetHeightConditionData IBinaryFactory<GetTargetHeightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTargetHeightConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

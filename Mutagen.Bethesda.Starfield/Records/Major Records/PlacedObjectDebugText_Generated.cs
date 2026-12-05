@@ -1043,6 +1043,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectDebugText_Registration :
+        IBinaryFactory<PlacedObjectDebugText>,
+        IBinaryOverlayFactory<IPlacedObjectDebugTextGetter>
+    {
+        PlacedObjectDebugText IBinaryFactory<PlacedObjectDebugText>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectDebugText.CreateFromBinary(frame, translationParams);
+        IPlacedObjectDebugTextGetter IBinaryOverlayFactory<IPlacedObjectDebugTextGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectDebugTextBinaryOverlay.PlacedObjectDebugTextFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

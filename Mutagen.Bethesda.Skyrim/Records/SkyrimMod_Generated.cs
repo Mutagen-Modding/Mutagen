@@ -19923,6 +19923,14 @@ namespace Mutagen.Bethesda.Skyrim
     }
 
 }
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SkyrimMod_Registration : ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+    }
+}
+
 #endregion
 
 #region Binary Translation

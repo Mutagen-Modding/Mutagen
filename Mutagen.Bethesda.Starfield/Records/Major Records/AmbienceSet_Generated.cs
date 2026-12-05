@@ -1560,6 +1560,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AmbienceSet_Registration :
+        IBinaryFactory<AmbienceSet>,
+        IBinaryOverlayFactory<IAmbienceSetGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AmbienceSet.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AmbienceSet(formKey, release.ToStarfieldRelease());
+        AmbienceSet IBinaryFactory<AmbienceSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmbienceSet.CreateFromBinary(frame, translationParams);
+        IAmbienceSetGetter IBinaryOverlayFactory<IAmbienceSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmbienceSetBinaryOverlay.AmbienceSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

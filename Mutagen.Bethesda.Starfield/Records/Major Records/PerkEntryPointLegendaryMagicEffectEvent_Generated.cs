@@ -1092,6 +1092,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PerkEntryPointLegendaryMagicEffectEvent_Registration :
+        IBinaryFactory<PerkEntryPointLegendaryMagicEffectEvent>,
+        IBinaryOverlayFactory<IPerkEntryPointLegendaryMagicEffectEventGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointLegendaryMagicEffectEvent IBinaryFactory<PerkEntryPointLegendaryMagicEffectEvent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointLegendaryMagicEffectEvent.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointLegendaryMagicEffectEventGetter IBinaryOverlayFactory<IPerkEntryPointLegendaryMagicEffectEventGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointLegendaryMagicEffectEventBinaryOverlay.PerkEntryPointLegendaryMagicEffectEventFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

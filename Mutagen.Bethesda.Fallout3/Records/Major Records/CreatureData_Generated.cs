@@ -1604,6 +1604,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class CreatureData_Registration :
+        IBinaryFactory<CreatureData>,
+        IBinaryOverlayFactory<ICreatureDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CreatureData IBinaryFactory<CreatureData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureData.CreateFromBinary(frame, translationParams);
+        ICreatureDataGetter IBinaryOverlayFactory<ICreatureDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureDataBinaryOverlay.CreatureDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

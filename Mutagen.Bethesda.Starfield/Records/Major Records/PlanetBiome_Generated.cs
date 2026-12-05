@@ -1793,6 +1793,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetBiome_Registration :
+        IBinaryFactory<PlanetBiome>,
+        IBinaryOverlayFactory<IPlanetBiomeGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlanetBiome IBinaryFactory<PlanetBiome>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetBiome.CreateFromBinary(frame, translationParams);
+        IPlanetBiomeGetter IBinaryOverlayFactory<IPlanetBiomeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetBiomeBinaryOverlay.PlanetBiomeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -2205,6 +2205,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class CaravanCard_Registration :
+        IBinaryFactory<CaravanCard>,
+        IBinaryOverlayFactory<ICaravanCardGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CaravanCard.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CaravanCard(formKey, release.ToFallout3Release());
+        CaravanCard IBinaryFactory<CaravanCard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CaravanCard.CreateFromBinary(frame, translationParams);
+        ICaravanCardGetter IBinaryOverlayFactory<ICaravanCardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CaravanCardBinaryOverlay.CaravanCardFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

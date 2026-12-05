@@ -982,6 +982,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CityMapsUsageComponent_Registration :
+        IBinaryFactory<CityMapsUsageComponent>,
+        IBinaryOverlayFactory<ICityMapsUsageComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CityMapsUsageComponent IBinaryFactory<CityMapsUsageComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CityMapsUsageComponent.CreateFromBinary(frame, translationParams);
+        ICityMapsUsageComponentGetter IBinaryOverlayFactory<ICityMapsUsageComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CityMapsUsageComponentBinaryOverlay.CityMapsUsageComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

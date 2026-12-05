@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetStartingPosConditionData_Registration : IBinaryFactory<GetStartingPosConditionData>
+    {
+        GetStartingPosConditionData IBinaryFactory<GetStartingPosConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetStartingPosConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

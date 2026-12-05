@@ -1102,6 +1102,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LocationCoordinate_Registration :
+        IBinaryFactory<LocationCoordinate>,
+        IBinaryOverlayFactory<ILocationCoordinateGetter>
+    {
+        LocationCoordinate IBinaryFactory<LocationCoordinate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationCoordinate.CreateFromBinary(frame, translationParams);
+        ILocationCoordinateGetter IBinaryOverlayFactory<ILocationCoordinateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationCoordinateBinaryOverlay.LocationCoordinateFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

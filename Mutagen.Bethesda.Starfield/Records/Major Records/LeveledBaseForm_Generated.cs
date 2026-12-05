@@ -2884,6 +2884,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LeveledBaseForm_Registration :
+        IBinaryFactory<LeveledBaseForm>,
+        IBinaryOverlayFactory<ILeveledBaseFormGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LeveledBaseForm.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LeveledBaseForm(formKey, release.ToStarfieldRelease());
+        LeveledBaseForm IBinaryFactory<LeveledBaseForm>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledBaseForm.CreateFromBinary(frame, translationParams);
+        ILeveledBaseFormGetter IBinaryOverlayFactory<ILeveledBaseFormGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledBaseFormBinaryOverlay.LeveledBaseFormFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

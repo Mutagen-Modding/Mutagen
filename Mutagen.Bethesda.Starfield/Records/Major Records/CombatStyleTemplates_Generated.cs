@@ -1918,6 +1918,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CombatStyleTemplates_Registration :
+        IBinaryFactory<CombatStyleTemplates>,
+        IBinaryOverlayFactory<ICombatStyleTemplatesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CombatStyleTemplates IBinaryFactory<CombatStyleTemplates>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleTemplates.CreateFromBinary(frame, translationParams);
+        ICombatStyleTemplatesGetter IBinaryOverlayFactory<ICombatStyleTemplatesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleTemplatesBinaryOverlay.CombatStyleTemplatesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

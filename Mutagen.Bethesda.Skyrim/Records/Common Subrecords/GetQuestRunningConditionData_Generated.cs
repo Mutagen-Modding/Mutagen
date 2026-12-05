@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetQuestRunningConditionData_Registration : IBinaryFactory<GetQuestRunningConditionData>
+    {
+        GetQuestRunningConditionData IBinaryFactory<GetQuestRunningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetQuestRunningConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

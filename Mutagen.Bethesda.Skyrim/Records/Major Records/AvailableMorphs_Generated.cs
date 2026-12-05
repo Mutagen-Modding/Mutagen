@@ -1280,6 +1280,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class AvailableMorphs_Registration :
+        IBinaryFactory<AvailableMorphs>,
+        IBinaryOverlayFactory<IAvailableMorphsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AvailableMorphs IBinaryFactory<AvailableMorphs>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AvailableMorphs.CreateFromBinary(frame, translationParams);
+        IAvailableMorphsGetter IBinaryOverlayFactory<IAvailableMorphsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AvailableMorphsBinaryOverlay.AvailableMorphsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

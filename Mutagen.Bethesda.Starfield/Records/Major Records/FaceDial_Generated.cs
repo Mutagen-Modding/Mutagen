@@ -1002,6 +1002,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FaceDial_Registration :
+        IBinaryFactory<FaceDial>,
+        IBinaryOverlayFactory<IFaceDialGetter>
+    {
+        FaceDial IBinaryFactory<FaceDial>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceDial.CreateFromBinary(frame, translationParams);
+        IFaceDialGetter IBinaryOverlayFactory<IFaceDialGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FaceDialBinaryOverlay.FaceDialFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

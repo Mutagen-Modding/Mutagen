@@ -1230,6 +1230,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavigationMeshObstacleManagerSubObject_Registration :
+        IBinaryFactory<NavigationMeshObstacleManagerSubObject>,
+        IBinaryOverlayFactory<INavigationMeshObstacleManagerSubObjectGetter>
+    {
+        NavigationMeshObstacleManagerSubObject IBinaryFactory<NavigationMeshObstacleManagerSubObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshObstacleManagerSubObject.CreateFromBinary(frame, translationParams);
+        INavigationMeshObstacleManagerSubObjectGetter IBinaryOverlayFactory<INavigationMeshObstacleManagerSubObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshObstacleManagerSubObjectBinaryOverlay.NavigationMeshObstacleManagerSubObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

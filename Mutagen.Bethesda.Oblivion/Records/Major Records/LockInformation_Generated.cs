@@ -1119,6 +1119,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class LockInformation_Registration :
+        IBinaryFactory<LockInformation>,
+        IBinaryOverlayFactory<ILockInformationGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LockInformation IBinaryFactory<LockInformation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LockInformation.CreateFromBinary(frame, translationParams);
+        ILockInformationGetter IBinaryOverlayFactory<ILockInformationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LockInformationBinaryOverlay.LockInformationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class ClothingFlags_Registration :
+        IBinaryFactory<ClothingFlags>,
+        IBinaryOverlayFactory<IClothingFlagsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ClothingFlags IBinaryFactory<ClothingFlags>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ClothingFlags.CreateFromBinary(frame, translationParams);
+        IClothingFlagsGetter IBinaryOverlayFactory<IClothingFlagsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClothingFlagsBinaryOverlay.ClothingFlagsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

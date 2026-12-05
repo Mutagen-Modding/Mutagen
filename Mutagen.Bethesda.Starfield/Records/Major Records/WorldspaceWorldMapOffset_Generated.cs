@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WorldspaceWorldMapOffset_Registration :
+        IBinaryFactory<WorldspaceWorldMapOffset>,
+        IBinaryOverlayFactory<IWorldspaceWorldMapOffsetGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorldspaceWorldMapOffset IBinaryFactory<WorldspaceWorldMapOffset>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceWorldMapOffset.CreateFromBinary(frame, translationParams);
+        IWorldspaceWorldMapOffsetGetter IBinaryOverlayFactory<IWorldspaceWorldMapOffsetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceWorldMapOffsetBinaryOverlay.WorldspaceWorldMapOffsetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

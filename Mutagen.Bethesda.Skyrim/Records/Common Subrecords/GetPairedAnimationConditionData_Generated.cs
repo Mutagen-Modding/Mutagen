@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPairedAnimationConditionData_Registration : IBinaryFactory<GetPairedAnimationConditionData>
+    {
+        GetPairedAnimationConditionData IBinaryFactory<GetPairedAnimationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPairedAnimationConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

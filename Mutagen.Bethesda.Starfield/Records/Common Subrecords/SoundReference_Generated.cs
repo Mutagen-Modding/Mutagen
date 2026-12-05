@@ -1109,6 +1109,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SoundReference_Registration :
+        IBinaryFactory<SoundReference>,
+        IBinaryOverlayFactory<ISoundReferenceGetter>
+    {
+        SoundReference IBinaryFactory<SoundReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundReference.CreateFromBinary(frame, translationParams);
+        ISoundReferenceGetter IBinaryOverlayFactory<ISoundReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundReferenceBinaryOverlay.SoundReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

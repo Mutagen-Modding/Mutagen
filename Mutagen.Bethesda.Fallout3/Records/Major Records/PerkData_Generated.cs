@@ -1205,6 +1205,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PerkData_Registration :
+        IBinaryFactory<PerkData>,
+        IBinaryOverlayFactory<IPerkDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkData IBinaryFactory<PerkData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkData.CreateFromBinary(frame, translationParams);
+        IPerkDataGetter IBinaryOverlayFactory<IPerkDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkDataBinaryOverlay.PerkDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

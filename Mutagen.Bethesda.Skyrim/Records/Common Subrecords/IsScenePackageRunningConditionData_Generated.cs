@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsScenePackageRunningConditionData_Registration : IBinaryFactory<IsScenePackageRunningConditionData>
+    {
+        IsScenePackageRunningConditionData IBinaryFactory<IsScenePackageRunningConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsScenePackageRunningConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

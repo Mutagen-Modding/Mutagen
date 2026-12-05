@@ -1009,6 +1009,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectCollision_Registration :
+        IBinaryFactory<PlacedObjectCollision>,
+        IBinaryOverlayFactory<IPlacedObjectCollisionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectCollision IBinaryFactory<PlacedObjectCollision>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectCollision.CreateFromBinary(frame, translationParams);
+        IPlacedObjectCollisionGetter IBinaryOverlayFactory<IPlacedObjectCollisionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectCollisionBinaryOverlay.PlacedObjectCollisionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

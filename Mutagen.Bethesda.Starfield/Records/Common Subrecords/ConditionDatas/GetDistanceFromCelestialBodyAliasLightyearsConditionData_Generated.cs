@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetDistanceFromCelestialBodyAliasLightyearsConditionData_Registration : IBinaryFactory<GetDistanceFromCelestialBodyAliasLightyearsConditionData>
+    {
+        GetDistanceFromCelestialBodyAliasLightyearsConditionData IBinaryFactory<GetDistanceFromCelestialBodyAliasLightyearsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDistanceFromCelestialBodyAliasLightyearsConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

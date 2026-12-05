@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BoneModifierLookAtChainData_Registration :
+        IBinaryFactory<BoneModifierLookAtChainData>,
+        IBinaryOverlayFactory<IBoneModifierLookAtChainDataGetter>
+    {
+        BoneModifierLookAtChainData IBinaryFactory<BoneModifierLookAtChainData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BoneModifierLookAtChainData.CreateFromBinary(frame, translationParams);
+        IBoneModifierLookAtChainDataGetter IBinaryOverlayFactory<IBoneModifierLookAtChainDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoneModifierLookAtChainDataBinaryOverlay.BoneModifierLookAtChainDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

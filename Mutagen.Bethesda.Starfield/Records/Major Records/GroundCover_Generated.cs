@@ -1948,6 +1948,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GroundCover_Registration :
+        IBinaryFactory<GroundCover>,
+        IBinaryOverlayFactory<IGroundCoverGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GroundCover.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GroundCover(formKey, release.ToStarfieldRelease());
+        GroundCover IBinaryFactory<GroundCover>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GroundCover.CreateFromBinary(frame, translationParams);
+        IGroundCoverGetter IBinaryOverlayFactory<IGroundCoverGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GroundCoverBinaryOverlay.GroundCoverFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

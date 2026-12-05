@@ -2001,6 +2001,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LightGobo_Registration :
+        IBinaryFactory<LightGobo>,
+        IBinaryOverlayFactory<ILightGoboGetter>
+    {
+        LightGobo IBinaryFactory<LightGobo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightGobo.CreateFromBinary(frame, translationParams);
+        ILightGoboGetter IBinaryOverlayFactory<ILightGoboGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightGoboBinaryOverlay.LightGoboFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

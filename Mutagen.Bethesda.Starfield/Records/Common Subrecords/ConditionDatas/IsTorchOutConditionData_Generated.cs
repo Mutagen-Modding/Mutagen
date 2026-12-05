@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsTorchOutConditionData_Registration : IBinaryFactory<IsTorchOutConditionData>
+    {
+        IsTorchOutConditionData IBinaryFactory<IsTorchOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTorchOutConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

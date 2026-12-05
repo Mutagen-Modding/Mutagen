@@ -1877,6 +1877,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AffinityEvent_Registration :
+        IBinaryFactory<AffinityEvent>,
+        IBinaryOverlayFactory<IAffinityEventGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AffinityEvent.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AffinityEvent(formKey, release.ToStarfieldRelease());
+        AffinityEvent IBinaryFactory<AffinityEvent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AffinityEvent.CreateFromBinary(frame, translationParams);
+        IAffinityEventGetter IBinaryOverlayFactory<IAffinityEventGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AffinityEventBinaryOverlay.AffinityEventFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

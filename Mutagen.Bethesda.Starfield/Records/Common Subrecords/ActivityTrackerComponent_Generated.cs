@@ -1108,6 +1108,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ActivityTrackerComponent_Registration :
+        IBinaryFactory<ActivityTrackerComponent>,
+        IBinaryOverlayFactory<IActivityTrackerComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ActivityTrackerComponent IBinaryFactory<ActivityTrackerComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActivityTrackerComponent.CreateFromBinary(frame, translationParams);
+        IActivityTrackerComponentGetter IBinaryOverlayFactory<IActivityTrackerComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActivityTrackerComponentBinaryOverlay.ActivityTrackerComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

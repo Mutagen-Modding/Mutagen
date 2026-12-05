@@ -1382,6 +1382,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class AnimationSoundTagSet_Registration :
+        IBinaryFactory<AnimationSoundTagSet>,
+        IBinaryOverlayFactory<IAnimationSoundTagSetGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AnimationSoundTagSet.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimationSoundTagSet(formKey, release.ToFallout4Release());
+        AnimationSoundTagSet IBinaryFactory<AnimationSoundTagSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AnimationSoundTagSet.CreateFromBinary(frame, translationParams);
+        IAnimationSoundTagSetGetter IBinaryOverlayFactory<IAnimationSoundTagSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AnimationSoundTagSetBinaryOverlay.AnimationSoundTagSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

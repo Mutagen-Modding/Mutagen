@@ -1072,6 +1072,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class QuestCollectionAlias_Registration :
+        IBinaryFactory<QuestCollectionAlias>,
+        IBinaryOverlayFactory<IQuestCollectionAliasGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestCollectionAlias IBinaryFactory<QuestCollectionAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestCollectionAlias.CreateFromBinary(frame, translationParams);
+        IQuestCollectionAliasGetter IBinaryOverlayFactory<IQuestCollectionAliasGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestCollectionAliasBinaryOverlay.QuestCollectionAliasFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

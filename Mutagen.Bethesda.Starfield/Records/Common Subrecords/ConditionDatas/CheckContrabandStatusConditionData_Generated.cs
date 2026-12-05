@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CheckContrabandStatusConditionData_Registration : IBinaryFactory<CheckContrabandStatusConditionData>
+    {
+        CheckContrabandStatusConditionData IBinaryFactory<CheckContrabandStatusConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CheckContrabandStatusConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
