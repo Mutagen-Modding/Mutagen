@@ -51,7 +51,7 @@ public static class LocationExt
     public static IEnumerable<ILocationRefTypeReferenceGetter> AllLocationRefTypesReferences(this ILocationGetter location, ILinkCache linkCache, ModKey highestOverrideModKey)
     {
         var refTypes = new HashSet<ILocationRefTypeReferenceGetter>();
-        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey))
+        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey, ResolveTarget.Origin))
         {
             refTypes.Add(Added(previousOverride));
             var removed = Removed(previousOverride).Select(x => x.FormKey).ToHashSet();
@@ -123,7 +123,7 @@ public static class LocationExt
     public static IEnumerable<IPersistentActorReferenceGetter> AllPersistentActorReferences(this ILocationGetter location, ILinkCache linkCache, ModKey highestOverrideModKey)
     {
         var actors = new HashSet<IPersistentActorReferenceGetter>();
-        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey))
+        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey, ResolveTarget.Origin))
         {
             actors.Add(Added(previousOverride));
             var removed = Removed(previousOverride).Select(x => x.FormKey).ToHashSet();
@@ -195,7 +195,7 @@ public static class LocationExt
     public static IEnumerable<IUniqueActorReferenceGetter> AllUniqueActorReferences(this ILocationGetter location, ILinkCache linkCache, ModKey highestOverrideModKey)
     {
         var actors = new HashSet<IUniqueActorReferenceGetter>();
-        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey))
+        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey, ResolveTarget.Origin))
         {
             actors.Add(Added(previousOverride));
             var removed = Removed(previousOverride).Select(x => x.FormKey).ToHashSet();
@@ -258,7 +258,7 @@ public static class LocationExt
     public static IEnumerable<IFormLinkGetter<IPlacedGetter>> AllInitiallyDisabledReferences(this ILocationGetter location, ILinkCache linkCache, ModKey highestOverrideModKey)
     {
         var actors = new HashSet<IFormLinkGetter<IPlacedGetter>>();
-        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey))
+        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey, ResolveTarget.Origin))
         {
             actors.Add(Added(previousOverride));
         }
@@ -311,7 +311,7 @@ public static class LocationExt
     public static IEnumerable<IEnableParentReferenceGetter> AllEnableParentReferences(this ILocationGetter location, ILinkCache linkCache, ModKey highestOverrideModKey)
     {
         var actors = new HashSet<IEnableParentReferenceGetter>();
-        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey))
+        foreach (var previousOverride in linkCache.GetPreviousOverrides(location, highestOverrideModKey, ResolveTarget.Origin))
         {
             actors.Add(Added(previousOverride));
         }
