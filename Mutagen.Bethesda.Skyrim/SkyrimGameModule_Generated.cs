@@ -7,7 +7,9 @@
 #nullable enable
 using Loqui;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
 
 namespace Mutagen.Bethesda.Skyrim;
@@ -26,4 +28,14 @@ internal partial class SkyrimGameModule : IGameModule
     public IInterfaceMapping CreateIsolatedAbstractInterfaceMapping() => new SkyrimIsolatedAbstractInterfaceMapping();
 
     public IOverrideMaskRegistration CreateOverrideMaskRegistration() => new SkyrimOverrideMaskRegistration();
+
+    public Type ModDisposableGetterType => typeof(ISkyrimModDisposableGetter);
+
+    public IMod CreateMod(ModKey modKey, GameRelease release, float? headerVersion, bool? forceUseLowerFormIDRanges) => new SkyrimMod(modKey, release.ToSkyrimRelease(), headerVersion, forceUseLowerFormIDRanges);
+
+    public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => SkyrimMod.CreateFromBinary(path, release.ToSkyrimRelease(), param);
+
+    public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => SkyrimMod.CreateFromBinaryOverlay(path, release.ToSkyrimRelease(), param);
+
+    public IModDisposeGetter CreateMultiModOverlay(ModKey modKey, IReadOnlyList<IModDisposeGetter> overlays, IReadOnlyList<IMasterReferenceGetter> mergedMasters) => new SkyrimMultiModOverlay(modKey, overlays.Cast<ISkyrimModGetter>(), mergedMasters);
 }

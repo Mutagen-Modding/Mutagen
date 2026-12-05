@@ -1,4 +1,5 @@
-using Loqui;
+using System.IO.Abstractions.TestingHelpers;
+using System.Reflection;
 using Mutagen.Bethesda.Oblivion;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
@@ -12,41 +13,33 @@ using Xunit;
 
 namespace Mutagen.Bethesda.UnitTests.Plugins.Records;
 
-internal class NoReleaseModFactoryTest : AModFactoryTest<OblivionMod, IOblivionMod, IOblivionModGetter, OblivionModBinaryOverlay>
+public class NoReleaseModFactoryTest : AModFactoryTest<OblivionMod, IOblivionMod, IOblivionModGetter>
 {
     public override ModPath ModPath => TestDataPathing.OblivionTestMod;
     public override GameRelease Release => GameRelease.Oblivion;
-    public override ILoquiRegistration Registration => OblivionMod_Registration.Instance;
+    public override Type OverlayType => typeof(OblivionModBinaryOverlay);
 }
 
-internal class ReleaseModFactoryTest : AModFactoryTest<SkyrimMod, ISkyrimMod, ISkyrimModGetter, SkyrimModBinaryOverlay>
+public class ReleaseModFactoryTest : AModFactoryTest<SkyrimMod, ISkyrimMod, ISkyrimModGetter>
 {
     public override ModPath ModPath => TestDataPathing.SkyrimTestMod;
     public override GameRelease Release => GameRelease.SkyrimSE;
-    public override ILoquiRegistration Registration => SkyrimMod_Registration.Instance;
+    public override Type OverlayType => typeof(SkyrimModBinaryOverlay);
 }
 
-internal class DisposableModFactoryTest : AModFactoryTest<SkyrimMod, ISkyrimMod, ISkyrimModDisposableGetter, SkyrimModBinaryOverlay>
-{
-    public override ModPath ModPath => TestDataPathing.SkyrimTestMod;
-    public override GameRelease Release => GameRelease.SkyrimSE;
-    public override ILoquiRegistration Registration => SkyrimMod_Registration.Instance;
-}
-
-public abstract class AModFactoryTest<TDirect, TSetter, TGetter, TOverlay>
+public abstract class AModFactoryTest<TDirect, TSetter, TGetter>
     where TDirect : IMod
     where TSetter : IMod
     where TGetter : IModGetter
-    where TOverlay : IModGetter
 {
     public abstract ModPath ModPath { get; }
     public abstract GameRelease Release { get; }
-    public abstract ILoquiRegistration Registration { get; }
+    public abstract Type OverlayType { get; }
 
     [Fact]
     public void Direct()
     {
-        var ret = ModFactoryReflection.GetActivator<TDirect>(Registration)(ModPath, Release);
+        var ret = ModFactory<TDirect>.Activator(ModPath.ModKey, Release);
         Assert.IsType<TDirect>(ret);
         Assert.Equal(ModPath.ModKey, ret.ModKey);
     }
@@ -54,7 +47,7 @@ public abstract class AModFactoryTest<TDirect, TSetter, TGetter, TOverlay>
     [Fact]
     public void Setter()
     {
-        var ret = ModFactoryReflection.GetActivator<TSetter>(Registration)(ModPath, Release);
+        var ret = ModFactory<TSetter>.Activator(ModPath.ModKey, Release);
         Assert.IsType<TDirect>(ret);
         Assert.Equal(ModPath.ModKey, ret.ModKey);
     }
@@ -62,7 +55,7 @@ public abstract class AModFactoryTest<TDirect, TSetter, TGetter, TOverlay>
     [Fact]
     public void Getter()
     {
-        var ret = ModFactoryReflection.GetActivator<TGetter>(Registration)(ModPath, Release);
+        var ret = ModFactory<TGetter>.Activator(ModPath.ModKey, Release);
         Assert.IsType<TDirect>(ret);
         Assert.Equal(ModPath.ModKey, ret.ModKey);
     }
@@ -70,9 +63,7 @@ public abstract class AModFactoryTest<TDirect, TSetter, TGetter, TOverlay>
     [Fact]
     public void Import_Direct()
     {
-        var ret = ModFactoryReflection.GetImporter<TDirect>(Registration)(
-            ModPath,
-            Release);
+        var ret = ModFactory<TDirect>.Importer(ModPath, Release);
         Assert.IsType<TDirect>(ret);
         Assert.Equal(ModPath.ModKey, ret.ModKey);
     }
@@ -80,9 +71,7 @@ public abstract class AModFactoryTest<TDirect, TSetter, TGetter, TOverlay>
     [Fact]
     public void Import_Setter()
     {
-        var ret = ModFactoryReflection.GetImporter<TSetter>(Registration)(
-            ModPath,
-            Release);
+        var ret = ModFactory<TSetter>.Importer(ModPath, Release);
         Assert.IsType<TDirect>(ret);
         Assert.Equal(ModPath.ModKey, ret.ModKey);
     }
@@ -90,11 +79,41 @@ public abstract class AModFactoryTest<TDirect, TSetter, TGetter, TOverlay>
     [Fact]
     public void Import_Getter()
     {
-        var ret = ModFactoryReflection.GetImporter<TGetter>(Registration)(
-            ModPath,
-            Release);
-        Assert.IsType<TOverlay>(ret);
+        var ret = ModFactory<TGetter>.Importer(ModPath, Release);
+        Assert.IsType(OverlayType, ret);
         Assert.Equal(ModPath.ModKey, ret.ModKey);
+    }
+
+    [Fact]
+    public void Import_Setter_MissingFile_ThrowsTargetInvocationException()
+    {
+        var param = BinaryReadParameters.Default with { FileSystem = new MockFileSystem() };
+        Assert.Throws<TargetInvocationException>(() => ModFactory<TSetter>.Importer(ModPath, Release, param));
+    }
+
+    [Fact]
+    public void Import_Getter_MissingFile_ThrowsTargetInvocationException()
+    {
+        var param = BinaryReadParameters.Default with { FileSystem = new MockFileSystem() };
+        Assert.Throws<TargetInvocationException>(() => ModFactory<TGetter>.Importer(ModPath, Release, param));
+    }
+}
+
+public class DisposableModFactoryTest
+{
+    [Fact]
+    public void Activator_Throws()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            ModFactory<ISkyrimModDisposableGetter>.Activator(TestDataPathing.SkyrimTestMod.ModKey, GameRelease.SkyrimSE));
+    }
+
+    [Fact]
+    public void Import_ReturnsOverlay()
+    {
+        var ret = ModFactory<ISkyrimModDisposableGetter>.Importer(TestDataPathing.SkyrimTestMod, GameRelease.SkyrimSE);
+        Assert.IsType<SkyrimModBinaryOverlay>(ret);
+        Assert.Equal(TestDataPathing.SkyrimTestMod.ModKey, ret.ModKey);
     }
 }
 
