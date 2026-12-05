@@ -1,6 +1,5 @@
 ﻿using System.Buffers.Binary;
 using System.Diagnostics.CodeAnalysis;
-using Loqui;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -15,7 +14,8 @@ internal sealed class SubgroupsBinaryTranslation<T>
     where T : IMajorRecordGetter
 {
     // Records without the capability never have orphaned subgroups, so null is expected here.
-    private static readonly ISubgroupRegistration? Subgroups = LoquiRegistration.GetRegister(typeof(T)) as ISubgroupRegistration;
+    private static readonly ISubgroupRegistration? Subgroups =
+        RegistrationCapability.TryGet<ISubgroupRegistration, T>(out var subgroups) ? subgroups : null;
 
     public static bool TryReadOrphanedSubgroups(MutagenFrame frame, [MaybeNullWhen(false)] out T record)
     {
