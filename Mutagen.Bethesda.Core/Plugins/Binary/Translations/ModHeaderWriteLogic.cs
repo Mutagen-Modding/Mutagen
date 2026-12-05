@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Records.Internals;
 using Noggog;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -438,12 +439,27 @@ internal sealed class ModHeaderWriteLogic
                 {
                     if (context.Record.FormKey.ModKey == _modKey) return;
                     if (Enums.HasFlag(context.Record.MajorRecordFlagsRaw, Constants.Persistent)) return;
-                    if (context.Parent?.Record is not IMajorRecordGetter parentMaj) return;
-                    if (parentMaj.Registration.Name == "Worldspace") return;
+                    if (context.Parent?.Record is IMajorRecordGetter parentMaj)
+                    {
+                        if (parentMaj.Registration.Name == "Worldspace") return;
+                    }
+                    // Skyrim's masters also list overrides of top-level dialogue topics, scenes and dialogue branches
+                    else if (_category != GameCategory.Skyrim || !IsDialogueOrScene(context.Record))
+                    {
+                        return;
+                    }
                     _overriddenForms.Add(context.Record.FormKey);
                 });
                 break;
         }
+    }
+
+    private static bool IsDialogueOrScene(IMajorRecordGetter record)
+    {
+        return record.Registration is ITriggeringRecordRegistration registration
+            && (registration.TriggeringRecordType == RecordTypes.DIAL
+                || registration.TriggeringRecordType == RecordTypes.SCEN
+                || registration.TriggeringRecordType == RecordTypes.DLBR);
     }
 
     private void SetOverriddenForms(

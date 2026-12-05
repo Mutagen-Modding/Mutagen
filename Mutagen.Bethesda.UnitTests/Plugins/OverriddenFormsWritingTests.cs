@@ -2,6 +2,7 @@
 using Shouldly;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
+using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Testing;
@@ -32,14 +33,15 @@ public class OverriddenFormsWritingTests
             .WithOverriddenFormsOption(OverriddenFormsOption.Iterate)
             .Write();
 
-        using var reimport = StarfieldMod.Create(StarfieldRelease.Starfield)
-            .FromPath(existingModPath)
-            .WithKnownMasters(master)
-            .WithFileSystem(fileSystem)
-            .Construct();
-        reimport.ModHeader.OverriddenForms.ShouldNotBeNull();
-        reimport.ModHeader.OverriddenForms!
-            .Select(x => x.FormKey)
+        using var reimport = ModInstantiator.ImportGetter(
+            existingModPath,
+            mod.GameRelease,
+            new BinaryReadParameters
+            {
+                FileSystem = fileSystem,
+                MasterFlagsLookup = new LoadOrder<IModMasterStyledGetter>([master])
+            });
+        (reimport.OverriddenForms?.Select(x => x.FormKey) ?? [])
             .ShouldBe(expectedFormkeys);
     }
 
@@ -218,5 +220,34 @@ public class OverriddenFormsWritingTests
             mod,
             mod2,
             scene.FormKey);
+    }
+
+    [Theory, MutagenAutoData]
+    public void SkyrimMasterListsTopLevelDialogueAndSceneOverrides(
+        IFileSystem fileSystem,
+        ModPath existingModPath)
+    {
+        var master = new Skyrim.SkyrimMod(TestConstants.MasterModKey, Skyrim.SkyrimRelease.SkyrimSE);
+        var topic = master.DialogTopics.AddNew();
+        var scene = master.Scenes.AddNew();
+        var branch = master.DialogBranches.AddNew();
+
+        var mod = new Skyrim.SkyrimMod(TestConstants.MasterModKey2, Skyrim.SkyrimRelease.SkyrimSE);
+        mod.IsMaster = true;
+        mod.DialogTopics.GetOrAddAsOverride(topic);
+        mod.Scenes.GetOrAddAsOverride(scene);
+        mod.DialogBranches.GetOrAddAsOverride(branch);
+        mod.DialogTopics.AddNew();
+        mod.ModHeader.OverriddenForms ??= new();
+        mod.ModHeader.OverriddenForms.Add(new FormKey(TestConstants.MasterModKey, 0x123456));
+
+        TestExpectedOverriddenForms(
+            fileSystem,
+            existingModPath,
+            mod,
+            master,
+            topic.FormKey,
+            scene.FormKey,
+            branch.FormKey);
     }
 }
