@@ -1,13 +1,16 @@
 ﻿using System.IO.Abstractions;
+using System.IO.Abstractions.TestingHelpers;
 using Shouldly;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
+using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Testing;
 using Mutagen.Bethesda.Testing.AutoData;
 using Noggog;
 using Noggog.Testing.Extensions;
+using Noggog.Testing.IO;
 using Xunit;
 
 namespace Mutagen.Bethesda.UnitTests.Plugins;
@@ -32,14 +35,15 @@ public class OverriddenFormsWritingTests
             .WithOverriddenFormsOption(OverriddenFormsOption.Iterate)
             .Write();
 
-        using var reimport = StarfieldMod.Create(StarfieldRelease.Starfield)
-            .FromPath(existingModPath)
-            .WithKnownMasters(master)
-            .WithFileSystem(fileSystem)
-            .Construct();
-        reimport.ModHeader.OverriddenForms.ShouldNotBeNull();
-        reimport.ModHeader.OverriddenForms!
-            .Select(x => x.FormKey)
+        using var reimport = ModInstantiator.ImportGetter(
+            existingModPath,
+            mod.GameRelease,
+            new BinaryReadParameters
+            {
+                FileSystem = fileSystem,
+                MasterFlagsLookup = new LoadOrder<IModMasterStyledGetter>([master])
+            });
+        (reimport.OverriddenForms?.Select(x => x.FormKey) ?? [])
             .ShouldBe(expectedFormkeys);
     }
 
@@ -218,5 +222,69 @@ public class OverriddenFormsWritingTests
             mod,
             mod2,
             scene.FormKey);
+    }
+
+    // xEdit counts the master flag, and the .esm or .esl extension only from Skyrim SE on
+    [Theory]
+    [InlineData(Skyrim.SkyrimRelease.SkyrimSE, ModType.Plugin, false, false)]
+    [InlineData(Skyrim.SkyrimRelease.SkyrimLE, ModType.Master, false, false)]
+    [InlineData(Skyrim.SkyrimRelease.SkyrimSE, ModType.Master, false, true)]
+    [InlineData(Skyrim.SkyrimRelease.SkyrimSE, ModType.Light, false, true)]
+    [InlineData(Skyrim.SkyrimRelease.SkyrimLE, ModType.Plugin, true, true)]
+    public void SkyrimListsOverriddenFormsOnlyInAMaster(
+        Skyrim.SkyrimRelease release,
+        ModType type,
+        bool masterFlag,
+        bool lists)
+    {
+        var master = new Skyrim.SkyrimMod(TestConstants.MasterModKey, release);
+        var cell = new Skyrim.Cell(master);
+        master.Cells.Add(new Skyrim.CellBlock { SubBlocks = { new Skyrim.CellSubBlock { Cells = { cell } } } });
+        var placed = cell.Temporary.AddReturn(new Skyrim.PlacedObject(master));
+
+        var mod = new Skyrim.SkyrimMod(new ModKey("Plugin", type), release) { IsMaster = masterFlag };
+        master.ToImmutableLinkCache<Skyrim.ISkyrimMod, Skyrim.ISkyrimModGetter>()
+            .ResolveContext<Skyrim.IPlacedObject, Skyrim.IPlacedObjectGetter>(placed.FormKey)
+            .GetOrAddAsOverride(mod);
+
+        TestExpectedOverriddenForms(
+            new MockFileSystem(),
+            new ModPath(mod.ModKey, $"{PathingUtil.DrivePrefix}{mod.ModKey.FileName}"),
+            mod,
+            master,
+            lists ? [placed.FormKey] : []);
+    }
+
+    [Theory, MutagenAutoData]
+    public void Fallout3PluginListsNoOverriddenForms(
+        IFileSystem fileSystem,
+        ModPath existingModPath)
+    {
+        var master = new Fallout3.Fallout3Mod(TestConstants.MasterModKey, Fallout3.Fallout3Release.Fallout3);
+        var response = master.DialogTopics.AddNew().Responses.AddReturn(new Fallout3.DialogResponses(master));
+
+        var mod = new Fallout3.Fallout3Mod(TestConstants.PluginModKey, Fallout3.Fallout3Release.Fallout3);
+        master.ToImmutableLinkCache<Fallout3.IFallout3Mod, Fallout3.IFallout3ModGetter>()
+            .ResolveContext<Fallout3.IDialogResponses, Fallout3.IDialogResponsesGetter>(response.FormKey)
+            .GetOrAddAsOverride(mod);
+
+        TestExpectedOverriddenForms(fileSystem, existingModPath, mod, master);
+    }
+
+    [Theory, MutagenAutoData]
+    public void Fallout4PluginListsOverriddenForms(
+        IFileSystem fileSystem,
+        ModPath existingModPath)
+    {
+        var master = new Fallout4.Fallout4Mod(TestConstants.MasterModKey, Fallout4.Fallout4Release.Fallout4);
+        var topic = master.Quests.AddNew().DialogTopics.AddReturn(new Fallout4.DialogTopic(master));
+        var response = topic.Responses.AddReturn(new Fallout4.DialogResponses(master));
+
+        var mod = new Fallout4.Fallout4Mod(TestConstants.PluginModKey, Fallout4.Fallout4Release.Fallout4);
+        master.ToImmutableLinkCache<Fallout4.IFallout4Mod, Fallout4.IFallout4ModGetter>()
+            .ResolveContext<Fallout4.IDialogResponses, Fallout4.IDialogResponsesGetter>(response.FormKey)
+            .GetOrAddAsOverride(mod);
+
+        TestExpectedOverriddenForms(fileSystem, existingModPath, mod, master, topic.FormKey, response.FormKey);
     }
 }
