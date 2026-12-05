@@ -1655,8 +1655,8 @@ internal static class BinaryReadBuilderHelper
                 if (!fileSystem.File.Exists(masterOfMasterPath.Path))
                 {
                     throw new MissingModException(
-                        masterOfMaster,
-                        $"{masterOfMaster}, a master of {modPath.ModKey}, was not found in the data folder or the known masters. " +
+                        masterOfMasterPath,
+                        $"{masterOfMaster}, a master of {modPath.ModKey}, was not found in the data folder, the load order or the known masters. " +
                         $"Its master style is needed to open {modPath.ModKey}.");
                 }
                 masterFlags.Add(KeyedMasterStyle.FromPath(masterOfMasterPath, release, fileSystem));
