@@ -10,6 +10,18 @@ internal static class RegistrationCapability
     /// <exception cref="ArgumentException">
     /// The type is not registered in Loqui, or its registration does not implement the capability.
     /// </exception>
+    public static TCapability Get<TCapability, TType>()
+        where TCapability : class
+    {
+        return Get<TCapability>(typeof(TType));
+    }
+
+    /// <summary>
+    /// Gets a capability that the generated registration of a type implements.
+    /// </summary>
+    /// <exception cref="ArgumentException">
+    /// The type is not registered in Loqui, or its registration does not implement the capability.
+    /// </exception>
     public static TCapability Get<TCapability>(Type type)
         where TCapability : class
     {

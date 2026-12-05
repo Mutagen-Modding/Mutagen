@@ -500,7 +500,7 @@ internal static class PluginUtilityTranslation
 
     internal static RecordType GetRecordType<T>()
     {
-        return RegistrationCapability.Get<ITriggeringRecordRegistration>(typeof(T)).TriggeringRecordType;
+        return RegistrationCapability.Get<ITriggeringRecordRegistration, T>().TriggeringRecordType;
     }
 
     internal static ReadOnlyMemorySlice<byte>? ReadByteArrayWithOverflow(

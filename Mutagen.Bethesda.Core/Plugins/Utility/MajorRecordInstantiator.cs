@@ -20,7 +20,7 @@ public static class MajorRecordInstantiator<TMajor>
     static MajorRecordInstantiator()
     {
         Warmup.Init();
-        var instantiator = RegistrationCapability.Get<IMajorRecordInstantiator>(typeof(TMajor));
+        var instantiator = RegistrationCapability.Get<IMajorRecordInstantiator, TMajor>();
         Activator = (formKey, release) => (TMajor)instantiator.Instantiate(formKey, release);
     }
 }

@@ -13,7 +13,7 @@ internal sealed class LoquiBinaryTranslation<T>
     public delegate T CreateFunc(
         MutagenFrame reader,
         TypedParseParams translationParams);
-    public static readonly CreateFunc CREATE = RegistrationCapability.Get<IBinaryFactory<T>>(typeof(T)).CreateFromBinary;
+    public static readonly CreateFunc CREATE = RegistrationCapability.Get<IBinaryFactory<T>, T>().CreateFromBinary;
 
     #region Parse
     [DebuggerStepThrough]

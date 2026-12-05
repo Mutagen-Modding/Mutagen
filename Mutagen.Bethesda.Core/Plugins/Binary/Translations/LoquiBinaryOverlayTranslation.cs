@@ -14,7 +14,7 @@ internal sealed class LoquiBinaryOverlayTranslation<T>
 
     private static CreateFunc GetCreateFunc()
     {
-        var factory = RegistrationCapability.Get<IBinaryOverlayFactory<T>>(typeof(T));
+        var factory = RegistrationCapability.Get<IBinaryOverlayFactory<T>, T>();
         return (stream, package, recordTypeConverter) => factory.CreateBinaryOverlay(stream, package, recordTypeConverter);
     }
 }
