@@ -72,6 +72,16 @@ public sealed record GameConstants
     public int? SmallMasterFlag { get; }
     public int? MediumMasterFlag { get; }
 
+    /// <summary>
+    /// Whether a .esm or .esl extension makes a plugin a master, as the master flag does
+    /// </summary>
+    public bool ExtensionMarksMaster { get; init; }
+
+    /// <summary>
+    /// Whether a plugin that is not a master lists its overridden forms
+    /// </summary>
+    public bool AlwaysListsOverriddenForms { get; init; }
+
     public GameConstants(
         GameRelease release,
         sbyte modHeaderLength,
@@ -347,6 +357,7 @@ public sealed record GameConstants
         DefaultFormVersion = 44,
         DefaultModHeaderVersion = 1.71f,
         MyDocumentsString = "Skyrim Special Edition",
+        ExtensionMarksMaster = true,
     };
     
     /// <summary> 
@@ -459,7 +470,11 @@ public sealed record GameConstants
         pluginsFileInGameFolder: false,
         smallMasterFlag: 0x0000_0200,
         mediumMasterFlag: null,
-        encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252));
+        encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252))
+    {
+        ExtensionMarksMaster = true,
+        AlwaysListsOverriddenForms = true,
+    };
 
     public static readonly GameConstants Fallout4VR = Fallout4 with
     {
@@ -545,7 +560,11 @@ public sealed record GameConstants
         pluginsFileInGameFolder: false,
         smallMasterFlag: 0x0000_0100,
         mediumMasterFlag: 0x0000_0400,
-        encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252));
+        encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252))
+    {
+        ExtensionMarksMaster = true,
+        AlwaysListsOverriddenForms = true,
+    };
 
     /// <summary> 
     /// Returns record constants related to a certain ObjectType 
