@@ -7,7 +7,9 @@
 #nullable enable
 using Loqui;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
 
 namespace Mutagen.Bethesda.Starfield;
@@ -26,4 +28,14 @@ internal partial class StarfieldGameModule : IGameModule
     public IInterfaceMapping CreateIsolatedAbstractInterfaceMapping() => new StarfieldIsolatedAbstractInterfaceMapping();
 
     public IOverrideMaskRegistration CreateOverrideMaskRegistration() => new StarfieldOverrideMaskRegistration();
+
+    public Type ModDisposableGetterType => typeof(IStarfieldModDisposableGetter);
+
+    public IMod CreateMod(ModKey modKey, GameRelease release, float? headerVersion, bool? forceUseLowerFormIDRanges) => new StarfieldMod(modKey, release.ToStarfieldRelease(), headerVersion, forceUseLowerFormIDRanges);
+
+    public IMod ImportMod(ModPath path, GameRelease release, BinaryReadParameters? param) => StarfieldMod.CreateFromBinary(path, release.ToStarfieldRelease(), param);
+
+    public IModDisposeGetter ImportModOverlay(ModPath path, GameRelease release, BinaryReadParameters? param) => StarfieldMod.CreateFromBinaryOverlay(path, release.ToStarfieldRelease(), param);
+
+    public IModDisposeGetter CreateMultiModOverlay(ModKey modKey, IReadOnlyList<IModDisposeGetter> overlays, IReadOnlyList<IMasterReferenceGetter> mergedMasters) => new StarfieldMultiModOverlay(modKey, overlays.Cast<IStarfieldModGetter>(), mergedMasters);
 }
