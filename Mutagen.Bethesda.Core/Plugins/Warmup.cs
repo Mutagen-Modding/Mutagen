@@ -27,7 +27,8 @@ public static class Warmup
             
             List<IProtocolRegistration> protocols = new()
             {
-                new ProtocolDefinition_Bethesda()
+                new ProtocolDefinition_Bethesda(),
+                new ProtocolDefinition_Pex()
             };
 
             foreach (var module in GameRuntime.Modules)
