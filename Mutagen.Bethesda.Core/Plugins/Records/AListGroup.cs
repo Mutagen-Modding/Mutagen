@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using Loqui;
 using Mutagen.Bethesda.Plugins.Assets;
+using Mutagen.Bethesda.Plugins.Internals;
 using Noggog;
 
 namespace Mutagen.Bethesda.Plugins.Records;
@@ -9,7 +10,7 @@ namespace Mutagen.Bethesda.Plugins.Records;
 public abstract class AListGroup<TObject> : IListGroup<TObject>
     where TObject : class, ILoquiObject, IFormLinkContainer
 {
-    private static readonly ILoquiRegistration _registration = LoquiRegistration.GetRegister(typeof(TObject));
+    private static readonly ILoquiRegistration _registration = RegistrationCapability.Get<ILoquiRegistration, TObject>();
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     protected abstract IExtendedList<TObject> ProtectedList { get; }
