@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Plugins.Records;
 public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     where TMajor : class, IMajorRecordInternal
 {
-    private static readonly ILoquiRegistration _registration = LoquiRegistration.GetRegister(typeof(TMajor));
+    private static readonly ILoquiRegistration _registration = RegistrationCapability.Get<ILoquiRegistration, TMajor>();
         
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     protected abstract ICache<TMajor, FormKey> ProtectedCache { get; }
@@ -352,7 +352,7 @@ internal abstract class AGroupBinaryOverlay<TMajor> : PluginBinaryOverlay, IGrou
     where TMajor : class, IMajorRecordGetter
 {
     protected IReadOnlyCache<TMajor, FormKey> _recordCache = null!;
-    private static readonly ILoquiRegistration _registration = LoquiRegistration.GetRegister(typeof(TMajor));
+    private static readonly ILoquiRegistration _registration = RegistrationCapability.Get<ILoquiRegistration, TMajor>();
 
     public TMajor this[FormKey key] => _recordCache[key];
     IMajorRecordGetter IGroupGetter.this[FormKey key] => _recordCache[key];
