@@ -5,10 +5,9 @@ using Mutagen.Bethesda.Plugins.Analysis;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Cache.Internals.Implementations;
-using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Masters;
-using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Strings;
@@ -1568,47 +1567,27 @@ internal static class BinaryReadBuilderHelper
             loadOrder = p.KnownMasters;
         }
 
+        LazyMasterLinkCaches? masterLinkCaches = null;
         if (linkCache == null && loadOrder != null && loadOrder.Count > 0)
         {
             var dataFolder = p._dataFolderGetter?.Invoke(p);
             if (dataFolder != null)
             {
                 var fileSystem = p.Params.FileSystem.GetOrDefault();
-                var modOverlays = new List<IModGetter>();
-
-                var mastersToOpen = loadOrder
+                var mastersOnDisk = loadOrder
                     .Select(master => new ModPath(master.ModKey, Path.Combine(dataFolder.Value, master.ModKey.FileName)))
                     .Where(modPath => fileSystem.File.Exists(modPath.Path))
-                    .ToList();
+                    .ToArray();
 
-                // Create parameters with MasterFlagsLookup for loading master mods (needed for Starfield)
-                var masterFlags = p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey).ToList();
-                if (GameConstants.Get(p.GameRelease).SeparateMasterLoadOrders)
+                // Masters are only opened if a record type lookup actually needs one
+                if (mastersOnDisk.Length > 0)
                 {
-                    AddMastersOfMasters(p.GameRelease, dataFolder.Value, fileSystem, mastersToOpen, masterFlags);
-                }
-
-                var loadParams = new BinaryReadParameters
-                {
-                    FileSystem = fileSystem,
-                    MasterFlagsLookup = new LoadOrder<IModMasterStyledGetter>(masterFlags)
-                };
-
-                foreach (var modPath in mastersToOpen)
-                {
-                    var overlay = ModFactory<IModGetter>.Importer(
-                        modPath,
+                    masterLinkCaches = new LazyMasterLinkCaches(
                         p.GameRelease,
-                        loadParams);
-                    modOverlays.Add(overlay);
-                }
-
-                if (modOverlays.Count > 0)
-                {
-                    linkCache = new ImmutableLoadOrderLinkCache(
-                        modOverlays,
-                        gameCategory: p.GameRelease.ToCategory(),
-                        prefs: null);
+                        dataFolder.Value,
+                        fileSystem,
+                        mastersOnDisk,
+                        p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey).ToArray());
                 }
             }
         }
@@ -1621,47 +1600,9 @@ internal static class BinaryReadBuilderHelper
                     ? new LoadOrder<IModMasterStyledGetter>(
                         p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey))
                     : null,
-                LinkCache = linkCache
+                LinkCache = linkCache,
+                MasterLinkCaches = masterLinkCaches
             }
         };
-    }
-
-    /// <summary>
-    /// A master can have masters of its own that the mod being read does not list.
-    /// Opening that master needs their styles too, so this adds them to the end of masterFlags,
-    /// reading each one's style from its file in the data folder.
-    /// Existing entries, including known masters, are never replaced. <br />
-    /// A master whose own master is in neither the data folder nor masterFlags cannot be opened,
-    /// so this throws a MissingModException naming both files, as opening that master would.
-    /// </summary>
-    private static void AddMastersOfMasters(
-        GameRelease release,
-        DirectoryPath dataFolder,
-        IFileSystem fileSystem,
-        IReadOnlyList<ModPath> mastersToOpen,
-        List<IModMasterStyledGetter> masterFlags)
-    {
-        var listed = new HashSet<ModKey>(masterFlags.Select(x => x.ModKey));
-        foreach (var modPath in mastersToOpen)
-        {
-            var header = ModHeaderFrame.FromPath(modPath, release, fileSystem);
-            var masters = MasterReferenceCollection.FromModHeader(modPath.ModKey, header);
-            foreach (var masterOfMaster in masters.Masters.Select(x => x.Master))
-            {
-                if (listed.Contains(masterOfMaster)) continue;
-                var masterOfMasterPath = new ModPath(
-                    masterOfMaster,
-                    Path.Combine(dataFolder, masterOfMaster.FileName));
-                if (!fileSystem.File.Exists(masterOfMasterPath.Path))
-                {
-                    throw new MissingModException(
-                        masterOfMasterPath,
-                        $"{masterOfMaster}, a master of {modPath.ModKey}, was not found in the data folder, the load order or the known masters. " +
-                        $"Its master style is needed to open {modPath.ModKey}.");
-                }
-                masterFlags.Add(KeyedMasterStyle.FromPath(masterOfMasterPath, release, fileSystem));
-                listed.Add(masterOfMaster);
-            }
-        }
     }
 }

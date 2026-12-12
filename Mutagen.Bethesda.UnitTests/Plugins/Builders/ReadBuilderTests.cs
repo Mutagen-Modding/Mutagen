@@ -376,7 +376,9 @@ public class ReadBuilderTests
     private record MasterOfMasterSetup(
         string ModPath,
         IWeaponGetter MasterWeapon,
-        IWeaponGetter ModWeapon);
+        IWeaponGetter ModWeapon,
+        IWeaponGetter MasterOfMasterWeapon,
+        FormKey InjectedFormKey);
 
     /// <summary>
     /// Writes a chain where the read mod lists only its master,
@@ -432,6 +434,12 @@ public class ReadBuilderTests
         master.Weapons.GetOrAddAsOverride(masterOfMasterWeapon);
         var masterWeapon = master.Weapons.AddNew();
         masterWeapon.EditorID = "MasterWeapon";
+        // Injected: claims masterOfMaster as its origin, but only exists in master
+        var injected = new Weapon(new FormKey(masterOfMasterKey, 0x123), StarfieldRelease.Starfield)
+        {
+            EditorID = "InjectedWeapon"
+        };
+        master.Weapons.Add(injected);
         master.BeginWrite
             .ToPath(Path.Combine(existingDataDir, masterKey.FileName))
             .WithLoadOrder(baseMaster, masterOfMaster)
@@ -448,7 +456,7 @@ public class ReadBuilderTests
             .WithFileSystem(fileSystem)
             .Write();
 
-        return new MasterOfMasterSetup(modPath, masterWeapon, modWeapon);
+        return new MasterOfMasterSetup(modPath, masterWeapon, modWeapon, masterOfMasterWeapon, injected.FormKey);
     }
 
     private static void ReadWithUnlistedMasterOfMaster(
@@ -478,12 +486,17 @@ public class ReadBuilderTests
         reimport.Weapons.Select(x => x.FormKey)
             .ShouldBe(new[] { setup.MasterWeapon.FormKey, setup.ModWeapon.FormKey }, ignoreOrder: true);
 
-        // The mod's own master is reachable through the link cache built from the data folder
-        var linkCache = builder._param.Params.LinkCache;
-        linkCache.ShouldNotBeNull();
-        linkCache.TryResolve<IWeaponGetter>(setup.MasterWeapon.FormKey, out var resolved)
+        // The mod's own master is opened from the data folder once a lookup needs it
+        var masters = builder._param.Params.MasterLinkCaches;
+        masters.ShouldNotBeNull();
+        masters.TryResolve(setup.MasterWeapon.FormKey, typeof(IWeaponGetter), out var resolved)
             .ShouldBeTrue();
-        resolved!.EditorID.ShouldBe("MasterWeapon");
+        ((IWeaponGetter)resolved!).EditorID.ShouldBe("MasterWeapon");
+
+        // The master's override of its own master's weapon decodes to the right FormKey,
+        // so the master-of-master's style was read correctly
+        masters.TryResolve(setup.MasterOfMasterWeapon.FormKey, typeof(IWeaponGetter), out _)
+            .ShouldBeTrue();
 
         // The read mod's own master style lookup is unchanged: only its listed masters
         builder._param.Params.MasterFlagsLookup!.Items.Select(x => x.ModKey)
@@ -545,11 +558,11 @@ public class ReadBuilderTests
             .ShouldEqualEnumerable(masterKey);
         reimport.Weapons.Count.ShouldBe(2);
 
-        var linkCache = builder._param.Params.LinkCache;
-        linkCache.ShouldNotBeNull();
-        linkCache.TryResolve<IWeaponGetter>(setup.MasterWeapon.FormKey, out var resolved)
+        var masters = builder._param.Params.MasterLinkCaches;
+        masters.ShouldNotBeNull();
+        masters.TryResolve(setup.MasterWeapon.FormKey, typeof(IWeaponGetter), out var resolved)
             .ShouldBeTrue();
-        resolved!.EditorID.ShouldBe("MasterWeapon");
+        ((IWeaponGetter)resolved!).EditorID.ShouldBe("MasterWeapon");
     }
 
     [Theory, MutagenAutoData]
@@ -577,14 +590,14 @@ public class ReadBuilderTests
         using var reimport = builder.Construct();
 
         reimport.Weapons.Count.ShouldBe(2);
-        var linkCache = builder._param.Params.LinkCache;
-        linkCache.ShouldNotBeNull();
-        linkCache.TryResolve<IWeaponGetter>(setup.MasterWeapon.FormKey, out _)
+        var masters = builder._param.Params.MasterLinkCaches;
+        masters.ShouldNotBeNull();
+        masters.TryResolve(setup.MasterWeapon.FormKey, typeof(IWeaponGetter), out _)
             .ShouldBeTrue();
     }
 
     [Theory, MutagenAutoData]
-    public void MastersOwnMasterMissingEverywhereThrows(
+    public void MastersOwnMasterMissingEverywhereDoesNotBlockRead(
         IFileSystem fileSystem,
         ModKey baseMasterKey,
         ModKey masterOfMasterKey,
@@ -592,25 +605,62 @@ public class ReadBuilderTests
         ModKey modKey,
         DirectoryPath existingDataDir)
     {
-        // The master's own master is in neither the data folder nor the known masters,
-        // so the master cannot be opened.  The read fails up front, naming both files.
+        // The master's own master is in neither the data folder nor the known masters.
+        // Reading the mod only needs its own masters, so it still works
         var setup = WriteMasterOfMasterChain(
             fileSystem, existingDataDir,
             baseMasterKey, masterOfMasterKey, masterKey, modKey,
             MasterStyle.Medium,
             writeMasterOfMaster: false);
 
-        var ex = Assert.Throws<MissingModException>(() =>
-        {
-            using var reimport = StarfieldMod.Create(StarfieldRelease.Starfield)
-                .FromPath(setup.ModPath)
-                .WithLoadOrderFromHeaderMasters()
-                .WithDataFolder(existingDataDir)
-                .WithFileSystem(fileSystem)
-                .Construct();
-        });
+        var builder = StarfieldMod.Create(StarfieldRelease.Starfield)
+            .FromPath(setup.ModPath)
+            .WithLoadOrderFromHeaderMasters()
+            .WithDataFolder(existingDataDir)
+            .WithFileSystem(fileSystem)
+            .WithKnownMasters(Array.Empty<IModMasterStyledGetter>());
+        using var reimport = builder.Construct();
+
+        reimport.MasterReferences.Select(x => x.Master)
+            .ShouldEqualEnumerable(masterKey);
+        reimport.Weapons.Count.ShouldBe(2);
+
+        // Only a lookup that needs the master fails, naming both files
+        var masters = builder._param.Params.MasterLinkCaches;
+        masters.ShouldNotBeNull();
+        var ex = Should.Throw<MissingModException>(() =>
+            masters.TryResolve(setup.MasterWeapon.FormKey, typeof(IWeaponGetter), out _));
         ex.Message.ShouldContain(masterOfMasterKey.FileName.ToString());
         ex.Message.ShouldContain(masterKey.FileName.ToString());
+    }
+
+    [Theory, MutagenAutoData]
+    public void InjectedRecordFallsBackToWinningOverride(
+        IFileSystem fileSystem,
+        ModKey baseMasterKey,
+        ModKey masterOfMasterKey,
+        ModKey masterKey,
+        ModKey modKey,
+        DirectoryPath existingDataDir)
+    {
+        var setup = WriteMasterOfMasterChain(
+            fileSystem, existingDataDir,
+            baseMasterKey, masterOfMasterKey, masterKey, modKey,
+            MasterStyle.Medium);
+
+        var builder = StarfieldMod.Create(StarfieldRelease.Starfield)
+            .FromPath(setup.ModPath)
+            .WithLoadOrderFromHeaderMasters()
+            .WithDataFolder(existingDataDir)
+            .WithFileSystem(fileSystem)
+            .WithKnownMasters(Array.Empty<IModMasterStyledGetter>());
+        using var reimport = builder.Construct();
+
+        var masters = builder._param.Params.MasterLinkCaches;
+        masters.ShouldNotBeNull();
+        masters.TryResolve(setup.InjectedFormKey, typeof(IWeaponGetter), out var resolved)
+            .ShouldBeTrue();
+        ((IWeaponGetter)resolved!).EditorID.ShouldBe("InjectedWeapon");
     }
 
     [Theory, MutagenAutoData]
@@ -664,9 +714,9 @@ public class ReadBuilderTests
 
         reimport.MasterReferences.Select(x => x.Master)
             .ShouldEqualEnumerable(masterKey);
-        var linkCache = builder._param.Params.LinkCache;
-        linkCache.ShouldNotBeNull();
-        linkCache.TryResolve<Fo4.IWeaponGetter>(masterWeapon.FormKey, out _)
+        var masters = builder._param.Params.MasterLinkCaches;
+        masters.ShouldNotBeNull();
+        masters.TryResolve(masterWeapon.FormKey, typeof(Fo4.IWeaponGetter), out _)
             .ShouldBeTrue();
     }
 }
