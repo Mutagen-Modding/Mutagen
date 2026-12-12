@@ -1,4 +1,3 @@
-using Loqui;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
@@ -38,8 +37,7 @@ internal static class ModContextExt
 
     public static readonly Landscape.TranslationMask? LandscapeCopyMask = null;
 
-    private static readonly string CellObjectKey =
-        LoquiRegistration.StaticRegister.GetRegister(typeof(ICell)).FullName; 
+    private const string CellObjectKey = Cell_Registration.FullName;
 
     public static IEnumerable<IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>> EnumerateMajorRecordContexts(
         this ISkyrimListGroupGetter<ICellBlockGetter> cellBlocks,

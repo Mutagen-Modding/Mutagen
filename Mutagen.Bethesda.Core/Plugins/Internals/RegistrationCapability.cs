@@ -44,6 +44,8 @@ internal static class RegistrationCapability
 
     private static ILoquiRegistration GetRegistration(Type type)
     {
+        // A lookup made before the protocols are registered leaves the registry incomplete for good.
+        Warmup.Init();
         if (!LoquiRegistration.TryGetRegister(type, out var registration))
         {
             throw new ArgumentException($"{type} is not registered in Loqui", nameof(type));
