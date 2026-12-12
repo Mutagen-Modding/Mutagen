@@ -69,15 +69,12 @@ public sealed class RecordTypeInfoCacheReader
             }
             else if (_masterLinkCaches != null)
             {
-                if (_masterLinkCaches.TryResolve(formKey, typeof(T), out var _))
-                {
-                    return true;
-                }
-
-                if (!_masterLinkCaches.TryResolve(formKey, typeof(IMajorRecordGetter), out var _))
+                // One lookup, then check the type, so a record of another type doesn't search every master
+                if (!_masterLinkCaches.TryResolve(formKey, out var record))
                 {
                     throw new MissingRecordException(formKey, typeof(T));
                 }
+                return record is T;
             }
             else
             {

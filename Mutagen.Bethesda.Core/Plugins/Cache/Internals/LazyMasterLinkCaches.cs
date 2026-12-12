@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
@@ -22,9 +21,13 @@ internal sealed class LazyMasterLinkCaches
     private readonly GameRelease _release;
     private readonly DirectoryPath _dataFolder;
     private readonly IFileSystem _fileSystem;
-    private readonly IReadOnlyList<ModPath> _masters;
     private readonly IReadOnlyList<IModMasterStyledGetter> _masterFlags;
-    private readonly ConcurrentDictionary<ModKey, Lazy<ILinkCache>> _caches = new();
+    private readonly HashSet<ModKey> _masterFlagKeys;
+    private readonly bool _separateMasterLoadOrders;
+
+    // Same masters twice: in load order for the winning override search, and by key for the origin lookup
+    private readonly (ModKey ModKey, Lazy<ILinkCache> Cache)[] _masters;
+    private readonly Dictionary<ModKey, Lazy<ILinkCache>> _mastersByKey;
 
     public LazyMasterLinkCaches(
         GameRelease release,
@@ -36,8 +39,13 @@ internal sealed class LazyMasterLinkCaches
         _release = release;
         _dataFolder = dataFolder;
         _fileSystem = fileSystem;
-        _masters = masters;
         _masterFlags = masterFlags;
+        _masterFlagKeys = masterFlags.Select(x => x.ModKey).ToHashSet();
+        _separateMasterLoadOrders = GameConstants.Get(release).SeparateMasterLoadOrders;
+        _masters = masters
+            .Select(m => (m.ModKey, new Lazy<ILinkCache>(() => Open(m))))
+            .ToArray();
+        _mastersByKey = _masters.ToDictionary(x => x.ModKey, x => x.Cache);
     }
 
     /// <summary>
@@ -46,20 +54,19 @@ internal sealed class LazyMasterLinkCaches
     /// winning override: the remaining masters are checked from the end of the load order backward.
     /// Masters are opened only as they're reached.
     /// </summary>
-    public bool TryResolve(FormKey formKey, Type type, [MaybeNullWhen(false)] out IMajorRecordGetter record)
+    public bool TryResolve(FormKey formKey, [MaybeNullWhen(false)] out IMajorRecordGetter record)
     {
-        var origin = _masters.FirstOrDefault(x => x.ModKey == formKey.ModKey);
-        if (origin != null
-            && Get(origin).TryResolve(formKey, type, out record))
+        if (_mastersByKey.TryGetValue(formKey.ModKey, out var origin)
+            && origin.Value.TryResolve(formKey, typeof(IMajorRecordGetter), out record))
         {
             return true;
         }
 
-        for (int i = _masters.Count - 1; i >= 0; i--)
+        for (int i = _masters.Length - 1; i >= 0; i--)
         {
             var master = _masters[i];
             if (master.ModKey == formKey.ModKey) continue;
-            if (Get(master).TryResolve(formKey, type, out record))
+            if (master.Cache.Value.TryResolve(formKey, typeof(IMajorRecordGetter), out record))
             {
                 return true;
             }
@@ -69,11 +76,18 @@ internal sealed class LazyMasterLinkCaches
         return false;
     }
 
-    private ILinkCache Get(ModPath master)
+    /// <summary>
+    /// Resolves a record from the masters, as <see cref="TryResolve(FormKey, out IMajorRecordGetter)"/>,
+    /// and checks it is of the given type.  A record of another type is a miss, without searching further.
+    /// </summary>
+    public bool TryResolve(FormKey formKey, Type type, [MaybeNullWhen(false)] out IMajorRecordGetter record)
     {
-        return _caches.GetOrAdd(
-            master.ModKey,
-            _ => new Lazy<ILinkCache>(() => Open(master))).Value;
+        if (TryResolve(formKey, out record) && type.IsInstanceOfType(record))
+        {
+            return true;
+        }
+        record = null;
+        return false;
     }
 
     private ILinkCache Open(ModPath master)
@@ -95,15 +109,14 @@ internal sealed class LazyMasterLinkCaches
     /// </summary>
     private IReadOnlyList<IModMasterStyledGetter> MasterFlagsFor(ModPath master)
     {
-        if (!GameConstants.Get(_release).SeparateMasterLoadOrders) return _masterFlags;
+        if (!_separateMasterLoadOrders) return _masterFlags;
 
-        var listed = new HashSet<ModKey>(_masterFlags.Select(x => x.ModKey));
-        var ret = _masterFlags.ToList();
         var header = ModHeaderFrame.FromPath(master, _release, _fileSystem);
         var masters = MasterReferenceCollection.FromModHeader(master.ModKey, header);
+        List<IModMasterStyledGetter>? added = null;
         foreach (var masterOfMaster in masters.Masters.Select(x => x.Master))
         {
-            if (!listed.Add(masterOfMaster)) continue;
+            if (_masterFlagKeys.Contains(masterOfMaster)) continue;
             var path = new ModPath(masterOfMaster, Path.Combine(_dataFolder, masterOfMaster.FileName));
             if (!_fileSystem.File.Exists(path.Path))
             {
@@ -112,8 +125,9 @@ internal sealed class LazyMasterLinkCaches
                     $"{masterOfMaster}, a master of {master.ModKey}, was not found in the data folder, the load order or the known masters. " +
                     $"Its master style is needed to open {master.ModKey}, which a record lookup needed.");
             }
-            ret.Add(KeyedMasterStyle.FromPath(path, _release, _fileSystem));
+            added ??= new();
+            added.Add(KeyedMasterStyle.FromPath(path, _release, _fileSystem));
         }
-        return ret;
+        return added == null ? _masterFlags : _masterFlags.Concat(added).ToArray();
     }
 }

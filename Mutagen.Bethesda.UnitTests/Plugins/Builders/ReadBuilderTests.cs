@@ -719,4 +719,70 @@ public class ReadBuilderTests
         masters.TryResolve(masterWeapon.FormKey, typeof(Fo4.IWeaponGetter), out _)
             .ShouldBeTrue();
     }
+
+    [Theory, MutagenAutoData]
+    public void WrongTypeLookupDoesNotOpenOtherMasters(
+        IFileSystem fileSystem,
+        ModKey masterOfMasterKey,
+        ModKey brokenMasterKey,
+        ModKey masterKey,
+        ModKey modKey,
+        DirectoryPath existingDataDir)
+    {
+        var writeParams = new BinaryWriteParameters()
+        {
+            FileSystem = fileSystem
+        };
+
+        // Can be opened
+        var master = new StarfieldMod(masterKey, StarfieldRelease.Starfield)
+        {
+            IsMaster = true,
+        };
+        var masterWeapon = master.Weapons.AddNew();
+        master.WriteToBinary(Path.Combine(existingDataDir, masterKey.FileName), writeParams);
+
+        // Can't be opened: its own master is not written anywhere
+        var masterOfMaster = new StarfieldMod(masterOfMasterKey, StarfieldRelease.Starfield)
+        {
+            IsMediumMaster = true,
+        };
+        var masterOfMasterWeapon = masterOfMaster.Weapons.AddNew();
+        var brokenMaster = new StarfieldMod(brokenMasterKey, StarfieldRelease.Starfield)
+        {
+            IsMaster = true,
+        };
+        brokenMaster.Weapons.GetOrAddAsOverride(masterOfMasterWeapon);
+        brokenMaster.BeginWrite
+            .ToPath(Path.Combine(existingDataDir, brokenMasterKey.FileName))
+            .WithLoadOrder(masterOfMaster)
+            .WithFileSystem(fileSystem)
+            .Write();
+
+        var mod = new StarfieldMod(modKey, StarfieldRelease.Starfield);
+        mod.Weapons.AddNew();
+        var modPath = Path.Combine(existingDataDir, modKey.FileName);
+        mod.BeginWrite
+            .ToPath(modPath)
+            .WithLoadOrder(master, brokenMaster)
+            .WithFileSystem(fileSystem)
+            .Write();
+
+        var builder = StarfieldMod.Create(StarfieldRelease.Starfield)
+            .FromPath(modPath)
+            .WithLoadOrder(masterKey, brokenMasterKey)
+            .WithDataFolder(existingDataDir)
+            .WithFileSystem(fileSystem);
+        using var reimport = builder.Construct();
+
+        var masters = builder._param.Params.MasterLinkCaches;
+        masters.ShouldNotBeNull();
+
+        // Found in its origin as a weapon, so asking for an armor is a plain miss
+        // rather than a search that would open (and fail on) the broken master
+        masters.TryResolve(masterWeapon.FormKey, typeof(IArmorGetter), out _)
+            .ShouldBeFalse();
+        masters.TryResolve(masterWeapon.FormKey, typeof(IWeaponGetter), out _)
+            .ShouldBeTrue();
+    }
 }
