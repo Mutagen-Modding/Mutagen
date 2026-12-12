@@ -4,6 +4,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using System.Collections.Immutable;
 using Mutagen.Bethesda.Plugins.Analysis;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Exceptions;
 
 namespace Mutagen.Bethesda.Plugins.Utility;
@@ -16,6 +17,7 @@ public sealed class RecordTypeInfoCacheReader
     private record CacheItem(IReadOnlyList<FormKey> List, HashSet<FormKey> Set);
     private readonly Func<IMutagenReadStream> _streamCreator;
     private readonly ILinkCache? _linkCache;
+    private readonly LazyMasterLinkCaches? _masterLinkCaches;
     private readonly ModKey _modKey;
     private ImmutableDictionary<Type, CacheItem> _cachedLocs = ImmutableDictionary<Type, CacheItem>.Empty;
 
@@ -24,6 +26,15 @@ public sealed class RecordTypeInfoCacheReader
         _streamCreator = streamCreator;
         _linkCache = linkCache;
         _modKey = modKey;
+    }
+
+    public RecordTypeInfoCacheReader(Func<IMutagenReadStream> streamCreator, ModKey modKey, ParsingMeta meta)
+        : this(streamCreator, modKey, meta.LinkCache)
+    {
+        if (_linkCache == null)
+        {
+            _masterLinkCaches = meta.MasterLinkCaches;
+        }
     }
 
     public bool IsOfRecordType<T>(FormKey formKey)
@@ -40,26 +51,40 @@ public sealed class RecordTypeInfoCacheReader
         // If the FormKey is from a different mod, we need a LinkCache to resolve it
         if (formKey.ModKey != _modKey)
         {
-            if (_linkCache == null)
+            if (_linkCache != null)
+            {
+                // Try to resolve the record in the LinkCache to check its type
+                if (_linkCache.TryResolve<T>(formKey, out var _))
+                {
+                    return true;
+                }
+
+                // If we can't resolve it as type T, check if the record exists at all
+#pragma warning disable CS0618 // Type or member is obsolete
+                if (!_linkCache.TryResolve(formKey, out var _))
+#pragma warning restore CS0618
+                {
+                    throw new MissingRecordException(formKey, typeof(T));
+                }
+            }
+            else if (_masterLinkCaches != null)
+            {
+                if (_masterLinkCaches.TryResolve(formKey, typeof(T), out var _))
+                {
+                    return true;
+                }
+
+                if (!_masterLinkCaches.TryResolve(formKey, typeof(IMajorRecordGetter), out var _))
+                {
+                    throw new MissingRecordException(formKey, typeof(T));
+                }
+            }
+            else
             {
                 throw new LinkCacheMissingException(
                     formKey,
                     typeof(T),
                     $"Cannot determine record type for FormKey {formKey} from mod {formKey.ModKey} because it is not in the current mod {_modKey} and no LinkCache was provided for cross-mod resolution.");
-            }
-
-            // Try to resolve the record in the LinkCache to check its type
-            if (_linkCache.TryResolve<T>(formKey, out var _))
-            {
-                return true;
-            }
-
-            // If we can't resolve it as type T, check if the record exists at all
-#pragma warning disable CS0618 // Type or member is obsolete
-            if (!_linkCache.TryResolve(formKey, out var _))
-#pragma warning restore CS0618
-            {
-                throw new MissingRecordException(formKey, typeof(T));
             }
 
             // Record exists but is not of type T

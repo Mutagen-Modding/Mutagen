@@ -5,6 +5,7 @@ using Mutagen.Bethesda.Plugins.Analysis;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Cache.Internals.Implementations;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Order;
@@ -1566,45 +1567,27 @@ internal static class BinaryReadBuilderHelper
             loadOrder = p.KnownMasters;
         }
 
+        LazyMasterLinkCaches? masterLinkCaches = null;
         if (linkCache == null && loadOrder != null && loadOrder.Count > 0)
         {
             var dataFolder = p._dataFolderGetter?.Invoke(p);
             if (dataFolder != null)
             {
                 var fileSystem = p.Params.FileSystem.GetOrDefault();
-                var modOverlays = new List<IModGetter>();
+                var mastersOnDisk = loadOrder
+                    .Select(master => new ModPath(master.ModKey, Path.Combine(dataFolder.Value, master.ModKey.FileName)))
+                    .Where(modPath => fileSystem.File.Exists(modPath.Path))
+                    .ToArray();
 
-                // Create parameters with MasterFlagsLookup for loading master mods (needed for Starfield)
-                var masterFlagsLookup = loadOrder != null && loadOrder.Count > 0
-                    ? new LoadOrder<IModMasterStyledGetter>(
-                        p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey))
-                    : null;
-
-                var loadParams = new BinaryReadParameters
+                // Masters are only opened if a record type lookup actually needs one
+                if (mastersOnDisk.Length > 0)
                 {
-                    FileSystem = fileSystem,
-                    MasterFlagsLookup = masterFlagsLookup
-                };
-
-                foreach (var master in loadOrder!)
-                {
-                    var modPath = Path.Combine(dataFolder.Value, master.ModKey.FileName);
-                    if (fileSystem.File.Exists(modPath))
-                    {
-                        var overlay = ModFactory<IModGetter>.Importer(
-                            new ModPath(master.ModKey, modPath),
-                            p.GameRelease,
-                            loadParams);
-                        modOverlays.Add(overlay);
-                    }
-                }
-
-                if (modOverlays.Count > 0)
-                {
-                    linkCache = new ImmutableLoadOrderLinkCache(
-                        modOverlays,
-                        gameCategory: p.GameRelease.ToCategory(),
-                        prefs: null);
+                    masterLinkCaches = new LazyMasterLinkCaches(
+                        p.GameRelease,
+                        dataFolder.Value,
+                        fileSystem,
+                        mastersOnDisk,
+                        p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey).ToArray());
                 }
             }
         }
@@ -1617,7 +1600,8 @@ internal static class BinaryReadBuilderHelper
                     ? new LoadOrder<IModMasterStyledGetter>(
                         p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey))
                     : null,
-                LinkCache = linkCache
+                LinkCache = linkCache,
+                MasterLinkCaches = masterLinkCaches
             }
         };
     }
