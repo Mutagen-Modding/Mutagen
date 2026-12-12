@@ -439,12 +439,22 @@ internal sealed class ModHeaderWriteLogic
                 {
                     if (context.Record.FormKey.ModKey == _modKey) return;
                     if (Enums.HasFlag(context.Record.MajorRecordFlagsRaw, Constants.Persistent)) return;
-                    if (context.Parent?.Record is not IMajorRecordGetter parentMaj) return;
-                    if (parentMaj.Registration.Name == "Worldspace") return;
+                    if (context.Parent?.Record is IMajorRecordGetter parent
+                            ? IsOfType(parent, _constants.OverriddenFormsExcludedParentTypes)
+                            : !IsOfType(context.Record, _constants.TopLevelOverriddenFormTypes))
+                    {
+                        return;
+                    }
                     _overriddenForms.Add(context.Record.FormKey);
                 });
                 break;
         }
+    }
+
+    private static bool IsOfType(IMajorRecordGetter record, IReadOnlyCollection<RecordType> types)
+    {
+        return record.Registration is ITriggeringRecordRegistration registration
+            && types.Contains(registration.TriggeringRecordType);
     }
 
     private bool IsMaster()

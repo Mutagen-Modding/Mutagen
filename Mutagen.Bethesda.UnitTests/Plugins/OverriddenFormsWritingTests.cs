@@ -287,4 +287,33 @@ public class OverriddenFormsWritingTests
 
         TestExpectedOverriddenForms(fileSystem, existingModPath, mod, master, topic.FormKey, response.FormKey);
     }
+
+    [Theory, MutagenAutoData]
+    public void SkyrimMasterListsTopLevelDialogueAndSceneOverrides(
+        IFileSystem fileSystem,
+        ModPath existingModPath)
+    {
+        var master = new Skyrim.SkyrimMod(TestConstants.MasterModKey, Skyrim.SkyrimRelease.SkyrimSE);
+        var topic = master.DialogTopics.AddNew();
+        var scene = master.Scenes.AddNew();
+        var branch = master.DialogBranches.AddNew();
+
+        var mod = new Skyrim.SkyrimMod(TestConstants.MasterModKey2, Skyrim.SkyrimRelease.SkyrimSE);
+        mod.IsMaster = true;
+        mod.DialogTopics.GetOrAddAsOverride(topic);
+        mod.Scenes.GetOrAddAsOverride(scene);
+        mod.DialogBranches.GetOrAddAsOverride(branch);
+        mod.DialogTopics.AddNew();
+        mod.ModHeader.OverriddenForms ??= new();
+        mod.ModHeader.OverriddenForms.Add(new FormKey(TestConstants.MasterModKey, 0x123456));
+
+        TestExpectedOverriddenForms(
+            fileSystem,
+            existingModPath,
+            mod,
+            master,
+            topic.FormKey,
+            scene.FormKey,
+            branch.FormKey);
+    }
 }
