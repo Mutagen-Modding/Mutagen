@@ -1,5 +1,6 @@
 ﻿using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins.Records;
@@ -42,6 +43,12 @@ public record BinaryReadParameters
     /// Required when reading records that reference records from other mods and need type information about those records.
     /// </summary>
     public ILinkCache? LinkCache { get; init; }
+
+    /// <summary>
+    /// Masters the read builder found in the data folder, opened only when a cross-mod record type lookup needs them.
+    /// Only consulted when <see cref="LinkCache"/> is not set.
+    /// </summary>
+    internal LazyMasterLinkCaches? MasterLinkCaches { get; init; }
 
     /// <summary>
     /// Optional master reference overrides to use instead of reading from the file header.

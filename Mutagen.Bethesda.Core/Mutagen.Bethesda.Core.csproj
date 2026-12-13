@@ -284,6 +284,7 @@
         <Compile Include="Plugins\Cache\Internals\Implementations\Internal\LinkCacheItem.cs" />
         <Compile Include="Plugins\Cache\Internals\Implementations\MutableLoadOrderLinkCache.cs" />
         <Compile Include="Plugins\Cache\Internals\Implementations\MutableModLinkCache.cs" />
+        <Compile Include="Plugins\Cache\Internals\LazyMasterLinkCaches.cs" />
         <Compile Include="Plugins\Cache\Internals\OverrideMaskRegistrations.cs" />
         <Compile Include="Plugins\Cache\ILinkUsageCache.cs" />
         <Compile Include="Plugins\Cache\LinkCacheOverridesMixIn.cs" />

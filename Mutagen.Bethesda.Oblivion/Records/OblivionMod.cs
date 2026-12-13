@@ -87,7 +87,7 @@ public partial class OblivionMod : AMod
                     }
                     var meta1 = ParsingMeta.Factory(builder._param.Params, builder._param.GameRelease, builder._param.ModKey, stream1);
                     return new MutagenBinaryReadStream(stream, meta1);
-                }, builder._param.ModKey, meta.LinkCache);
+                }, builder._param.ModKey, meta);
 
                 return OblivionMod.CreateFromBinary(
                     stream: stream,
