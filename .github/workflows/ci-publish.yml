@@ -107,6 +107,7 @@ jobs:
         Get-ChildItem "out/*.nupkg" | ForEach-Object {
           Write-Host "Pushing $($_.Name)"
           dotnet nuget push $_.FullName --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         }
   update-nightly:
     needs: [build-test-push, activity-short-circuit]
