@@ -1108,6 +1108,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SnapLink_Registration :
+        IBinaryFactory<SnapLink>,
+        IBinaryOverlayFactory<ISnapLinkGetter>
+    {
+        SnapLink IBinaryFactory<SnapLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SnapLink.CreateFromBinary(frame, translationParams);
+        ISnapLinkGetter IBinaryOverlayFactory<ISnapLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SnapLinkBinaryOverlay.SnapLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

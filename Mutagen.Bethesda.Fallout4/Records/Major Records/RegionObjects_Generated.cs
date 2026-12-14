@@ -1239,6 +1239,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class RegionObjects_Registration :
+        IBinaryFactory<RegionObjects>,
+        IBinaryOverlayFactory<IRegionObjectsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionObjects IBinaryFactory<RegionObjects>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionObjects.CreateFromBinary(frame, translationParams);
+        IRegionObjectsGetter IBinaryOverlayFactory<IRegionObjectsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionObjectsBinaryOverlay.RegionObjectsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

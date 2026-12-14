@@ -1073,6 +1073,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class TintPreset_Registration :
+        IBinaryFactory<TintPreset>,
+        IBinaryOverlayFactory<ITintPresetGetter>
+    {
+        TintPreset IBinaryFactory<TintPreset>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintPreset.CreateFromBinary(frame, translationParams);
+        ITintPresetGetter IBinaryOverlayFactory<ITintPresetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TintPresetBinaryOverlay.TintPresetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1128,6 +1128,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ObjectVisibilityManagerItem_Registration :
+        IBinaryFactory<ObjectVisibilityManagerItem>,
+        IBinaryOverlayFactory<IObjectVisibilityManagerItemGetter>
+    {
+        ObjectVisibilityManagerItem IBinaryFactory<ObjectVisibilityManagerItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectVisibilityManagerItem.CreateFromBinary(frame, translationParams);
+        IObjectVisibilityManagerItemGetter IBinaryOverlayFactory<IObjectVisibilityManagerItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectVisibilityManagerItemBinaryOverlay.ObjectVisibilityManagerItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetConcussedConditionData_Registration : IBinaryFactory<GetConcussedConditionData>
+    {
+        GetConcussedConditionData IBinaryFactory<GetConcussedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetConcussedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

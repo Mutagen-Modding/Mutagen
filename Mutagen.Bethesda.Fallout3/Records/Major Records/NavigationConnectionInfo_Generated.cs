@@ -1221,15 +1221,15 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationConnectionInfo_FieldIndex.StandardLinks) ?? true))
             {
-                if (!lhs.StandardLinks.SequenceEqualNullable(rhs.StandardLinks)) return false;
+                if (!lhs.StandardLinks.SequenceEqual(rhs.StandardLinks, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationConnectionInfo_FieldIndex.PreferredLinks) ?? true))
             {
-                if (!lhs.PreferredLinks.SequenceEqualNullable(rhs.PreferredLinks)) return false;
+                if (!lhs.PreferredLinks.SequenceEqual(rhs.PreferredLinks, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationConnectionInfo_FieldIndex.DoorLinks) ?? true))
             {
-                if (!lhs.DoorLinks.SequenceEqualNullable(rhs.DoorLinks)) return false;
+                if (!lhs.DoorLinks.SequenceEqual(rhs.DoorLinks, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1444,6 +1444,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavigationConnectionInfo_Registration :
+        IBinaryFactory<NavigationConnectionInfo>,
+        IBinaryOverlayFactory<INavigationConnectionInfoGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavigationConnectionInfo IBinaryFactory<NavigationConnectionInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationConnectionInfo.CreateFromBinary(frame, translationParams);
+        INavigationConnectionInfoGetter IBinaryOverlayFactory<INavigationConnectionInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationConnectionInfoBinaryOverlay.NavigationConnectionInfoFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

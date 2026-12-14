@@ -4,6 +4,7 @@ using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Translations.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Fallout4.Internals;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Fallout4;
 
@@ -46,11 +47,18 @@ public partial class Global : GlobalCustomParsing.IGlobalCommon
                         ret.OutputChar = true;
                         return ret;
                     }
-                    default:
+                    case null:
                         return GlobalFloat.CreateFromBinary(f);
+                    default:
+                        return GlobalUnknown.CreateFromBinary(f);
                 }
             });
     }
+}
+
+partial class Global_Registration : IBinaryFactory<Global>
+{
+    Global IBinaryFactory<Global>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Global.CreateFromBinary(frame, translationParams);
 }
 
 
@@ -113,8 +121,12 @@ abstract partial class GlobalBinaryOverlay
                 return GlobalBoolBinaryOverlay.GlobalBoolFactory(
                     stream,
                     package);
-            default:
+            case null:
                 return GlobalFloatBinaryOverlay.GlobalFloatFactory(
+                    stream,
+                    package);
+            default:
+                return GlobalUnknownBinaryOverlay.GlobalUnknownFactory(
                     stream,
                     package);
         }
@@ -124,6 +136,11 @@ abstract partial class GlobalBinaryOverlay
     {
         return null;
     }
+}
+
+partial class Global_Registration : IBinaryOverlayFactory<IGlobalGetter>
+{
+    IGlobalGetter IBinaryOverlayFactory<IGlobalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalBinaryOverlay.GlobalFactory(stream, package, translationParams);
 }
 
 partial class GlobalFloatBinaryOverlay

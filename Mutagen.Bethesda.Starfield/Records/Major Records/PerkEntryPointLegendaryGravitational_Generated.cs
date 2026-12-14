@@ -1092,6 +1092,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PerkEntryPointLegendaryGravitational_Registration :
+        IBinaryFactory<PerkEntryPointLegendaryGravitational>,
+        IBinaryOverlayFactory<IPerkEntryPointLegendaryGravitationalGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointLegendaryGravitational IBinaryFactory<PerkEntryPointLegendaryGravitational>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointLegendaryGravitational.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointLegendaryGravitationalGetter IBinaryOverlayFactory<IPerkEntryPointLegendaryGravitationalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointLegendaryGravitationalBinaryOverlay.PerkEntryPointLegendaryGravitationalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

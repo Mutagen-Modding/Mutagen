@@ -1100,6 +1100,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ObjectTemplateInclude_Registration :
+        IBinaryFactory<ObjectTemplateInclude>,
+        IBinaryOverlayFactory<IObjectTemplateIncludeGetter>
+    {
+        ObjectTemplateInclude IBinaryFactory<ObjectTemplateInclude>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectTemplateInclude.CreateFromBinary(frame, translationParams);
+        IObjectTemplateIncludeGetter IBinaryOverlayFactory<IObjectTemplateIncludeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectTemplateIncludeBinaryOverlay.ObjectTemplateIncludeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

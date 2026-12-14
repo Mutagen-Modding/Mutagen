@@ -1276,6 +1276,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class SpellLeveled_Registration :
+        IBinaryFactory<SpellLeveled>,
+        IBinaryOverlayFactory<ISpellLeveledGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SpellLeveled.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SpellLeveled(formKey, release.ToOblivionRelease());
+        SpellLeveled IBinaryFactory<SpellLeveled>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpellLeveled.CreateFromBinary(frame, translationParams);
+        ISpellLeveledGetter IBinaryOverlayFactory<ISpellLeveledGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpellLeveledBinaryOverlay.SpellLeveledFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

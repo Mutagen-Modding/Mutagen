@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsCurrentSpeechChallengeObjectConditionData_Registration : IBinaryFactory<IsCurrentSpeechChallengeObjectConditionData>
+    {
+        IsCurrentSpeechChallengeObjectConditionData IBinaryFactory<IsCurrentSpeechChallengeObjectConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCurrentSpeechChallengeObjectConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

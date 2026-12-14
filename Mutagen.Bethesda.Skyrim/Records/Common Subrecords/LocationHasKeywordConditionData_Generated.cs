@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocationHasKeywordConditionData_Registration : IBinaryFactory<LocationHasKeywordConditionData>
+    {
+        LocationHasKeywordConditionData IBinaryFactory<LocationHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

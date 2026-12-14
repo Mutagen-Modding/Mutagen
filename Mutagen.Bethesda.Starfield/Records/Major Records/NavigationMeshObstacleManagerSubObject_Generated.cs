@@ -1034,7 +1034,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs) ?? true))
             {
-                if (!lhs.DATAs.SequenceEqualNullable(rhs.DATAs)) return false;
+                if (!lhs.DATAs.SequenceEqual(rhs.DATAs, (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV) ?? true))
             {
@@ -1230,6 +1230,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavigationMeshObstacleManagerSubObject_Registration :
+        IBinaryFactory<NavigationMeshObstacleManagerSubObject>,
+        IBinaryOverlayFactory<INavigationMeshObstacleManagerSubObjectGetter>
+    {
+        NavigationMeshObstacleManagerSubObject IBinaryFactory<NavigationMeshObstacleManagerSubObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshObstacleManagerSubObject.CreateFromBinary(frame, translationParams);
+        INavigationMeshObstacleManagerSubObjectGetter IBinaryOverlayFactory<INavigationMeshObstacleManagerSubObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshObstacleManagerSubObjectBinaryOverlay.NavigationMeshObstacleManagerSubObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

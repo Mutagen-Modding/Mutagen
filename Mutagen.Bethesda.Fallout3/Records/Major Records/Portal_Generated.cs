@@ -1007,6 +1007,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Portal_Registration :
+        IBinaryFactory<Portal>,
+        IBinaryOverlayFactory<IPortalGetter>
+    {
+        Portal IBinaryFactory<Portal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Portal.CreateFromBinary(frame, translationParams);
+        IPortalGetter IBinaryOverlayFactory<IPortalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PortalBinaryOverlay.PortalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

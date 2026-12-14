@@ -1768,7 +1768,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.Vertices) ?? true))
             {
-                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices)) return false;
+                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.Triangles) ?? true))
             {
@@ -1776,7 +1776,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.CoverTriangles) ?? true))
             {
-                if (!lhs.CoverTriangles.SequenceEqualNullable(rhs.CoverTriangles)) return false;
+                if (!lhs.CoverTriangles.SequenceEqualNullable(rhs.CoverTriangles, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.DoorLinks) ?? true))
             {
@@ -2340,6 +2340,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavigationMesh_Registration :
+        IBinaryFactory<NavigationMesh>,
+        IBinaryOverlayFactory<INavigationMeshGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => NavigationMesh.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMesh(formKey, release.ToFallout3Release());
+        NavigationMesh IBinaryFactory<NavigationMesh>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMesh.CreateFromBinary(frame, translationParams);
+        INavigationMeshGetter IBinaryOverlayFactory<INavigationMeshGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshBinaryOverlay.NavigationMeshFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

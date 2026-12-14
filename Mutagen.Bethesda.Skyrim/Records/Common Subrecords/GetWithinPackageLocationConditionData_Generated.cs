@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetWithinPackageLocationConditionData_Registration : IBinaryFactory<GetWithinPackageLocationConditionData>
+    {
+        GetWithinPackageLocationConditionData IBinaryFactory<GetWithinPackageLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWithinPackageLocationConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

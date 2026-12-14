@@ -1348,6 +1348,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Sound_Registration :
+        IBinaryFactory<Sound>,
+        IBinaryOverlayFactory<ISoundGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Sound.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Sound(formKey, release.ToOblivionRelease());
+        Sound IBinaryFactory<Sound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Sound.CreateFromBinary(frame, translationParams);
+        ISoundGetter IBinaryOverlayFactory<ISoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundBinaryOverlay.SoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

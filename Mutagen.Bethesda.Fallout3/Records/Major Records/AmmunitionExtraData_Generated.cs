@@ -1171,6 +1171,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class AmmunitionExtraData_Registration :
+        IBinaryFactory<AmmunitionExtraData>,
+        IBinaryOverlayFactory<IAmmunitionExtraDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AmmunitionExtraData IBinaryFactory<AmmunitionExtraData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmmunitionExtraData.CreateFromBinary(frame, translationParams);
+        IAmmunitionExtraDataGetter IBinaryOverlayFactory<IAmmunitionExtraDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmmunitionExtraDataBinaryOverlay.AmmunitionExtraDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

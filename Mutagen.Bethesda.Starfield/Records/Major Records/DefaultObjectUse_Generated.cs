@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DefaultObjectUse_Registration :
+        IBinaryFactory<DefaultObjectUse>,
+        IBinaryOverlayFactory<IDefaultObjectUseGetter>
+    {
+        DefaultObjectUse IBinaryFactory<DefaultObjectUse>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DefaultObjectUse.CreateFromBinary(frame, translationParams);
+        IDefaultObjectUseGetter IBinaryOverlayFactory<IDefaultObjectUseGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DefaultObjectUseBinaryOverlay.DefaultObjectUseFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

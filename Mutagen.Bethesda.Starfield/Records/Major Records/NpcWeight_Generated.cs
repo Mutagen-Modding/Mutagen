@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcWeight_Registration :
+        IBinaryFactory<NpcWeight>,
+        IBinaryOverlayFactory<INpcWeightGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcWeight IBinaryFactory<NpcWeight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcWeight.CreateFromBinary(frame, translationParams);
+        INpcWeightGetter IBinaryOverlayFactory<INpcWeightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcWeightBinaryOverlay.NpcWeightFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

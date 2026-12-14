@@ -1096,7 +1096,7 @@ namespace Mutagen.Bethesda.Skyrim
             if (!base.Equals((ISkyrimMajorRecordGetter)lhs, (ISkyrimMajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)EquipType_FieldIndex.SlotParents) ?? true))
             {
-                if (!lhs.SlotParents.SequenceEqualNullable(rhs.SlotParents)) return false;
+                if (!lhs.SlotParents.SequenceEqualNullable(rhs.SlotParents, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)EquipType_FieldIndex.UseAllParents) ?? true))
             {
@@ -1449,6 +1449,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EquipType_Registration :
+        IBinaryFactory<EquipType>,
+        IBinaryOverlayFactory<IEquipTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => EquipType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EquipType(formKey, release.ToSkyrimRelease());
+        EquipType IBinaryFactory<EquipType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EquipType.CreateFromBinary(frame, translationParams);
+        IEquipTypeGetter IBinaryOverlayFactory<IEquipTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EquipTypeBinaryOverlay.EquipTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class SkillBoost_Registration :
+        IBinaryFactory<SkillBoost>,
+        IBinaryOverlayFactory<ISkillBoostGetter>
+    {
+        SkillBoost IBinaryFactory<SkillBoost>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SkillBoost.CreateFromBinary(frame, translationParams);
+        ISkillBoostGetter IBinaryOverlayFactory<ISkillBoostGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SkillBoostBinaryOverlay.SkillBoostFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

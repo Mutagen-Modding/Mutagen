@@ -1154,6 +1154,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CombatStyleCloseRange_Registration :
+        IBinaryFactory<CombatStyleCloseRange>,
+        IBinaryOverlayFactory<ICombatStyleCloseRangeGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CombatStyleCloseRange IBinaryFactory<CombatStyleCloseRange>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleCloseRange.CreateFromBinary(frame, translationParams);
+        ICombatStyleCloseRangeGetter IBinaryOverlayFactory<ICombatStyleCloseRangeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleCloseRangeBinaryOverlay.CombatStyleCloseRangeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1297,8 +1313,8 @@ namespace Mutagen.Bethesda.Skyrim
         public CombatStyleCloseRange.VersioningBreaks Versioning { get; private set; }
         public Single CircleMult => _structData.Slice(0x0, 0x4).Float();
         public Single FallbackMult => _structData.Slice(0x4, 0x4).Float();
-        public Single FlankDistance => _structData.Length <= 0x8 ? default : _structData.Slice(0x8, 0x4).Float();
-        public Single StalkTime => _structData.Length <= 0xC ? default : _structData.Slice(0xC, 0x4).Float();
+        public Single FlankDistance => _structData.Length <= 0x8 ? default(Single) : _structData.Slice(0x8, 0x4).Float();
+        public Single StalkTime => _structData.Length <= 0xC ? default(Single) : _structData.Slice(0xC, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

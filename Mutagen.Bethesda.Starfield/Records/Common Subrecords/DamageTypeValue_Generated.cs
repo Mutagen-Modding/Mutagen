@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DamageTypeValue_Registration :
+        IBinaryFactory<DamageTypeValue>,
+        IBinaryOverlayFactory<IDamageTypeValueGetter>
+    {
+        DamageTypeValue IBinaryFactory<DamageTypeValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DamageTypeValue.CreateFromBinary(frame, translationParams);
+        IDamageTypeValueGetter IBinaryOverlayFactory<IDamageTypeValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DamageTypeValueBinaryOverlay.DamageTypeValueFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

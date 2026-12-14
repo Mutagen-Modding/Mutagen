@@ -1195,6 +1195,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DualCastData_Registration :
+        IBinaryFactory<DualCastData>,
+        IBinaryOverlayFactory<IDualCastDataGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DualCastData.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DualCastData(formKey, release.ToFallout4Release());
+        DualCastData IBinaryFactory<DualCastData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DualCastData.CreateFromBinary(frame, translationParams);
+        IDualCastDataGetter IBinaryOverlayFactory<IDualCastDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DualCastDataBinaryOverlay.DualCastDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetIgnoreCrimeConditionData_Registration : IBinaryFactory<GetIgnoreCrimeConditionData>
+    {
+        GetIgnoreCrimeConditionData IBinaryFactory<GetIgnoreCrimeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIgnoreCrimeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

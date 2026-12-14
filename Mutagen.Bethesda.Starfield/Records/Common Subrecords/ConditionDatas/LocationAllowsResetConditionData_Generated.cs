@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LocationAllowsResetConditionData_Registration : IBinaryFactory<LocationAllowsResetConditionData>
+    {
+        LocationAllowsResetConditionData IBinaryFactory<LocationAllowsResetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationAllowsResetConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -2259,27 +2259,27 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)MediaLocationController_FieldIndex.NeutralSets) ?? true))
             {
-                if (!lhs.NeutralSets.SequenceEqualNullable(rhs.NeutralSets)) return false;
+                if (!lhs.NeutralSets.SequenceEqual(rhs.NeutralSets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MediaLocationController_FieldIndex.AllySets) ?? true))
             {
-                if (!lhs.AllySets.SequenceEqualNullable(rhs.AllySets)) return false;
+                if (!lhs.AllySets.SequenceEqual(rhs.AllySets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MediaLocationController_FieldIndex.FriendSets) ?? true))
             {
-                if (!lhs.FriendSets.SequenceEqualNullable(rhs.FriendSets)) return false;
+                if (!lhs.FriendSets.SequenceEqual(rhs.FriendSets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MediaLocationController_FieldIndex.EnemySets) ?? true))
             {
-                if (!lhs.EnemySets.SequenceEqualNullable(rhs.EnemySets)) return false;
+                if (!lhs.EnemySets.SequenceEqual(rhs.EnemySets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MediaLocationController_FieldIndex.LocationSets) ?? true))
             {
-                if (!lhs.LocationSets.SequenceEqualNullable(rhs.LocationSets)) return false;
+                if (!lhs.LocationSets.SequenceEqual(rhs.LocationSets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MediaLocationController_FieldIndex.BattleSets) ?? true))
             {
-                if (!lhs.BattleSets.SequenceEqualNullable(rhs.BattleSets)) return false;
+                if (!lhs.BattleSets.SequenceEqual(rhs.BattleSets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MediaLocationController_FieldIndex.ConditionalFaction) ?? true))
             {
@@ -2818,6 +2818,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class MediaLocationController_Registration :
+        IBinaryFactory<MediaLocationController>,
+        IBinaryOverlayFactory<IMediaLocationControllerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MediaLocationController.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MediaLocationController(formKey, release.ToFallout3Release());
+        MediaLocationController IBinaryFactory<MediaLocationController>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MediaLocationController.CreateFromBinary(frame, translationParams);
+        IMediaLocationControllerGetter IBinaryOverlayFactory<IMediaLocationControllerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MediaLocationControllerBinaryOverlay.MediaLocationControllerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

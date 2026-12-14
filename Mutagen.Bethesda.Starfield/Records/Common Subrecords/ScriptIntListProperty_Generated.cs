@@ -883,7 +883,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IScriptPropertyGetter)lhs, (IScriptPropertyGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)ScriptIntListProperty_FieldIndex.Data) ?? true))
             {
-                if (!lhs.Data.SequenceEqualNullable(rhs.Data)) return false;
+                if (!lhs.Data.SequenceEqual(rhs.Data, (l, r) => l == r)) return false;
             }
             return true;
         }
@@ -1075,6 +1075,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ScriptIntListProperty_Registration :
+        IBinaryFactory<ScriptIntListProperty>,
+        IBinaryOverlayFactory<IScriptIntListPropertyGetter>
+    {
+        ScriptIntListProperty IBinaryFactory<ScriptIntListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptIntListProperty.CreateFromBinary(frame, translationParams);
+        IScriptIntListPropertyGetter IBinaryOverlayFactory<IScriptIntListPropertyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptIntListPropertyBinaryOverlay.ScriptIntListPropertyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

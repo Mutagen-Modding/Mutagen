@@ -1143,6 +1143,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PerkScriptFragments_Registration :
+        IBinaryFactory<PerkScriptFragments>,
+        IBinaryOverlayFactory<IPerkScriptFragmentsGetter>
+    {
+        PerkScriptFragments IBinaryFactory<PerkScriptFragments>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkScriptFragments.CreateFromBinary(frame, translationParams);
+        IPerkScriptFragmentsGetter IBinaryOverlayFactory<IPerkScriptFragmentsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkScriptFragmentsBinaryOverlay.PerkScriptFragmentsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

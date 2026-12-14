@@ -1988,6 +1988,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcRDSA_Registration :
+        IBinaryFactory<NpcRDSA>,
+        IBinaryOverlayFactory<INpcRDSAGetter>
+    {
+        NpcRDSA IBinaryFactory<NpcRDSA>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRDSA.CreateFromBinary(frame, translationParams);
+        INpcRDSAGetter IBinaryOverlayFactory<INpcRDSAGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRDSABinaryOverlay.NpcRDSAFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1450,6 +1450,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class TerminalMenuItem_Registration :
+        IBinaryFactory<TerminalMenuItem>,
+        IBinaryOverlayFactory<ITerminalMenuItemGetter>
+    {
+        TerminalMenuItem IBinaryFactory<TerminalMenuItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalMenuItem.CreateFromBinary(frame, translationParams);
+        ITerminalMenuItemGetter IBinaryOverlayFactory<ITerminalMenuItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalMenuItemBinaryOverlay.TerminalMenuItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

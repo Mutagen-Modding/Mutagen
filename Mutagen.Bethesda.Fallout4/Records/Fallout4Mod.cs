@@ -92,7 +92,7 @@ public partial class Fallout4Mod : AMod
                     }
                     var meta1 = ParsingMeta.Factory(builder._param.Params, builder._param.GameRelease, builder._param.ModKey, stream1);
                     return new MutagenBinaryReadStream(stream, meta1);
-                }, builder._param.ModKey, meta.LinkCache);
+                }, builder._param.ModKey, meta);
 
                 return Fallout4Mod.CreateFromBinary(
                     stream: stream,
@@ -560,6 +560,10 @@ partial class Fallout4ModCommon
             .Sum();
 
         // Tally Worldspace Group Counts
+        count += (uint)item.Worldspaces.Count(wrld => wrld.TopCell != null || (wrld.SubCells?.Count ?? 0) > 0); // World Children
+        count += (uint)item.Worldspaces
+            .Select(wrld => wrld.TopCell)
+            .Sum(topCell => topCell == null ? 0 : cellSubGroupCount(topCell)); // Top cell sub groups
         count += (uint)item.Worldspaces.Sum(wrld => wrld.SubCells?.Count ?? 0); // Cell Blocks
         count += (uint)item.Worldspaces
             .SelectMany(wrld => wrld.SubCells)

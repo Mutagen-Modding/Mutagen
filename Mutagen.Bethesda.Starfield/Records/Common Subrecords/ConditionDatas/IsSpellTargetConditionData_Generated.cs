@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsSpellTargetConditionData_Registration : IBinaryFactory<IsSpellTargetConditionData>
+    {
+        IsSpellTargetConditionData IBinaryFactory<IsSpellTargetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSpellTargetConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

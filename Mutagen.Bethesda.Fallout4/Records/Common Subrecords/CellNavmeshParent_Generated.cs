@@ -1035,6 +1035,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class CellNavmeshParent_Registration :
+        IBinaryFactory<CellNavmeshParent>,
+        IBinaryOverlayFactory<ICellNavmeshParentGetter>
+    {
+        CellNavmeshParent IBinaryFactory<CellNavmeshParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellNavmeshParent.CreateFromBinary(frame, translationParams);
+        ICellNavmeshParentGetter IBinaryOverlayFactory<ICellNavmeshParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellNavmeshParentBinaryOverlay.CellNavmeshParentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

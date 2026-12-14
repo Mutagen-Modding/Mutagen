@@ -1060,6 +1060,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class LayerHeader_Registration :
+        IBinaryFactory<LayerHeader>,
+        IBinaryOverlayFactory<ILayerHeaderGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LayerHeader IBinaryFactory<LayerHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LayerHeader.CreateFromBinary(frame, translationParams);
+        ILayerHeaderGetter IBinaryOverlayFactory<ILayerHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LayerHeaderBinaryOverlay.LayerHeaderFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

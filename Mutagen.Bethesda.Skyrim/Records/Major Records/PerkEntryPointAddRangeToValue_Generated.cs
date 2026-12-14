@@ -1119,6 +1119,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PerkEntryPointAddRangeToValue_Registration :
+        IBinaryFactory<PerkEntryPointAddRangeToValue>,
+        IBinaryOverlayFactory<IPerkEntryPointAddRangeToValueGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointAddRangeToValue IBinaryFactory<PerkEntryPointAddRangeToValue>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointAddRangeToValue.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointAddRangeToValueGetter IBinaryOverlayFactory<IPerkEntryPointAddRangeToValueGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointAddRangeToValueBinaryOverlay.PerkEntryPointAddRangeToValueFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

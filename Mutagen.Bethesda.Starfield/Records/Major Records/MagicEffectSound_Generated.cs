@@ -1151,6 +1151,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MagicEffectSound_Registration :
+        IBinaryFactory<MagicEffectSound>,
+        IBinaryOverlayFactory<IMagicEffectSoundGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        MagicEffectSound IBinaryFactory<MagicEffectSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSound.CreateFromBinary(frame, translationParams);
+        IMagicEffectSoundGetter IBinaryOverlayFactory<IMagicEffectSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MagicEffectSoundBinaryOverlay.MagicEffectSoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1511,6 +1511,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CrimeValues_Registration :
+        IBinaryFactory<CrimeValues>,
+        IBinaryOverlayFactory<ICrimeValuesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CrimeValues IBinaryFactory<CrimeValues>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CrimeValues.CreateFromBinary(frame, translationParams);
+        ICrimeValuesGetter IBinaryOverlayFactory<ICrimeValuesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CrimeValuesBinaryOverlay.CrimeValuesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -1670,7 +1686,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single StealMultiplier => _structData.Slice(0xC, 0x4).Float();
         public UInt16 Escape => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
         public UInt16 Piracy => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));
-        public UInt32 SmuggleMultiplier => _structData.Length <= 0x14 ? default : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x14, 0x4));
+        public UInt32 SmuggleMultiplier => _structData.Length <= 0x14 ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x14, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

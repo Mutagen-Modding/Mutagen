@@ -1164,6 +1164,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class StoredTraversalsComponentItem_Registration :
+        IBinaryFactory<StoredTraversalsComponentItem>,
+        IBinaryOverlayFactory<IStoredTraversalsComponentItemGetter>
+    {
+        StoredTraversalsComponentItem IBinaryFactory<StoredTraversalsComponentItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoredTraversalsComponentItem.CreateFromBinary(frame, translationParams);
+        IStoredTraversalsComponentItemGetter IBinaryOverlayFactory<IStoredTraversalsComponentItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StoredTraversalsComponentItemBinaryOverlay.StoredTraversalsComponentItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

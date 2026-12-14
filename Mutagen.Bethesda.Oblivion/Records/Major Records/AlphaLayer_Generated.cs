@@ -997,6 +997,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class AlphaLayer_Registration :
+        IBinaryFactory<AlphaLayer>,
+        IBinaryOverlayFactory<IAlphaLayerGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AlphaLayer IBinaryFactory<AlphaLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlphaLayer.CreateFromBinary(frame, translationParams);
+        IAlphaLayerGetter IBinaryOverlayFactory<IAlphaLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AlphaLayerBinaryOverlay.AlphaLayerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

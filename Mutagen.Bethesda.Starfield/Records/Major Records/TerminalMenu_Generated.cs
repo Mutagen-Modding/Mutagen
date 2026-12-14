@@ -2051,6 +2051,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TerminalMenu_Registration :
+        IBinaryFactory<TerminalMenu>,
+        IBinaryOverlayFactory<ITerminalMenuGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => TerminalMenu.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TerminalMenu(formKey, release.ToStarfieldRelease());
+        TerminalMenu IBinaryFactory<TerminalMenu>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalMenu.CreateFromBinary(frame, translationParams);
+        ITerminalMenuGetter IBinaryOverlayFactory<ITerminalMenuGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalMenuBinaryOverlay.TerminalMenuFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

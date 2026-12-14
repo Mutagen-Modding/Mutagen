@@ -1046,6 +1046,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class SigilStoneData_Registration :
+        IBinaryFactory<SigilStoneData>,
+        IBinaryOverlayFactory<ISigilStoneDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SigilStoneData IBinaryFactory<SigilStoneData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SigilStoneData.CreateFromBinary(frame, translationParams);
+        ISigilStoneDataGetter IBinaryOverlayFactory<ISigilStoneDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SigilStoneDataBinaryOverlay.SigilStoneDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

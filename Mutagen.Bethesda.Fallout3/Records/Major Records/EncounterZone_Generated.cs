@@ -1419,6 +1419,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class EncounterZone_Registration :
+        IBinaryFactory<EncounterZone>,
+        IBinaryOverlayFactory<IEncounterZoneGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => EncounterZone.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new EncounterZone(formKey, release.ToFallout3Release());
+        EncounterZone IBinaryFactory<EncounterZone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EncounterZone.CreateFromBinary(frame, translationParams);
+        IEncounterZoneGetter IBinaryOverlayFactory<IEncounterZoneGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EncounterZoneBinaryOverlay.EncounterZoneFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -1611,7 +1631,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x6;
         private bool _Flags_IsSet => _DATALocation.HasValue;
-        public EncounterZone.Flag Flags => _Flags_IsSet ? (EncounterZone.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default;
+        public EncounterZone.Flag Flags => _Flags_IsSet ? (EncounterZone.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default(EncounterZone.Flag);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

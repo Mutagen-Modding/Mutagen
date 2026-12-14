@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HasMagicEffectOrSpellKeywordConditionData_Registration : IBinaryFactory<HasMagicEffectOrSpellKeywordConditionData>
+    {
+        HasMagicEffectOrSpellKeywordConditionData IBinaryFactory<HasMagicEffectOrSpellKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasMagicEffectOrSpellKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

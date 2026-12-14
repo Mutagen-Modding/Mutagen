@@ -2671,6 +2671,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ArmorAddon_Registration :
+        IBinaryFactory<ArmorAddon>,
+        IBinaryOverlayFactory<IArmorAddonGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToFallout3Release());
+        ArmorAddon IBinaryFactory<ArmorAddon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddon.CreateFromBinary(frame, translationParams);
+        IArmorAddonGetter IBinaryOverlayFactory<IArmorAddonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonBinaryOverlay.ArmorAddonFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -2891,6 +2911,12 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MODS:
+                {
+                    item.MaleBipedModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
+                        frame: frame,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    return (int)ArmorAddon_FieldIndex.MaleBipedModel;
+                }
                 case RecordTypeInts.MODB:
                 case RecordTypeInts.MODD:
                 {
@@ -3291,6 +3317,13 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MODS:
+                {
+                    this.MaleBipedModel = ModelBinaryOverlay.ModelFactory(
+                        stream: stream,
+                        package: _package,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    return (int)ArmorAddon_FieldIndex.MaleBipedModel;
+                }
                 case RecordTypeInts.MODB:
                 case RecordTypeInts.MODD:
                 {

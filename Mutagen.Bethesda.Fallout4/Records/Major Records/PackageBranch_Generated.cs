@@ -1510,7 +1510,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.DataInputIndices) ?? true))
             {
-                if (!lhs.DataInputIndices.SequenceEqualNullable(rhs.DataInputIndices)) return false;
+                if (!lhs.DataInputIndices.SequenceEqual(rhs.DataInputIndices, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.FlagsOverride) ?? true))
             {
@@ -1530,7 +1530,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.Unknown.SequenceEqualNullable(rhs.Unknown)) return false;
+                if (!lhs.Unknown.SequenceEqual(rhs.Unknown, (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span))) return false;
             }
             return true;
         }
@@ -1846,6 +1846,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PackageBranch_Registration :
+        IBinaryFactory<PackageBranch>,
+        IBinaryOverlayFactory<IPackageBranchGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageBranch IBinaryFactory<PackageBranch>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageBranch.CreateFromBinary(frame, translationParams);
+        IPackageBranchGetter IBinaryOverlayFactory<IPackageBranchGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageBranchBinaryOverlay.PackageBranchFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

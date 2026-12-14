@@ -993,6 +993,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ImageSpaceTint_Registration :
+        IBinaryFactory<ImageSpaceTint>,
+        IBinaryOverlayFactory<IImageSpaceTintGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ImageSpaceTint IBinaryFactory<ImageSpaceTint>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceTint.CreateFromBinary(frame, translationParams);
+        IImageSpaceTintGetter IBinaryOverlayFactory<IImageSpaceTintGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceTintBinaryOverlay.ImageSpaceTintFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

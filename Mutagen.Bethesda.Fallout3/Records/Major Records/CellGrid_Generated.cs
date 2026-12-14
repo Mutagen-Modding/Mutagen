@@ -1103,6 +1103,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class CellGrid_Registration :
+        IBinaryFactory<CellGrid>,
+        IBinaryOverlayFactory<ICellGridGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CellGrid IBinaryFactory<CellGrid>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellGrid.CreateFromBinary(frame, translationParams);
+        ICellGridGetter IBinaryOverlayFactory<ICellGridGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellGridBinaryOverlay.CellGridFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -1241,7 +1257,7 @@ namespace Mutagen.Bethesda.Fallout3
         public CellGrid.VersioningBreaks Versioning { get; private set; }
         public Int32 GridX => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Int32 GridY => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default : (Cell.LandFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
+        public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default(Cell.LandFlag) : (Cell.LandFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

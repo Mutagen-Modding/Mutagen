@@ -3309,7 +3309,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.NpcHeadtrackingActorIds) ?? true))
             {
-                if (!lhs.NpcHeadtrackingActorIds.SequenceEqualNullable(rhs.NpcHeadtrackingActorIds)) return false;
+                if (!lhs.NpcHeadtrackingActorIds.SequenceEqualNullable(rhs.NpcHeadtrackingActorIds, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.NpcPositiveResponse) ?? true))
             {
@@ -3349,7 +3349,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Packages) ?? true))
             {
-                if (!lhs.Packages.SequenceEqualNullable(rhs.Packages)) return false;
+                if (!lhs.Packages.SequenceEqual(rhs.Packages, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Topic) ?? true))
             {
@@ -3381,7 +3381,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.PlayerHeadTrackingActorIds) ?? true))
             {
-                if (!lhs.PlayerHeadTrackingActorIds.SequenceEqualNullable(rhs.PlayerHeadTrackingActorIds)) return false;
+                if (!lhs.PlayerHeadTrackingActorIds.SequenceEqualNullable(rhs.PlayerHeadTrackingActorIds, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.DialogueSubtype) ?? true))
             {
@@ -4042,6 +4042,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SceneAction_Registration :
+        IBinaryFactory<SceneAction>,
+        IBinaryOverlayFactory<ISceneActionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SceneAction IBinaryFactory<SceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneAction.CreateFromBinary(frame, translationParams);
+        ISceneActionGetter IBinaryOverlayFactory<ISceneActionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneActionBinaryOverlay.SceneActionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

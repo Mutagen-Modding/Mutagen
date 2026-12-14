@@ -1196,7 +1196,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.BattleMediaSets) ?? true))
             {
-                if (!lhs.BattleMediaSets.SequenceEqualNullable(rhs.BattleMediaSets)) return false;
+                if (!lhs.BattleMediaSets.SequenceEqual(rhs.BattleMediaSets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.Sounds) ?? true))
             {
@@ -1464,6 +1464,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RegionSounds_Registration :
+        IBinaryFactory<RegionSounds>,
+        IBinaryOverlayFactory<IRegionSoundsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionSounds IBinaryFactory<RegionSounds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionSounds.CreateFromBinary(frame, translationParams);
+        IRegionSoundsGetter IBinaryOverlayFactory<IRegionSoundsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionSoundsBinaryOverlay.RegionSoundsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

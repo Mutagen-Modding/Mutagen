@@ -1298,6 +1298,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectLightBarndoorData_Registration :
+        IBinaryFactory<PlacedObjectLightBarndoorData>,
+        IBinaryOverlayFactory<IPlacedObjectLightBarndoorDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectLightBarndoorData IBinaryFactory<PlacedObjectLightBarndoorData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectLightBarndoorData.CreateFromBinary(frame, translationParams);
+        IPlacedObjectLightBarndoorDataGetter IBinaryOverlayFactory<IPlacedObjectLightBarndoorDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectLightBarndoorDataBinaryOverlay.PlacedObjectLightBarndoorDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

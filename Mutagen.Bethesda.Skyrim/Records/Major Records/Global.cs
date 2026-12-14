@@ -5,6 +5,7 @@ using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Translations.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Skyrim.Internals;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Skyrim;
 
@@ -48,6 +49,11 @@ public partial class Global : GlobalCustomParsing.IGlobalCommon
                 }
             });
     }
+}
+
+partial class Global_Registration : IBinaryFactory<Global>
+{
+    Global IBinaryFactory<Global>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Global.CreateFromBinary(frame, translationParams);
 }
 
 partial class GlobalBinaryCreateTranslation
@@ -109,4 +115,8 @@ abstract partial class GlobalBinaryOverlay
     {
         return null;
     }
+}
+partial class Global_Registration : IBinaryOverlayFactory<IGlobalGetter>
+{
+    IGlobalGetter IBinaryOverlayFactory<IGlobalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalBinaryOverlay.GlobalFactory(stream, package, translationParams);
 }

@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetIsVoiceTypeConditionData_Registration : IBinaryFactory<GetIsVoiceTypeConditionData>
+    {
+        GetIsVoiceTypeConditionData IBinaryFactory<GetIsVoiceTypeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsVoiceTypeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

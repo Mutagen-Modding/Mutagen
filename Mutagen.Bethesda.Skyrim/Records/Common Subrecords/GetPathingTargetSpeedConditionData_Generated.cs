@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPathingTargetSpeedConditionData_Registration : IBinaryFactory<GetPathingTargetSpeedConditionData>
+    {
+        GetPathingTargetSpeedConditionData IBinaryFactory<GetPathingTargetSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingTargetSpeedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

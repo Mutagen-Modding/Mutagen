@@ -1248,8 +1248,8 @@ namespace Mutagen.Bethesda.Fallout3
 
         protected override Type LinkType => typeof(IRace);
 
-        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
-        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks() => RaceSetterCommon.Instance.EnumerateListedAssetLinks(this);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
+        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => RaceSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => RaceSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
         public override void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping) => RaceSetterCommon.Instance.RemapAssetLinks(this, mapping, null, AssetLinkQuery.Listed);
         #region Equals and Hash
@@ -1762,22 +1762,22 @@ namespace Mutagen.Bethesda.Fallout3
             obj.Eyes?.RemapLinks(mapping);
         }
         
-        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IRace obj)
+        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IRace obj, bool iterateNestedRecords = true)
         {
-            foreach (var item in base.EnumerateListedAssetLinks(obj))
+            foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
             {
                 yield return item;
             }
             if (obj.HeadData is {} HeadDataItem)
             {
-                foreach (var item in HeadDataItem.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks()))
+                foreach (var item in HeadDataItem.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks(iterateNestedRecords)))
                 {
                     yield return item;
                 }
             }
             if (obj.BodyData is {} BodyDataItem)
             {
-                foreach (var item in BodyDataItem.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks()))
+                foreach (var item in BodyDataItem.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks(iterateNestedRecords)))
                 {
                     yield return item;
                 }
@@ -2146,15 +2146,15 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                if (!Equals(lhs.Voices, rhs.Voices)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairStyles) ?? true))
             {
-                if (!Equals(lhs.DefaultHairStyles, rhs.DefaultHairStyles)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultHairStyles, rhs.DefaultHairStyles, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColors) ?? true))
             {
-                if (!Equals(lhs.DefaultHairColors, rhs.DefaultHairColors)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultHairColors, rhs.DefaultHairColors, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FacegenMainClamp) ?? true))
             {
@@ -2170,23 +2170,23 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HeadData) ?? true))
             {
-                if (!Equals(lhs.HeadData, rhs.HeadData)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.HeadData, rhs.HeadData, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                if (!Equals(lhs.BodyData, rhs.BodyData)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.BodyData, rhs.BodyData, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Hairs) ?? true))
             {
-                if (!lhs.Hairs.SequenceEqualNullable(rhs.Hairs)) return false;
+                if (!lhs.Hairs.SequenceEqualNullable(rhs.Hairs, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Eyes) ?? true))
             {
-                if (!lhs.Eyes.SequenceEqualNullable(rhs.Eyes)) return false;
+                if (!lhs.Eyes.SequenceEqualNullable(rhs.Eyes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FaceGenData) ?? true))
             {
-                if (!Equals(lhs.FaceGenData, rhs.FaceGenData)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.FaceGenData, rhs.FaceGenData, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -2334,22 +2334,22 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
-        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IRaceGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType)
+        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IRaceGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
         {
-            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType))
+            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
             {
                 yield return item;
             }
             if (obj.HeadData is {} HeadDataItem)
             {
-                foreach (var item in HeadDataItem.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType)))
+                foreach (var item in HeadDataItem.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
                 {
                     yield return item;
                 }
             }
             if (obj.BodyData is {} BodyDataItem)
             {
-                foreach (var item in BodyDataItem.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType)))
+                foreach (var item in BodyDataItem.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
                 {
                     yield return item;
                 }
@@ -2791,6 +2791,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Race_Registration :
+        IBinaryFactory<Race>,
+        IBinaryOverlayFactory<IRaceGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToFallout3Release());
+        Race IBinaryFactory<Race>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Race.CreateFromBinary(frame, translationParams);
+        IRaceGetter IBinaryOverlayFactory<IRaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceBinaryOverlay.RaceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -3137,7 +3157,8 @@ namespace Mutagen.Bethesda.Fallout3
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
                         femaleMarker: RecordTypes.FNAM,
-                        transl: HeadData.TryCreateFromBinary);
+                        transl: HeadData.TryCreateFromBinary,
+                        existing: item.HeadData);
                     return (int)Race_FieldIndex.HeadData;
                 }
                 case RecordTypeInts.NAM1:
@@ -3147,7 +3168,8 @@ namespace Mutagen.Bethesda.Fallout3
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
                         femaleMarker: RecordTypes.FNAM,
-                        transl: BodyData.TryCreateFromBinary);
+                        transl: BodyData.TryCreateFromBinary,
+                        existing: item.BodyData);
                     return (int)Race_FieldIndex.BodyData;
                 }
                 case RecordTypeInts.HNAM:
@@ -3177,7 +3199,8 @@ namespace Mutagen.Bethesda.Fallout3
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
                         femaleMarker: RecordTypes.FNAM,
-                        transl: FaceGenData.TryCreateFromBinary);
+                        transl: FaceGenData.TryCreateFromBinary,
+                        existing: item.FaceGenData);
                     return (int)Race_FieldIndex.FaceGenData;
                 }
                 default:
@@ -3225,7 +3248,7 @@ namespace Mutagen.Bethesda.Fallout3
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RaceCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => RaceBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -3490,7 +3513,8 @@ namespace Mutagen.Bethesda.Fallout3
                         female: RecordTypes.FNAM,
                         stream: stream,
                         creator: static (s, p, r) => HeadDataBinaryOverlay.HeadDataFactory(s, p, r),
-                        translationParams: translationParams);
+                        translationParams: translationParams,
+                        existing: _HeadDataOverlay);
                     return (int)Race_FieldIndex.HeadData;
                 }
                 case RecordTypeInts.NAM1:
@@ -3502,7 +3526,8 @@ namespace Mutagen.Bethesda.Fallout3
                         female: RecordTypes.FNAM,
                         stream: stream,
                         creator: static (s, p, r) => BodyDataBinaryOverlay.BodyDataFactory(s, p, r),
-                        translationParams: translationParams);
+                        translationParams: translationParams,
+                        existing: _BodyDataOverlay);
                     return (int)Race_FieldIndex.BodyData;
                 }
                 case RecordTypeInts.HNAM:
@@ -3534,7 +3559,8 @@ namespace Mutagen.Bethesda.Fallout3
                         female: RecordTypes.FNAM,
                         stream: stream,
                         creator: static (s, p, r) => FaceGenDataBinaryOverlay.FaceGenDataFactory(s, p, r),
-                        translationParams: translationParams);
+                        translationParams: translationParams,
+                        existing: _FaceGenDataOverlay);
                     return (int)Race_FieldIndex.FaceGenData;
                 }
                 default:

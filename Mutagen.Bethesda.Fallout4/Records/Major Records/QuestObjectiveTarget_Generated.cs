@@ -1287,6 +1287,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class QuestObjectiveTarget_Registration :
+        IBinaryFactory<QuestObjectiveTarget>,
+        IBinaryOverlayFactory<IQuestObjectiveTargetGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestObjectiveTarget IBinaryFactory<QuestObjectiveTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestObjectiveTarget.CreateFromBinary(frame, translationParams);
+        IQuestObjectiveTargetGetter IBinaryOverlayFactory<IQuestObjectiveTargetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestObjectiveTargetBinaryOverlay.QuestObjectiveTargetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1490,7 +1506,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         private int _FlagsLocation => _QSTALocation!.Value.Min + 0x4;
         private bool _Flags_IsSet => _QSTALocation.HasValue;
-        public Quest.TargetFlag Flags => _Flags_IsSet ? (Quest.TargetFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default;
+        public Quest.TargetFlag Flags => _Flags_IsSet ? (Quest.TargetFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Quest.TargetFlag);
         #endregion
         #region Keyword
         private int _KeywordLocation => _QSTALocation!.Value.Min + 0x8;

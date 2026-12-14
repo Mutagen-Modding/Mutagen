@@ -1521,6 +1521,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class AcousticSpace_Registration :
+        IBinaryFactory<AcousticSpace>,
+        IBinaryOverlayFactory<IAcousticSpaceGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AcousticSpace.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AcousticSpace(formKey, release.ToSkyrimRelease());
+        AcousticSpace IBinaryFactory<AcousticSpace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AcousticSpace.CreateFromBinary(frame, translationParams);
+        IAcousticSpaceGetter IBinaryOverlayFactory<IAcousticSpaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AcousticSpaceBinaryOverlay.AcousticSpaceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class EPMagic_EffectIsDetrimentalConditionData_Registration : IBinaryFactory<EPMagic_EffectIsDetrimentalConditionData>
+    {
+        EPMagic_EffectIsDetrimentalConditionData IBinaryFactory<EPMagic_EffectIsDetrimentalConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPMagic_EffectIsDetrimentalConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

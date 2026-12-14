@@ -2719,11 +2719,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Creature_FieldIndex.Spells) ?? true))
             {
-                if (!lhs.Spells.SequenceEqualNullable(rhs.Spells)) return false;
+                if (!lhs.Spells.SequenceEqual(rhs.Spells, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Creature_FieldIndex.Models) ?? true))
             {
-                if (!lhs.Models.SequenceEqualNullable(rhs.Models)) return false;
+                if (!lhs.Models.SequenceEqualNullable(rhs.Models, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Creature_FieldIndex.NIFT) ?? true))
             {
@@ -2759,11 +2759,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Creature_FieldIndex.AIPackages) ?? true))
             {
-                if (!lhs.AIPackages.SequenceEqualNullable(rhs.AIPackages)) return false;
+                if (!lhs.AIPackages.SequenceEqual(rhs.AIPackages, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Creature_FieldIndex.Animations) ?? true))
             {
-                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations)) return false;
+                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Creature_FieldIndex.Data) ?? true))
             {
@@ -3529,6 +3529,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Creature_Registration :
+        IBinaryFactory<Creature>,
+        IBinaryOverlayFactory<ICreatureGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Creature.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Creature(formKey, release.ToOblivionRelease());
+        Creature IBinaryFactory<Creature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Creature.CreateFromBinary(frame, translationParams);
+        ICreatureGetter IBinaryOverlayFactory<ICreatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureBinaryOverlay.CreatureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

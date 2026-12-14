@@ -984,6 +984,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Location_Registration :
+        IBinaryFactory<Location>,
+        IBinaryOverlayFactory<ILocationGetter>
+    {
+        Location IBinaryFactory<Location>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Location.CreateFromBinary(frame, translationParams);
+        ILocationGetter IBinaryOverlayFactory<ILocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationBinaryOverlay.LocationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

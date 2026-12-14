@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ActorValueSkill_Registration :
+        IBinaryFactory<ActorValueSkill>,
+        IBinaryOverlayFactory<IActorValueSkillGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ActorValueSkill IBinaryFactory<ActorValueSkill>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorValueSkill.CreateFromBinary(frame, translationParams);
+        IActorValueSkillGetter IBinaryOverlayFactory<IActorValueSkillGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActorValueSkillBinaryOverlay.ActorValueSkillFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

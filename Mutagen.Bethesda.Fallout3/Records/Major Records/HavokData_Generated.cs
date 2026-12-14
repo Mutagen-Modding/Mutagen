@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class HavokData_Registration :
+        IBinaryFactory<HavokData>,
+        IBinaryOverlayFactory<IHavokDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        HavokData IBinaryFactory<HavokData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HavokData.CreateFromBinary(frame, translationParams);
+        IHavokDataGetter IBinaryOverlayFactory<IHavokDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HavokDataBinaryOverlay.HavokDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

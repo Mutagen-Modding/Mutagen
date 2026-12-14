@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetFactionRankDifferenceConditionData_Registration : IBinaryFactory<GetFactionRankDifferenceConditionData>
+    {
+        GetFactionRankDifferenceConditionData IBinaryFactory<GetFactionRankDifferenceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetFactionRankDifferenceConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

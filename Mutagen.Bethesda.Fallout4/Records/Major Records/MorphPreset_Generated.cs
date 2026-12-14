@@ -1251,6 +1251,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MorphPreset_Registration :
+        IBinaryFactory<MorphPreset>,
+        IBinaryOverlayFactory<IMorphPresetGetter>
+    {
+        MorphPreset IBinaryFactory<MorphPreset>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MorphPreset.CreateFromBinary(frame, translationParams);
+        IMorphPresetGetter IBinaryOverlayFactory<IMorphPresetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MorphPresetBinaryOverlay.MorphPresetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

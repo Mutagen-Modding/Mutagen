@@ -1015,6 +1015,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GroundCoverGrass_Registration :
+        IBinaryFactory<GroundCoverGrass>,
+        IBinaryOverlayFactory<IGroundCoverGrassGetter>
+    {
+        GroundCoverGrass IBinaryFactory<GroundCoverGrass>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GroundCoverGrass.CreateFromBinary(frame, translationParams);
+        IGroundCoverGrassGetter IBinaryOverlayFactory<IGroundCoverGrassGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GroundCoverGrassBinaryOverlay.GroundCoverGrassFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

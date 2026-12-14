@@ -1456,6 +1456,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ReverbParameters_Registration :
+        IBinaryFactory<ReverbParameters>,
+        IBinaryOverlayFactory<IReverbParametersGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ReverbParameters.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ReverbParameters(formKey, release.ToStarfieldRelease());
+        ReverbParameters IBinaryFactory<ReverbParameters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ReverbParameters.CreateFromBinary(frame, translationParams);
+        IReverbParametersGetter IBinaryOverlayFactory<IReverbParametersGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ReverbParametersBinaryOverlay.ReverbParametersFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

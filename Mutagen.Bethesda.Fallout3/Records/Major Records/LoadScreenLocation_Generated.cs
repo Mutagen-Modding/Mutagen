@@ -1120,6 +1120,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class LoadScreenLocation_Registration :
+        IBinaryFactory<LoadScreenLocation>,
+        IBinaryOverlayFactory<ILoadScreenLocationGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LoadScreenLocation IBinaryFactory<LoadScreenLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreenLocation.CreateFromBinary(frame, translationParams);
+        ILoadScreenLocationGetter IBinaryOverlayFactory<ILoadScreenLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenLocationBinaryOverlay.LoadScreenLocationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1073,6 +1073,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeWaterData_Registration :
+        IBinaryFactory<BiomeWaterData>,
+        IBinaryOverlayFactory<IBiomeWaterDataGetter>
+    {
+        BiomeWaterData IBinaryFactory<BiomeWaterData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeWaterData.CreateFromBinary(frame, translationParams);
+        IBiomeWaterDataGetter IBinaryOverlayFactory<IBiomeWaterDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeWaterDataBinaryOverlay.BiomeWaterDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

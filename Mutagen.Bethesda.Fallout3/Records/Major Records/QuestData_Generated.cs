@@ -1156,6 +1156,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class QuestData_Registration :
+        IBinaryFactory<QuestData>,
+        IBinaryOverlayFactory<IQuestDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestData IBinaryFactory<QuestData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestData.CreateFromBinary(frame, translationParams);
+        IQuestDataGetter IBinaryOverlayFactory<IQuestDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestDataBinaryOverlay.QuestDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -1306,8 +1322,8 @@ namespace Mutagen.Bethesda.Fallout3
         public QuestData.VersioningBreaks Versioning { get; private set; }
         public Quest.Flag Flags => (Quest.Flag)_structData.Span.Slice(0x0, 0x1)[0];
         public Byte Priority => _structData.Span[0x1];
-        public UInt16 Unused => _structData.Length <= 0x2 ? default : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2, 0x2));
-        public Single QuestDelay => _structData.Length <= 0x4 ? default : _structData.Slice(0x4, 0x4).Float();
+        public UInt16 Unused => _structData.Length <= 0x2 ? default(UInt16) : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2, 0x2));
+        public Single QuestDelay => _structData.Length <= 0x4 ? default(Single) : _structData.Slice(0x4, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

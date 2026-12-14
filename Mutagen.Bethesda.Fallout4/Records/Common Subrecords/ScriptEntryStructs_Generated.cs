@@ -424,6 +424,11 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
 
+        #region Mutagen
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ScriptEntryStructsCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ScriptEntryStructsSetterCommon.Instance.RemapLinks(this, mapping);
+        #endregion
+
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected object BinaryWriteTranslator => ScriptEntryStructsBinaryWriteTranslation.Instance;
@@ -483,6 +488,7 @@ namespace Mutagen.Bethesda.Fallout4
 
     #region Interface
     public partial interface IScriptEntryStructs :
+        IFormLinkContainer,
         ILoquiObjectSetter<IScriptEntryStructs>,
         IScriptEntryStructsGetter
     {
@@ -492,6 +498,7 @@ namespace Mutagen.Bethesda.Fallout4
     public partial interface IScriptEntryStructsGetter :
         ILoquiObject,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IScriptEntryStructsGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1041,6 +1048,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ScriptEntryStructs_Registration :
+        IBinaryFactory<ScriptEntryStructs>,
+        IBinaryOverlayFactory<IScriptEntryStructsGetter>
+    {
+        ScriptEntryStructs IBinaryFactory<ScriptEntryStructs>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptEntryStructs.CreateFromBinary(frame, translationParams);
+        IScriptEntryStructsGetter IBinaryOverlayFactory<IScriptEntryStructsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptEntryStructsBinaryOverlay.ScriptEntryStructsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NpcMorph_Registration :
+        IBinaryFactory<NpcMorph>,
+        IBinaryOverlayFactory<INpcMorphGetter>
+    {
+        NpcMorph IBinaryFactory<NpcMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcMorph.CreateFromBinary(frame, translationParams);
+        INpcMorphGetter IBinaryOverlayFactory<INpcMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcMorphBinaryOverlay.NpcMorphFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1175,6 +1175,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class QuestObjective_Registration :
+        IBinaryFactory<QuestObjective>,
+        IBinaryOverlayFactory<IQuestObjectiveGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestObjective IBinaryFactory<QuestObjective>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestObjective.CreateFromBinary(frame, translationParams);
+        IQuestObjectiveGetter IBinaryOverlayFactory<IQuestObjectiveGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestObjectiveBinaryOverlay.QuestObjectiveFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -975,6 +975,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class ScriptObjectReference_Registration :
+        IBinaryFactory<ScriptObjectReference>,
+        IBinaryOverlayFactory<IScriptObjectReferenceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ScriptObjectReference IBinaryFactory<ScriptObjectReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptObjectReference.CreateFromBinary(frame, translationParams);
+        IScriptObjectReferenceGetter IBinaryOverlayFactory<IScriptObjectReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptObjectReferenceBinaryOverlay.ScriptObjectReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

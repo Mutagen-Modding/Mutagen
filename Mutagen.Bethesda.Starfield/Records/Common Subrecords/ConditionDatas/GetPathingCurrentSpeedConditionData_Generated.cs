@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetPathingCurrentSpeedConditionData_Registration : IBinaryFactory<GetPathingCurrentSpeedConditionData>
+    {
+        GetPathingCurrentSpeedConditionData IBinaryFactory<GetPathingCurrentSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingCurrentSpeedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

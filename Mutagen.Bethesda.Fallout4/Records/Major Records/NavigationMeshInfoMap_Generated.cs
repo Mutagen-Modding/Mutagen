@@ -1618,6 +1618,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NavigationMeshInfoMap_Registration :
+        IBinaryFactory<NavigationMeshInfoMap>,
+        IBinaryOverlayFactory<INavigationMeshInfoMapGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshInfoMap(formKey, release.ToFallout4Release());
+        NavigationMeshInfoMap IBinaryFactory<NavigationMeshInfoMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshInfoMap.CreateFromBinary(frame, translationParams);
+        INavigationMeshInfoMapGetter IBinaryOverlayFactory<INavigationMeshInfoMapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshInfoMapBinaryOverlay.NavigationMeshInfoMapFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

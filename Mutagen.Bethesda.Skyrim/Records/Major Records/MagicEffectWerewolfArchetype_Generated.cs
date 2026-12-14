@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MagicEffectWerewolfArchetype_Registration : IBinaryFactory<MagicEffectWerewolfArchetype>
+    {
+        MagicEffectWerewolfArchetype IBinaryFactory<MagicEffectWerewolfArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectWerewolfArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

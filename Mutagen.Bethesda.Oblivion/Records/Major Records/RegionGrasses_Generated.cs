@@ -903,7 +903,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (!base.Equals((IRegionDataGetter)lhs, (IRegionDataGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)RegionGrasses_FieldIndex.Grasses) ?? true))
             {
-                if (!lhs.Grasses.SequenceEqualNullable(rhs.Grasses)) return false;
+                if (!lhs.Grasses.SequenceEqualNullable(rhs.Grasses, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1112,6 +1112,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class RegionGrasses_Registration :
+        IBinaryFactory<RegionGrasses>,
+        IBinaryOverlayFactory<IRegionGrassesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionGrasses IBinaryFactory<RegionGrasses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrasses.CreateFromBinary(frame, translationParams);
+        IRegionGrassesGetter IBinaryOverlayFactory<IRegionGrassesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionGrassesBinaryOverlay.RegionGrassesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

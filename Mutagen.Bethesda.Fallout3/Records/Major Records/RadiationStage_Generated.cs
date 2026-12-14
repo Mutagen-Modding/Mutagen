@@ -1317,6 +1317,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RadiationStage_Registration :
+        IBinaryFactory<RadiationStage>,
+        IBinaryOverlayFactory<IRadiationStageGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => RadiationStage.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new RadiationStage(formKey, release.ToFallout3Release());
+        RadiationStage IBinaryFactory<RadiationStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadiationStage.CreateFromBinary(frame, translationParams);
+        IRadiationStageGetter IBinaryOverlayFactory<IRadiationStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadiationStageBinaryOverlay.RadiationStageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

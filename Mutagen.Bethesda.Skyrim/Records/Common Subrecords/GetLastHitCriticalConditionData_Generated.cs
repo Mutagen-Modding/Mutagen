@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetLastHitCriticalConditionData_Registration : IBinaryFactory<GetLastHitCriticalConditionData>
+    {
+        GetLastHitCriticalConditionData IBinaryFactory<GetLastHitCriticalConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLastHitCriticalConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1282,6 +1282,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FogVolume_Registration :
+        IBinaryFactory<FogVolume>,
+        IBinaryOverlayFactory<IFogVolumeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => FogVolume.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FogVolume(formKey, release.ToStarfieldRelease());
+        FogVolume IBinaryFactory<FogVolume>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FogVolume.CreateFromBinary(frame, translationParams);
+        IFogVolumeGetter IBinaryOverlayFactory<IFogVolumeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FogVolumeBinaryOverlay.FogVolumeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

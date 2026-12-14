@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPermanentActorValueConditionData_Registration : IBinaryFactory<GetPermanentActorValueConditionData>
+    {
+        GetPermanentActorValueConditionData IBinaryFactory<GetPermanentActorValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPermanentActorValueConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

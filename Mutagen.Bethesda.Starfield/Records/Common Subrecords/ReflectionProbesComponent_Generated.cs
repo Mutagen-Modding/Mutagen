@@ -982,6 +982,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ReflectionProbesComponent_Registration :
+        IBinaryFactory<ReflectionProbesComponent>,
+        IBinaryOverlayFactory<IReflectionProbesComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ReflectionProbesComponent IBinaryFactory<ReflectionProbesComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ReflectionProbesComponent.CreateFromBinary(frame, translationParams);
+        IReflectionProbesComponentGetter IBinaryOverlayFactory<IReflectionProbesComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ReflectionProbesComponentBinaryOverlay.ReflectionProbesComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

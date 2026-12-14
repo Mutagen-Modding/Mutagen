@@ -1,5 +1,4 @@
-﻿using Loqui;
-using Mutagen.Bethesda.Plugins;
+﻿using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 
@@ -45,8 +44,7 @@ internal static class ModContextExt
         Responses = false
     };
 
-    private static readonly string CellObjectKey =
-        LoquiRegistration.StaticRegister.GetRegister(typeof(ICell)).FullName; 
+    private const string CellObjectKey = Cell_Registration.FullName;
 
     public static IEnumerable<IModContext<IStarfieldMod, IStarfieldModGetter, IMajorRecord, IMajorRecordGetter>> EnumerateMajorRecordContexts(
         this IStarfieldListGroupGetter<ICellBlockGetter> cellBlocks,

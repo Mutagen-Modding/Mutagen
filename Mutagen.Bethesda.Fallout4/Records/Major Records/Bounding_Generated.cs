@@ -1236,6 +1236,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Bounding_Registration :
+        IBinaryFactory<Bounding>,
+        IBinaryOverlayFactory<IBoundingGetter>
+    {
+        Bounding IBinaryFactory<Bounding>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Bounding.CreateFromBinary(frame, translationParams);
+        IBoundingGetter IBinaryOverlayFactory<IBoundingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoundingBinaryOverlay.BoundingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

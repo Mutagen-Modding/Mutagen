@@ -1258,6 +1258,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PlacedObjectLighting_Registration :
+        IBinaryFactory<PlacedObjectLighting>,
+        IBinaryOverlayFactory<IPlacedObjectLightingGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectLighting IBinaryFactory<PlacedObjectLighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectLighting.CreateFromBinary(frame, translationParams);
+        IPlacedObjectLightingGetter IBinaryOverlayFactory<IPlacedObjectLightingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectLightingBinaryOverlay.PlacedObjectLightingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1419,8 +1435,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Single Fade1PlusMinus => _structData.Slice(0x4, 0x4).Float();
         public Single EndDistanceCap => _structData.Slice(0x8, 0x4).Float();
         public Single ShadowDepthBias => _structData.Slice(0xC, 0x4).Float();
-        public Single NearClip => _structData.Length <= 0x10 ? default : _structData.Slice(0x10, 0x4).Float();
-        public Single VolumetricIntensity => _structData.Length <= 0x14 ? default : _structData.Slice(0x14, 0x4).Float();
+        public Single NearClip => _structData.Length <= 0x10 ? default(Single) : _structData.Slice(0x10, 0x4).Float();
+        public Single VolumetricIntensity => _structData.Length <= 0x14 ? default(Single) : _structData.Slice(0x14, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -1017,6 +1017,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class LinkedDecal_Registration :
+        IBinaryFactory<LinkedDecal>,
+        IBinaryOverlayFactory<ILinkedDecalGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LinkedDecal IBinaryFactory<LinkedDecal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedDecal.CreateFromBinary(frame, translationParams);
+        ILinkedDecalGetter IBinaryOverlayFactory<ILinkedDecalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedDecalBinaryOverlay.LinkedDecalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

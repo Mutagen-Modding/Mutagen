@@ -2012,6 +2012,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectGoboAnimatedProperties_Registration :
+        IBinaryFactory<PlacedObjectGoboAnimatedProperties>,
+        IBinaryOverlayFactory<IPlacedObjectGoboAnimatedPropertiesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectGoboAnimatedProperties IBinaryFactory<PlacedObjectGoboAnimatedProperties>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectGoboAnimatedProperties.CreateFromBinary(frame, translationParams);
+        IPlacedObjectGoboAnimatedPropertiesGetter IBinaryOverlayFactory<IPlacedObjectGoboAnimatedPropertiesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectGoboAnimatedPropertiesBinaryOverlay.PlacedObjectGoboAnimatedPropertiesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1416,6 +1416,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WeaponBarrelModel_Registration :
+        IBinaryFactory<WeaponBarrelModel>,
+        IBinaryOverlayFactory<IWeaponBarrelModelGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => WeaponBarrelModel.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WeaponBarrelModel(formKey, release.ToStarfieldRelease());
+        WeaponBarrelModel IBinaryFactory<WeaponBarrelModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponBarrelModel.CreateFromBinary(frame, translationParams);
+        IWeaponBarrelModelGetter IBinaryOverlayFactory<IWeaponBarrelModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponBarrelModelBinaryOverlay.WeaponBarrelModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

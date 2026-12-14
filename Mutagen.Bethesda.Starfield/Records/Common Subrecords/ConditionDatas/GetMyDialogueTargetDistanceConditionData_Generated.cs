@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetMyDialogueTargetDistanceConditionData_Registration : IBinaryFactory<GetMyDialogueTargetDistanceConditionData>
+    {
+        GetMyDialogueTargetDistanceConditionData IBinaryFactory<GetMyDialogueTargetDistanceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetMyDialogueTargetDistanceConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

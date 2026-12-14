@@ -1772,6 +1772,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class StoryManagerQuestNode_Registration :
+        IBinaryFactory<StoryManagerQuestNode>,
+        IBinaryOverlayFactory<IStoryManagerQuestNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerQuestNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerQuestNode(formKey, release.ToStarfieldRelease());
+        StoryManagerQuestNode IBinaryFactory<StoryManagerQuestNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerQuestNode.CreateFromBinary(frame, translationParams);
+        IStoryManagerQuestNodeGetter IBinaryOverlayFactory<IStoryManagerQuestNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StoryManagerQuestNodeBinaryOverlay.StoryManagerQuestNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -2014,12 +2034,12 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min;
         private bool _Flags_IsSet => _DNAMLocation.HasValue;
-        public AStoryManagerNode.Flag Flags => _Flags_IsSet ? (AStoryManagerNode.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default;
+        public AStoryManagerNode.Flag Flags => _Flags_IsSet ? (AStoryManagerNode.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default(AStoryManagerNode.Flag);
         #endregion
         #region QuestFlags
         private int _QuestFlagsLocation => _DNAMLocation!.Value.Min + 0x2;
         private bool _QuestFlags_IsSet => _DNAMLocation.HasValue;
-        public StoryManagerQuestNode.QuestFlag QuestFlags => _QuestFlags_IsSet ? (StoryManagerQuestNode.QuestFlag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_QuestFlagsLocation, 0x2)) : default;
+        public StoryManagerQuestNode.QuestFlag QuestFlags => _QuestFlags_IsSet ? (StoryManagerQuestNode.QuestFlag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_QuestFlagsLocation, 0x2)) : default(StoryManagerQuestNode.QuestFlag);
         #endregion
         #region MaxConcurrentQuests
         private int? _MaxConcurrentQuestsLocation;

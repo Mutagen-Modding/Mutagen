@@ -1130,6 +1130,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class LocationTargetRadius_Registration : IBinaryFactory<LocationTargetRadius>
+    {
+        LocationTargetRadius IBinaryFactory<LocationTargetRadius>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationTargetRadius.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1277,7 +1288,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public LocationTargetRadius.VersioningBreaks Versioning { get; private set; }
         public UInt32 Radius => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
-        public UInt32 CollectionIndex => _structData.Length <= 0xC ? default : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public UInt32 CollectionIndex => _structData.Length <= 0xC ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

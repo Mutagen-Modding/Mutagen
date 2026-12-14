@@ -1033,6 +1033,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ScriptFragment_Registration :
+        IBinaryFactory<ScriptFragment>,
+        IBinaryOverlayFactory<IScriptFragmentGetter>
+    {
+        ScriptFragment IBinaryFactory<ScriptFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFragment.CreateFromBinary(frame, translationParams);
+        IScriptFragmentGetter IBinaryOverlayFactory<IScriptFragmentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptFragmentBinaryOverlay.ScriptFragmentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

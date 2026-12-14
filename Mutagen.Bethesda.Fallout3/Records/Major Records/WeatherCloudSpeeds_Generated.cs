@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WeatherCloudSpeeds_Registration :
+        IBinaryFactory<WeatherCloudSpeeds>,
+        IBinaryOverlayFactory<IWeatherCloudSpeedsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeatherCloudSpeeds IBinaryFactory<WeatherCloudSpeeds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherCloudSpeeds.CreateFromBinary(frame, translationParams);
+        IWeatherCloudSpeedsGetter IBinaryOverlayFactory<IWeatherCloudSpeedsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherCloudSpeedsBinaryOverlay.WeatherCloudSpeedsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

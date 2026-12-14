@@ -962,7 +962,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)MorphGroup_FieldIndex.Morphs) ?? true))
             {
-                if (!lhs.Morphs.SequenceEqualNullable(rhs.Morphs)) return false;
+                if (!lhs.Morphs.SequenceEqual(rhs.Morphs, (l, r) => string.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1125,6 +1125,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MorphGroup_Registration :
+        IBinaryFactory<MorphGroup>,
+        IBinaryOverlayFactory<IMorphGroupGetter>
+    {
+        MorphGroup IBinaryFactory<MorphGroup>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MorphGroup.CreateFromBinary(frame, translationParams);
+        IMorphGroupGetter IBinaryOverlayFactory<IMorphGroupGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MorphGroupBinaryOverlay.MorphGroupFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

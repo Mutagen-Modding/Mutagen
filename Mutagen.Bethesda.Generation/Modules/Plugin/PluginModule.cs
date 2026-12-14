@@ -52,6 +52,8 @@ public class PluginModule : GenerationModule
         SubModules.Add(new CircularHandlingModule());
         SubModules.Add(new PartialFormModule());
         SubModules.Add(new MultiModOverlayModule());
+        SubModules.Add(new GameModuleModule());
+        SubModules.Add(new RegistrationCapabilitiesModule());
     }
 
     public bool FieldFilter(TypeGeneration field)

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetIsHastyLandRequestConditionData_Registration : IBinaryFactory<GetIsHastyLandRequestConditionData>
+    {
+        GetIsHastyLandRequestConditionData IBinaryFactory<GetIsHastyLandRequestConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsHastyLandRequestConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

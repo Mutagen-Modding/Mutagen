@@ -993,6 +993,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcFaceDialPosition_Registration :
+        IBinaryFactory<NpcFaceDialPosition>,
+        IBinaryOverlayFactory<INpcFaceDialPositionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcFaceDialPosition IBinaryFactory<NpcFaceDialPosition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcFaceDialPosition.CreateFromBinary(frame, translationParams);
+        INpcFaceDialPositionGetter IBinaryOverlayFactory<INpcFaceDialPositionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcFaceDialPositionBinaryOverlay.NpcFaceDialPositionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

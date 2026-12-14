@@ -885,7 +885,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)ForcedLocRefTypeComponent_FieldIndex.ForcedLocations) ?? true))
             {
-                if (!lhs.ForcedLocations.SequenceEqualNullable(rhs.ForcedLocations)) return false;
+                if (!lhs.ForcedLocations.SequenceEqualNullable(rhs.ForcedLocations, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ForcedLocRefTypeComponent_Registration :
+        IBinaryFactory<ForcedLocRefTypeComponent>,
+        IBinaryOverlayFactory<IForcedLocRefTypeComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ForcedLocRefTypeComponent IBinaryFactory<ForcedLocRefTypeComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ForcedLocRefTypeComponent.CreateFromBinary(frame, translationParams);
+        IForcedLocRefTypeComponentGetter IBinaryOverlayFactory<IForcedLocRefTypeComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ForcedLocRefTypeComponentBinaryOverlay.ForcedLocRefTypeComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

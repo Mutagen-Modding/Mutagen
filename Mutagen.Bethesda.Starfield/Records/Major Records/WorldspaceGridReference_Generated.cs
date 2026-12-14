@@ -1115,6 +1115,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WorldspaceGridReference_Registration :
+        IBinaryFactory<WorldspaceGridReference>,
+        IBinaryOverlayFactory<IWorldspaceGridReferenceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorldspaceGridReference IBinaryFactory<WorldspaceGridReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceGridReference.CreateFromBinary(frame, translationParams);
+        IWorldspaceGridReferenceGetter IBinaryOverlayFactory<IWorldspaceGridReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceGridReferenceBinaryOverlay.WorldspaceGridReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

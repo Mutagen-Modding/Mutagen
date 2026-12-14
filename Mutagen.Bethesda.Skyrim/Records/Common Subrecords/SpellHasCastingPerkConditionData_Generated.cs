@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SpellHasCastingPerkConditionData_Registration : IBinaryFactory<SpellHasCastingPerkConditionData>
+    {
+        SpellHasCastingPerkConditionData IBinaryFactory<SpellHasCastingPerkConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpellHasCastingPerkConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

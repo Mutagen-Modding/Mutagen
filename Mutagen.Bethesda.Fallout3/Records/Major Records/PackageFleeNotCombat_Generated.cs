@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageFleeNotCombat_Registration :
+        IBinaryFactory<PackageFleeNotCombat>,
+        IBinaryOverlayFactory<IPackageFleeNotCombatGetter>
+    {
+        PackageFleeNotCombat IBinaryFactory<PackageFleeNotCombat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFleeNotCombat.CreateFromBinary(frame, translationParams);
+        IPackageFleeNotCombatGetter IBinaryOverlayFactory<IPackageFleeNotCombatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageFleeNotCombatBinaryOverlay.PackageFleeNotCombatFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

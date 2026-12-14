@@ -1148,6 +1148,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class AmmunitionData_Registration :
+        IBinaryFactory<AmmunitionData>,
+        IBinaryOverlayFactory<IAmmunitionDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AmmunitionData IBinaryFactory<AmmunitionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmmunitionData.CreateFromBinary(frame, translationParams);
+        IAmmunitionDataGetter IBinaryOverlayFactory<IAmmunitionDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmmunitionDataBinaryOverlay.AmmunitionDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetLastDialogueCameraHasKeywordConditionData_Registration : IBinaryFactory<GetLastDialogueCameraHasKeywordConditionData>
+    {
+        GetLastDialogueCameraHasKeywordConditionData IBinaryFactory<GetLastDialogueCameraHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLastDialogueCameraHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

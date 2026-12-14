@@ -13,7 +13,7 @@
       <ByteArray name="XORD" recordType="XORD" />
       <RefDirect name="OcclusionPlane" refName="Bounding" recordType="XOCP" />
       <CustomLogic name="BoundData" recordType="XRMR" />
-      <Int16 name="Unknown" binary="NoGeneration" />
+      <Int16 name="Unknown" binary="NoGeneration" nullable="True" />
       <FormLink name="LightingTemplate" recordType="LNAM" refName="LightingTemplate" binary="NoGeneration" />
       <FormLink name="ImageSpace" refName="ImageSpace" recordType="INAM" binary="NoGeneration" />
       <List name="LinkedRooms" binary="NoGeneration">
@@ -197,6 +197,7 @@
       <Enum name="Level" enumName="LockLevel" byteLength="4" />
       <FormLink name="Key" refName="Key" />
       <Enum name="Flags" enumName="LockData.Flag" byteLength="4" />
+      <Break />
       <Int32 name="Unused" />
     </Fields>
   </Object>

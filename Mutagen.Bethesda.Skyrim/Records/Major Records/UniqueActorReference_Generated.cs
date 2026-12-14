@@ -1067,6 +1067,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class UniqueActorReference_Registration :
+        IBinaryFactory<UniqueActorReference>,
+        IBinaryOverlayFactory<IUniqueActorReferenceGetter>
+    {
+        UniqueActorReference IBinaryFactory<UniqueActorReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UniqueActorReference.CreateFromBinary(frame, translationParams);
+        IUniqueActorReferenceGetter IBinaryOverlayFactory<IUniqueActorReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => UniqueActorReferenceBinaryOverlay.UniqueActorReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

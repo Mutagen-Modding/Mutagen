@@ -1430,6 +1430,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Zoom_Registration :
+        IBinaryFactory<Zoom>,
+        IBinaryOverlayFactory<IZoomGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Zoom.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Zoom(formKey, release.ToFallout4Release());
+        Zoom IBinaryFactory<Zoom>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Zoom.CreateFromBinary(frame, translationParams);
+        IZoomGetter IBinaryOverlayFactory<IZoomGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ZoomBinaryOverlay.ZoomFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1616,7 +1636,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Overlay
         private int _OverlayLocation => _GNAMLocation!.Value.Min + 0x4;
         private bool _Overlay_IsSet => _GNAMLocation.HasValue;
-        public Zoom.OverlayType Overlay => _Overlay_IsSet ? (Zoom.OverlayType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_OverlayLocation, 0x4)) : default;
+        public Zoom.OverlayType Overlay => _Overlay_IsSet ? (Zoom.OverlayType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_OverlayLocation, 0x4)) : default(Zoom.OverlayType);
         #endregion
         #region ImagespaceModifier
         private int _ImagespaceModifierLocation => _GNAMLocation!.Value.Min + 0x8;

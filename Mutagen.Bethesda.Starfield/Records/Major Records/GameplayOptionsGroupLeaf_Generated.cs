@@ -879,7 +879,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAGameplayOptionsNodeGetter)lhs, (IAGameplayOptionsNodeGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)GameplayOptionsGroupLeaf_FieldIndex.GameplayOptions) ?? true))
             {
-                if (!lhs.GameplayOptions.SequenceEqualNullable(rhs.GameplayOptions)) return false;
+                if (!lhs.GameplayOptions.SequenceEqual(rhs.GameplayOptions, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1077,6 +1077,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GameplayOptionsGroupLeaf_Registration :
+        IBinaryFactory<GameplayOptionsGroupLeaf>,
+        IBinaryOverlayFactory<IGameplayOptionsGroupLeafGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        GameplayOptionsGroupLeaf IBinaryFactory<GameplayOptionsGroupLeaf>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameplayOptionsGroupLeaf.CreateFromBinary(frame, translationParams);
+        IGameplayOptionsGroupLeafGetter IBinaryOverlayFactory<IGameplayOptionsGroupLeafGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameplayOptionsGroupLeafBinaryOverlay.GameplayOptionsGroupLeafFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

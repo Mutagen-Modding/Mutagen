@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class HasPerkConditionData_Registration : IBinaryFactory<HasPerkConditionData>
+    {
+        HasPerkConditionData IBinaryFactory<HasPerkConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasPerkConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

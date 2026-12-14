@@ -1303,6 +1303,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MorphGroup_Registration :
+        IBinaryFactory<MorphGroup>,
+        IBinaryOverlayFactory<IMorphGroupGetter>
+    {
+        MorphGroup IBinaryFactory<MorphGroup>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MorphGroup.CreateFromBinary(frame, translationParams);
+        IMorphGroupGetter IBinaryOverlayFactory<IMorphGroupGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MorphGroupBinaryOverlay.MorphGroupFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

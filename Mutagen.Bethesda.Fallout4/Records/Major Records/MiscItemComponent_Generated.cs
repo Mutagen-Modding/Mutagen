@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MiscItemComponent_Registration :
+        IBinaryFactory<MiscItemComponent>,
+        IBinaryOverlayFactory<IMiscItemComponentGetter>
+    {
+        MiscItemComponent IBinaryFactory<MiscItemComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MiscItemComponent.CreateFromBinary(frame, translationParams);
+        IMiscItemComponentGetter IBinaryOverlayFactory<IMiscItemComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MiscItemComponentBinaryOverlay.MiscItemComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

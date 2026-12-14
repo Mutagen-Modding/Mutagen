@@ -1075,6 +1075,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PerkEntryPointSelectText_Registration :
+        IBinaryFactory<PerkEntryPointSelectText>,
+        IBinaryOverlayFactory<IPerkEntryPointSelectTextGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkEntryPointSelectText IBinaryFactory<PerkEntryPointSelectText>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkEntryPointSelectText.CreateFromBinary(frame, translationParams);
+        IPerkEntryPointSelectTextGetter IBinaryOverlayFactory<IPerkEntryPointSelectTextGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkEntryPointSelectTextBinaryOverlay.PerkEntryPointSelectTextFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

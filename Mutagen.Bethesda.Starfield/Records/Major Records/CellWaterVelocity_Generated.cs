@@ -1102,6 +1102,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CellWaterVelocity_Registration :
+        IBinaryFactory<CellWaterVelocity>,
+        IBinaryOverlayFactory<ICellWaterVelocityGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CellWaterVelocity IBinaryFactory<CellWaterVelocity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellWaterVelocity.CreateFromBinary(frame, translationParams);
+        ICellWaterVelocityGetter IBinaryOverlayFactory<ICellWaterVelocityGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellWaterVelocityBinaryOverlay.CellWaterVelocityFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

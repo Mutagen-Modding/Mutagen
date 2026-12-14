@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsInCriticalStageConditionData_Registration : IBinaryFactory<IsInCriticalStageConditionData>
+    {
+        IsInCriticalStageConditionData IBinaryFactory<IsInCriticalStageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInCriticalStageConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

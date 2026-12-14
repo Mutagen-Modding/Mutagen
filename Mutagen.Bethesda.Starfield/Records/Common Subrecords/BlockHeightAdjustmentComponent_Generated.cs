@@ -1154,6 +1154,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BlockHeightAdjustmentComponent_Registration :
+        IBinaryFactory<BlockHeightAdjustmentComponent>,
+        IBinaryOverlayFactory<IBlockHeightAdjustmentComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BlockHeightAdjustmentComponent IBinaryFactory<BlockHeightAdjustmentComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BlockHeightAdjustmentComponent.CreateFromBinary(frame, translationParams);
+        IBlockHeightAdjustmentComponentGetter IBinaryOverlayFactory<IBlockHeightAdjustmentComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BlockHeightAdjustmentComponentBinaryOverlay.BlockHeightAdjustmentComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

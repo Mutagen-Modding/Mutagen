@@ -1445,6 +1445,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class InstanceNamingRules_Registration :
+        IBinaryFactory<InstanceNamingRules>,
+        IBinaryOverlayFactory<IInstanceNamingRulesGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => InstanceNamingRules.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new InstanceNamingRules(formKey, release.ToFallout4Release());
+        InstanceNamingRules IBinaryFactory<InstanceNamingRules>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => InstanceNamingRules.CreateFromBinary(frame, translationParams);
+        IInstanceNamingRulesGetter IBinaryOverlayFactory<IInstanceNamingRulesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => InstanceNamingRulesBinaryOverlay.InstanceNamingRulesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

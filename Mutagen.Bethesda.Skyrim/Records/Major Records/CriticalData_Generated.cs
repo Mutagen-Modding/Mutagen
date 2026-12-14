@@ -1380,6 +1380,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CriticalData_Registration :
+        IBinaryFactory<CriticalData>,
+        IBinaryOverlayFactory<ICriticalDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CriticalData IBinaryFactory<CriticalData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CriticalData.CreateFromBinary(frame, translationParams);
+        ICriticalDataGetter IBinaryOverlayFactory<ICriticalDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CriticalDataBinaryOverlay.CriticalDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1551,12 +1567,12 @@ namespace Mutagen.Bethesda.Skyrim
         public CriticalData.Flag Flags => (CriticalData.Flag)_structData.Span.Slice(0x8, 0x1)[0];
         public ReadOnlyMemorySlice<Byte> Unused2 => _structData.Span.Slice(0x9, 0x3).ToArray();
         #region Unused3
-        public Int32 Unused3 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public Int32 Unused3 => _package.FormVersion!.FormVersion!.Value >= 44 ? BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4)) : default(Int32);
         int Unused3VersioningOffset => _package.FormVersion!.FormVersion!.Value < 44 ? -4 : 0;
         #endregion
         public IFormLinkGetter<ISpellGetter> Effect => _structData.Length <= Unused3VersioningOffset + 0x10 ? FormLink<ISpellGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<ISpellGetter>(_package, _structData.Span.Slice(Unused3VersioningOffset + 0x10, 0x4));
         #region Unused4
-        public Int32 Unused4 => _structData.Length <= Unused3VersioningOffset + 0x14 ? default : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(Unused3VersioningOffset + 0x14, 0x4));
+        public Int32 Unused4 => _structData.Length <= Unused3VersioningOffset + 0x14 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(Unused3VersioningOffset + 0x14, 0x4));
         int Unused4VersioningOffset => Unused3VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 44 ? -4 : 0);
         #endregion
         partial void CustomFactoryEnd(

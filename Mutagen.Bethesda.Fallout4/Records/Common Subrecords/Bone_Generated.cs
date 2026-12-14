@@ -1015,7 +1015,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Bone_FieldIndex.Values) ?? true))
             {
-                if (!lhs.Values.SequenceEqualNullable(rhs.Values)) return false;
+                if (!lhs.Values.SequenceEqualNullable(rhs.Values, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Bone_FieldIndex.BMMP) ?? true))
             {
@@ -1206,6 +1206,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Bone_Registration :
+        IBinaryFactory<Bone>,
+        IBinaryOverlayFactory<IBoneGetter>
+    {
+        Bone IBinaryFactory<Bone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Bone.CreateFromBinary(frame, translationParams);
+        IBoneGetter IBinaryOverlayFactory<IBoneGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoneBinaryOverlay.BoneFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

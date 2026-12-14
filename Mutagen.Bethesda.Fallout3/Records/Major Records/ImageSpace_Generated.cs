@@ -3237,6 +3237,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ImageSpace_Registration :
+        IBinaryFactory<ImageSpace>,
+        IBinaryOverlayFactory<IImageSpaceGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ImageSpace.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpace(formKey, release.ToFallout3Release());
+        ImageSpace IBinaryFactory<ImageSpace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpace.CreateFromBinary(frame, translationParams);
+        IImageSpaceGetter IBinaryOverlayFactory<IImageSpaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceBinaryOverlay.ImageSpaceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -3806,7 +3826,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x94;
         private bool _Flags_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break1);
-        public ImageSpace.Flag Flags => _Flags_IsSet ? (ImageSpace.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default;
+        public ImageSpace.Flag Flags => _Flags_IsSet ? (ImageSpace.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(ImageSpace.Flag);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

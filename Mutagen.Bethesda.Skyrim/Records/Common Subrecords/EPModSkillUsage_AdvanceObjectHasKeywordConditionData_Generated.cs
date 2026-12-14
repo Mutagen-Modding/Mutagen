@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EPModSkillUsage_AdvanceObjectHasKeywordConditionData_Registration : IBinaryFactory<EPModSkillUsage_AdvanceObjectHasKeywordConditionData>
+    {
+        EPModSkillUsage_AdvanceObjectHasKeywordConditionData IBinaryFactory<EPModSkillUsage_AdvanceObjectHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPModSkillUsage_AdvanceObjectHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

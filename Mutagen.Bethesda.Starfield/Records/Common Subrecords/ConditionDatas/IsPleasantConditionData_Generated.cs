@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPleasantConditionData_Registration : IBinaryFactory<IsPleasantConditionData>
+    {
+        IsPleasantConditionData IBinaryFactory<IsPleasantConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPleasantConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1398,6 +1398,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class AnimatedObject_Registration :
+        IBinaryFactory<AnimatedObject>,
+        IBinaryOverlayFactory<IAnimatedObjectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AnimatedObject.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimatedObject(formKey, release.ToFallout3Release());
+        AnimatedObject IBinaryFactory<AnimatedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AnimatedObject.CreateFromBinary(frame, translationParams);
+        IAnimatedObjectGetter IBinaryOverlayFactory<IAnimatedObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AnimatedObjectBinaryOverlay.AnimatedObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

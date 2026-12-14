@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class WorldspaceLandDefaults_Registration :
+        IBinaryFactory<WorldspaceLandDefaults>,
+        IBinaryOverlayFactory<IWorldspaceLandDefaultsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorldspaceLandDefaults IBinaryFactory<WorldspaceLandDefaults>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceLandDefaults.CreateFromBinary(frame, translationParams);
+        IWorldspaceLandDefaultsGetter IBinaryOverlayFactory<IWorldspaceLandDefaultsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceLandDefaultsBinaryOverlay.WorldspaceLandDefaultsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

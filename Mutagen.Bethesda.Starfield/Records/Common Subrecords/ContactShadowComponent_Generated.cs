@@ -1072,6 +1072,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ContactShadowComponent_Registration :
+        IBinaryFactory<ContactShadowComponent>,
+        IBinaryOverlayFactory<IContactShadowComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ContactShadowComponent IBinaryFactory<ContactShadowComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ContactShadowComponent.CreateFromBinary(frame, translationParams);
+        IContactShadowComponentGetter IBinaryOverlayFactory<IContactShadowComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ContactShadowComponentBinaryOverlay.ContactShadowComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1125,6 +1125,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EnableParent_Registration :
+        IBinaryFactory<EnableParent>,
+        IBinaryOverlayFactory<IEnableParentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        EnableParent IBinaryFactory<EnableParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EnableParent.CreateFromBinary(frame, translationParams);
+        IEnableParentGetter IBinaryOverlayFactory<IEnableParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EnableParentBinaryOverlay.EnableParentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1267,7 +1283,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public EnableParent.VersioningBreaks Versioning { get; private set; }
         public IFormLinkGetter<IPlacedGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public EnableParent.Flag Flags => _structData.Span.Length <= 0x4 ? default : (EnableParent.Flag)_structData.Span.Slice(0x4, 0x1)[0];
+        public EnableParent.Flag Flags => _structData.Span.Length <= 0x4 ? default(EnableParent.Flag) : (EnableParent.Flag)_structData.Span.Slice(0x4, 0x1)[0];
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x5 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x5, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

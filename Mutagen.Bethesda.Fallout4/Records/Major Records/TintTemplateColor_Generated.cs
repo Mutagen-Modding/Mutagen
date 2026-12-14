@@ -1100,6 +1100,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class TintTemplateColor_Registration :
+        IBinaryFactory<TintTemplateColor>,
+        IBinaryOverlayFactory<ITintTemplateColorGetter>
+    {
+        TintTemplateColor IBinaryFactory<TintTemplateColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TintTemplateColor.CreateFromBinary(frame, translationParams);
+        ITintTemplateColorGetter IBinaryOverlayFactory<ITintTemplateColorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TintTemplateColorBinaryOverlay.TintTemplateColorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

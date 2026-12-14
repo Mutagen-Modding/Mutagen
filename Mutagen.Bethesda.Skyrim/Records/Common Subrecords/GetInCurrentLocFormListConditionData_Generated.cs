@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetInCurrentLocFormListConditionData_Registration : IBinaryFactory<GetInCurrentLocFormListConditionData>
+    {
+        GetInCurrentLocFormListConditionData IBinaryFactory<GetInCurrentLocFormListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInCurrentLocFormListConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

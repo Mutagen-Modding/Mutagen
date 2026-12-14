@@ -3081,6 +3081,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PlacedBeam_Registration :
+        IBinaryFactory<PlacedBeam>,
+        IBinaryOverlayFactory<IPlacedBeamGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedBeam.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedBeam(formKey, release.ToFallout3Release());
+        PlacedBeam IBinaryFactory<PlacedBeam>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedBeam.CreateFromBinary(frame, translationParams);
+        IPlacedBeamGetter IBinaryOverlayFactory<IPlacedBeamGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedBeamBinaryOverlay.PlacedBeamFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsLeftUpConditionData_Registration : IBinaryFactory<IsLeftUpConditionData>
+    {
+        IsLeftUpConditionData IBinaryFactory<IsLeftUpConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLeftUpConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

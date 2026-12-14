@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPlayerSpaceFarTravellingConditionData_Registration : IBinaryFactory<IsPlayerSpaceFarTravellingConditionData>
+    {
+        IsPlayerSpaceFarTravellingConditionData IBinaryFactory<IsPlayerSpaceFarTravellingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerSpaceFarTravellingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

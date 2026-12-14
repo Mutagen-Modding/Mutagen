@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetPCFactionMurderConditionData_Registration : IBinaryFactory<GetPCFactionMurderConditionData>
+    {
+        GetPCFactionMurderConditionData IBinaryFactory<GetPCFactionMurderConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCFactionMurderConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

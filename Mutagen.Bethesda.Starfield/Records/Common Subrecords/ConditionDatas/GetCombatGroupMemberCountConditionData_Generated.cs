@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCombatGroupMemberCountConditionData_Registration : IBinaryFactory<GetCombatGroupMemberCountConditionData>
+    {
+        GetCombatGroupMemberCountConditionData IBinaryFactory<GetCombatGroupMemberCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCombatGroupMemberCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1091,6 +1091,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ContainerEntry_Registration :
+        IBinaryFactory<ContainerEntry>,
+        IBinaryOverlayFactory<IContainerEntryGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ContainerEntry IBinaryFactory<ContainerEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ContainerEntry.CreateFromBinary(frame, translationParams);
+        IContainerEntryGetter IBinaryOverlayFactory<IContainerEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ContainerEntryBinaryOverlay.ContainerEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

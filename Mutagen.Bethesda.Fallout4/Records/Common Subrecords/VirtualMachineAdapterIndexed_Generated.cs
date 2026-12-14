@@ -1047,6 +1047,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class VirtualMachineAdapterIndexed_Registration :
+        IBinaryFactory<VirtualMachineAdapterIndexed>,
+        IBinaryOverlayFactory<IVirtualMachineAdapterIndexedGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        VirtualMachineAdapterIndexed IBinaryFactory<VirtualMachineAdapterIndexed>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VirtualMachineAdapterIndexed.CreateFromBinary(frame, translationParams);
+        IVirtualMachineAdapterIndexedGetter IBinaryOverlayFactory<IVirtualMachineAdapterIndexedGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VirtualMachineAdapterIndexedBinaryOverlay.VirtualMachineAdapterIndexedFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

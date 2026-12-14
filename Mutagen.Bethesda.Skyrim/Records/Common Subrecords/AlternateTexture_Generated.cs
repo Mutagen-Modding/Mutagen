@@ -1063,6 +1063,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class AlternateTexture_Registration :
+        IBinaryFactory<AlternateTexture>,
+        IBinaryOverlayFactory<IAlternateTextureGetter>
+    {
+        AlternateTexture IBinaryFactory<AlternateTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlternateTexture.CreateFromBinary(frame, translationParams);
+        IAlternateTextureGetter IBinaryOverlayFactory<IAlternateTextureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AlternateTextureBinaryOverlay.AlternateTextureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

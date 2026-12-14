@@ -970,7 +970,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)BiomeMarkerType_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1151,6 +1151,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeMarkerType_Registration :
+        IBinaryFactory<BiomeMarkerType>,
+        IBinaryOverlayFactory<IBiomeMarkerTypeGetter>
+    {
+        BiomeMarkerType IBinaryFactory<BiomeMarkerType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeMarkerType.CreateFromBinary(frame, translationParams);
+        IBiomeMarkerTypeGetter IBinaryOverlayFactory<IBiomeMarkerTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeMarkerTypeBinaryOverlay.BiomeMarkerTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsCelestialBodyScannedConditionData_Registration : IBinaryFactory<IsCelestialBodyScannedConditionData>
+    {
+        IsCelestialBodyScannedConditionData IBinaryFactory<IsCelestialBodyScannedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCelestialBodyScannedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

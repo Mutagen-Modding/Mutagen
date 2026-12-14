@@ -1099,6 +1099,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FormLinkDataComponent_Registration :
+        IBinaryFactory<FormLinkDataComponent>,
+        IBinaryOverlayFactory<IFormLinkDataComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FormLinkDataComponent IBinaryFactory<FormLinkDataComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FormLinkDataComponent.CreateFromBinary(frame, translationParams);
+        IFormLinkDataComponentGetter IBinaryOverlayFactory<IFormLinkDataComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FormLinkDataComponentBinaryOverlay.FormLinkDataComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

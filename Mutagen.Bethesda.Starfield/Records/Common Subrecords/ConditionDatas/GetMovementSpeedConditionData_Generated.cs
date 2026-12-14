@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetMovementSpeedConditionData_Registration : IBinaryFactory<GetMovementSpeedConditionData>
+    {
+        GetMovementSpeedConditionData IBinaryFactory<GetMovementSpeedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetMovementSpeedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

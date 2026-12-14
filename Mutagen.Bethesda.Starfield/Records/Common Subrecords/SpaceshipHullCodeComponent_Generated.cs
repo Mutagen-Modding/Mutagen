@@ -970,6 +970,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpaceshipHullCodeComponent_Registration :
+        IBinaryFactory<SpaceshipHullCodeComponent>,
+        IBinaryOverlayFactory<ISpaceshipHullCodeComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SpaceshipHullCodeComponent IBinaryFactory<SpaceshipHullCodeComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpaceshipHullCodeComponent.CreateFromBinary(frame, translationParams);
+        ISpaceshipHullCodeComponentGetter IBinaryOverlayFactory<ISpaceshipHullCodeComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpaceshipHullCodeComponentBinaryOverlay.SpaceshipHullCodeComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1163,6 +1163,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LocationOwnerData_Registration :
+        IBinaryFactory<LocationOwnerData>,
+        IBinaryOverlayFactory<ILocationOwnerDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LocationOwnerData IBinaryFactory<LocationOwnerData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationOwnerData.CreateFromBinary(frame, translationParams);
+        ILocationOwnerDataGetter IBinaryOverlayFactory<ILocationOwnerDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationOwnerDataBinaryOverlay.LocationOwnerDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

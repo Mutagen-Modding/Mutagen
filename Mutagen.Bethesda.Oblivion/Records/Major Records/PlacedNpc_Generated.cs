@@ -1965,6 +1965,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class PlacedNpc_Registration :
+        IBinaryFactory<PlacedNpc>,
+        IBinaryOverlayFactory<IPlacedNpcGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedNpc.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedNpc(formKey, release.ToOblivionRelease());
+        PlacedNpc IBinaryFactory<PlacedNpc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedNpc.CreateFromBinary(frame, translationParams);
+        IPlacedNpcGetter IBinaryOverlayFactory<IPlacedNpcGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedNpcBinaryOverlay.PlacedNpcFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

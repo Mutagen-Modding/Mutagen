@@ -1100,6 +1100,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class EdgeLink_Registration :
+        IBinaryFactory<EdgeLink>,
+        IBinaryOverlayFactory<IEdgeLinkGetter>
+    {
+        EdgeLink IBinaryFactory<EdgeLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EdgeLink.CreateFromBinary(frame, translationParams);
+        IEdgeLinkGetter IBinaryOverlayFactory<IEdgeLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EdgeLinkBinaryOverlay.EdgeLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

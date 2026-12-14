@@ -1080,6 +1080,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class DialogResponsesUnknownData_Registration :
+        IBinaryFactory<DialogResponsesUnknownData>,
+        IBinaryOverlayFactory<IDialogResponsesUnknownDataGetter>
+    {
+        DialogResponsesUnknownData IBinaryFactory<DialogResponsesUnknownData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponsesUnknownData.CreateFromBinary(frame, translationParams);
+        IDialogResponsesUnknownDataGetter IBinaryOverlayFactory<IDialogResponsesUnknownDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponsesUnknownDataBinaryOverlay.DialogResponsesUnknownDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

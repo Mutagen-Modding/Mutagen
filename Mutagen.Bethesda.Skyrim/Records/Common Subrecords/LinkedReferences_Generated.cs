@@ -1077,6 +1077,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LinkedReferences_Registration :
+        IBinaryFactory<LinkedReferences>,
+        IBinaryOverlayFactory<ILinkedReferencesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LinkedReferences IBinaryFactory<LinkedReferences>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedReferences.CreateFromBinary(frame, translationParams);
+        ILinkedReferencesGetter IBinaryOverlayFactory<ILinkedReferencesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedReferencesBinaryOverlay.LinkedReferencesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

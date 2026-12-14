@@ -1232,6 +1232,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Effect_Registration :
+        IBinaryFactory<Effect>,
+        IBinaryOverlayFactory<IEffectGetter>
+    {
+        Effect IBinaryFactory<Effect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Effect.CreateFromBinary(frame, translationParams);
+        IEffectGetter IBinaryOverlayFactory<IEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EffectBinaryOverlay.EffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

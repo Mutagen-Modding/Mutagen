@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlayerVisualDetectionConditionData_Registration : IBinaryFactory<PlayerVisualDetectionConditionData>
+    {
+        PlayerVisualDetectionConditionData IBinaryFactory<PlayerVisualDetectionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlayerVisualDetectionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

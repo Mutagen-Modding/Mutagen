@@ -1247,6 +1247,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class CreatureConfiguration_Registration :
+        IBinaryFactory<CreatureConfiguration>,
+        IBinaryOverlayFactory<ICreatureConfigurationGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CreatureConfiguration IBinaryFactory<CreatureConfiguration>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreatureConfiguration.CreateFromBinary(frame, translationParams);
+        ICreatureConfigurationGetter IBinaryOverlayFactory<ICreatureConfigurationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreatureConfigurationBinaryOverlay.CreatureConfigurationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

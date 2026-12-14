@@ -1111,6 +1111,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PTTA_Registration :
+        IBinaryFactory<PTTA>,
+        IBinaryOverlayFactory<IPTTAGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PTTA IBinaryFactory<PTTA>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PTTA.CreateFromBinary(frame, translationParams);
+        IPTTAGetter IBinaryOverlayFactory<IPTTAGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PTTABinaryOverlay.PTTAFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

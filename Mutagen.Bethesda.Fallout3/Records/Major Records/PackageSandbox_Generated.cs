@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageSandbox_Registration :
+        IBinaryFactory<PackageSandbox>,
+        IBinaryOverlayFactory<IPackageSandboxGetter>
+    {
+        PackageSandbox IBinaryFactory<PackageSandbox>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageSandbox.CreateFromBinary(frame, translationParams);
+        IPackageSandboxGetter IBinaryOverlayFactory<IPackageSandboxGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageSandboxBinaryOverlay.PackageSandboxFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

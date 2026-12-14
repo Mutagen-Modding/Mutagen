@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class BipedData_Registration :
+        IBinaryFactory<BipedData>,
+        IBinaryOverlayFactory<IBipedDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BipedData IBinaryFactory<BipedData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BipedData.CreateFromBinary(frame, translationParams);
+        IBipedDataGetter IBinaryOverlayFactory<IBipedDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BipedDataBinaryOverlay.BipedDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

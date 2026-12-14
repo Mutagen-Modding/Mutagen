@@ -1526,6 +1526,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AnimationSoundTagSet_Registration :
+        IBinaryFactory<AnimationSoundTagSet>,
+        IBinaryOverlayFactory<IAnimationSoundTagSetGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AnimationSoundTagSet.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AnimationSoundTagSet(formKey, release.ToStarfieldRelease());
+        AnimationSoundTagSet IBinaryFactory<AnimationSoundTagSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AnimationSoundTagSet.CreateFromBinary(frame, translationParams);
+        IAnimationSoundTagSetGetter IBinaryOverlayFactory<IAnimationSoundTagSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AnimationSoundTagSetBinaryOverlay.AnimationSoundTagSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

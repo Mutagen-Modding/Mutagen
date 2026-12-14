@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HasScopeWeaponEquippedConditionData_Registration : IBinaryFactory<HasScopeWeaponEquippedConditionData>
+    {
+        HasScopeWeaponEquippedConditionData IBinaryFactory<HasScopeWeaponEquippedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasScopeWeaponEquippedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1735,6 +1735,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SoundCategory_Registration :
+        IBinaryFactory<SoundCategory>,
+        IBinaryOverlayFactory<ISoundCategoryGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SoundCategory.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundCategory(formKey, release.ToFallout4Release());
+        SoundCategory IBinaryFactory<SoundCategory>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundCategory.CreateFromBinary(frame, translationParams);
+        ISoundCategoryGetter IBinaryOverlayFactory<ISoundCategoryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundCategoryBinaryOverlay.SoundCategoryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

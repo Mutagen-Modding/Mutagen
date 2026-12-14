@@ -1678,23 +1678,23 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.WalkFootsteps) ?? true))
             {
-                if (!lhs.WalkFootsteps.SequenceEqualNullable(rhs.WalkFootsteps)) return false;
+                if (!lhs.WalkFootsteps.SequenceEqual(rhs.WalkFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.RunFootsteps) ?? true))
             {
-                if (!lhs.RunFootsteps.SequenceEqualNullable(rhs.RunFootsteps)) return false;
+                if (!lhs.RunFootsteps.SequenceEqual(rhs.RunFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SprintFootsteps) ?? true))
             {
-                if (!lhs.SprintFootsteps.SequenceEqualNullable(rhs.SprintFootsteps)) return false;
+                if (!lhs.SprintFootsteps.SequenceEqual(rhs.SprintFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SneakFootsteps) ?? true))
             {
-                if (!lhs.SneakFootsteps.SequenceEqualNullable(rhs.SneakFootsteps)) return false;
+                if (!lhs.SneakFootsteps.SequenceEqual(rhs.SneakFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SwimFootsteps) ?? true))
             {
-                if (!lhs.SwimFootsteps.SequenceEqualNullable(rhs.SwimFootsteps)) return false;
+                if (!lhs.SwimFootsteps.SequenceEqual(rhs.SwimFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -2157,6 +2157,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FootstepSet_Registration :
+        IBinaryFactory<FootstepSet>,
+        IBinaryOverlayFactory<IFootstepSetGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => FootstepSet.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new FootstepSet(formKey, release.ToStarfieldRelease());
+        FootstepSet IBinaryFactory<FootstepSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FootstepSet.CreateFromBinary(frame, translationParams);
+        IFootstepSetGetter IBinaryOverlayFactory<IFootstepSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FootstepSetBinaryOverlay.FootstepSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

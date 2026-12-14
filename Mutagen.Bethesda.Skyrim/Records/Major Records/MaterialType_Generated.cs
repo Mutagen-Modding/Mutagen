@@ -1603,6 +1603,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MaterialType_Registration :
+        IBinaryFactory<MaterialType>,
+        IBinaryOverlayFactory<IMaterialTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MaterialType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MaterialType(formKey, release.ToSkyrimRelease());
+        MaterialType IBinaryFactory<MaterialType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MaterialType.CreateFromBinary(frame, translationParams);
+        IMaterialTypeGetter IBinaryOverlayFactory<IMaterialTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MaterialTypeBinaryOverlay.MaterialTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

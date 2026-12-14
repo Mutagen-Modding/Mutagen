@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageUseWeapon_Registration :
+        IBinaryFactory<PackageUseWeapon>,
+        IBinaryOverlayFactory<IPackageUseWeaponGetter>
+    {
+        PackageUseWeapon IBinaryFactory<PackageUseWeapon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageUseWeapon.CreateFromBinary(frame, translationParams);
+        IPackageUseWeaponGetter IBinaryOverlayFactory<IPackageUseWeaponGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageUseWeaponBinaryOverlay.PackageUseWeaponFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

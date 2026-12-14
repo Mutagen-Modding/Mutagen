@@ -1022,6 +1022,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocationTargetRadius_Registration :
+        IBinaryFactory<LocationTargetRadius>,
+        IBinaryOverlayFactory<ILocationTargetRadiusGetter>
+    {
+        LocationTargetRadius IBinaryFactory<LocationTargetRadius>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationTargetRadius.CreateFromBinary(frame, translationParams);
+        ILocationTargetRadiusGetter IBinaryOverlayFactory<ILocationTargetRadiusGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationTargetRadiusBinaryOverlay.LocationTargetRadiusFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

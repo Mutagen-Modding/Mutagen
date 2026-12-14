@@ -873,7 +873,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGridArray_FieldIndex.GridCell) ?? true))
             {
-                if (!lhs.GridCell.SequenceEqualNullable(rhs.GridCell)) return false;
+                if (!lhs.GridCell.SequenceEqual(rhs.GridCell, (l, r) => l == r)) return false;
             }
             return true;
         }
@@ -1028,6 +1028,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavmeshGridArray_Registration :
+        IBinaryFactory<NavmeshGridArray>,
+        IBinaryOverlayFactory<INavmeshGridArrayGetter>
+    {
+        NavmeshGridArray IBinaryFactory<NavmeshGridArray>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshGridArray.CreateFromBinary(frame, translationParams);
+        INavmeshGridArrayGetter IBinaryOverlayFactory<INavmeshGridArrayGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshGridArrayBinaryOverlay.NavmeshGridArrayFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

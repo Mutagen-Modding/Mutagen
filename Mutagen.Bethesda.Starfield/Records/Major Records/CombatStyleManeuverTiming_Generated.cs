@@ -1294,6 +1294,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CombatStyleManeuverTiming_Registration :
+        IBinaryFactory<CombatStyleManeuverTiming>,
+        IBinaryOverlayFactory<ICombatStyleManeuverTimingGetter>
+    {
+        CombatStyleManeuverTiming IBinaryFactory<CombatStyleManeuverTiming>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleManeuverTiming.CreateFromBinary(frame, translationParams);
+        ICombatStyleManeuverTimingGetter IBinaryOverlayFactory<ICombatStyleManeuverTimingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleManeuverTimingBinaryOverlay.CombatStyleManeuverTimingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

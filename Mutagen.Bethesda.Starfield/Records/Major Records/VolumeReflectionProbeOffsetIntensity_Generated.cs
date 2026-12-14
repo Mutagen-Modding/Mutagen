@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VolumeReflectionProbeOffsetIntensity_Registration :
+        IBinaryFactory<VolumeReflectionProbeOffsetIntensity>,
+        IBinaryOverlayFactory<IVolumeReflectionProbeOffsetIntensityGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        VolumeReflectionProbeOffsetIntensity IBinaryFactory<VolumeReflectionProbeOffsetIntensity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VolumeReflectionProbeOffsetIntensity.CreateFromBinary(frame, translationParams);
+        IVolumeReflectionProbeOffsetIntensityGetter IBinaryOverlayFactory<IVolumeReflectionProbeOffsetIntensityGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VolumeReflectionProbeOffsetIntensityBinaryOverlay.VolumeReflectionProbeOffsetIntensityFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1282,6 +1282,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Curve3D_Registration :
+        IBinaryFactory<Curve3D>,
+        IBinaryOverlayFactory<ICurve3DGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Curve3D.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Curve3D(formKey, release.ToStarfieldRelease());
+        Curve3D IBinaryFactory<Curve3D>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Curve3D.CreateFromBinary(frame, translationParams);
+        ICurve3DGetter IBinaryOverlayFactory<ICurve3DGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => Curve3DBinaryOverlay.Curve3DFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

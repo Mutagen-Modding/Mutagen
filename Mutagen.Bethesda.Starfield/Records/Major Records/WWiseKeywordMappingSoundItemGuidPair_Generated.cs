@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WWiseKeywordMappingSoundItemGuidPair_Registration :
+        IBinaryFactory<WWiseKeywordMappingSoundItemGuidPair>,
+        IBinaryOverlayFactory<IWWiseKeywordMappingSoundItemGuidPairGetter>
+    {
+        WWiseKeywordMappingSoundItemGuidPair IBinaryFactory<WWiseKeywordMappingSoundItemGuidPair>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WWiseKeywordMappingSoundItemGuidPair.CreateFromBinary(frame, translationParams);
+        IWWiseKeywordMappingSoundItemGuidPairGetter IBinaryOverlayFactory<IWWiseKeywordMappingSoundItemGuidPairGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WWiseKeywordMappingSoundItemGuidPairBinaryOverlay.WWiseKeywordMappingSoundItemGuidPairFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

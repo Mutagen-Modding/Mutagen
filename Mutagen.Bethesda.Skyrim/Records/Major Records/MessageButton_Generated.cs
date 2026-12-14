@@ -1126,6 +1126,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MessageButton_Registration :
+        IBinaryFactory<MessageButton>,
+        IBinaryOverlayFactory<IMessageButtonGetter>
+    {
+        MessageButton IBinaryFactory<MessageButton>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MessageButton.CreateFromBinary(frame, translationParams);
+        IMessageButtonGetter IBinaryOverlayFactory<IMessageButtonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MessageButtonBinaryOverlay.MessageButtonFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

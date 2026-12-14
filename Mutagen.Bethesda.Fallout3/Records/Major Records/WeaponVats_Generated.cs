@@ -1264,6 +1264,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WeaponVats_Registration :
+        IBinaryFactory<WeaponVats>,
+        IBinaryOverlayFactory<IWeaponVatsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeaponVats IBinaryFactory<WeaponVats>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponVats.CreateFromBinary(frame, translationParams);
+        IWeaponVatsGetter IBinaryOverlayFactory<IWeaponVatsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponVatsBinaryOverlay.WeaponVatsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

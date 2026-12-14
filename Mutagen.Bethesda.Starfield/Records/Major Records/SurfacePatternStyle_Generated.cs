@@ -1193,6 +1193,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SurfacePatternStyle_Registration :
+        IBinaryFactory<SurfacePatternStyle>,
+        IBinaryOverlayFactory<ISurfacePatternStyleGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SurfacePatternStyle.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SurfacePatternStyle(formKey, release.ToStarfieldRelease());
+        SurfacePatternStyle IBinaryFactory<SurfacePatternStyle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SurfacePatternStyle.CreateFromBinary(frame, translationParams);
+        ISurfacePatternStyleGetter IBinaryOverlayFactory<ISurfacePatternStyleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SurfacePatternStyleBinaryOverlay.SurfacePatternStyleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

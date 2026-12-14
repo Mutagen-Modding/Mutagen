@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsGoreDisabledConditionData_Registration : IBinaryFactory<IsGoreDisabledConditionData>
+    {
+        IsGoreDisabledConditionData IBinaryFactory<IsGoreDisabledConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsGoreDisabledConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

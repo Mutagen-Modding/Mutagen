@@ -883,7 +883,7 @@ namespace Mutagen.Bethesda.Fallout4
             if (!base.Equals((IScriptPropertyGetter)lhs, (IScriptPropertyGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)ScriptBoolListProperty_FieldIndex.Data) ?? true))
             {
-                if (!lhs.Data.SequenceEqualNullable(rhs.Data)) return false;
+                if (!lhs.Data.SequenceEqual(rhs.Data, (l, r) => l == r)) return false;
             }
             return true;
         }
@@ -1075,6 +1075,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ScriptBoolListProperty_Registration :
+        IBinaryFactory<ScriptBoolListProperty>,
+        IBinaryOverlayFactory<IScriptBoolListPropertyGetter>
+    {
+        ScriptBoolListProperty IBinaryFactory<ScriptBoolListProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptBoolListProperty.CreateFromBinary(frame, translationParams);
+        IScriptBoolListPropertyGetter IBinaryOverlayFactory<IScriptBoolListPropertyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptBoolListPropertyBinaryOverlay.ScriptBoolListPropertyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

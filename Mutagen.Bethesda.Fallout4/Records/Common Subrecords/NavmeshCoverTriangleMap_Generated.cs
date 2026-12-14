@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NavmeshCoverTriangleMap_Registration :
+        IBinaryFactory<NavmeshCoverTriangleMap>,
+        IBinaryOverlayFactory<INavmeshCoverTriangleMapGetter>
+    {
+        NavmeshCoverTriangleMap IBinaryFactory<NavmeshCoverTriangleMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshCoverTriangleMap.CreateFromBinary(frame, translationParams);
+        INavmeshCoverTriangleMapGetter IBinaryOverlayFactory<INavmeshCoverTriangleMapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshCoverTriangleMapBinaryOverlay.NavmeshCoverTriangleMapFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

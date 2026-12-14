@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class UniqueOverlayListComponentItem_Registration :
+        IBinaryFactory<UniqueOverlayListComponentItem>,
+        IBinaryOverlayFactory<IUniqueOverlayListComponentItemGetter>
+    {
+        UniqueOverlayListComponentItem IBinaryFactory<UniqueOverlayListComponentItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UniqueOverlayListComponentItem.CreateFromBinary(frame, translationParams);
+        IUniqueOverlayListComponentItemGetter IBinaryOverlayFactory<IUniqueOverlayListComponentItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => UniqueOverlayListComponentItemBinaryOverlay.UniqueOverlayListComponentItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetThreatRatioConditionData_Registration : IBinaryFactory<GetThreatRatioConditionData>
+    {
+        GetThreatRatioConditionData IBinaryFactory<GetThreatRatioConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetThreatRatioConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

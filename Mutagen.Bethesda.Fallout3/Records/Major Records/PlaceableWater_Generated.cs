@@ -1556,6 +1556,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PlaceableWater_Registration :
+        IBinaryFactory<PlaceableWater>,
+        IBinaryOverlayFactory<IPlaceableWaterGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlaceableWater.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlaceableWater(formKey, release.ToFallout3Release());
+        PlaceableWater IBinaryFactory<PlaceableWater>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlaceableWater.CreateFromBinary(frame, translationParams);
+        IPlaceableWaterGetter IBinaryOverlayFactory<IPlaceableWaterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlaceableWaterBinaryOverlay.PlaceableWaterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -1761,7 +1781,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min;
         private bool _Flags_IsSet => _DNAMLocation.HasValue;
-        public PlaceableWater.WaterFlag Flags => _Flags_IsSet ? (PlaceableWater.WaterFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default;
+        public PlaceableWater.WaterFlag Flags => _Flags_IsSet ? (PlaceableWater.WaterFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(PlaceableWater.WaterFlag);
         #endregion
         #region Water
         private int _WaterLocation => _DNAMLocation!.Value.Min + 0x4;

@@ -1724,7 +1724,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Packages) ?? true))
             {
-                if (!lhs.Packages.SequenceEqualNullable(rhs.Packages)) return false;
+                if (!lhs.Packages.SequenceEqual(rhs.Packages, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Topic) ?? true))
             {
@@ -2072,6 +2072,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SceneAction_Registration :
+        IBinaryFactory<SceneAction>,
+        IBinaryOverlayFactory<ISceneActionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SceneAction IBinaryFactory<SceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneAction.CreateFromBinary(frame, translationParams);
+        ISceneActionGetter IBinaryOverlayFactory<ISceneActionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneActionBinaryOverlay.SceneActionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

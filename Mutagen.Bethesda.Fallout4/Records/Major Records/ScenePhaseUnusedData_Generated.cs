@@ -1240,6 +1240,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ScenePhaseUnusedData_Registration :
+        IBinaryFactory<ScenePhaseUnusedData>,
+        IBinaryOverlayFactory<IScenePhaseUnusedDataGetter>
+    {
+        ScenePhaseUnusedData IBinaryFactory<ScenePhaseUnusedData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScenePhaseUnusedData.CreateFromBinary(frame, translationParams);
+        IScenePhaseUnusedDataGetter IBinaryOverlayFactory<IScenePhaseUnusedDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScenePhaseUnusedDataBinaryOverlay.ScenePhaseUnusedDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

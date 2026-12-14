@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsFlyingMountPatrolQueudConditionData_Registration : IBinaryFactory<IsFlyingMountPatrolQueudConditionData>
+    {
+        IsFlyingMountPatrolQueudConditionData IBinaryFactory<IsFlyingMountPatrolQueudConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFlyingMountPatrolQueudConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

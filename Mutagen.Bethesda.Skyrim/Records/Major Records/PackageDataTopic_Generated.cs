@@ -1181,6 +1181,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PackageDataTopic_Registration :
+        IBinaryFactory<PackageDataTopic>,
+        IBinaryOverlayFactory<IPackageDataTopicGetter>
+    {
+        PackageDataTopic IBinaryFactory<PackageDataTopic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageDataTopic.CreateFromBinary(frame, translationParams);
+        IPackageDataTopicGetter IBinaryOverlayFactory<IPackageDataTopicGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageDataTopicBinaryOverlay.PackageDataTopicFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

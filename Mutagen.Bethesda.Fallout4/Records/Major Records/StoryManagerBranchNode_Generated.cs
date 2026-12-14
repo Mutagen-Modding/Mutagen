@@ -1438,6 +1438,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class StoryManagerBranchNode_Registration :
+        IBinaryFactory<StoryManagerBranchNode>,
+        IBinaryOverlayFactory<IStoryManagerBranchNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => StoryManagerBranchNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new StoryManagerBranchNode(formKey, release.ToFallout4Release());
+        StoryManagerBranchNode IBinaryFactory<StoryManagerBranchNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => StoryManagerBranchNode.CreateFromBinary(frame, translationParams);
+        IStoryManagerBranchNodeGetter IBinaryOverlayFactory<IStoryManagerBranchNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => StoryManagerBranchNodeBinaryOverlay.StoryManagerBranchNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

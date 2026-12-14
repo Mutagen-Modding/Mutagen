@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsTimePassingConditionData_Registration : IBinaryFactory<IsTimePassingConditionData>
+    {
+        IsTimePassingConditionData IBinaryFactory<IsTimePassingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTimePassingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

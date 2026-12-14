@@ -1349,6 +1349,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ImageSpaceHdr_Registration :
+        IBinaryFactory<ImageSpaceHdr>,
+        IBinaryOverlayFactory<IImageSpaceHdrGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ImageSpaceHdr IBinaryFactory<ImageSpaceHdr>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceHdr.CreateFromBinary(frame, translationParams);
+        IImageSpaceHdrGetter IBinaryOverlayFactory<IImageSpaceHdrGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceHdrBinaryOverlay.ImageSpaceHdrFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

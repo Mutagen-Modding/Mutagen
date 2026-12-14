@@ -1859,6 +1859,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class NpcFaceMorph_Registration :
+        IBinaryFactory<NpcFaceMorph>,
+        IBinaryOverlayFactory<INpcFaceMorphGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcFaceMorph IBinaryFactory<NpcFaceMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcFaceMorph.CreateFromBinary(frame, translationParams);
+        INpcFaceMorphGetter IBinaryOverlayFactory<INpcFaceMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcFaceMorphBinaryOverlay.NpcFaceMorphFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

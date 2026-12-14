@@ -1187,6 +1187,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FactionPrisons_Registration :
+        IBinaryFactory<FactionPrisons>,
+        IBinaryOverlayFactory<IFactionPrisonsGetter>
+    {
+        FactionPrisons IBinaryFactory<FactionPrisons>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FactionPrisons.CreateFromBinary(frame, translationParams);
+        IFactionPrisonsGetter IBinaryOverlayFactory<IFactionPrisonsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FactionPrisonsBinaryOverlay.FactionPrisonsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1049,6 +1049,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class NavmeshEdgeLink_Registration :
+        IBinaryFactory<NavmeshEdgeLink>,
+        IBinaryOverlayFactory<INavmeshEdgeLinkGetter>
+    {
+        NavmeshEdgeLink IBinaryFactory<NavmeshEdgeLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshEdgeLink.CreateFromBinary(frame, translationParams);
+        INavmeshEdgeLinkGetter IBinaryOverlayFactory<INavmeshEdgeLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshEdgeLinkBinaryOverlay.NavmeshEdgeLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsWeaponOutConditionData_Registration : IBinaryFactory<IsWeaponOutConditionData>
+    {
+        IsWeaponOutConditionData IBinaryFactory<IsWeaponOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWeaponOutConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

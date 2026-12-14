@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPCFactionMurderConditionData_Registration : IBinaryFactory<GetPCFactionMurderConditionData>
+    {
+        GetPCFactionMurderConditionData IBinaryFactory<GetPCFactionMurderConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCFactionMurderConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

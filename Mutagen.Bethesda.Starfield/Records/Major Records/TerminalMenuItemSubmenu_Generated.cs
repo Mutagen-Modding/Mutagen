@@ -978,6 +978,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TerminalMenuItemSubmenu_Registration :
+        IBinaryFactory<TerminalMenuItemSubmenu>,
+        IBinaryOverlayFactory<ITerminalMenuItemSubmenuGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TerminalMenuItemSubmenu IBinaryFactory<TerminalMenuItemSubmenu>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalMenuItemSubmenu.CreateFromBinary(frame, translationParams);
+        ITerminalMenuItemSubmenuGetter IBinaryOverlayFactory<ITerminalMenuItemSubmenuGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalMenuItemSubmenuBinaryOverlay.TerminalMenuItemSubmenuFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

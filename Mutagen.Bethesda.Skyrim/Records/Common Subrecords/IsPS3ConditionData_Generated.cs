@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsPS3ConditionData_Registration : IBinaryFactory<IsPS3ConditionData>
+    {
+        IsPS3ConditionData IBinaryFactory<IsPS3ConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPS3ConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

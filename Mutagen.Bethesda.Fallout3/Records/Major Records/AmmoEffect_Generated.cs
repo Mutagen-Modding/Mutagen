@@ -1461,6 +1461,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class AmmoEffect_Registration :
+        IBinaryFactory<AmmoEffect>,
+        IBinaryOverlayFactory<IAmmoEffectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AmmoEffect.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AmmoEffect(formKey, release.ToFallout3Release());
+        AmmoEffect IBinaryFactory<AmmoEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmmoEffect.CreateFromBinary(frame, translationParams);
+        IAmmoEffectGetter IBinaryOverlayFactory<IAmmoEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmmoEffectBinaryOverlay.AmmoEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -1668,12 +1688,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min;
         private bool _Type_IsSet => _DATALocation.HasValue;
-        public AmmoEffect.AmmoEffectType Type => _Type_IsSet ? (AmmoEffect.AmmoEffectType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default;
+        public AmmoEffect.AmmoEffectType Type => _Type_IsSet ? (AmmoEffect.AmmoEffectType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default(AmmoEffect.AmmoEffectType);
         #endregion
         #region Operation
         private int _OperationLocation => _DATALocation!.Value.Min + 0x4;
         private bool _Operation_IsSet => _DATALocation.HasValue;
-        public AmmoEffect.AmmoEffectOperation Operation => _Operation_IsSet ? (AmmoEffect.AmmoEffectOperation)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_OperationLocation, 0x4)) : default;
+        public AmmoEffect.AmmoEffectOperation Operation => _Operation_IsSet ? (AmmoEffect.AmmoEffectOperation)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_OperationLocation, 0x4)) : default(AmmoEffect.AmmoEffectOperation);
         #endregion
         #region Value
         private int _ValueLocation => _DATALocation!.Value.Min + 0x8;

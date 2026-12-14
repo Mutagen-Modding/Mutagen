@@ -1454,6 +1454,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class InstanceNamingRules_Registration :
+        IBinaryFactory<InstanceNamingRules>,
+        IBinaryOverlayFactory<IInstanceNamingRulesGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => InstanceNamingRules.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new InstanceNamingRules(formKey, release.ToStarfieldRelease());
+        InstanceNamingRules IBinaryFactory<InstanceNamingRules>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => InstanceNamingRules.CreateFromBinary(frame, translationParams);
+        IInstanceNamingRulesGetter IBinaryOverlayFactory<IInstanceNamingRulesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => InstanceNamingRulesBinaryOverlay.InstanceNamingRulesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

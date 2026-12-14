@@ -2079,6 +2079,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AimModel_Registration :
+        IBinaryFactory<AimModel>,
+        IBinaryOverlayFactory<IAimModelGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AimModel.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AimModel(formKey, release.ToStarfieldRelease());
+        AimModel IBinaryFactory<AimModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AimModel.CreateFromBinary(frame, translationParams);
+        IAimModelGetter IBinaryOverlayFactory<IAimModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AimModelBinaryOverlay.AimModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

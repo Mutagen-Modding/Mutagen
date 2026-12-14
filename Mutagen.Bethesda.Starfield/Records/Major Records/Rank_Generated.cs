@@ -906,7 +906,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Title) ?? true))
             {
-                if (!Equals(lhs.Title, rhs.Title)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Title, rhs.Title, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Insignia) ?? true))
             {
@@ -1077,6 +1077,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Rank_Registration :
+        IBinaryFactory<Rank>,
+        IBinaryOverlayFactory<IRankGetter>
+    {
+        Rank IBinaryFactory<Rank>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Rank.CreateFromBinary(frame, translationParams);
+        IRankGetter IBinaryOverlayFactory<IRankGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RankBinaryOverlay.RankFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -1178,7 +1192,8 @@ namespace Mutagen.Bethesda.Starfield
                                 binaryType: StringBinaryType.NullTerminate,
                                 eager: true,
                                 source: StringsSource.Normal);
-                        });
+                        },
+                        existing: item.Title);
                     return (int)Rank_FieldIndex.Title;
                 }
                 case RecordTypeInts.INAM:
@@ -1349,7 +1364,8 @@ namespace Mutagen.Bethesda.Starfield
                         male: RecordTypes.MNAM,
                         female: RecordTypes.FNAM,
                         stream: stream,
-                        creator: static (m, p) => StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(m, p.MetaData.Constants), StringsSource.Normal, parsingBundle: p.MetaData, eager: false));
+                        creator: static (m, p) => StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(m, p.MetaData.Constants), StringsSource.Normal, parsingBundle: p.MetaData, eager: false),
+                        existing: _TitleOverlay);
                     return (int)Rank_FieldIndex.Title;
                 }
                 case RecordTypeInts.INAM:

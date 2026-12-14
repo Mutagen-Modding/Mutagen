@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPlayerTeammateConditionData_Registration : IBinaryFactory<GetPlayerTeammateConditionData>
+    {
+        GetPlayerTeammateConditionData IBinaryFactory<GetPlayerTeammateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerTeammateConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

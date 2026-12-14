@@ -1083,6 +1083,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VolumesMatrix_Registration :
+        IBinaryFactory<VolumesMatrix>,
+        IBinaryOverlayFactory<IVolumesMatrixGetter>
+    {
+        VolumesMatrix IBinaryFactory<VolumesMatrix>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VolumesMatrix.CreateFromBinary(frame, translationParams);
+        IVolumesMatrixGetter IBinaryOverlayFactory<IVolumesMatrixGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VolumesMatrixBinaryOverlay.VolumesMatrixFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

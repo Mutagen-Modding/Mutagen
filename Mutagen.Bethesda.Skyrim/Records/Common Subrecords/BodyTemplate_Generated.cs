@@ -1108,6 +1108,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class BodyTemplate_Registration :
+        IBinaryFactory<BodyTemplate>,
+        IBinaryOverlayFactory<IBodyTemplateGetter>
+    {
+        BodyTemplate IBinaryFactory<BodyTemplate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BodyTemplate.CreateFromBinary(frame, translationParams);
+        IBodyTemplateGetter IBinaryOverlayFactory<IBodyTemplateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BodyTemplateBinaryOverlay.BodyTemplateFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1260,12 +1274,12 @@ namespace Mutagen.Bethesda.Skyrim
         public BipedObjectFlag FirstPersonFlags => (BipedObjectFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         #region Flags
         private bool _Flags_IsSet => _package.FormVersion!.FormVersion!.Value < 44;
-        public BodyTemplate.Flag Flags => _Flags_IsSet ? (BodyTemplate.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4)) : default;
+        public BodyTemplate.Flag Flags => _Flags_IsSet ? (BodyTemplate.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4)) : default(BodyTemplate.Flag);
         int FlagsVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 44 ? -4 : 0;
         #endregion
         #region ArmorType
         private bool _ArmorType_IsSet => _package.FormVersion!.FormVersion!.Value >= 22;
-        public ArmorType ArmorType => _ArmorType_IsSet ? (ArmorType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(FlagsVersioningOffset + 0x8, 0x4)) : default;
+        public ArmorType ArmorType => _ArmorType_IsSet ? (ArmorType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(FlagsVersioningOffset + 0x8, 0x4)) : default(ArmorType);
         int ArmorTypeVersioningOffset => FlagsVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 22 ? -4 : 0);
         #endregion
         partial void CustomFactoryEnd(

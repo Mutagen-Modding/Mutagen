@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsRotatingConditionData_Registration : IBinaryFactory<IsRotatingConditionData>
+    {
+        IsRotatingConditionData IBinaryFactory<IsRotatingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRotatingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

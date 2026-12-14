@@ -1068,6 +1068,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PerkPlacement_Registration :
+        IBinaryFactory<PerkPlacement>,
+        IBinaryOverlayFactory<IPerkPlacementGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkPlacement IBinaryFactory<PerkPlacement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkPlacement.CreateFromBinary(frame, translationParams);
+        IPerkPlacementGetter IBinaryOverlayFactory<IPerkPlacementGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkPlacementBinaryOverlay.PerkPlacementFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

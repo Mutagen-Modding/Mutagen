@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetIsCrimeFactionConditionData_Registration : IBinaryFactory<GetIsCrimeFactionConditionData>
+    {
+        GetIsCrimeFactionConditionData IBinaryFactory<GetIsCrimeFactionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsCrimeFactionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1111,6 +1111,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AtmosphereData_Registration :
+        IBinaryFactory<AtmosphereData>,
+        IBinaryOverlayFactory<IAtmosphereDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AtmosphereData IBinaryFactory<AtmosphereData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AtmosphereData.CreateFromBinary(frame, translationParams);
+        IAtmosphereDataGetter IBinaryOverlayFactory<IAtmosphereDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AtmosphereDataBinaryOverlay.AtmosphereDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

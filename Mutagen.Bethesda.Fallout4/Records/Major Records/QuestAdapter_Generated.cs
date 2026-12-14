@@ -1464,6 +1464,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class QuestAdapter_Registration :
+        IBinaryFactory<QuestAdapter>,
+        IBinaryOverlayFactory<IQuestAdapterGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestAdapter IBinaryFactory<QuestAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestAdapter.CreateFromBinary(frame, translationParams);
+        IQuestAdapterGetter IBinaryOverlayFactory<IQuestAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestAdapterBinaryOverlay.QuestAdapterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1684,7 +1700,7 @@ namespace Mutagen.Bethesda.Fallout4
         }
 
         public QuestAdapter.VersioningBreaks Versioning { get; private set; }
-        public Byte ExtraBindDataVersion => _structData.Length <= ScriptsEndingPos + 0x0 ? default : _structData.Span[ScriptsEndingPos + 0x0];
+        public Byte ExtraBindDataVersion => _structData.Length <= ScriptsEndingPos + 0x0 ? QuestAdapter.ExtraBindDataVersionDefault : _structData.Span[ScriptsEndingPos + 0x0];
         #region FragmentCount
         partial void FragmentCountCustomParse(
             OverlayStream stream,

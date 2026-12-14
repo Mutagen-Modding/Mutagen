@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class CellCombinedMeshReference_Registration :
+        IBinaryFactory<CellCombinedMeshReference>,
+        IBinaryOverlayFactory<ICellCombinedMeshReferenceGetter>
+    {
+        CellCombinedMeshReference IBinaryFactory<CellCombinedMeshReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellCombinedMeshReference.CreateFromBinary(frame, translationParams);
+        ICellCombinedMeshReferenceGetter IBinaryOverlayFactory<ICellCombinedMeshReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellCombinedMeshReferenceBinaryOverlay.CellCombinedMeshReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

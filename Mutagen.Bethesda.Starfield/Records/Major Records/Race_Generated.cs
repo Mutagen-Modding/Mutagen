@@ -3360,8 +3360,8 @@ namespace Mutagen.Bethesda.Starfield
 
         protected override Type LinkType => typeof(IRace);
 
-        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
-        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks() => RaceSetterCommon.Instance.EnumerateListedAssetLinks(this);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
+        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => RaceSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => RaceSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
         public override void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping) => RaceSetterCommon.Instance.RemapAssetLinks(this, mapping, null, AssetLinkQuery.Listed);
         #region Equals and Hash
@@ -4135,25 +4135,25 @@ namespace Mutagen.Bethesda.Starfield
             obj.MannequinSkinSwaps.RemapLinks(mapping);
         }
         
-        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IRace obj)
+        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IRace obj, bool iterateNestedRecords = true)
         {
-            foreach (var item in base.EnumerateListedAssetLinks(obj))
+            foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
             {
                 yield return item;
             }
             foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainer>()
-                .SelectMany((f) => f.EnumerateListedAssetLinks()))
+                .SelectMany((f) => f.EnumerateListedAssetLinks(iterateNestedRecords)))
             {
                 yield return item;
             }
             if (obj.SkeletalModel is {} SkeletalModelItem)
             {
-                foreach (var item in SkeletalModelItem.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks()))
+                foreach (var item in SkeletalModelItem.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks(iterateNestedRecords)))
                 {
                     yield return item;
                 }
             }
-            foreach (var item in obj.BodyData.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks()))
+            foreach (var item in obj.BodyData.WhereNotNull().SelectMany(f => f.EnumerateListedAssetLinks(iterateNestedRecords)))
             {
                 yield return item;
             }
@@ -4834,7 +4834,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ActorEffect) ?? true))
             {
-                if (!lhs.ActorEffect.SequenceEqualNullable(rhs.ActorEffect)) return false;
+                if (!lhs.ActorEffect.SequenceEqual(rhs.ActorEffect, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Skin) ?? true))
             {
@@ -4846,7 +4846,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Properties) ?? true))
             {
@@ -4858,11 +4858,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Height) ?? true))
             {
-                if (!Equals(lhs.Height, rhs.Height)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultWeight) ?? true))
             {
-                if (!Equals(lhs.DefaultWeight, rhs.DefaultWeight)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultWeight, rhs.DefaultWeight, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Flags) ?? true))
             {
@@ -4926,15 +4926,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.SkeletalModel) ?? true))
             {
-                if (!Equals(lhs.SkeletalModel, rhs.SkeletalModel)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.SkeletalModel, rhs.SkeletalModel, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MovementTypeNames) ?? true))
             {
-                if (!lhs.MovementTypeNames.SequenceEqualNullable(rhs.MovementTypeNames)) return false;
+                if (!lhs.MovementTypeNames.SequenceEqual(rhs.MovementTypeNames, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                if (!Equals(lhs.Voices, rhs.Voices)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FacegenMainClamp) ?? true))
             {
@@ -4950,7 +4950,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                if (!Equals(lhs.BodyData, rhs.BodyData)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.BodyData, rhs.BodyData, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.AimAssistPose) ?? true))
             {
@@ -5010,7 +5010,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ChargenAndSkintones) ?? true))
             {
-                if (!Equals(lhs.ChargenAndSkintones, rhs.ChargenAndSkintones)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.ChargenAndSkintones, rhs.ChargenAndSkintones, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ArmorRace) ?? true))
             {
@@ -5038,7 +5038,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HeadPartsAndBoneModifiers) ?? true))
             {
-                if (!Equals(lhs.HeadPartsAndBoneModifiers, rhs.HeadPartsAndBoneModifiers)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.HeadPartsAndBoneModifiers, rhs.HeadPartsAndBoneModifiers, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MannequinSkinSwaps) ?? true))
             {
@@ -5344,25 +5344,25 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
-        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IRaceGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType)
+        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IRaceGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
         {
-            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType))
+            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
             {
                 yield return item;
             }
             foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainerGetter>()
-                .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType)))
+                .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
             {
                 yield return item;
             }
             if (obj.SkeletalModel is {} SkeletalModelItem)
             {
-                foreach (var item in SkeletalModelItem.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType)))
+                foreach (var item in SkeletalModelItem.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
                 {
                     yield return item;
                 }
             }
-            foreach (var item in obj.BodyData.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType)))
+            foreach (var item in obj.BodyData.WhereNotNull().SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
             {
                 yield return item;
             }
@@ -6144,6 +6144,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Race_Registration :
+        IBinaryFactory<Race>,
+        IBinaryOverlayFactory<IRaceGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Race.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Race(formKey, release.ToStarfieldRelease());
+        Race IBinaryFactory<Race>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Race.CreateFromBinary(frame, translationParams);
+        IRaceGetter IBinaryOverlayFactory<IRaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceBinaryOverlay.RaceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -6822,7 +6842,8 @@ namespace Mutagen.Bethesda.Starfield
                             maleMarker: RecordTypes.MNAM,
                             femaleMarker: RecordTypes.FNAM,
                             femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
-                            transl: ChargenAndSkintones.TryCreateFromBinary);
+                            transl: ChargenAndSkintones.TryCreateFromBinary,
+                            existing: item.ChargenAndSkintones);
                         return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DialogueQuest)
@@ -6831,7 +6852,8 @@ namespace Mutagen.Bethesda.Starfield
                             frame: frame,
                             maleMarker: RecordTypes.MNAM,
                             femaleMarker: RecordTypes.FNAM,
-                            transl: HeadPartsAndBoneModifiers.TryCreateFromBinary);
+                            transl: HeadPartsAndBoneModifiers.TryCreateFromBinary,
+                            existing: item.HeadPartsAndBoneModifiers);
                         return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, nextRecordType);
                     }
                     else
@@ -6849,14 +6871,16 @@ namespace Mutagen.Bethesda.Starfield
                                     maleMarker: RecordTypes.MNAM,
                                     femaleMarker: RecordTypes.FNAM,
                                     femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
-                                    transl: ChargenAndSkintones.TryCreateFromBinary);
+                                    transl: ChargenAndSkintones.TryCreateFromBinary,
+                                    existing: item.ChargenAndSkintones);
                                 return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, nextRecordType);
                             case 2:
                                 item.HeadPartsAndBoneModifiers = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<HeadPartsAndBoneModifiers>(
                                     frame: frame,
                                     maleMarker: RecordTypes.MNAM,
                                     femaleMarker: RecordTypes.FNAM,
-                                    transl: HeadPartsAndBoneModifiers.TryCreateFromBinary);
+                                    transl: HeadPartsAndBoneModifiers.TryCreateFromBinary,
+                                    existing: item.HeadPartsAndBoneModifiers);
                                 return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -6880,7 +6904,8 @@ namespace Mutagen.Bethesda.Starfield
                             maleMarker: RecordTypes.MNAM,
                             femaleMarker: RecordTypes.FNAM,
                             femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
-                            transl: ChargenAndSkintones.TryCreateFromBinary);
+                            transl: ChargenAndSkintones.TryCreateFromBinary,
+                            existing: item.ChargenAndSkintones);
                         return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DialogueQuest)
@@ -6889,7 +6914,8 @@ namespace Mutagen.Bethesda.Starfield
                             frame: frame,
                             maleMarker: RecordTypes.MNAM,
                             femaleMarker: RecordTypes.FNAM,
-                            transl: HeadPartsAndBoneModifiers.TryCreateFromBinary);
+                            transl: HeadPartsAndBoneModifiers.TryCreateFromBinary,
+                            existing: item.HeadPartsAndBoneModifiers);
                         return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, nextRecordType);
                     }
                     else
@@ -6907,14 +6933,16 @@ namespace Mutagen.Bethesda.Starfield
                                     maleMarker: RecordTypes.MNAM,
                                     femaleMarker: RecordTypes.FNAM,
                                     femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
-                                    transl: ChargenAndSkintones.TryCreateFromBinary);
+                                    transl: ChargenAndSkintones.TryCreateFromBinary,
+                                    existing: item.ChargenAndSkintones);
                                 return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, nextRecordType);
                             case 2:
                                 item.HeadPartsAndBoneModifiers = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<HeadPartsAndBoneModifiers>(
                                     frame: frame,
                                     maleMarker: RecordTypes.MNAM,
                                     femaleMarker: RecordTypes.FNAM,
-                                    transl: HeadPartsAndBoneModifiers.TryCreateFromBinary);
+                                    transl: HeadPartsAndBoneModifiers.TryCreateFromBinary,
+                                    existing: item.HeadPartsAndBoneModifiers);
                                 return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -6978,7 +7006,8 @@ namespace Mutagen.Bethesda.Starfield
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
                         femaleMarker: RecordTypes.FNAM,
-                        transl: BodyData.TryCreateFromBinary);
+                        transl: BodyData.TryCreateFromBinary,
+                        existing: item.BodyData);
                     return (int)Race_FieldIndex.BodyData;
                 }
                 case RecordTypeInts.ENAM:
@@ -7212,7 +7241,7 @@ namespace Mutagen.Bethesda.Starfield
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RaceCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => RaceBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -7302,7 +7331,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _DAT2Location!.Value.Min + 0x20;
         private bool _Flags_IsSet => _DAT2Location.HasValue;
-        public Race.Flag Flags => _Flags_IsSet ? (Race.Flag)BinaryPrimitives.ReadInt64LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x8)) : default;
+        public Race.Flag Flags => _Flags_IsSet ? (Race.Flag)BinaryPrimitives.ReadInt64LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x8)) : default(Race.Flag);
         #endregion
         #region AccelerationRate
         private int _AccelerationRateLocation => _DAT2Location!.Value.Min + 0x28;
@@ -7317,7 +7346,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Size
         private int _SizeLocation => _DAT2Location!.Value.Min + 0x30;
         private bool _Size_IsSet => _DAT2Location.HasValue;
-        public Size Size => _Size_IsSet ? (Size)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SizeLocation, 0x4)) : default;
+        public Size Size => _Size_IsSet ? (Size)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SizeLocation, 0x4)) : default(Size);
         #endregion
         #region DAT2Unknown1
         private int _DAT2Unknown1Location => _DAT2Location!.Value.Min + 0x34;
@@ -7327,17 +7356,17 @@ namespace Mutagen.Bethesda.Starfield
         #region ShieldBipedObject
         private int _ShieldBipedObjectLocation => _DAT2Location!.Value.Min + 0x40;
         private bool _ShieldBipedObject_IsSet => _DAT2Location.HasValue;
-        public BipedObject ShieldBipedObject => _ShieldBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ShieldBipedObjectLocation, 0x4)) : default;
+        public BipedObject ShieldBipedObject => _ShieldBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ShieldBipedObjectLocation, 0x4)) : Race.ShieldBipedObjectDefault;
         #endregion
         #region BeardBipedObject
         private int _BeardBipedObjectLocation => _DAT2Location!.Value.Min + 0x44;
         private bool _BeardBipedObject_IsSet => _DAT2Location.HasValue;
-        public BipedObject BeardBipedObject => _BeardBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_BeardBipedObjectLocation, 0x4)) : default;
+        public BipedObject BeardBipedObject => _BeardBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_BeardBipedObjectLocation, 0x4)) : Race.BeardBipedObjectDefault;
         #endregion
         #region BodyBipedObject
         private int _BodyBipedObjectLocation => _DAT2Location!.Value.Min + 0x48;
         private bool _BodyBipedObject_IsSet => _DAT2Location.HasValue;
-        public BipedObject BodyBipedObject => _BodyBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_BodyBipedObjectLocation, 0x4)) : default;
+        public BipedObject BodyBipedObject => _BodyBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_BodyBipedObjectLocation, 0x4)) : Race.BodyBipedObjectDefault;
         #endregion
         #region DAT2Unknown2
         private int _DAT2Unknown2Location => _DAT2Location!.Value.Min + 0x4C;
@@ -7659,7 +7688,8 @@ namespace Mutagen.Bethesda.Starfield
                             female: RecordTypes.FNAM,
                             stream: stream,
                             creator: static (s, p, r) => ChargenAndSkintonesBinaryOverlay.ChargenAndSkintonesFactory(s, p, r),
-                            femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter);
+                            femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
+                            existing: _ChargenAndSkintonesOverlay);
                         return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, type);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DialogueQuest)
@@ -7670,7 +7700,8 @@ namespace Mutagen.Bethesda.Starfield
                             female: RecordTypes.FNAM,
                             stream: stream,
                             creator: static (s, p, r) => HeadPartsAndBoneModifiersBinaryOverlay.HeadPartsAndBoneModifiersFactory(s, p, r),
-                            translationParams: translationParams);
+                            translationParams: translationParams,
+                            existing: _HeadPartsAndBoneModifiersOverlay);
                         return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, type);
                     }
                     else
@@ -7692,7 +7723,8 @@ namespace Mutagen.Bethesda.Starfield
                                     female: RecordTypes.FNAM,
                                     stream: stream,
                                     creator: static (s, p, r) => ChargenAndSkintonesBinaryOverlay.ChargenAndSkintonesFactory(s, p, r),
-                                    femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter);
+                                    femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
+                                    existing: _ChargenAndSkintonesOverlay);
                                 return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, type);
                             }
                             case 2:
@@ -7703,7 +7735,8 @@ namespace Mutagen.Bethesda.Starfield
                                     female: RecordTypes.FNAM,
                                     stream: stream,
                                     creator: static (s, p, r) => HeadPartsAndBoneModifiersBinaryOverlay.HeadPartsAndBoneModifiersFactory(s, p, r),
-                                    translationParams: translationParams);
+                                    translationParams: translationParams,
+                                    existing: _HeadPartsAndBoneModifiersOverlay);
                                 return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, type);
                             }
                             default:
@@ -7729,7 +7762,8 @@ namespace Mutagen.Bethesda.Starfield
                             female: RecordTypes.FNAM,
                             stream: stream,
                             creator: static (s, p, r) => ChargenAndSkintonesBinaryOverlay.ChargenAndSkintonesFactory(s, p, r),
-                            femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter);
+                            femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
+                            existing: _ChargenAndSkintonesOverlay);
                         return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, type);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DialogueQuest)
@@ -7740,7 +7774,8 @@ namespace Mutagen.Bethesda.Starfield
                             female: RecordTypes.FNAM,
                             stream: stream,
                             creator: static (s, p, r) => HeadPartsAndBoneModifiersBinaryOverlay.HeadPartsAndBoneModifiersFactory(s, p, r),
-                            translationParams: translationParams);
+                            translationParams: translationParams,
+                            existing: _HeadPartsAndBoneModifiersOverlay);
                         return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, type);
                     }
                     else
@@ -7762,7 +7797,8 @@ namespace Mutagen.Bethesda.Starfield
                                     female: RecordTypes.FNAM,
                                     stream: stream,
                                     creator: static (s, p, r) => ChargenAndSkintonesBinaryOverlay.ChargenAndSkintonesFactory(s, p, r),
-                                    femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter);
+                                    femaleRecordConverter: Race_Registration.ChargenAndSkintonesFemaleConverter,
+                                    existing: _ChargenAndSkintonesOverlay);
                                 return new ParseResult((int)Race_FieldIndex.ChargenAndSkintones, type);
                             }
                             case 2:
@@ -7773,7 +7809,8 @@ namespace Mutagen.Bethesda.Starfield
                                     female: RecordTypes.FNAM,
                                     stream: stream,
                                     creator: static (s, p, r) => HeadPartsAndBoneModifiersBinaryOverlay.HeadPartsAndBoneModifiersFactory(s, p, r),
-                                    translationParams: translationParams);
+                                    translationParams: translationParams,
+                                    existing: _HeadPartsAndBoneModifiersOverlay);
                                 return new ParseResult((int)Race_FieldIndex.HeadPartsAndBoneModifiers, type);
                             }
                             default:
@@ -7832,7 +7869,8 @@ namespace Mutagen.Bethesda.Starfield
                         female: RecordTypes.FNAM,
                         stream: stream,
                         creator: static (s, p, r) => BodyDataBinaryOverlay.BodyDataFactory(s, p, r),
-                        translationParams: translationParams);
+                        translationParams: translationParams,
+                        existing: _BodyDataOverlay);
                     return (int)Race_FieldIndex.BodyData;
                 }
                 case RecordTypeInts.ENAM:

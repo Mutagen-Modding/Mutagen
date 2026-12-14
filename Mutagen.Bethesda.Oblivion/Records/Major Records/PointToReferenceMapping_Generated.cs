@@ -952,7 +952,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)PointToReferenceMapping_FieldIndex.Points) ?? true))
             {
-                if (!lhs.Points.SequenceEqualNullable(rhs.Points)) return false;
+                if (!lhs.Points.SequenceEqual(rhs.Points, (l, r) => l == r)) return false;
             }
             return true;
         }
@@ -1113,6 +1113,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class PointToReferenceMapping_Registration :
+        IBinaryFactory<PointToReferenceMapping>,
+        IBinaryOverlayFactory<IPointToReferenceMappingGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PointToReferenceMapping IBinaryFactory<PointToReferenceMapping>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PointToReferenceMapping.CreateFromBinary(frame, translationParams);
+        IPointToReferenceMappingGetter IBinaryOverlayFactory<IPointToReferenceMappingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PointToReferenceMappingBinaryOverlay.PointToReferenceMappingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

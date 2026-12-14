@@ -1349,6 +1349,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageWeaponData_Registration :
+        IBinaryFactory<PackageWeaponData>,
+        IBinaryOverlayFactory<IPackageWeaponDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageWeaponData IBinaryFactory<PackageWeaponData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageWeaponData.CreateFromBinary(frame, translationParams);
+        IPackageWeaponDataGetter IBinaryOverlayFactory<IPackageWeaponDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageWeaponDataBinaryOverlay.PackageWeaponDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1032,6 +1032,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class AlphaLayerData_Registration :
+        IBinaryFactory<AlphaLayerData>,
+        IBinaryOverlayFactory<IAlphaLayerDataGetter>
+    {
+        AlphaLayerData IBinaryFactory<AlphaLayerData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AlphaLayerData.CreateFromBinary(frame, translationParams);
+        IAlphaLayerDataGetter IBinaryOverlayFactory<IAlphaLayerDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AlphaLayerDataBinaryOverlay.AlphaLayerDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1127,6 +1127,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MessageButton_Registration :
+        IBinaryFactory<MessageButton>,
+        IBinaryOverlayFactory<IMessageButtonGetter>
+    {
+        MessageButton IBinaryFactory<MessageButton>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MessageButton.CreateFromBinary(frame, translationParams);
+        IMessageButtonGetter IBinaryOverlayFactory<IMessageButtonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MessageButtonBinaryOverlay.MessageButtonFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

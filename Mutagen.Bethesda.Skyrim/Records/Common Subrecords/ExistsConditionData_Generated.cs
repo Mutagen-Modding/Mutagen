@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ExistsConditionData_Registration : IBinaryFactory<ExistsConditionData>
+    {
+        ExistsConditionData IBinaryFactory<ExistsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExistsConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

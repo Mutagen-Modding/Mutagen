@@ -1347,6 +1347,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CombatStylePowerWeighting_Registration :
+        IBinaryFactory<CombatStylePowerWeighting>,
+        IBinaryOverlayFactory<ICombatStylePowerWeightingGetter>
+    {
+        CombatStylePowerWeighting IBinaryFactory<CombatStylePowerWeighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStylePowerWeighting.CreateFromBinary(frame, translationParams);
+        ICombatStylePowerWeightingGetter IBinaryOverlayFactory<ICombatStylePowerWeightingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStylePowerWeightingBinaryOverlay.CombatStylePowerWeightingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

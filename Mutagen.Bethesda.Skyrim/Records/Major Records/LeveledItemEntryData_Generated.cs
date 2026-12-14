@@ -1162,6 +1162,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LeveledItemEntryData_Registration :
+        IBinaryFactory<LeveledItemEntryData>,
+        IBinaryOverlayFactory<ILeveledItemEntryDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LeveledItemEntryData IBinaryFactory<LeveledItemEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItemEntryData.CreateFromBinary(frame, translationParams);
+        ILeveledItemEntryDataGetter IBinaryOverlayFactory<ILeveledItemEntryDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledItemEntryDataBinaryOverlay.LeveledItemEntryDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

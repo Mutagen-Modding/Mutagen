@@ -8,6 +8,11 @@ namespace Mutagen.Bethesda.Json;
 
 public sealed class FormKeyJsonConverter : JsonConverter
 {
+    static FormKeyJsonConverter()
+    {
+        Warmup.Init();
+    }
+
     public override bool CanConvert(Type objectType)
     {
         if (objectType == typeof(FormKey)) return true;

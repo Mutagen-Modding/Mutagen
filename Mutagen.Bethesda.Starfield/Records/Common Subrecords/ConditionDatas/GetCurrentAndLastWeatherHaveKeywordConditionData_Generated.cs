@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCurrentAndLastWeatherHaveKeywordConditionData_Registration : IBinaryFactory<GetCurrentAndLastWeatherHaveKeywordConditionData>
+    {
+        GetCurrentAndLastWeatherHaveKeywordConditionData IBinaryFactory<GetCurrentAndLastWeatherHaveKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentAndLastWeatherHaveKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SceneSetParentQuestStage_Registration :
+        IBinaryFactory<SceneSetParentQuestStage>,
+        IBinaryOverlayFactory<ISceneSetParentQuestStageGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SceneSetParentQuestStage IBinaryFactory<SceneSetParentQuestStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneSetParentQuestStage.CreateFromBinary(frame, translationParams);
+        ISceneSetParentQuestStageGetter IBinaryOverlayFactory<ISceneSetParentQuestStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneSetParentQuestStageBinaryOverlay.SceneSetParentQuestStageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1056,6 +1056,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Ownership_Registration :
+        IBinaryFactory<Ownership>,
+        IBinaryOverlayFactory<IOwnershipGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Ownership IBinaryFactory<Ownership>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ownership.CreateFromBinary(frame, translationParams);
+        IOwnershipGetter IBinaryOverlayFactory<IOwnershipGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => OwnershipBinaryOverlay.OwnershipFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

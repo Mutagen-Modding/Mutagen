@@ -1108,6 +1108,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LeveledItemEntry_Registration :
+        IBinaryFactory<LeveledItemEntry>,
+        IBinaryOverlayFactory<ILeveledItemEntryGetter>
+    {
+        LeveledItemEntry IBinaryFactory<LeveledItemEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledItemEntry.CreateFromBinary(frame, translationParams);
+        ILeveledItemEntryGetter IBinaryOverlayFactory<ILeveledItemEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledItemEntryBinaryOverlay.LeveledItemEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

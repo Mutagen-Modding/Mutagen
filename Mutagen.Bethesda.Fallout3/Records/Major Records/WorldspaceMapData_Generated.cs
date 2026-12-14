@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WorldspaceMapData_Registration :
+        IBinaryFactory<WorldspaceMapData>,
+        IBinaryOverlayFactory<IWorldspaceMapDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorldspaceMapData IBinaryFactory<WorldspaceMapData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceMapData.CreateFromBinary(frame, translationParams);
+        IWorldspaceMapDataGetter IBinaryOverlayFactory<IWorldspaceMapDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceMapDataBinaryOverlay.WorldspaceMapDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

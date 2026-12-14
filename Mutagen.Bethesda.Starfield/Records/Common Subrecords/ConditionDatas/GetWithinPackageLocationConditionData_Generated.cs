@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetWithinPackageLocationConditionData_Registration : IBinaryFactory<GetWithinPackageLocationConditionData>
+    {
+        GetWithinPackageLocationConditionData IBinaryFactory<GetWithinPackageLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWithinPackageLocationConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

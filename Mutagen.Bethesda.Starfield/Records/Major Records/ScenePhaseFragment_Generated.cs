@@ -1134,6 +1134,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ScenePhaseFragment_Registration :
+        IBinaryFactory<ScenePhaseFragment>,
+        IBinaryOverlayFactory<IScenePhaseFragmentGetter>
+    {
+        ScenePhaseFragment IBinaryFactory<ScenePhaseFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScenePhaseFragment.CreateFromBinary(frame, translationParams);
+        IScenePhaseFragmentGetter IBinaryOverlayFactory<IScenePhaseFragmentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScenePhaseFragmentBinaryOverlay.ScenePhaseFragmentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <Description>A C# library for manipulating, creating, and analyzing Fallout3 mods</Description>
     <EnableDefaultCompileItems>False</EnableDefaultCompileItems>
     <IsPackable>true</IsPackable>
@@ -69,6 +71,7 @@
       <BuildAction>Compile</BuildAction>
     </Compile>
     <Compile Include="InternalsPermissions.cs" />
+    <Compile Include="Fallout3GameModule.cs" />
     <Compile Include="Records\Common Subrecords\Decal.cs">
       <DependentUpon>Decal.xml</DependentUpon>
     </Compile>
@@ -515,9 +518,6 @@
     <Compile Include="Records\Major Records\PlacedCreature_Generated.cs">
       <DependentUpon>PlacedCreature.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PlacedCreatureLinkedReferenceColor_Generated.cs">
-      <DependentUpon>PlacedCreature.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\PlacedGrenade_Generated.cs">
       <DependentUpon>PlacedGrenade.xml</DependentUpon>
     </Compile>
@@ -525,15 +525,6 @@
       <DependentUpon>PlacedMissile.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PlacedNpc_Generated.cs">
-      <DependentUpon>PlacedNpc.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PlacedNpcLinkedReferenceColor_Generated.cs">
-      <DependentUpon>PlacedNpc.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PlacedNpcActivateParent_Generated.cs">
-      <DependentUpon>PlacedNpc.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PlacedNpcEnableParent_Generated.cs">
       <DependentUpon>PlacedNpc.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\Destructible_Generated.cs">
@@ -1527,9 +1518,6 @@
     <Compile Include="Records\Major Records\Ownership_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PlacedObjectAmmo_Generated.cs">
-      <DependentUpon>PlacedObject.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\LinkedDecal_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
@@ -1553,5 +1541,6 @@
     </Compile>
     <Compile Include="Interfaces\Link\IActorBase_Generated.cs" />
     <Compile Include="Interfaces\Link\IRecipeItem_Generated.cs" />
+    <Compile Include="Fallout3GameModule_Generated.cs" />
   </ItemGroup>
 </Project>

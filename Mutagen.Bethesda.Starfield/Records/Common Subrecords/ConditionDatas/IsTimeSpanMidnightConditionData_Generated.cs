@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsTimeSpanMidnightConditionData_Registration : IBinaryFactory<IsTimeSpanMidnightConditionData>
+    {
+        IsTimeSpanMidnightConditionData IBinaryFactory<IsTimeSpanMidnightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsTimeSpanMidnightConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

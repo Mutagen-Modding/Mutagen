@@ -1227,6 +1227,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CrowdComponent_Registration :
+        IBinaryFactory<CrowdComponent>,
+        IBinaryOverlayFactory<ICrowdComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CrowdComponent IBinaryFactory<CrowdComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CrowdComponent.CreateFromBinary(frame, translationParams);
+        ICrowdComponentGetter IBinaryOverlayFactory<ICrowdComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CrowdComponentBinaryOverlay.CrowdComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

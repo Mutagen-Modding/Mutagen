@@ -2196,6 +2196,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Container_Registration :
+        IBinaryFactory<Container>,
+        IBinaryOverlayFactory<IContainerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Container.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Container(formKey, release.ToFallout3Release());
+        Container IBinaryFactory<Container>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Container.CreateFromBinary(frame, translationParams);
+        IContainerGetter IBinaryOverlayFactory<IContainerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ContainerBinaryOverlay.ContainerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -2512,7 +2532,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min;
         private bool _Flags_IsSet => _DATALocation.HasValue;
-        public Container.ContainerFlag Flags => _Flags_IsSet ? (Container.ContainerFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default;
+        public Container.ContainerFlag Flags => _Flags_IsSet ? (Container.ContainerFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Container.ContainerFlag);
         #endregion
         #region Weight
         private int _WeightLocation => _DATALocation!.Value.Min + 0x1;

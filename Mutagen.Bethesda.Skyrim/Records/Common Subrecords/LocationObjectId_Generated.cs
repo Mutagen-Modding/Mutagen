@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocationObjectId_Registration :
+        IBinaryFactory<LocationObjectId>,
+        IBinaryOverlayFactory<ILocationObjectIdGetter>
+    {
+        LocationObjectId IBinaryFactory<LocationObjectId>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationObjectId.CreateFromBinary(frame, translationParams);
+        ILocationObjectIdGetter IBinaryOverlayFactory<ILocationObjectIdGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationObjectIdBinaryOverlay.LocationObjectIdFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

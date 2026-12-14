@@ -1547,6 +1547,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavigationMeshInfoMap_Registration :
+        IBinaryFactory<NavigationMeshInfoMap>,
+        IBinaryOverlayFactory<INavigationMeshInfoMapGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshInfoMap.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshInfoMap(formKey, release.ToStarfieldRelease());
+        NavigationMeshInfoMap IBinaryFactory<NavigationMeshInfoMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshInfoMap.CreateFromBinary(frame, translationParams);
+        INavigationMeshInfoMapGetter IBinaryOverlayFactory<INavigationMeshInfoMapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshInfoMapBinaryOverlay.NavigationMeshInfoMapFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

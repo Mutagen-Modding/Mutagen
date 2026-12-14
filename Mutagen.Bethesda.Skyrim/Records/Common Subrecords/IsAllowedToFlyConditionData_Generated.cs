@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsAllowedToFlyConditionData_Registration : IBinaryFactory<IsAllowedToFlyConditionData>
+    {
+        IsAllowedToFlyConditionData IBinaryFactory<IsAllowedToFlyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsAllowedToFlyConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

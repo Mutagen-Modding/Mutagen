@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ExistsConditionData_Registration : IBinaryFactory<ExistsConditionData>
+    {
+        ExistsConditionData IBinaryFactory<ExistsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExistsConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

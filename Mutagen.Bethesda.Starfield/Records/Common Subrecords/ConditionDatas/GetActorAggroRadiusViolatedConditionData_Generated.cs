@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetActorAggroRadiusViolatedConditionData_Registration : IBinaryFactory<GetActorAggroRadiusViolatedConditionData>
+    {
+        GetActorAggroRadiusViolatedConditionData IBinaryFactory<GetActorAggroRadiusViolatedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorAggroRadiusViolatedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

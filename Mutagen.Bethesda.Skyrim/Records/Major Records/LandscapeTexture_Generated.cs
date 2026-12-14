@@ -1347,7 +1347,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)LandscapeTexture_FieldIndex.Grasses) ?? true))
             {
-                if (!lhs.Grasses.SequenceEqualNullable(rhs.Grasses)) return false;
+                if (!lhs.Grasses.SequenceEqual(rhs.Grasses, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LandscapeTexture_FieldIndex.Flags) ?? true))
             {
@@ -1719,6 +1719,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LandscapeTexture_Registration :
+        IBinaryFactory<LandscapeTexture>,
+        IBinaryOverlayFactory<ILandscapeTextureGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LandscapeTexture.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandscapeTexture(formKey, release.ToSkyrimRelease());
+        LandscapeTexture IBinaryFactory<LandscapeTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandscapeTexture.CreateFromBinary(frame, translationParams);
+        ILandscapeTextureGetter IBinaryOverlayFactory<ILandscapeTextureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LandscapeTextureBinaryOverlay.LandscapeTextureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1959,12 +1979,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region HavokFriction
         private int _HavokFrictionLocation => _HNAMLocation!.Value.Min;
         private bool _HavokFriction_IsSet => _HNAMLocation.HasValue;
-        public Byte HavokFriction => _HavokFriction_IsSet ? _recordData.Span[_HavokFrictionLocation] : default;
+        public Byte HavokFriction => _HavokFriction_IsSet ? _recordData.Span[_HavokFrictionLocation] : default(Byte);
         #endregion
         #region HavokRestitution
         private int _HavokRestitutionLocation => _HNAMLocation!.Value.Min + 0x1;
         private bool _HavokRestitution_IsSet => _HNAMLocation.HasValue;
-        public Byte HavokRestitution => _HavokRestitution_IsSet ? _recordData.Span[_HavokRestitutionLocation] : default;
+        public Byte HavokRestitution => _HavokRestitution_IsSet ? _recordData.Span[_HavokRestitutionLocation] : default(Byte);
         #endregion
         #region TextureSpecularExponent
         private int? _TextureSpecularExponentLocation;

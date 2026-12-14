@@ -1560,6 +1560,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ArmorModification_Registration :
+        IBinaryFactory<ArmorModification>,
+        IBinaryOverlayFactory<IArmorModificationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ArmorModification.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorModification(formKey, release.ToFallout4Release());
+        ArmorModification IBinaryFactory<ArmorModification>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorModification.CreateFromBinary(frame, translationParams);
+        IArmorModificationGetter IBinaryOverlayFactory<IArmorModificationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorModificationBinaryOverlay.ArmorModificationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

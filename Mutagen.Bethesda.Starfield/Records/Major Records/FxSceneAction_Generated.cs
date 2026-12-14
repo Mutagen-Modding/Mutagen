@@ -1628,6 +1628,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FxSceneAction_Registration :
+        IBinaryFactory<FxSceneAction>,
+        IBinaryOverlayFactory<IFxSceneActionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FxSceneAction IBinaryFactory<FxSceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FxSceneAction.CreateFromBinary(frame, translationParams);
+        IFxSceneActionGetter IBinaryOverlayFactory<IFxSceneActionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FxSceneActionBinaryOverlay.FxSceneActionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

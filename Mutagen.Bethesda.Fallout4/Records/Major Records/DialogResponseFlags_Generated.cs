@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DialogResponseFlags_Registration :
+        IBinaryFactory<DialogResponseFlags>,
+        IBinaryOverlayFactory<IDialogResponseFlagsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DialogResponseFlags IBinaryFactory<DialogResponseFlags>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponseFlags.CreateFromBinary(frame, translationParams);
+        IDialogResponseFlagsGetter IBinaryOverlayFactory<IDialogResponseFlagsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponseFlagsBinaryOverlay.DialogResponseFlagsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

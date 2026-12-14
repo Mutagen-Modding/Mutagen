@@ -1317,6 +1317,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class HungerStage_Registration :
+        IBinaryFactory<HungerStage>,
+        IBinaryOverlayFactory<IHungerStageGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => HungerStage.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HungerStage(formKey, release.ToFallout3Release());
+        HungerStage IBinaryFactory<HungerStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HungerStage.CreateFromBinary(frame, translationParams);
+        IHungerStageGetter IBinaryOverlayFactory<IHungerStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HungerStageBinaryOverlay.HungerStageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

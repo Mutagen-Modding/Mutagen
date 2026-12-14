@@ -1185,6 +1185,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class QuestScriptFragment_Registration :
+        IBinaryFactory<QuestScriptFragment>,
+        IBinaryOverlayFactory<IQuestScriptFragmentGetter>
+    {
+        QuestScriptFragment IBinaryFactory<QuestScriptFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestScriptFragment.CreateFromBinary(frame, translationParams);
+        IQuestScriptFragmentGetter IBinaryOverlayFactory<IQuestScriptFragmentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestScriptFragmentBinaryOverlay.QuestScriptFragmentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

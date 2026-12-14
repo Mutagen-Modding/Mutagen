@@ -1009,6 +1009,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PerkPlacement_Registration :
+        IBinaryFactory<PerkPlacement>,
+        IBinaryOverlayFactory<IPerkPlacementGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkPlacement IBinaryFactory<PerkPlacement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkPlacement.CreateFromBinary(frame, translationParams);
+        IPerkPlacementGetter IBinaryOverlayFactory<IPerkPlacementGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkPlacementBinaryOverlay.PerkPlacementFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

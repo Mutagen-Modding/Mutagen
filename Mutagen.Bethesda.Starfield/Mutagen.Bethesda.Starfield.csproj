@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <Description>A C# library for manipulating, creating, and analyzing Starfield mods</Description>
     <EnableDefaultCompileItems>False</EnableDefaultCompileItems>
     <IsPackable>true</IsPackable>
@@ -170,6 +172,7 @@
     </Compile>
     <Compile Include="Interfaces\Link\IStaticTarget_Generated.cs" />
     <Compile Include="InternalsPermissions.cs" />
+    <Compile Include="StarfieldGameModule.cs" />
     <Compile Include="Plugins\Cache\Internal\StarfieldOverrideMaskRegistration.cs" />
     <Compile Include="Records\Common Subrecords\AComponent.cs">
       <DependentUpon>Component.xml</DependentUpon>
@@ -5323,9 +5326,6 @@
     <Compile Include="Records\Major Records\BipedObjectData_Generated.cs">
       <DependentUpon>Race.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NeckFatAdjustmentsScale_Generated.cs">
-      <DependentUpon>Race.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\ReferenceGroup_Generated.cs">
       <DependentUpon>ReferenceGroup.xml</DependentUpon>
     </Compile>
@@ -6384,9 +6384,6 @@
     <Compile Include="Records\Major Records\RegionWeather_Generated.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\RegionSound_Generated.cs">
-      <DependentUpon>Region.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\RegionSounds_Generated.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
@@ -6905,5 +6902,6 @@
     <Compile Include="Records\Major Records\LegendaryItemLnamEntry_Generated.cs">
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
+    <Compile Include="StarfieldGameModule_Generated.cs" />
   </ItemGroup>
 </Project>

@@ -1227,6 +1227,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NpcFaceTintingLayer_Registration :
+        IBinaryFactory<NpcFaceTintingLayer>,
+        IBinaryOverlayFactory<INpcFaceTintingLayerGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcFaceTintingLayer IBinaryFactory<NpcFaceTintingLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcFaceTintingLayer.CreateFromBinary(frame, translationParams);
+        INpcFaceTintingLayerGetter IBinaryOverlayFactory<INpcFaceTintingLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcFaceTintingLayerBinaryOverlay.NpcFaceTintingLayerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1426,7 +1442,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region DataType
         private int _DataTypeLocation => _TETILocation!.Value.Min;
         private bool _DataType_IsSet => _TETILocation.HasValue;
-        public NpcFaceTintingLayer.Type DataType => _DataType_IsSet ? (NpcFaceTintingLayer.Type)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_DataTypeLocation, 0x2)) : default;
+        public NpcFaceTintingLayer.Type DataType => _DataType_IsSet ? (NpcFaceTintingLayer.Type)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_DataTypeLocation, 0x2)) : default(NpcFaceTintingLayer.Type);
         #endregion
         #region Index
         private int _IndexLocation => _TETILocation!.Value.Min + 0x2;

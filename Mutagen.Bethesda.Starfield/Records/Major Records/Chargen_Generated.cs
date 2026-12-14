@@ -1360,7 +1360,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Chargen_FieldIndex.RacePresets) ?? true))
             {
-                if (!lhs.RacePresets.SequenceEqualNullable(rhs.RacePresets)) return false;
+                if (!lhs.RacePresets.SequenceEqual(rhs.RacePresets, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Chargen_FieldIndex.MorphGroups) ?? true))
             {
@@ -1623,6 +1623,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Chargen_Registration :
+        IBinaryFactory<Chargen>,
+        IBinaryOverlayFactory<IChargenGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Chargen IBinaryFactory<Chargen>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Chargen.CreateFromBinary(frame, translationParams);
+        IChargenGetter IBinaryOverlayFactory<IChargenGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ChargenBinaryOverlay.ChargenFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

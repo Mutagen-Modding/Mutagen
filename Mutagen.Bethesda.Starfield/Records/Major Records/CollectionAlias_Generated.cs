@@ -1153,6 +1153,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CollectionAlias_Registration :
+        IBinaryFactory<CollectionAlias>,
+        IBinaryOverlayFactory<ICollectionAliasGetter>
+    {
+        CollectionAlias IBinaryFactory<CollectionAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CollectionAlias.CreateFromBinary(frame, translationParams);
+        ICollectionAliasGetter IBinaryOverlayFactory<ICollectionAliasGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CollectionAliasBinaryOverlay.CollectionAliasFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

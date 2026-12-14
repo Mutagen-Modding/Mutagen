@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ResearchProjectRequiredItem_Registration :
+        IBinaryFactory<ResearchProjectRequiredItem>,
+        IBinaryOverlayFactory<IResearchProjectRequiredItemGetter>
+    {
+        ResearchProjectRequiredItem IBinaryFactory<ResearchProjectRequiredItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ResearchProjectRequiredItem.CreateFromBinary(frame, translationParams);
+        IResearchProjectRequiredItemGetter IBinaryOverlayFactory<IResearchProjectRequiredItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ResearchProjectRequiredItemBinaryOverlay.ResearchProjectRequiredItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

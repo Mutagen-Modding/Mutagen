@@ -1408,7 +1408,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraPath_FieldIndex.RelatedPaths) ?? true))
             {
-                if (!lhs.RelatedPaths.SequenceEqualNullable(rhs.RelatedPaths)) return false;
+                if (!lhs.RelatedPaths.SequenceEqual(rhs.RelatedPaths, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraPath_FieldIndex.Zoom) ?? true))
             {
@@ -1420,7 +1420,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraPath_FieldIndex.Shots) ?? true))
             {
-                if (!lhs.Shots.SequenceEqualNullable(rhs.Shots)) return false;
+                if (!lhs.Shots.SequenceEqual(rhs.Shots, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1813,6 +1813,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class CameraPath_Registration :
+        IBinaryFactory<CameraPath>,
+        IBinaryOverlayFactory<ICameraPathGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CameraPath.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new CameraPath(formKey, release.ToSkyrimRelease());
+        CameraPath IBinaryFactory<CameraPath>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CameraPath.CreateFromBinary(frame, translationParams);
+        ICameraPathGetter IBinaryOverlayFactory<ICameraPathGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CameraPathBinaryOverlay.CameraPathFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

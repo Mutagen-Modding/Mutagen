@@ -1611,6 +1611,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class UnknownObjectModification_Registration :
+        IBinaryFactory<UnknownObjectModification>,
+        IBinaryOverlayFactory<IUnknownObjectModificationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => UnknownObjectModification.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new UnknownObjectModification(formKey, release.ToFallout4Release());
+        UnknownObjectModification IBinaryFactory<UnknownObjectModification>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UnknownObjectModification.CreateFromBinary(frame, translationParams);
+        IUnknownObjectModificationGetter IBinaryOverlayFactory<IUnknownObjectModificationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => UnknownObjectModificationBinaryOverlay.UnknownObjectModificationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

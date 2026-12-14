@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsSmallBumpConditionData_Registration : IBinaryFactory<IsSmallBumpConditionData>
+    {
+        IsSmallBumpConditionData IBinaryFactory<IsSmallBumpConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSmallBumpConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

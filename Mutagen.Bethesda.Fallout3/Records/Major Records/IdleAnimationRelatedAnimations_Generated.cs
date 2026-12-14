@@ -1018,6 +1018,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class IdleAnimationRelatedAnimations_Registration :
+        IBinaryFactory<IdleAnimationRelatedAnimations>,
+        IBinaryOverlayFactory<IIdleAnimationRelatedAnimationsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        IdleAnimationRelatedAnimations IBinaryFactory<IdleAnimationRelatedAnimations>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleAnimationRelatedAnimations.CreateFromBinary(frame, translationParams);
+        IIdleAnimationRelatedAnimationsGetter IBinaryOverlayFactory<IIdleAnimationRelatedAnimationsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IdleAnimationRelatedAnimationsBinaryOverlay.IdleAnimationRelatedAnimationsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

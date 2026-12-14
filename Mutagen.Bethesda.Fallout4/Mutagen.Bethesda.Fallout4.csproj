@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <Description>A C# library for manipulating, creating, and analyzing Fallout4 mods</Description>
     <EnableDefaultCompileItems>False</EnableDefaultCompileItems>
     <IsPackable>true</IsPackable>
@@ -15,6 +17,15 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Assets\Fallout4BehaviorAssetType.cs" />
+    <Compile Include="Assets\Fallout4DeformedModelAssetType.cs" />
+    <Compile Include="Assets\Fallout4InterfaceAssetType.cs" />
+    <Compile Include="Assets\Fallout4MaterialAssetType.cs" />
+    <Compile Include="Assets\Fallout4ModelAssetType.cs" />
+    <Compile Include="Assets\Fallout4MusicAssetType.cs" />
+    <Compile Include="Assets\Fallout4ProgramAssetType.cs" />
+    <Compile Include="Assets\Fallout4SoundAssetType.cs" />
+    <Compile Include="Assets\Fallout4TextureAssetType.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Enums\ActorValue.cs" />
     <Compile Include="Enums\ArmorType.cs" />
@@ -83,6 +94,7 @@
       <BuildAction>Compile</BuildAction>
     </Compile>
     <Compile Include="InternalsPermissions.cs" />
+    <Compile Include="Fallout4GameModule.cs" />
     <Compile Include="Plugins\Cache\Internals\Fallout4OverrideMaskRegistration.cs" />
     <Compile Include="Records\Common Subrecords\ActivateParents.cs">
       <DependentUpon>ActivateParents.xml</DependentUpon>
@@ -366,6 +378,9 @@
       <DependentUpon>Global.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\GlobalInt.cs">
+      <DependentUpon>Global.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\GlobalUnknown.cs">
       <DependentUpon>Global.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\GlobalShort.cs">
@@ -2465,6 +2480,9 @@
     <Compile Include="Records\Major Records\GlobalBool_Generated.cs">
       <DependentUpon>Global.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\GlobalUnknown_Generated.cs">
+      <DependentUpon>Global.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\NavmeshCover_Generated.cs">
       <DependentUpon>NavmeshGeometry.xml</DependentUpon>
     </Compile>
@@ -2493,6 +2511,7 @@
     <Compile Include="Records\Common Subrecords\UntypedOwner_Generated.cs">
       <DependentUpon>ExtraData.xml</DependentUpon>
     </Compile>
+    <Compile Include="Fallout4GameModule_Generated.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />

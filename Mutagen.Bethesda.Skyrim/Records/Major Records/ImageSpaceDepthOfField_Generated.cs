@@ -1257,6 +1257,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ImageSpaceDepthOfField_Registration :
+        IBinaryFactory<ImageSpaceDepthOfField>,
+        IBinaryOverlayFactory<IImageSpaceDepthOfFieldGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ImageSpaceDepthOfField IBinaryFactory<ImageSpaceDepthOfField>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceDepthOfField.CreateFromBinary(frame, translationParams);
+        IImageSpaceDepthOfFieldGetter IBinaryOverlayFactory<IImageSpaceDepthOfFieldGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceDepthOfFieldBinaryOverlay.ImageSpaceDepthOfFieldFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1445,7 +1461,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single Strength => _structData.Slice(0x0, 0x4).Float();
         public Single Distance => _structData.Slice(0x4, 0x4).Float();
         public Single Range => _structData.Slice(0x8, 0x4).Float();
-        public Int16 Unknown => _structData.Length <= 0xC ? default : BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0xC, 0x2));
+        public Int16 Unknown => _structData.Length <= 0xC ? default(Int16) : BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0xC, 0x2));
         #region BlurRadius
         public partial Byte GetBlurRadiusCustom(int location);
         public Byte BlurRadius => GetBlurRadiusCustom(location: 0xE);

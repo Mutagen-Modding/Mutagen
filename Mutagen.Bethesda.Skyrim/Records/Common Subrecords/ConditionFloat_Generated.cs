@@ -997,6 +997,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ConditionFloat_Registration :
+        IBinaryFactory<ConditionFloat>,
+        IBinaryOverlayFactory<IConditionFloatGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ConditionFloat IBinaryFactory<ConditionFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConditionFloat.CreateFromBinary(frame, translationParams);
+        IConditionFloatGetter IBinaryOverlayFactory<IConditionFloatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConditionFloatBinaryOverlay.ConditionFloatFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

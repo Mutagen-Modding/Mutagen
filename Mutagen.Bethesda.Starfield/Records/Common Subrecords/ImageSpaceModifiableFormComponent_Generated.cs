@@ -983,6 +983,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ImageSpaceModifiableFormComponent_Registration :
+        IBinaryFactory<ImageSpaceModifiableFormComponent>,
+        IBinaryOverlayFactory<IImageSpaceModifiableFormComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ImageSpaceModifiableFormComponent IBinaryFactory<ImageSpaceModifiableFormComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceModifiableFormComponent.CreateFromBinary(frame, translationParams);
+        IImageSpaceModifiableFormComponentGetter IBinaryOverlayFactory<IImageSpaceModifiableFormComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceModifiableFormComponentBinaryOverlay.ImageSpaceModifiableFormComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

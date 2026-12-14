@@ -1561,6 +1561,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SoundCategory_Registration :
+        IBinaryFactory<SoundCategory>,
+        IBinaryOverlayFactory<ISoundCategoryGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SoundCategory.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundCategory(formKey, release.ToSkyrimRelease());
+        SoundCategory IBinaryFactory<SoundCategory>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundCategory.CreateFromBinary(frame, translationParams);
+        ISoundCategoryGetter IBinaryOverlayFactory<ISoundCategoryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundCategoryBinaryOverlay.SoundCategoryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

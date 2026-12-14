@@ -1111,6 +1111,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RadioData_Registration :
+        IBinaryFactory<RadioData>,
+        IBinaryOverlayFactory<IRadioDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RadioData IBinaryFactory<RadioData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadioData.CreateFromBinary(frame, translationParams);
+        IRadioDataGetter IBinaryOverlayFactory<IRadioDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadioDataBinaryOverlay.RadioDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

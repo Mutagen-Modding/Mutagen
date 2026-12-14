@@ -1510,11 +1510,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.MergedTo) ?? true))
             {
-                if (!lhs.MergedTo.SequenceEqualNullable(rhs.MergedTo)) return false;
+                if (!lhs.MergedTo.SequenceEqual(rhs.MergedTo, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PreferredMerges) ?? true))
             {
-                if (!lhs.PreferredMerges.SequenceEqualNullable(rhs.PreferredMerges)) return false;
+                if (!lhs.PreferredMerges.SequenceEqual(rhs.PreferredMerges, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.LinkedDoors) ?? true))
             {
@@ -1838,6 +1838,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class NavigationMapInfo_Registration :
+        IBinaryFactory<NavigationMapInfo>,
+        IBinaryOverlayFactory<INavigationMapInfoGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavigationMapInfo IBinaryFactory<NavigationMapInfo>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfo.CreateFromBinary(frame, translationParams);
+        INavigationMapInfoGetter IBinaryOverlayFactory<INavigationMapInfoGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMapInfoBinaryOverlay.NavigationMapInfoFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpaceCell_Registration :
+        IBinaryFactory<SpaceCell>,
+        IBinaryOverlayFactory<ISpaceCellGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SpaceCell IBinaryFactory<SpaceCell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpaceCell.CreateFromBinary(frame, translationParams);
+        ISpaceCellGetter IBinaryOverlayFactory<ISpaceCellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpaceCellBinaryOverlay.SpaceCellFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

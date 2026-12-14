@@ -1910,6 +1910,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ObjectPaletteDefaults_Registration :
+        IBinaryFactory<ObjectPaletteDefaults>,
+        IBinaryOverlayFactory<IObjectPaletteDefaultsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ObjectPaletteDefaults IBinaryFactory<ObjectPaletteDefaults>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectPaletteDefaults.CreateFromBinary(frame, translationParams);
+        IObjectPaletteDefaultsGetter IBinaryOverlayFactory<IObjectPaletteDefaultsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectPaletteDefaultsBinaryOverlay.ObjectPaletteDefaultsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

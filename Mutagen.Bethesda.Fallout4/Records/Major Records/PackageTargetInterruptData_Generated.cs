@@ -962,6 +962,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PackageTargetInterruptData_Registration :
+        IBinaryFactory<PackageTargetInterruptData>,
+        IBinaryOverlayFactory<IPackageTargetInterruptDataGetter>
+    {
+        PackageTargetInterruptData IBinaryFactory<PackageTargetInterruptData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetInterruptData.CreateFromBinary(frame, translationParams);
+        IPackageTargetInterruptDataGetter IBinaryOverlayFactory<IPackageTargetInterruptDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetInterruptDataBinaryOverlay.PackageTargetInterruptDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

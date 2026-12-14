@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsCellOwnerConditionData_Registration : IBinaryFactory<IsCellOwnerConditionData>
+    {
+        IsCellOwnerConditionData IBinaryFactory<IsCellOwnerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCellOwnerConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

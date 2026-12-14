@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EffectWasDualCastConditionData_Registration : IBinaryFactory<EffectWasDualCastConditionData>
+    {
+        EffectWasDualCastConditionData IBinaryFactory<EffectWasDualCastConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectWasDualCastConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

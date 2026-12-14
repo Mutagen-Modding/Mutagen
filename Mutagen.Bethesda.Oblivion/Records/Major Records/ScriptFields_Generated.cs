@@ -1428,6 +1428,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class ScriptFields_Registration :
+        IBinaryFactory<ScriptFields>,
+        IBinaryOverlayFactory<IScriptFieldsGetter>
+    {
+        ScriptFields IBinaryFactory<ScriptFields>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptFields.CreateFromBinary(frame, translationParams);
+        IScriptFieldsGetter IBinaryOverlayFactory<IScriptFieldsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptFieldsBinaryOverlay.ScriptFieldsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

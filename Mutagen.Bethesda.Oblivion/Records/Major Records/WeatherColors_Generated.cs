@@ -1084,6 +1084,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class WeatherColors_Registration :
+        IBinaryFactory<WeatherColors>,
+        IBinaryOverlayFactory<IWeatherColorsGetter>
+    {
+        WeatherColors IBinaryFactory<WeatherColors>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherColors.CreateFromBinary(frame, translationParams);
+        IWeatherColorsGetter IBinaryOverlayFactory<IWeatherColorsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherColorsBinaryOverlay.WeatherColorsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetMovementDirectionConditionData_Registration : IBinaryFactory<GetMovementDirectionConditionData>
+    {
+        GetMovementDirectionConditionData IBinaryFactory<GetMovementDirectionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetMovementDirectionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

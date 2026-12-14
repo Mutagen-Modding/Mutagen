@@ -1059,6 +1059,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SoundKeywordMappingItem_Registration :
+        IBinaryFactory<SoundKeywordMappingItem>,
+        IBinaryOverlayFactory<ISoundKeywordMappingItemGetter>
+    {
+        SoundKeywordMappingItem IBinaryFactory<SoundKeywordMappingItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundKeywordMappingItem.CreateFromBinary(frame, translationParams);
+        ISoundKeywordMappingItemGetter IBinaryOverlayFactory<ISoundKeywordMappingItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundKeywordMappingItemBinaryOverlay.SoundKeywordMappingItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

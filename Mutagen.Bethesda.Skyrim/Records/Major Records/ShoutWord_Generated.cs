@@ -1069,6 +1069,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ShoutWord_Registration :
+        IBinaryFactory<ShoutWord>,
+        IBinaryOverlayFactory<IShoutWordGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ShoutWord IBinaryFactory<ShoutWord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ShoutWord.CreateFromBinary(frame, translationParams);
+        IShoutWordGetter IBinaryOverlayFactory<IShoutWordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ShoutWordBinaryOverlay.ShoutWordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

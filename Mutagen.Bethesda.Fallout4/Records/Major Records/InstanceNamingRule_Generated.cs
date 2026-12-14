@@ -1121,7 +1121,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)InstanceNamingRule_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)InstanceNamingRule_FieldIndex.Properties) ?? true))
             {
@@ -1351,6 +1351,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class InstanceNamingRule_Registration :
+        IBinaryFactory<InstanceNamingRule>,
+        IBinaryOverlayFactory<IInstanceNamingRuleGetter>
+    {
+        InstanceNamingRule IBinaryFactory<InstanceNamingRule>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => InstanceNamingRule.CreateFromBinary(frame, translationParams);
+        IInstanceNamingRuleGetter IBinaryOverlayFactory<IInstanceNamingRuleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => InstanceNamingRuleBinaryOverlay.InstanceNamingRuleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

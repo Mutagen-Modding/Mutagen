@@ -1022,7 +1022,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.UnknownStrings) ?? true))
             {
-                if (!lhs.UnknownStrings.SequenceEqualNullable(rhs.UnknownStrings)) return false;
+                if (!lhs.UnknownStrings.SequenceEqual(rhs.UnknownStrings, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.UnknownSubItems) ?? true))
             {
@@ -1206,6 +1206,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetModelComponentXMPM_Registration :
+        IBinaryFactory<PlanetModelComponentXMPM>,
+        IBinaryOverlayFactory<IPlanetModelComponentXMPMGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlanetModelComponentXMPM IBinaryFactory<PlanetModelComponentXMPM>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetModelComponentXMPM.CreateFromBinary(frame, translationParams);
+        IPlanetModelComponentXMPMGetter IBinaryOverlayFactory<IPlanetModelComponentXMPMGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetModelComponentXMPMBinaryOverlay.PlanetModelComponentXMPMFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

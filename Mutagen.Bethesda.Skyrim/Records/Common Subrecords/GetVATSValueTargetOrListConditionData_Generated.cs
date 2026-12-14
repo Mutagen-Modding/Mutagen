@@ -1077,6 +1077,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetVATSValueTargetOrListConditionData_Registration : IBinaryFactory<GetVATSValueTargetOrListConditionData>
+    {
+        GetVATSValueTargetOrListConditionData IBinaryFactory<GetVATSValueTargetOrListConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSValueTargetOrListConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

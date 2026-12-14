@@ -1365,6 +1365,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class RecipeCategory_Registration :
+        IBinaryFactory<RecipeCategory>,
+        IBinaryOverlayFactory<IRecipeCategoryGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => RecipeCategory.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new RecipeCategory(formKey, release.ToFallout3Release());
+        RecipeCategory IBinaryFactory<RecipeCategory>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RecipeCategory.CreateFromBinary(frame, translationParams);
+        IRecipeCategoryGetter IBinaryOverlayFactory<IRecipeCategoryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RecipeCategoryBinaryOverlay.RecipeCategoryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

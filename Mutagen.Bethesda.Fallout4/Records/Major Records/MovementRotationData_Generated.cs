@@ -1083,6 +1083,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MovementRotationData_Registration :
+        IBinaryFactory<MovementRotationData>,
+        IBinaryOverlayFactory<IMovementRotationDataGetter>
+    {
+        MovementRotationData IBinaryFactory<MovementRotationData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MovementRotationData.CreateFromBinary(frame, translationParams);
+        IMovementRotationDataGetter IBinaryOverlayFactory<IMovementRotationDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MovementRotationDataBinaryOverlay.MovementRotationDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

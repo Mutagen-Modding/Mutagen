@@ -1134,6 +1134,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IndexedScriptFragment_Registration :
+        IBinaryFactory<IndexedScriptFragment>,
+        IBinaryOverlayFactory<IIndexedScriptFragmentGetter>
+    {
+        IndexedScriptFragment IBinaryFactory<IndexedScriptFragment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IndexedScriptFragment.CreateFromBinary(frame, translationParams);
+        IIndexedScriptFragmentGetter IBinaryOverlayFactory<IIndexedScriptFragmentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IndexedScriptFragmentBinaryOverlay.IndexedScriptFragmentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

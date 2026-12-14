@@ -1219,6 +1219,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class RadioReceiver_Registration :
+        IBinaryFactory<RadioReceiver>,
+        IBinaryOverlayFactory<IRadioReceiverGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RadioReceiver IBinaryFactory<RadioReceiver>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadioReceiver.CreateFromBinary(frame, translationParams);
+        IRadioReceiverGetter IBinaryOverlayFactory<IRadioReceiverGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadioReceiverBinaryOverlay.RadioReceiverFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1365,7 +1381,7 @@ namespace Mutagen.Bethesda.Fallout4
         public Single Frequency => _structData.Slice(0x4, 0x4).Float();
         public Single Volume => _structData.Slice(0x8, 0x4).Float();
         public Boolean StartsActive => _structData.Slice(0xC, 0x1)[0] >= 1;
-        public Boolean NoSignalStatic => _structData.Length <= 0xD ? default : _structData.Slice(0xD, 0x1)[0] >= 1;
+        public Boolean NoSignalStatic => _structData.Length <= 0xD ? default(Boolean) : _structData.Slice(0xD, 0x1)[0] >= 1;
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

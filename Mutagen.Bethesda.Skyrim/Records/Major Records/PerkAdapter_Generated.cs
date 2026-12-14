@@ -1031,6 +1031,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PerkAdapter_Registration :
+        IBinaryFactory<PerkAdapter>,
+        IBinaryOverlayFactory<IPerkAdapterGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkAdapter IBinaryFactory<PerkAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkAdapter.CreateFromBinary(frame, translationParams);
+        IPerkAdapterGetter IBinaryOverlayFactory<IPerkAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkAdapterBinaryOverlay.PerkAdapterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

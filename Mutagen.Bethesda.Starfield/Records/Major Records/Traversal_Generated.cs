@@ -1419,6 +1419,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Traversal_Registration :
+        IBinaryFactory<Traversal>,
+        IBinaryOverlayFactory<ITraversalGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Traversal.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Traversal(formKey, release.ToStarfieldRelease());
+        Traversal IBinaryFactory<Traversal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Traversal.CreateFromBinary(frame, translationParams);
+        ITraversalGetter IBinaryOverlayFactory<ITraversalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TraversalBinaryOverlay.TraversalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

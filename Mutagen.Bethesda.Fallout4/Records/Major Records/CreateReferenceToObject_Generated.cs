@@ -1113,6 +1113,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class CreateReferenceToObject_Registration :
+        IBinaryFactory<CreateReferenceToObject>,
+        IBinaryOverlayFactory<ICreateReferenceToObjectGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CreateReferenceToObject IBinaryFactory<CreateReferenceToObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CreateReferenceToObject.CreateFromBinary(frame, translationParams);
+        ICreateReferenceToObjectGetter IBinaryOverlayFactory<ICreateReferenceToObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CreateReferenceToObjectBinaryOverlay.CreateReferenceToObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1293,7 +1309,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Create
         private int _CreateLocation => _ALCALocation!.Value.Min + 0x2;
         private bool _Create_IsSet => _ALCALocation.HasValue;
-        public CreateReferenceToObject.CreateEnum Create => _Create_IsSet ? (CreateReferenceToObject.CreateEnum)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_CreateLocation, 0x2)) : default;
+        public CreateReferenceToObject.CreateEnum Create => _Create_IsSet ? (CreateReferenceToObject.CreateEnum)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_CreateLocation, 0x2)) : default(CreateReferenceToObject.CreateEnum);
         #endregion
         #region Level
         private int? _LevelLocation;

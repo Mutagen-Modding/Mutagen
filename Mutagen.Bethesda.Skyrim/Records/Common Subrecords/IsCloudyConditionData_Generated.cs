@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsCloudyConditionData_Registration : IBinaryFactory<IsCloudyConditionData>
+    {
+        IsCloudyConditionData IBinaryFactory<IsCloudyConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCloudyConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

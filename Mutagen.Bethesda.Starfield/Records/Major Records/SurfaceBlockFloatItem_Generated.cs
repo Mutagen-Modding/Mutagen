@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SurfaceBlockFloatItem_Registration :
+        IBinaryFactory<SurfaceBlockFloatItem>,
+        IBinaryOverlayFactory<ISurfaceBlockFloatItemGetter>
+    {
+        SurfaceBlockFloatItem IBinaryFactory<SurfaceBlockFloatItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SurfaceBlockFloatItem.CreateFromBinary(frame, translationParams);
+        ISurfaceBlockFloatItemGetter IBinaryOverlayFactory<ISurfaceBlockFloatItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SurfaceBlockFloatItemBinaryOverlay.SurfaceBlockFloatItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1287,6 +1287,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SoundOutputChannel_Registration :
+        IBinaryFactory<SoundOutputChannel>,
+        IBinaryOverlayFactory<ISoundOutputChannelGetter>
+    {
+        SoundOutputChannel IBinaryFactory<SoundOutputChannel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundOutputChannel.CreateFromBinary(frame, translationParams);
+        ISoundOutputChannelGetter IBinaryOverlayFactory<ISoundOutputChannelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundOutputChannelBinaryOverlay.SoundOutputChannelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

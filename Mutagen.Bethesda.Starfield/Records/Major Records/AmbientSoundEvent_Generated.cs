@@ -1350,11 +1350,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.WeatherKeywords) ?? true))
             {
-                if (!lhs.WeatherKeywords.SequenceEqualNullable(rhs.WeatherKeywords)) return false;
+                if (!lhs.WeatherKeywords.SequenceEqual(rhs.WeatherKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.MarkerKeywords) ?? true))
             {
-                if (!lhs.MarkerKeywords.SequenceEqualNullable(rhs.MarkerKeywords)) return false;
+                if (!lhs.MarkerKeywords.SequenceEqual(rhs.MarkerKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.SwitchGroup) ?? true))
             {
@@ -1626,6 +1626,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AmbientSoundEvent_Registration :
+        IBinaryFactory<AmbientSoundEvent>,
+        IBinaryOverlayFactory<IAmbientSoundEventGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AmbientSoundEvent IBinaryFactory<AmbientSoundEvent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmbientSoundEvent.CreateFromBinary(frame, translationParams);
+        IAmbientSoundEventGetter IBinaryOverlayFactory<IAmbientSoundEventGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmbientSoundEventBinaryOverlay.AmbientSoundEventFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

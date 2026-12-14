@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MagicEffectLightArchetype_Registration : IBinaryFactory<MagicEffectLightArchetype>
+    {
+        MagicEffectLightArchetype IBinaryFactory<MagicEffectLightArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectLightArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

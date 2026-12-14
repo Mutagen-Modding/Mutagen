@@ -1149,6 +1149,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LandscapeVertexHeightMap_Registration :
+        IBinaryFactory<LandscapeVertexHeightMap>,
+        IBinaryOverlayFactory<ILandscapeVertexHeightMapGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LandscapeVertexHeightMap IBinaryFactory<LandscapeVertexHeightMap>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandscapeVertexHeightMap.CreateFromBinary(frame, translationParams);
+        ILandscapeVertexHeightMapGetter IBinaryOverlayFactory<ILandscapeVertexHeightMapGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LandscapeVertexHeightMapBinaryOverlay.LandscapeVertexHeightMapFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

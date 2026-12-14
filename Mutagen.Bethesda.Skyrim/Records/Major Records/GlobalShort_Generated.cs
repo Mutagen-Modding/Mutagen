@@ -1365,6 +1365,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GlobalShort_Registration :
+        IBinaryFactory<GlobalShort>,
+        IBinaryOverlayFactory<IGlobalShortGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GlobalShort.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalShort(formKey, release.ToSkyrimRelease());
+        GlobalShort IBinaryFactory<GlobalShort>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalShort.CreateFromBinary(frame, translationParams);
+        IGlobalShortGetter IBinaryOverlayFactory<IGlobalShortGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalShortBinaryOverlay.GlobalShortFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

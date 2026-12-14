@@ -1026,6 +1026,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NavigationMapInfoWorldspaceParent_Registration :
+        IBinaryFactory<NavigationMapInfoWorldspaceParent>,
+        IBinaryOverlayFactory<INavigationMapInfoWorldspaceParentGetter>
+    {
+        NavigationMapInfoWorldspaceParent IBinaryFactory<NavigationMapInfoWorldspaceParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfoWorldspaceParent.CreateFromBinary(frame, translationParams);
+        INavigationMapInfoWorldspaceParentGetter IBinaryOverlayFactory<INavigationMapInfoWorldspaceParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMapInfoWorldspaceParentBinaryOverlay.NavigationMapInfoWorldspaceParentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

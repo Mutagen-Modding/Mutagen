@@ -995,6 +995,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class KeyData_Registration :
+        IBinaryFactory<KeyData>,
+        IBinaryOverlayFactory<IKeyDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        KeyData IBinaryFactory<KeyData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => KeyData.CreateFromBinary(frame, translationParams);
+        IKeyDataGetter IBinaryOverlayFactory<IKeyDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => KeyDataBinaryOverlay.KeyDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

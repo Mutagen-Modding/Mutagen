@@ -1488,6 +1488,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AudioOcclusionPrimitive_Registration :
+        IBinaryFactory<AudioOcclusionPrimitive>,
+        IBinaryOverlayFactory<IAudioOcclusionPrimitiveGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AudioOcclusionPrimitive.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AudioOcclusionPrimitive(formKey, release.ToStarfieldRelease());
+        AudioOcclusionPrimitive IBinaryFactory<AudioOcclusionPrimitive>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AudioOcclusionPrimitive.CreateFromBinary(frame, translationParams);
+        IAudioOcclusionPrimitiveGetter IBinaryOverlayFactory<IAudioOcclusionPrimitiveGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AudioOcclusionPrimitiveBinaryOverlay.AudioOcclusionPrimitiveFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

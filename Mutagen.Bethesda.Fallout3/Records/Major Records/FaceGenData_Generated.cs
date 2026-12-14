@@ -1150,6 +1150,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class FaceGenData_Registration :
+        IBinaryFactory<FaceGenData>,
+        IBinaryOverlayFactory<IFaceGenDataGetter>
+    {
+        FaceGenData IBinaryFactory<FaceGenData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceGenData.CreateFromBinary(frame, translationParams);
+        IFaceGenDataGetter IBinaryOverlayFactory<IFaceGenDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FaceGenDataBinaryOverlay.FaceGenDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

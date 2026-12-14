@@ -879,7 +879,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAGameplayOptionsNodeGetter)lhs, (IAGameplayOptionsNodeGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)GameplayOptionsGroupRoot_FieldIndex.GameplayOptionGroups) ?? true))
             {
-                if (!lhs.GameplayOptionGroups.SequenceEqualNullable(rhs.GameplayOptionGroups)) return false;
+                if (!lhs.GameplayOptionGroups.SequenceEqual(rhs.GameplayOptionGroups, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1077,6 +1077,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GameplayOptionsGroupRoot_Registration :
+        IBinaryFactory<GameplayOptionsGroupRoot>,
+        IBinaryOverlayFactory<IGameplayOptionsGroupRootGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        GameplayOptionsGroupRoot IBinaryFactory<GameplayOptionsGroupRoot>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameplayOptionsGroupRoot.CreateFromBinary(frame, translationParams);
+        IGameplayOptionsGroupRootGetter IBinaryOverlayFactory<IGameplayOptionsGroupRootGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameplayOptionsGroupRootBinaryOverlay.GameplayOptionsGroupRootFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

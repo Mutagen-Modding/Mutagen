@@ -1451,6 +1451,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SpeedOverrides_Registration :
+        IBinaryFactory<SpeedOverrides>,
+        IBinaryOverlayFactory<ISpeedOverridesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SpeedOverrides IBinaryFactory<SpeedOverrides>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpeedOverrides.CreateFromBinary(frame, translationParams);
+        ISpeedOverridesGetter IBinaryOverlayFactory<ISpeedOverridesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpeedOverridesBinaryOverlay.SpeedOverridesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

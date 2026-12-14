@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsGuardConditionData_Registration : IBinaryFactory<IsGuardConditionData>
+    {
+        IsGuardConditionData IBinaryFactory<IsGuardConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsGuardConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetAngryWithPlayerConditionData_Registration : IBinaryFactory<GetAngryWithPlayerConditionData>
+    {
+        GetAngryWithPlayerConditionData IBinaryFactory<GetAngryWithPlayerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetAngryWithPlayerConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

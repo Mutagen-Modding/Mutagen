@@ -1009,6 +1009,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MappingSound_Registration :
+        IBinaryFactory<MappingSound>,
+        IBinaryOverlayFactory<IMappingSoundGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        MappingSound IBinaryFactory<MappingSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MappingSound.CreateFromBinary(frame, translationParams);
+        IMappingSoundGetter IBinaryOverlayFactory<IMappingSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MappingSoundBinaryOverlay.MappingSoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

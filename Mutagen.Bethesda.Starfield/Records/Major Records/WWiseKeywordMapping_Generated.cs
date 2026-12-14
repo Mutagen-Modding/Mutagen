@@ -1298,7 +1298,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.WMSS) ?? true))
             {
@@ -1692,6 +1692,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WWiseKeywordMapping_Registration :
+        IBinaryFactory<WWiseKeywordMapping>,
+        IBinaryOverlayFactory<IWWiseKeywordMappingGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => WWiseKeywordMapping.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WWiseKeywordMapping(formKey, release.ToStarfieldRelease());
+        WWiseKeywordMapping IBinaryFactory<WWiseKeywordMapping>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WWiseKeywordMapping.CreateFromBinary(frame, translationParams);
+        IWWiseKeywordMappingGetter IBinaryOverlayFactory<IWWiseKeywordMappingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WWiseKeywordMappingBinaryOverlay.WWiseKeywordMappingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

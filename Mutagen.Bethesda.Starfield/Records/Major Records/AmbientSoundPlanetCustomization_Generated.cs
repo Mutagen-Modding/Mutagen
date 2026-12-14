@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AmbientSoundPlanetCustomization_Registration :
+        IBinaryFactory<AmbientSoundPlanetCustomization>,
+        IBinaryOverlayFactory<IAmbientSoundPlanetCustomizationGetter>
+    {
+        AmbientSoundPlanetCustomization IBinaryFactory<AmbientSoundPlanetCustomization>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmbientSoundPlanetCustomization.CreateFromBinary(frame, translationParams);
+        IAmbientSoundPlanetCustomizationGetter IBinaryOverlayFactory<IAmbientSoundPlanetCustomizationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AmbientSoundPlanetCustomizationBinaryOverlay.AmbientSoundPlanetCustomizationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

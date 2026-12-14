@@ -1162,6 +1162,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LeveledSpellEntryData_Registration :
+        IBinaryFactory<LeveledSpellEntryData>,
+        IBinaryOverlayFactory<ILeveledSpellEntryDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LeveledSpellEntryData IBinaryFactory<LeveledSpellEntryData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LeveledSpellEntryData.CreateFromBinary(frame, translationParams);
+        ILeveledSpellEntryDataGetter IBinaryOverlayFactory<ILeveledSpellEntryDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LeveledSpellEntryDataBinaryOverlay.LeveledSpellEntryDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsBoostPackHoveringConditionData_Registration : IBinaryFactory<IsBoostPackHoveringConditionData>
+    {
+        IsBoostPackHoveringConditionData IBinaryFactory<IsBoostPackHoveringConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsBoostPackHoveringConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

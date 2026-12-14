@@ -1282,6 +1282,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ParticleSystemDefineCollision_Registration :
+        IBinaryFactory<ParticleSystemDefineCollision>,
+        IBinaryOverlayFactory<IParticleSystemDefineCollisionGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ParticleSystemDefineCollision.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ParticleSystemDefineCollision(formKey, release.ToStarfieldRelease());
+        ParticleSystemDefineCollision IBinaryFactory<ParticleSystemDefineCollision>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ParticleSystemDefineCollision.CreateFromBinary(frame, translationParams);
+        IParticleSystemDefineCollisionGetter IBinaryOverlayFactory<IParticleSystemDefineCollisionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ParticleSystemDefineCollisionBinaryOverlay.ParticleSystemDefineCollisionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

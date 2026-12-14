@@ -1927,7 +1927,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ResearchProject_FieldIndex.RequiredProjects) ?? true))
             {
-                if (!lhs.RequiredProjects.SequenceEqualNullable(rhs.RequiredProjects)) return false;
+                if (!lhs.RequiredProjects.SequenceEqual(rhs.RequiredProjects, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -2441,6 +2441,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ResearchProject_Registration :
+        IBinaryFactory<ResearchProject>,
+        IBinaryOverlayFactory<IResearchProjectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ResearchProject.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ResearchProject(formKey, release.ToStarfieldRelease());
+        ResearchProject IBinaryFactory<ResearchProject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ResearchProject.CreateFromBinary(frame, translationParams);
+        IResearchProjectGetter IBinaryOverlayFactory<IResearchProjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ResearchProjectBinaryOverlay.ResearchProjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

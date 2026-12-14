@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetPlanetVisitedConditionData_Registration : IBinaryFactory<GetPlanetVisitedConditionData>
+    {
+        GetPlanetVisitedConditionData IBinaryFactory<GetPlanetVisitedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlanetVisitedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -2709,6 +2709,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Faction_Registration :
+        IBinaryFactory<Faction>,
+        IBinaryOverlayFactory<IFactionGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Faction.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Faction(formKey, release.ToSkyrimRelease());
+        Faction IBinaryFactory<Faction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Faction.CreateFromBinary(frame, translationParams);
+        IFactionGetter IBinaryOverlayFactory<IFactionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FactionBinaryOverlay.FactionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

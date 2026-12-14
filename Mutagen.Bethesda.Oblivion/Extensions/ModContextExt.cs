@@ -1,4 +1,3 @@
-using Loqui;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
@@ -32,8 +31,7 @@ internal static class ModContextExt
     public static readonly Road.TranslationMask? RoadCopyMask = null;
     public static readonly PathGrid.TranslationMask? PathGridCopyMask = null;
 
-    private static readonly string CellObjectKey =
-        LoquiRegistration.StaticRegister.GetRegister(typeof(ICell)).FullName; 
+    private const string CellObjectKey = Cell_Registration.FullName;
 
     public static IEnumerable<IModContext<IOblivionMod, IOblivionModGetter, IMajorRecord, IMajorRecordGetter>> EnumerateMajorRecordContexts(
         this IOblivionListGroupGetter<ICellBlockGetter> cellBlocks,

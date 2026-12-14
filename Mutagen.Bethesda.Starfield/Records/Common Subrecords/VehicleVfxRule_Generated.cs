@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VehicleVfxRule_Registration :
+        IBinaryFactory<VehicleVfxRule>,
+        IBinaryOverlayFactory<IVehicleVfxRuleGetter>
+    {
+        VehicleVfxRule IBinaryFactory<VehicleVfxRule>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VehicleVfxRule.CreateFromBinary(frame, translationParams);
+        IVehicleVfxRuleGetter IBinaryOverlayFactory<IVehicleVfxRuleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VehicleVfxRuleBinaryOverlay.VehicleVfxRuleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

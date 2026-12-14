@@ -1248,6 +1248,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class LensFlareSpriteData_Registration :
+        IBinaryFactory<LensFlareSpriteData>,
+        IBinaryOverlayFactory<ILensFlareSpriteDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LensFlareSpriteData IBinaryFactory<LensFlareSpriteData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LensFlareSpriteData.CreateFromBinary(frame, translationParams);
+        ILensFlareSpriteDataGetter IBinaryOverlayFactory<ILensFlareSpriteDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LensFlareSpriteDataBinaryOverlay.LensFlareSpriteDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

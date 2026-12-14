@@ -2,6 +2,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Fallout4;
 
@@ -23,6 +24,11 @@ public partial class ADamageType
     }
 }
 
+partial class ADamageType_Registration : IBinaryFactory<ADamageType>
+{
+    ADamageType IBinaryFactory<ADamageType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ADamageType.CreateFromBinary(frame, translationParams);
+}
+
 partial class ADamageTypeBinaryOverlay
 {
     public static IADamageTypeGetter ADamageTypeFactory(
@@ -40,6 +46,11 @@ partial class ADamageTypeBinaryOverlay
             return  DamageTypeIndexedBinaryOverlay.DamageTypeIndexedFactory(stream, package, translationParams);
         }
     }
+}
+
+partial class ADamageType_Registration : IBinaryOverlayFactory<IADamageTypeGetter>
+{
+    IADamageTypeGetter IBinaryOverlayFactory<IADamageTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ADamageTypeBinaryOverlay.ADamageTypeFactory(stream, package, translationParams);
 }
 
 partial class ADamageTypeBinaryCreateTranslation

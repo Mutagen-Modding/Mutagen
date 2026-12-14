@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetDefaultOpenConditionData_Registration : IBinaryFactory<GetDefaultOpenConditionData>
+    {
+        GetDefaultOpenConditionData IBinaryFactory<GetDefaultOpenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetDefaultOpenConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

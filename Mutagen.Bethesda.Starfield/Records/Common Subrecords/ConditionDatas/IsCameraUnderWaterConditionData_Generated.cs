@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsCameraUnderWaterConditionData_Registration : IBinaryFactory<IsCameraUnderWaterConditionData>
+    {
+        IsCameraUnderWaterConditionData IBinaryFactory<IsCameraUnderWaterConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCameraUnderWaterConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

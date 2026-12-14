@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocAliasIsLocationConditionData_Registration : IBinaryFactory<LocAliasIsLocationConditionData>
+    {
+        LocAliasIsLocationConditionData IBinaryFactory<LocAliasIsLocationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocAliasIsLocationConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

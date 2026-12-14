@@ -1394,6 +1394,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DefaultObjectManager_Registration :
+        IBinaryFactory<DefaultObjectManager>,
+        IBinaryOverlayFactory<IDefaultObjectManagerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DefaultObjectManager.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DefaultObjectManager(formKey, release.ToFallout4Release());
+        DefaultObjectManager IBinaryFactory<DefaultObjectManager>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DefaultObjectManager.CreateFromBinary(frame, translationParams);
+        IDefaultObjectManagerGetter IBinaryOverlayFactory<IDefaultObjectManagerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DefaultObjectManagerBinaryOverlay.DefaultObjectManagerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

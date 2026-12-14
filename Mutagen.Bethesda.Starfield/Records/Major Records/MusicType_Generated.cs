@@ -1421,7 +1421,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicType_FieldIndex.Tracks) ?? true))
             {
-                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks)) return false;
+                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1872,6 +1872,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MusicType_Registration :
+        IBinaryFactory<MusicType>,
+        IBinaryOverlayFactory<IMusicTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MusicType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicType(formKey, release.ToStarfieldRelease());
+        MusicType IBinaryFactory<MusicType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicType.CreateFromBinary(frame, translationParams);
+        IMusicTypeGetter IBinaryOverlayFactory<IMusicTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MusicTypeBinaryOverlay.MusicTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -3311,7 +3311,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestReferenceAlias_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestReferenceAlias_FieldIndex.Items) ?? true))
             {
@@ -3351,15 +3351,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestReferenceAlias_FieldIndex.Spells) ?? true))
             {
-                if (!lhs.Spells.SequenceEqualNullable(rhs.Spells)) return false;
+                if (!lhs.Spells.SequenceEqual(rhs.Spells, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestReferenceAlias_FieldIndex.Factions) ?? true))
             {
-                if (!lhs.Factions.SequenceEqualNullable(rhs.Factions)) return false;
+                if (!lhs.Factions.SequenceEqual(rhs.Factions, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestReferenceAlias_FieldIndex.PackageData) ?? true))
             {
-                if (!lhs.PackageData.SequenceEqualNullable(rhs.PackageData)) return false;
+                if (!lhs.PackageData.SequenceEqual(rhs.PackageData, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestReferenceAlias_FieldIndex.ScriptComment) ?? true))
             {
@@ -3371,7 +3371,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestReferenceAlias_FieldIndex.TerminalMenus) ?? true))
             {
-                if (!lhs.TerminalMenus.SequenceEqualNullable(rhs.TerminalMenus)) return false;
+                if (!lhs.TerminalMenus.SequenceEqual(rhs.TerminalMenus, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -4159,6 +4159,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class QuestReferenceAlias_Registration :
+        IBinaryFactory<QuestReferenceAlias>,
+        IBinaryOverlayFactory<IQuestReferenceAliasGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        QuestReferenceAlias IBinaryFactory<QuestReferenceAlias>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestReferenceAlias.CreateFromBinary(frame, translationParams);
+        IQuestReferenceAliasGetter IBinaryOverlayFactory<IQuestReferenceAliasGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestReferenceAliasBinaryOverlay.QuestReferenceAliasFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

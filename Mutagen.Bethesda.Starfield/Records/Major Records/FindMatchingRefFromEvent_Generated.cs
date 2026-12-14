@@ -1001,6 +1001,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FindMatchingRefFromEvent_Registration :
+        IBinaryFactory<FindMatchingRefFromEvent>,
+        IBinaryOverlayFactory<IFindMatchingRefFromEventGetter>
+    {
+        FindMatchingRefFromEvent IBinaryFactory<FindMatchingRefFromEvent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FindMatchingRefFromEvent.CreateFromBinary(frame, translationParams);
+        IFindMatchingRefFromEventGetter IBinaryOverlayFactory<IFindMatchingRefFromEventGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FindMatchingRefFromEventBinaryOverlay.FindMatchingRefFromEventFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

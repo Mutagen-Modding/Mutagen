@@ -1515,6 +1515,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PlacedArrow_Registration :
+        IBinaryFactory<PlacedArrow>,
+        IBinaryOverlayFactory<IPlacedArrowGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedArrow.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedArrow(formKey, release.ToFallout4Release());
+        PlacedArrow IBinaryFactory<PlacedArrow>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedArrow.CreateFromBinary(frame, translationParams);
+        IPlacedArrowGetter IBinaryOverlayFactory<IPlacedArrowGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedArrowBinaryOverlay.PlacedArrowFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

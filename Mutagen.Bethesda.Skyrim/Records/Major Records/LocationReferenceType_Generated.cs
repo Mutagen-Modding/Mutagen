@@ -1270,6 +1270,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LocationReferenceType_Registration :
+        IBinaryFactory<LocationReferenceType>,
+        IBinaryOverlayFactory<ILocationReferenceTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LocationReferenceType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LocationReferenceType(formKey, release.ToSkyrimRelease());
+        LocationReferenceType IBinaryFactory<LocationReferenceType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationReferenceType.CreateFromBinary(frame, translationParams);
+        ILocationReferenceTypeGetter IBinaryOverlayFactory<ILocationReferenceTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationReferenceTypeBinaryOverlay.LocationReferenceTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

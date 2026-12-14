@@ -1803,6 +1803,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PhotoModeFeature_Registration :
+        IBinaryFactory<PhotoModeFeature>,
+        IBinaryOverlayFactory<IPhotoModeFeatureGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PhotoModeFeature.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PhotoModeFeature(formKey, release.ToStarfieldRelease());
+        PhotoModeFeature IBinaryFactory<PhotoModeFeature>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PhotoModeFeature.CreateFromBinary(frame, translationParams);
+        IPhotoModeFeatureGetter IBinaryOverlayFactory<IPhotoModeFeatureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PhotoModeFeatureBinaryOverlay.PhotoModeFeatureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -2044,7 +2064,7 @@ namespace Mutagen.Bethesda.Starfield
         #region FeatureType
         private int _FeatureTypeLocation => _FNAMLocation!.Value.Min;
         private bool _FeatureType_IsSet => _FNAMLocation.HasValue;
-        public PhotoModeFeature.Mode FeatureType => _FeatureType_IsSet ? (PhotoModeFeature.Mode)_recordData.Span.Slice(_FeatureTypeLocation, 0x1)[0] : default;
+        public PhotoModeFeature.Mode FeatureType => _FeatureType_IsSet ? (PhotoModeFeature.Mode)_recordData.Span.Slice(_FeatureTypeLocation, 0x1)[0] : default(PhotoModeFeature.Mode);
         #endregion
         #region XOffset
         private int _XOffsetLocation => _FNAMLocation!.Value.Min + 0x1;

@@ -1189,7 +1189,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)VehicleConfigComponent_FieldIndex.SuspensionBoneModifiers) ?? true))
             {
-                if (!lhs.SuspensionBoneModifiers.SequenceEqualNullable(rhs.SuspensionBoneModifiers)) return false;
+                if (!lhs.SuspensionBoneModifiers.SequenceEqualNullable(rhs.SuspensionBoneModifiers, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)VehicleConfigComponent_FieldIndex.Config) ?? true))
             {
@@ -1577,6 +1577,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class VehicleConfigComponent_Registration :
+        IBinaryFactory<VehicleConfigComponent>,
+        IBinaryOverlayFactory<IVehicleConfigComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        VehicleConfigComponent IBinaryFactory<VehicleConfigComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => VehicleConfigComponent.CreateFromBinary(frame, translationParams);
+        IVehicleConfigComponentGetter IBinaryOverlayFactory<IVehicleConfigComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => VehicleConfigComponentBinaryOverlay.VehicleConfigComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

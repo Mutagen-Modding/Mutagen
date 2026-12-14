@@ -1015,6 +1015,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ExternalAliasLocation_Registration :
+        IBinaryFactory<ExternalAliasLocation>,
+        IBinaryOverlayFactory<IExternalAliasLocationGetter>
+    {
+        ExternalAliasLocation IBinaryFactory<ExternalAliasLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExternalAliasLocation.CreateFromBinary(frame, translationParams);
+        IExternalAliasLocationGetter IBinaryOverlayFactory<IExternalAliasLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ExternalAliasLocationBinaryOverlay.ExternalAliasLocationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -896,6 +896,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PapyrusScriptsComponent_Registration :
+        IBinaryFactory<PapyrusScriptsComponent>,
+        IBinaryOverlayFactory<IPapyrusScriptsComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PapyrusScriptsComponent IBinaryFactory<PapyrusScriptsComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PapyrusScriptsComponent.CreateFromBinary(frame, translationParams);
+        IPapyrusScriptsComponentGetter IBinaryOverlayFactory<IPapyrusScriptsComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PapyrusScriptsComponentBinaryOverlay.PapyrusScriptsComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

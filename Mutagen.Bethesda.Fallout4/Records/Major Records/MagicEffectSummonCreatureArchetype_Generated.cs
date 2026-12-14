@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MagicEffectSummonCreatureArchetype_Registration : IBinaryFactory<MagicEffectSummonCreatureArchetype>
+    {
+        MagicEffectSummonCreatureArchetype IBinaryFactory<MagicEffectSummonCreatureArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSummonCreatureArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

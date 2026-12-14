@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetVatsTargetHeightConditionData_Registration : IBinaryFactory<GetVatsTargetHeightConditionData>
+    {
+        GetVatsTargetHeightConditionData IBinaryFactory<GetVatsTargetHeightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVatsTargetHeightConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

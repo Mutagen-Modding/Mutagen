@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsKillerObjectConditionData_Registration : IBinaryFactory<IsKillerObjectConditionData>
+    {
+        IsKillerObjectConditionData IBinaryFactory<IsKillerObjectConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsKillerObjectConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

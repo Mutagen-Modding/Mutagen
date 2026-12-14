@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class DestructableData_Registration :
+        IBinaryFactory<DestructableData>,
+        IBinaryOverlayFactory<IDestructableDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DestructableData IBinaryFactory<DestructableData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructableData.CreateFromBinary(frame, translationParams);
+        IDestructableDataGetter IBinaryOverlayFactory<IDestructableDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructableDataBinaryOverlay.DestructableDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

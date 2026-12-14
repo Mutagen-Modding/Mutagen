@@ -2,6 +2,7 @@ using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records.Internals;
@@ -36,6 +37,11 @@ public sealed class ParsingMeta
     /// Optional LinkCache for cross-mod record type resolution
     /// </summary>
     public ILinkCache? LinkCache { get; set; }
+
+    /// <summary>
+    /// Masters to open on demand for cross-mod record type resolution, when no LinkCache was given
+    /// </summary>
+    internal LazyMasterLinkCaches? MasterLinkCaches { get; set; }
 
     /// <summary>
     /// Optional strings lookup to reference while reading
@@ -139,6 +145,7 @@ public sealed class ParsingMeta
         Parallel = readParameters.Parallel;
         FileSystem = readParameters.FileSystem.GetOrDefault();
         LinkCache = readParameters.LinkCache;
+        MasterLinkCaches = readParameters.MasterLinkCaches;
     }
 
     private void ReadModHeaderVersion(ModHeaderFrame header)

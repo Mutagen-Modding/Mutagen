@@ -1097,6 +1097,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class OverlayDesignatedPlacementInfoComponent_Registration :
+        IBinaryFactory<OverlayDesignatedPlacementInfoComponent>,
+        IBinaryOverlayFactory<IOverlayDesignatedPlacementInfoComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        OverlayDesignatedPlacementInfoComponent IBinaryFactory<OverlayDesignatedPlacementInfoComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => OverlayDesignatedPlacementInfoComponent.CreateFromBinary(frame, translationParams);
+        IOverlayDesignatedPlacementInfoComponentGetter IBinaryOverlayFactory<IOverlayDesignatedPlacementInfoComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => OverlayDesignatedPlacementInfoComponentBinaryOverlay.OverlayDesignatedPlacementInfoComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

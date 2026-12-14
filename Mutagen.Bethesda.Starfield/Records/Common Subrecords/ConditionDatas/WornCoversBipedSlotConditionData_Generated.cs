@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WornCoversBipedSlotConditionData_Registration : IBinaryFactory<WornCoversBipedSlotConditionData>
+    {
+        WornCoversBipedSlotConditionData IBinaryFactory<WornCoversBipedSlotConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WornCoversBipedSlotConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

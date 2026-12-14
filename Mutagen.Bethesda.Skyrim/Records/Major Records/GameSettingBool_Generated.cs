@@ -1365,6 +1365,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GameSettingBool_Registration :
+        IBinaryFactory<GameSettingBool>,
+        IBinaryOverlayFactory<IGameSettingBoolGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GameSettingBool.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GameSettingBool(formKey, release.ToSkyrimRelease());
+        GameSettingBool IBinaryFactory<GameSettingBool>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameSettingBool.CreateFromBinary(frame, translationParams);
+        IGameSettingBoolGetter IBinaryOverlayFactory<IGameSettingBoolGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameSettingBoolBinaryOverlay.GameSettingBoolFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

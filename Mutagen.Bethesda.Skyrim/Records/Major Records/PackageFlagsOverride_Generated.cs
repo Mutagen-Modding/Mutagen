@@ -1204,6 +1204,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PackageFlagsOverride_Registration :
+        IBinaryFactory<PackageFlagsOverride>,
+        IBinaryOverlayFactory<IPackageFlagsOverrideGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageFlagsOverride IBinaryFactory<PackageFlagsOverride>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFlagsOverride.CreateFromBinary(frame, translationParams);
+        IPackageFlagsOverrideGetter IBinaryOverlayFactory<IPackageFlagsOverrideGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageFlagsOverrideBinaryOverlay.PackageFlagsOverrideFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -993,6 +993,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectLightColor_Registration :
+        IBinaryFactory<PlacedObjectLightColor>,
+        IBinaryOverlayFactory<IPlacedObjectLightColorGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectLightColor IBinaryFactory<PlacedObjectLightColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectLightColor.CreateFromBinary(frame, translationParams);
+        IPlacedObjectLightColorGetter IBinaryOverlayFactory<IPlacedObjectLightColorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectLightColorBinaryOverlay.PlacedObjectLightColorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ArmorResistance_Registration :
+        IBinaryFactory<ArmorResistance>,
+        IBinaryOverlayFactory<IArmorResistanceGetter>
+    {
+        ArmorResistance IBinaryFactory<ArmorResistance>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorResistance.CreateFromBinary(frame, translationParams);
+        IArmorResistanceGetter IBinaryOverlayFactory<IArmorResistanceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorResistanceBinaryOverlay.ArmorResistanceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

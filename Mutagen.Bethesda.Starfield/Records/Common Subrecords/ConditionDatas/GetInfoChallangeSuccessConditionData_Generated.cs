@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetInfoChallangeSuccessConditionData_Registration : IBinaryFactory<GetInfoChallangeSuccessConditionData>
+    {
+        GetInfoChallangeSuccessConditionData IBinaryFactory<GetInfoChallangeSuccessConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetInfoChallangeSuccessConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

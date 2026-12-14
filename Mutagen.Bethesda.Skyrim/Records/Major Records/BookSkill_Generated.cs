@@ -957,6 +957,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class BookSkill_Registration :
+        IBinaryFactory<BookSkill>,
+        IBinaryOverlayFactory<IBookSkillGetter>
+    {
+        BookSkill IBinaryFactory<BookSkill>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BookSkill.CreateFromBinary(frame, translationParams);
+        IBookSkillGetter IBinaryOverlayFactory<IBookSkillGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BookSkillBinaryOverlay.BookSkillFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

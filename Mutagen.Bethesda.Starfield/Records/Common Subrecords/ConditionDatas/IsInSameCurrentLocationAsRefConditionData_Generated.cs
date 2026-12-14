@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsInSameCurrentLocationAsRefConditionData_Registration : IBinaryFactory<IsInSameCurrentLocationAsRefConditionData>
+    {
+        IsInSameCurrentLocationAsRefConditionData IBinaryFactory<IsInSameCurrentLocationAsRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsInSameCurrentLocationAsRefConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

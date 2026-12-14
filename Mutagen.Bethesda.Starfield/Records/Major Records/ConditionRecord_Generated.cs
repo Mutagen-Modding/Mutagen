@@ -1513,6 +1513,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ConditionRecord_Registration :
+        IBinaryFactory<ConditionRecord>,
+        IBinaryOverlayFactory<IConditionRecordGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ConditionRecord.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConditionRecord(formKey, release.ToStarfieldRelease());
+        ConditionRecord IBinaryFactory<ConditionRecord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConditionRecord.CreateFromBinary(frame, translationParams);
+        IConditionRecordGetter IBinaryOverlayFactory<IConditionRecordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConditionRecordBinaryOverlay.ConditionRecordFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsWeaponChargeAttackConditionData_Registration : IBinaryFactory<IsWeaponChargeAttackConditionData>
+    {
+        IsWeaponChargeAttackConditionData IBinaryFactory<IsWeaponChargeAttackConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsWeaponChargeAttackConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

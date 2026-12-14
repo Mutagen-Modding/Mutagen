@@ -1462,6 +1462,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class CrimeValues_Registration :
+        IBinaryFactory<CrimeValues>,
+        IBinaryOverlayFactory<ICrimeValuesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CrimeValues IBinaryFactory<CrimeValues>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CrimeValues.CreateFromBinary(frame, translationParams);
+        ICrimeValuesGetter IBinaryOverlayFactory<ICrimeValuesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CrimeValuesBinaryOverlay.CrimeValuesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1624,9 +1640,9 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt16 Trespass => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
         public UInt16 Pickpocket => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x8, 0x2));
         public UInt16 Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0xA, 0x2));
-        public Single StealMult => _structData.Length <= 0xC ? default : _structData.Slice(0xC, 0x4).Float();
-        public UInt16 Escape => _structData.Length <= 0x10 ? default : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
-        public UInt16 WerewolfUnused => _structData.Length <= 0x12 ? default : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));
+        public Single StealMult => _structData.Length <= 0xC ? default(Single) : _structData.Slice(0xC, 0x4).Float();
+        public UInt16 Escape => _structData.Length <= 0x10 ? default(UInt16) : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
+        public UInt16 WerewolfUnused => _structData.Length <= 0x12 ? default(UInt16) : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

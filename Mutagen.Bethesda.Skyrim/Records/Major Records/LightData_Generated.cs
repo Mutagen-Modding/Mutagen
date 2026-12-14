@@ -1205,6 +1205,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LightData_Registration :
+        IBinaryFactory<LightData>,
+        IBinaryOverlayFactory<ILightDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LightData IBinaryFactory<LightData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightData.CreateFromBinary(frame, translationParams);
+        ILightDataGetter IBinaryOverlayFactory<ILightDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightDataBinaryOverlay.LightDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1352,7 +1368,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FadeOffset => _structData.Slice(0x4, 0x4).Float();
         public Single EndDistanceCap => _structData.Slice(0x8, 0x4).Float();
         public Single ShadowDepthBias => _structData.Slice(0xC, 0x4).Float();
-        public Int32 Unknown => _structData.Length <= 0x10 ? default : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x10, 0x4));
+        public Int32 Unknown => _structData.Length <= 0x10 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x10, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

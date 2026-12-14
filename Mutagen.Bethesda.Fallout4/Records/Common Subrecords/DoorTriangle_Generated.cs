@@ -1049,6 +1049,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DoorTriangle_Registration :
+        IBinaryFactory<DoorTriangle>,
+        IBinaryOverlayFactory<IDoorTriangleGetter>
+    {
+        DoorTriangle IBinaryFactory<DoorTriangle>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DoorTriangle.CreateFromBinary(frame, translationParams);
+        IDoorTriangleGetter IBinaryOverlayFactory<IDoorTriangleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DoorTriangleBinaryOverlay.DoorTriangleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

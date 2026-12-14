@@ -1013,6 +1013,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ScriptProperty_Registration :
+        IBinaryFactory<ScriptProperty>,
+        IBinaryOverlayFactory<IScriptPropertyGetter>
+    {
+        ScriptProperty IBinaryFactory<ScriptProperty>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptProperty.CreateFromBinary(frame, translationParams);
+        IScriptPropertyGetter IBinaryOverlayFactory<IScriptPropertyGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptPropertyBinaryOverlay.ScriptPropertyFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

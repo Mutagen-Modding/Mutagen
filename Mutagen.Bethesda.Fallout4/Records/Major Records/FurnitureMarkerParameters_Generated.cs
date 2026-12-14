@@ -1269,6 +1269,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class FurnitureMarkerParameters_Registration : IBinaryFactory<FurnitureMarkerParameters>
+    {
+        FurnitureMarkerParameters IBinaryFactory<FurnitureMarkerParameters>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureMarkerParameters.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1427,7 +1438,7 @@ namespace Mutagen.Bethesda.Fallout4
         public P3Float Offset => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
         public Single RotationZ => _structData.Slice(0xC, 0x4).Float() * 57.2958f;
         public IFormLinkGetter<IKeywordGetter> Keyword => _structData.Length <= 0x10 ? FormLink<IKeywordGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x10, 0x4));
-        public Furniture.EntryParameterType EntryTypes => _structData.Span.Length <= 0x14 ? default : (Furniture.EntryParameterType)_structData.Span.Slice(0x14, 0x1)[0];
+        public Furniture.EntryParameterType EntryTypes => _structData.Span.Length <= 0x14 ? default(Furniture.EntryParameterType) : (Furniture.EntryParameterType)_structData.Span.Slice(0x14, 0x1)[0];
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x15 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x15, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

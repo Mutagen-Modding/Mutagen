@@ -1310,6 +1310,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class QuestLogEntry_Registration :
+        IBinaryFactory<QuestLogEntry>,
+        IBinaryOverlayFactory<IQuestLogEntryGetter>
+    {
+        QuestLogEntry IBinaryFactory<QuestLogEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestLogEntry.CreateFromBinary(frame, translationParams);
+        IQuestLogEntryGetter IBinaryOverlayFactory<IQuestLogEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestLogEntryBinaryOverlay.QuestLogEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

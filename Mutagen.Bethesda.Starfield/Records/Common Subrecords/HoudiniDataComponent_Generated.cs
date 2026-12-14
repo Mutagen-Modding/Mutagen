@@ -983,6 +983,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HoudiniDataComponent_Registration :
+        IBinaryFactory<HoudiniDataComponent>,
+        IBinaryOverlayFactory<IHoudiniDataComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        HoudiniDataComponent IBinaryFactory<HoudiniDataComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HoudiniDataComponent.CreateFromBinary(frame, translationParams);
+        IHoudiniDataComponentGetter IBinaryOverlayFactory<IHoudiniDataComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HoudiniDataComponentBinaryOverlay.HoudiniDataComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

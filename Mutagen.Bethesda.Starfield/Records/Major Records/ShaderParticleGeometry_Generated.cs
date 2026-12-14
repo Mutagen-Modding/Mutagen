@@ -2629,6 +2629,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ShaderParticleGeometry_Registration :
+        IBinaryFactory<ShaderParticleGeometry>,
+        IBinaryOverlayFactory<IShaderParticleGeometryGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ShaderParticleGeometry.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ShaderParticleGeometry(formKey, release.ToStarfieldRelease());
+        ShaderParticleGeometry IBinaryFactory<ShaderParticleGeometry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ShaderParticleGeometry.CreateFromBinary(frame, translationParams);
+        IShaderParticleGeometryGetter IBinaryOverlayFactory<IShaderParticleGeometryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ShaderParticleGeometryBinaryOverlay.ShaderParticleGeometryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -3037,7 +3057,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min + 0x48;
         private bool _Type_IsSet => _DATALocation.HasValue;
-        public ShaderParticleGeometry.ShaderParticleType Type => _Type_IsSet ? (ShaderParticleGeometry.ShaderParticleType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default;
+        public ShaderParticleGeometry.ShaderParticleType Type => _Type_IsSet ? (ShaderParticleGeometry.ShaderParticleType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default(ShaderParticleGeometry.ShaderParticleType);
         #endregion
         #region Unknown10
         private int _Unknown10Location => _DATALocation!.Value.Min + 0x4C;

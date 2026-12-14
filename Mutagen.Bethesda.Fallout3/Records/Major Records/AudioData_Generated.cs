@@ -1189,6 +1189,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class AudioData_Registration :
+        IBinaryFactory<AudioData>,
+        IBinaryOverlayFactory<IAudioDataGetter>
+    {
+        AudioData IBinaryFactory<AudioData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AudioData.CreateFromBinary(frame, translationParams);
+        IAudioDataGetter IBinaryOverlayFactory<IAudioDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AudioDataBinaryOverlay.AudioDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

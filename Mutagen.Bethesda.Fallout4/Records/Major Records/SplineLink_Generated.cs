@@ -1066,6 +1066,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SplineLink_Registration :
+        IBinaryFactory<SplineLink>,
+        IBinaryOverlayFactory<ISplineLinkGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SplineLink IBinaryFactory<SplineLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SplineLink.CreateFromBinary(frame, translationParams);
+        ISplineLinkGetter IBinaryOverlayFactory<ISplineLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SplineLinkBinaryOverlay.SplineLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1199,7 +1215,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public SplineLink.VersioningBreaks Versioning { get; private set; }
         public IFormLinkGetter<IPlacedSimpleGetter> Ref => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedSimpleGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public Int32 Unknown => _structData.Length <= 0x4 ? default : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public Int32 Unknown => _structData.Length <= 0x4 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

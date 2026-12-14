@@ -2306,7 +2306,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.AddTopics) ?? true))
             {
-                if (!lhs.AddTopics.SequenceEqualNullable(rhs.AddTopics)) return false;
+                if (!lhs.AddTopics.SequenceEqual(rhs.AddTopics, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.Responses) ?? true))
             {
@@ -2318,15 +2318,15 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.Choices) ?? true))
             {
-                if (!lhs.Choices.SequenceEqualNullable(rhs.Choices)) return false;
+                if (!lhs.Choices.SequenceEqual(rhs.Choices, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.LinkFrom) ?? true))
             {
-                if (!lhs.LinkFrom.SequenceEqualNullable(rhs.LinkFrom)) return false;
+                if (!lhs.LinkFrom.SequenceEqual(rhs.LinkFrom, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.FollowUp) ?? true))
             {
-                if (!lhs.FollowUp.SequenceEqualNullable(rhs.FollowUp)) return false;
+                if (!lhs.FollowUp.SequenceEqual(rhs.FollowUp, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.BeginScript) ?? true))
             {
@@ -2986,6 +2986,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class DialogResponses_Registration :
+        IBinaryFactory<DialogResponses>,
+        IBinaryOverlayFactory<IDialogResponsesGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DialogResponses.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogResponses(formKey, release.ToFallout3Release());
+        DialogResponses IBinaryFactory<DialogResponses>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogResponses.CreateFromBinary(frame, translationParams);
+        IDialogResponsesGetter IBinaryOverlayFactory<IDialogResponsesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogResponsesBinaryOverlay.DialogResponsesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -896,6 +896,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WorkshopItemColorComponent_Registration :
+        IBinaryFactory<WorkshopItemColorComponent>,
+        IBinaryOverlayFactory<IWorkshopItemColorComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorkshopItemColorComponent IBinaryFactory<WorkshopItemColorComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorkshopItemColorComponent.CreateFromBinary(frame, translationParams);
+        IWorkshopItemColorComponentGetter IBinaryOverlayFactory<IWorkshopItemColorComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorkshopItemColorComponentBinaryOverlay.WorkshopItemColorComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

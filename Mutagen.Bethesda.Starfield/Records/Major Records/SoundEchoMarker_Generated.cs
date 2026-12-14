@@ -1903,6 +1903,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SoundEchoMarker_Registration :
+        IBinaryFactory<SoundEchoMarker>,
+        IBinaryOverlayFactory<ISoundEchoMarkerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SoundEchoMarker.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoundEchoMarker(formKey, release.ToStarfieldRelease());
+        SoundEchoMarker IBinaryFactory<SoundEchoMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundEchoMarker.CreateFromBinary(frame, translationParams);
+        ISoundEchoMarkerGetter IBinaryOverlayFactory<ISoundEchoMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundEchoMarkerBinaryOverlay.SoundEchoMarkerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

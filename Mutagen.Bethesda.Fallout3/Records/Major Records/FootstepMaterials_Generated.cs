@@ -1400,6 +1400,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class FootstepMaterials_Registration :
+        IBinaryFactory<FootstepMaterials>,
+        IBinaryOverlayFactory<IFootstepMaterialsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FootstepMaterials IBinaryFactory<FootstepMaterials>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FootstepMaterials.CreateFromBinary(frame, translationParams);
+        IFootstepMaterialsGetter IBinaryOverlayFactory<IFootstepMaterialsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FootstepMaterialsBinaryOverlay.FootstepMaterialsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

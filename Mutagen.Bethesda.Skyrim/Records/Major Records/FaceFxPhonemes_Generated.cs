@@ -2499,6 +2499,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class FaceFxPhonemes_Registration :
+        IBinaryFactory<FaceFxPhonemes>,
+        IBinaryOverlayFactory<IFaceFxPhonemesGetter>
+    {
+        FaceFxPhonemes IBinaryFactory<FaceFxPhonemes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceFxPhonemes.CreateFromBinary(frame, translationParams);
+        IFaceFxPhonemesGetter IBinaryOverlayFactory<IFaceFxPhonemesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FaceFxPhonemesBinaryOverlay.FaceFxPhonemesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

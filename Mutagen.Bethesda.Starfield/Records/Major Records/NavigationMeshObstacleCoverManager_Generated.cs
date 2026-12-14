@@ -1375,6 +1375,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavigationMeshObstacleCoverManager_Registration :
+        IBinaryFactory<NavigationMeshObstacleCoverManager>,
+        IBinaryOverlayFactory<INavigationMeshObstacleCoverManagerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => NavigationMeshObstacleCoverManager.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NavigationMeshObstacleCoverManager(formKey, release.ToStarfieldRelease());
+        NavigationMeshObstacleCoverManager IBinaryFactory<NavigationMeshObstacleCoverManager>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshObstacleCoverManager.CreateFromBinary(frame, translationParams);
+        INavigationMeshObstacleCoverManagerGetter IBinaryOverlayFactory<INavigationMeshObstacleCoverManagerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshObstacleCoverManagerBinaryOverlay.NavigationMeshObstacleCoverManagerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

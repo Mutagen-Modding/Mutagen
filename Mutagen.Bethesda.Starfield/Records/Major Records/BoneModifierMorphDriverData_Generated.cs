@@ -1121,6 +1121,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BoneModifierMorphDriverData_Registration :
+        IBinaryFactory<BoneModifierMorphDriverData>,
+        IBinaryOverlayFactory<IBoneModifierMorphDriverDataGetter>
+    {
+        BoneModifierMorphDriverData IBinaryFactory<BoneModifierMorphDriverData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BoneModifierMorphDriverData.CreateFromBinary(frame, translationParams);
+        IBoneModifierMorphDriverDataGetter IBinaryOverlayFactory<IBoneModifierMorphDriverDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoneModifierMorphDriverDataBinaryOverlay.BoneModifierMorphDriverDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

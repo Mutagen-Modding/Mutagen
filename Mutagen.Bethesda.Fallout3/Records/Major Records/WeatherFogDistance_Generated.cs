@@ -1196,6 +1196,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WeatherFogDistance_Registration :
+        IBinaryFactory<WeatherFogDistance>,
+        IBinaryOverlayFactory<IWeatherFogDistanceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeatherFogDistance IBinaryFactory<WeatherFogDistance>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherFogDistance.CreateFromBinary(frame, translationParams);
+        IWeatherFogDistanceGetter IBinaryOverlayFactory<IWeatherFogDistanceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherFogDistanceBinaryOverlay.WeatherFogDistanceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

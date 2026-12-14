@@ -1039,7 +1039,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadPartsAndBoneModifiers_FieldIndex.BoneModifiers) ?? true))
             {
-                if (!lhs.BoneModifiers.SequenceEqualNullable(rhs.BoneModifiers)) return false;
+                if (!lhs.BoneModifiers.SequenceEqual(rhs.BoneModifiers, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1229,6 +1229,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HeadPartsAndBoneModifiers_Registration :
+        IBinaryFactory<HeadPartsAndBoneModifiers>,
+        IBinaryOverlayFactory<IHeadPartsAndBoneModifiersGetter>
+    {
+        HeadPartsAndBoneModifiers IBinaryFactory<HeadPartsAndBoneModifiers>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPartsAndBoneModifiers.CreateFromBinary(frame, translationParams);
+        IHeadPartsAndBoneModifiersGetter IBinaryOverlayFactory<IHeadPartsAndBoneModifiersGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadPartsAndBoneModifiersBinaryOverlay.HeadPartsAndBoneModifiersFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

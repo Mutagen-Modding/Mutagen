@@ -2240,6 +2240,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WeaponData_Registration :
+        IBinaryFactory<WeaponData>,
+        IBinaryOverlayFactory<IWeaponDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeaponData IBinaryFactory<WeaponData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponData.CreateFromBinary(frame, translationParams);
+        IWeaponDataGetter IBinaryOverlayFactory<IWeaponDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponDataBinaryOverlay.WeaponDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

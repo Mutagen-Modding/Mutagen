@@ -1685,6 +1685,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Zoom_Registration :
+        IBinaryFactory<Zoom>,
+        IBinaryOverlayFactory<IZoomGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Zoom.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Zoom(formKey, release.ToStarfieldRelease());
+        Zoom IBinaryFactory<Zoom>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Zoom.CreateFromBinary(frame, translationParams);
+        IZoomGetter IBinaryOverlayFactory<IZoomGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ZoomBinaryOverlay.ZoomFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -1902,7 +1922,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Overlay
         private int _OverlayLocation => _ZNAMLocation!.Value.Min + 0x14;
         private bool _Overlay_IsSet => _ZNAMLocation.HasValue;
-        public Zoom.OverlayType Overlay => _Overlay_IsSet ? (Zoom.OverlayType)_recordData.Span.Slice(_OverlayLocation, 0x1)[0] : default;
+        public Zoom.OverlayType Overlay => _Overlay_IsSet ? (Zoom.OverlayType)_recordData.Span.Slice(_OverlayLocation, 0x1)[0] : default(Zoom.OverlayType);
         #endregion
         #region AdsDistanceFromCameraOffset
         private int _AdsDistanceFromCameraOffsetLocation => _ZNAMLocation!.Value.Min + 0x15;

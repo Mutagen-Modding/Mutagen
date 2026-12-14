@@ -3670,7 +3670,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.PersistentActorReferencesRemoved) ?? true))
             {
-                if (!lhs.PersistentActorReferencesRemoved.SequenceEqualNullable(rhs.PersistentActorReferencesRemoved)) return false;
+                if (!lhs.PersistentActorReferencesRemoved.SequenceEqualNullable(rhs.PersistentActorReferencesRemoved, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.UniqueActorReferencesAdded) ?? true))
             {
@@ -3682,7 +3682,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.UniqueActorReferencesRemoved) ?? true))
             {
-                if (!lhs.UniqueActorReferencesRemoved.SequenceEqualNullable(rhs.UniqueActorReferencesRemoved)) return false;
+                if (!lhs.UniqueActorReferencesRemoved.SequenceEqualNullable(rhs.UniqueActorReferencesRemoved, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.LocationRefTypeReferencesAdded) ?? true))
             {
@@ -3694,7 +3694,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.LocationRefTypeReferencesRemoved) ?? true))
             {
-                if (!lhs.LocationRefTypeReferencesRemoved.SequenceEqualNullable(rhs.LocationRefTypeReferencesRemoved)) return false;
+                if (!lhs.LocationRefTypeReferencesRemoved.SequenceEqualNullable(rhs.LocationRefTypeReferencesRemoved, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.WorldspaceCellsAdded) ?? true))
             {
@@ -3710,11 +3710,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.InitiallyDisabledReferencesAdded) ?? true))
             {
-                if (!lhs.InitiallyDisabledReferencesAdded.SequenceEqualNullable(rhs.InitiallyDisabledReferencesAdded)) return false;
+                if (!lhs.InitiallyDisabledReferencesAdded.SequenceEqualNullable(rhs.InitiallyDisabledReferencesAdded, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.InitiallyDisabledReferencesStatic) ?? true))
             {
-                if (!lhs.InitiallyDisabledReferencesStatic.SequenceEqualNullable(rhs.InitiallyDisabledReferencesStatic)) return false;
+                if (!lhs.InitiallyDisabledReferencesStatic.SequenceEqualNullable(rhs.InitiallyDisabledReferencesStatic, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.EnableParentReferencesAdded) ?? true))
             {
@@ -3730,7 +3730,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.ParentLocation) ?? true))
             {
@@ -4750,6 +4750,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Location_Registration :
+        IBinaryFactory<Location>,
+        IBinaryOverlayFactory<ILocationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Location.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Location(formKey, release.ToSkyrimRelease());
+        Location IBinaryFactory<Location>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Location.CreateFromBinary(frame, translationParams);
+        ILocationGetter IBinaryOverlayFactory<ILocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationBinaryOverlay.LocationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

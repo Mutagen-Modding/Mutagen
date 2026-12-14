@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsCellOwnerConditionData_Registration : IBinaryFactory<IsCellOwnerConditionData>
+    {
+        IsCellOwnerConditionData IBinaryFactory<IsCellOwnerConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCellOwnerConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

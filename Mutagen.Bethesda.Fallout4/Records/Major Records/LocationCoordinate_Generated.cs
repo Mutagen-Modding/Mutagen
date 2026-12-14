@@ -941,7 +941,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)LocationCoordinate_FieldIndex.Coordinates) ?? true))
             {
-                if (!lhs.Coordinates.SequenceEqualNullable(rhs.Coordinates)) return false;
+                if (!lhs.Coordinates.SequenceEqual(rhs.Coordinates, (l, r) => l.Equals(r))) return false;
             }
             return true;
         }
@@ -1102,6 +1102,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class LocationCoordinate_Registration :
+        IBinaryFactory<LocationCoordinate>,
+        IBinaryOverlayFactory<ILocationCoordinateGetter>
+    {
+        LocationCoordinate IBinaryFactory<LocationCoordinate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationCoordinate.CreateFromBinary(frame, translationParams);
+        ILocationCoordinateGetter IBinaryOverlayFactory<ILocationCoordinateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationCoordinateBinaryOverlay.LocationCoordinateFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

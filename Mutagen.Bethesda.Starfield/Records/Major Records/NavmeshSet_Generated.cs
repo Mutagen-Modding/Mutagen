@@ -882,7 +882,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)NavmeshSet_FieldIndex.Navmeshes) ?? true))
             {
-                if (!lhs.Navmeshes.SequenceEqualNullable(rhs.Navmeshes)) return false;
+                if (!lhs.Navmeshes.SequenceEqual(rhs.Navmeshes, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1043,6 +1043,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavmeshSet_Registration :
+        IBinaryFactory<NavmeshSet>,
+        IBinaryOverlayFactory<INavmeshSetGetter>
+    {
+        NavmeshSet IBinaryFactory<NavmeshSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshSet.CreateFromBinary(frame, translationParams);
+        INavmeshSetGetter IBinaryOverlayFactory<INavmeshSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshSetBinaryOverlay.NavmeshSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

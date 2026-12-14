@@ -1216,6 +1216,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetEventDataConditionData_Registration : IBinaryFactory<GetEventDataConditionData>
+    {
+        GetEventDataConditionData IBinaryFactory<GetEventDataConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetEventDataConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1298,6 +1298,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class TreeData_Registration :
+        IBinaryFactory<TreeData>,
+        IBinaryOverlayFactory<ITreeDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TreeData IBinaryFactory<TreeData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TreeData.CreateFromBinary(frame, translationParams);
+        ITreeDataGetter IBinaryOverlayFactory<ITreeDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TreeDataBinaryOverlay.TreeDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -943,6 +943,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ExternalEmittance_Registration :
+        IBinaryFactory<ExternalEmittance>,
+        IBinaryOverlayFactory<IExternalEmittanceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ExternalEmittance IBinaryFactory<ExternalEmittance>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExternalEmittance.CreateFromBinary(frame, translationParams);
+        IExternalEmittanceGetter IBinaryOverlayFactory<IExternalEmittanceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ExternalEmittanceBinaryOverlay.ExternalEmittanceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

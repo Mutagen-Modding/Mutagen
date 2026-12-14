@@ -968,6 +968,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class LocationTarget_Registration :
+        IBinaryFactory<LocationTarget>,
+        IBinaryOverlayFactory<ILocationTargetGetter>
+    {
+        LocationTarget IBinaryFactory<LocationTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationTarget.CreateFromBinary(frame, translationParams);
+        ILocationTargetGetter IBinaryOverlayFactory<ILocationTargetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationTargetBinaryOverlay.LocationTargetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

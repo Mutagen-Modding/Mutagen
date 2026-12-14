@@ -10817,6 +10817,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ImageSpaceAdapter_Registration :
+        IBinaryFactory<ImageSpaceAdapter>,
+        IBinaryOverlayFactory<IImageSpaceAdapterGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ImageSpaceAdapter.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ImageSpaceAdapter(formKey, release.ToSkyrimRelease());
+        ImageSpaceAdapter IBinaryFactory<ImageSpaceAdapter>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ImageSpaceAdapter.CreateFromBinary(frame, translationParams);
+        IImageSpaceAdapterGetter IBinaryOverlayFactory<IImageSpaceAdapterGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceAdapterBinaryOverlay.ImageSpaceAdapterFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -12318,7 +12338,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region DepthOfFieldFlags
         private int _DepthOfFieldFlagsLocation => _DNAMLocation!.Value.Min + 0xE0;
         private bool _DepthOfFieldFlags_IsSet => _DNAMLocation.HasValue;
-        public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags => _DepthOfFieldFlags_IsSet ? (ImageSpaceAdapter.DepthOfFieldFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_DepthOfFieldFlagsLocation, 0x4)) : default;
+        public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags => _DepthOfFieldFlags_IsSet ? (ImageSpaceAdapter.DepthOfFieldFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_DepthOfFieldFlagsLocation, 0x4)) : default(ImageSpaceAdapter.DepthOfFieldFlag);
         #endregion
         #region Counts3
         private int _Counts3Location => _DNAMLocation!.Value.Min + 0xE4;

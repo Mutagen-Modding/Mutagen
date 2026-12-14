@@ -1560,6 +1560,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NpcModification_Registration :
+        IBinaryFactory<NpcModification>,
+        IBinaryOverlayFactory<INpcModificationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => NpcModification.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new NpcModification(formKey, release.ToFallout4Release());
+        NpcModification IBinaryFactory<NpcModification>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcModification.CreateFromBinary(frame, translationParams);
+        INpcModificationGetter IBinaryOverlayFactory<INpcModificationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcModificationBinaryOverlay.NpcModificationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

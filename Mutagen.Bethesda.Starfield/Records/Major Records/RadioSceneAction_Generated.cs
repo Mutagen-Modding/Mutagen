@@ -1303,6 +1303,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class RadioSceneAction_Registration :
+        IBinaryFactory<RadioSceneAction>,
+        IBinaryOverlayFactory<IRadioSceneActionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RadioSceneAction IBinaryFactory<RadioSceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadioSceneAction.CreateFromBinary(frame, translationParams);
+        IRadioSceneActionGetter IBinaryOverlayFactory<IRadioSceneActionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadioSceneActionBinaryOverlay.RadioSceneActionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

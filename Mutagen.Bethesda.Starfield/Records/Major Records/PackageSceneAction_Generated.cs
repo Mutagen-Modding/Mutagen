@@ -929,7 +929,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IASceneActionGetter)lhs, (IASceneActionGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)PackageSceneAction_FieldIndex.Packages) ?? true))
             {
-                if (!lhs.Packages.SequenceEqualNullable(rhs.Packages)) return false;
+                if (!lhs.Packages.SequenceEqual(rhs.Packages, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1127,6 +1127,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PackageSceneAction_Registration :
+        IBinaryFactory<PackageSceneAction>,
+        IBinaryOverlayFactory<IPackageSceneActionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageSceneAction IBinaryFactory<PackageSceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageSceneAction.CreateFromBinary(frame, translationParams);
+        IPackageSceneActionGetter IBinaryOverlayFactory<IPackageSceneActionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageSceneActionBinaryOverlay.PackageSceneActionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1961,6 +1961,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class CombatStyleAdvanced_Registration :
+        IBinaryFactory<CombatStyleAdvanced>,
+        IBinaryOverlayFactory<ICombatStyleAdvancedGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CombatStyleAdvanced IBinaryFactory<CombatStyleAdvanced>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleAdvanced.CreateFromBinary(frame, translationParams);
+        ICombatStyleAdvancedGetter IBinaryOverlayFactory<ICombatStyleAdvancedGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleAdvancedBinaryOverlay.CombatStyleAdvancedFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

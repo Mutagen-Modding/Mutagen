@@ -1130,6 +1130,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class DialogTopicAssociatedQuest_Registration :
+        IBinaryFactory<DialogTopicAssociatedQuest>,
+        IBinaryOverlayFactory<IDialogTopicAssociatedQuestGetter>
+    {
+        DialogTopicAssociatedQuest IBinaryFactory<DialogTopicAssociatedQuest>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogTopicAssociatedQuest.CreateFromBinary(frame, translationParams);
+        IDialogTopicAssociatedQuestGetter IBinaryOverlayFactory<IDialogTopicAssociatedQuestGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogTopicAssociatedQuestBinaryOverlay.DialogTopicAssociatedQuestFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

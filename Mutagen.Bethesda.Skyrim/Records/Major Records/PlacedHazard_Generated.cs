@@ -1463,6 +1463,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PlacedHazard_Registration :
+        IBinaryFactory<PlacedHazard>,
+        IBinaryOverlayFactory<IPlacedHazardGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedHazard.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedHazard(formKey, release.ToSkyrimRelease());
+        PlacedHazard IBinaryFactory<PlacedHazard>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedHazard.CreateFromBinary(frame, translationParams);
+        IPlacedHazardGetter IBinaryOverlayFactory<IPlacedHazardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedHazardBinaryOverlay.PlacedHazardFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

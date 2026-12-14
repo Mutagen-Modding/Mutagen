@@ -1396,6 +1396,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DialogueSceneAction_Registration :
+        IBinaryFactory<DialogueSceneAction>,
+        IBinaryOverlayFactory<IDialogueSceneActionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DialogueSceneAction IBinaryFactory<DialogueSceneAction>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogueSceneAction.CreateFromBinary(frame, translationParams);
+        IDialogueSceneActionGetter IBinaryOverlayFactory<IDialogueSceneActionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogueSceneActionBinaryOverlay.DialogueSceneActionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

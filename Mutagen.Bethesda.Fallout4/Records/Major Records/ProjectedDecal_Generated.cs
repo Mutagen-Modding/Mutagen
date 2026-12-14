@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ProjectedDecal_Registration :
+        IBinaryFactory<ProjectedDecal>,
+        IBinaryOverlayFactory<IProjectedDecalGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ProjectedDecal IBinaryFactory<ProjectedDecal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ProjectedDecal.CreateFromBinary(frame, translationParams);
+        IProjectedDecalGetter IBinaryOverlayFactory<IProjectedDecalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ProjectedDecalBinaryOverlay.ProjectedDecalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

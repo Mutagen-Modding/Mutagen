@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetLineOfSightConditionData_Registration : IBinaryFactory<GetLineOfSightConditionData>
+    {
+        GetLineOfSightConditionData IBinaryFactory<GetLineOfSightConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetLineOfSightConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

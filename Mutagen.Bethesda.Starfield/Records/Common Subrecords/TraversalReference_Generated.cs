@@ -1213,6 +1213,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TraversalReference_Registration :
+        IBinaryFactory<TraversalReference>,
+        IBinaryOverlayFactory<ITraversalReferenceGetter>
+    {
+        TraversalReference IBinaryFactory<TraversalReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TraversalReference.CreateFromBinary(frame, translationParams);
+        ITraversalReferenceGetter IBinaryOverlayFactory<ITraversalReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TraversalReferenceBinaryOverlay.TraversalReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

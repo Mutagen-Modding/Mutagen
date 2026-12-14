@@ -1284,7 +1284,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInts) ?? true))
             {
-                if (!lhs.UnknownInts.SequenceEqualNullable(rhs.UnknownInts)) return false;
+                if (!lhs.UnknownInts.SequenceEqual(rhs.UnknownInts, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt1) ?? true))
             {
@@ -1541,6 +1541,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BlockEditorMetaDataComponent_Registration :
+        IBinaryFactory<BlockEditorMetaDataComponent>,
+        IBinaryOverlayFactory<IBlockEditorMetaDataComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BlockEditorMetaDataComponent IBinaryFactory<BlockEditorMetaDataComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BlockEditorMetaDataComponent.CreateFromBinary(frame, translationParams);
+        IBlockEditorMetaDataComponentGetter IBinaryOverlayFactory<IBlockEditorMetaDataComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BlockEditorMetaDataComponentBinaryOverlay.BlockEditorMetaDataComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -1748,7 +1764,7 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownByte
         private int _UnknownByteLocation => UnknownString1EndingPos;
         private bool _UnknownByte_IsSet => _DAT2Location.HasValue;
-        public Byte UnknownByte => _UnknownByte_IsSet ? _recordData.Span[_UnknownByteLocation] : default;
+        public Byte UnknownByte => _UnknownByte_IsSet ? _recordData.Span[_UnknownByteLocation] : default(Byte);
         #endregion
         #region UnknownString2
         private int _UnknownString2Location => UnknownString1EndingPos + 0x1;

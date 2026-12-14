@@ -1353,7 +1353,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.Nodes) ?? true))
             {
-                if (!lhs.Nodes.SequenceEqualNullable(rhs.Nodes)) return false;
+                if (!lhs.Nodes.SequenceEqual(rhs.Nodes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.Conditions) ?? true))
             {
@@ -1742,6 +1742,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetContentManagerTree_Registration :
+        IBinaryFactory<PlanetContentManagerTree>,
+        IBinaryOverlayFactory<IPlanetContentManagerTreeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerTree.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlanetContentManagerTree(formKey, release.ToStarfieldRelease());
+        PlanetContentManagerTree IBinaryFactory<PlanetContentManagerTree>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetContentManagerTree.CreateFromBinary(frame, translationParams);
+        IPlanetContentManagerTreeGetter IBinaryOverlayFactory<IPlanetContentManagerTreeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetContentManagerTreeBinaryOverlay.PlanetContentManagerTreeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

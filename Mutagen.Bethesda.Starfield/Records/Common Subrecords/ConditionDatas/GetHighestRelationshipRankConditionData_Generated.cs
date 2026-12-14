@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetHighestRelationshipRankConditionData_Registration : IBinaryFactory<GetHighestRelationshipRankConditionData>
+    {
+        GetHighestRelationshipRankConditionData IBinaryFactory<GetHighestRelationshipRankConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHighestRelationshipRankConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

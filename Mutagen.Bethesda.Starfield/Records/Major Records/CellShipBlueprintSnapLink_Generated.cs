@@ -1109,6 +1109,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class CellShipBlueprintSnapLink_Registration :
+        IBinaryFactory<CellShipBlueprintSnapLink>,
+        IBinaryOverlayFactory<ICellShipBlueprintSnapLinkGetter>
+    {
+        CellShipBlueprintSnapLink IBinaryFactory<CellShipBlueprintSnapLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellShipBlueprintSnapLink.CreateFromBinary(frame, translationParams);
+        ICellShipBlueprintSnapLinkGetter IBinaryOverlayFactory<ICellShipBlueprintSnapLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellShipBlueprintSnapLinkBinaryOverlay.CellShipBlueprintSnapLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

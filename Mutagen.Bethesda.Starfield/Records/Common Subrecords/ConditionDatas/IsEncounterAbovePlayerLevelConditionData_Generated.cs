@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsEncounterAbovePlayerLevelConditionData_Registration : IBinaryFactory<IsEncounterAbovePlayerLevelConditionData>
+    {
+        IsEncounterAbovePlayerLevelConditionData IBinaryFactory<IsEncounterAbovePlayerLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsEncounterAbovePlayerLevelConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

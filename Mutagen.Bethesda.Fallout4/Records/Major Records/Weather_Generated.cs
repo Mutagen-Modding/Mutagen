@@ -8,10 +8,13 @@
 using Loqui;
 using Loqui.Interfaces;
 using Loqui.Internal;
+using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Fallout4;
+using Mutagen.Bethesda.Fallout4.Assets;
 using Mutagen.Bethesda.Fallout4.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -58,15 +61,15 @@ namespace Mutagen.Bethesda.Fallout4
 
         #region CloudTextures
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private String?[] _CloudTextures = new String?[29];
-        public String?[] CloudTextures
+        private IAssetLink<Fallout4TextureAssetType>?[] _CloudTextures = new IAssetLink<Fallout4TextureAssetType>?[29];
+        public IAssetLink<Fallout4TextureAssetType>?[] CloudTextures
         {
             get => this._CloudTextures;
             init => this._CloudTextures = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<String?> IWeatherGetter.CloudTextures => _CloudTextures;
+        IReadOnlyList<IAssetLinkGetter<Fallout4TextureAssetType>?> IWeatherGetter.CloudTextures => _CloudTextures;
         #endregion
 
         #endregion
@@ -262,7 +265,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceDayNearHeightMid
         public static readonly Single FogDistanceDayNearHeightMidDefault = 0f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceDayNearHeightMid;
+        private Single _FogDistanceDayNearHeightMid = FogDistanceDayNearHeightMidDefault;
         public Single FogDistanceDayNearHeightMid
         {
             get => this._FogDistanceDayNearHeightMid;
@@ -276,7 +279,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceDayNearHeightRange
         public static readonly Single FogDistanceDayNearHeightRangeDefault = 10000f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceDayNearHeightRange;
+        private Single _FogDistanceDayNearHeightRange = FogDistanceDayNearHeightRangeDefault;
         public Single FogDistanceDayNearHeightRange
         {
             get => this._FogDistanceDayNearHeightRange;
@@ -290,7 +293,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceNightNearHeightMid
         public static readonly Single FogDistanceNightNearHeightMidDefault = 0f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceNightNearHeightMid;
+        private Single _FogDistanceNightNearHeightMid = FogDistanceNightNearHeightMidDefault;
         public Single FogDistanceNightNearHeightMid
         {
             get => this._FogDistanceNightNearHeightMid;
@@ -304,7 +307,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceNightNearHeightRange
         public static readonly Single FogDistanceNightNearHeightRangeDefault = 10000f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceNightNearHeightRange;
+        private Single _FogDistanceNightNearHeightRange = FogDistanceNightNearHeightRangeDefault;
         public Single FogDistanceNightNearHeightRange
         {
             get => this._FogDistanceNightNearHeightRange;
@@ -318,7 +321,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceDayHighDensityScale
         public static readonly Single FogDistanceDayHighDensityScaleDefault = 1f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceDayHighDensityScale;
+        private Single _FogDistanceDayHighDensityScale = FogDistanceDayHighDensityScaleDefault;
         public Single FogDistanceDayHighDensityScale
         {
             get => this._FogDistanceDayHighDensityScale;
@@ -332,7 +335,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceNightHighDensityScale
         public static readonly Single FogDistanceNightHighDensityScaleDefault = 1f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceNightHighDensityScale;
+        private Single _FogDistanceNightHighDensityScale = FogDistanceNightHighDensityScaleDefault;
         public Single FogDistanceNightHighDensityScale
         {
             get => this._FogDistanceNightHighDensityScale;
@@ -346,7 +349,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceDayFarHeightMid
         public static readonly Single FogDistanceDayFarHeightMidDefault = 0f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceDayFarHeightMid;
+        private Single _FogDistanceDayFarHeightMid = FogDistanceDayFarHeightMidDefault;
         public Single FogDistanceDayFarHeightMid
         {
             get => this._FogDistanceDayFarHeightMid;
@@ -361,7 +364,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceDayFarHeightRange
         public static readonly Single FogDistanceDayFarHeightRangeDefault = 10000f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceDayFarHeightRange;
+        private Single _FogDistanceDayFarHeightRange = FogDistanceDayFarHeightRangeDefault;
         public Single FogDistanceDayFarHeightRange
         {
             get => this._FogDistanceDayFarHeightRange;
@@ -376,7 +379,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceNightFarHeightMid
         public static readonly Single FogDistanceNightFarHeightMidDefault = 0f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceNightFarHeightMid;
+        private Single _FogDistanceNightFarHeightMid = FogDistanceNightFarHeightMidDefault;
         public Single FogDistanceNightFarHeightMid
         {
             get => this._FogDistanceNightFarHeightMid;
@@ -391,7 +394,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceNightFarHeightRange
         public static readonly Single FogDistanceNightFarHeightRangeDefault = 10000f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogDistanceNightFarHeightRange;
+        private Single _FogDistanceNightFarHeightRange = FogDistanceNightFarHeightRangeDefault;
         public Single FogDistanceNightFarHeightRange
         {
             get => this._FogDistanceNightFarHeightRange;
@@ -3886,6 +3889,10 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => WeatherCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
+        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => WeatherSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
+        public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => WeatherSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
+        public override void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping) => WeatherSetterCommon.Instance.RemapAssetLinks(this, mapping, null, AssetLinkQuery.Listed);
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -3965,12 +3972,13 @@ namespace Mutagen.Bethesda.Fallout4
 
     #region Interface
     public partial interface IWeather :
+        IAssetLinkContainer,
         IFallout4MajorRecordInternal,
         IFormLinkContainer,
         ILoquiObjectSetter<IWeatherInternal>,
         IWeatherGetter
     {
-        new String?[] CloudTextures { get; }
+        new IAssetLink<Fallout4TextureAssetType>?[] CloudTextures { get; }
         new MemorySlice<Byte>? LNAM { get; set; }
         new IFormLinkNullable<IShaderParticleGeometryGetter> Precipitation { get; set; }
         new IFormLink<IVisualEffectGetter> VisualEffect { get; set; }
@@ -4064,13 +4072,14 @@ namespace Mutagen.Bethesda.Fallout4
     [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Fallout4.Internals.RecordTypeInts.WTHR)]
     public partial interface IWeatherGetter :
         IFallout4MajorRecordGetter,
+        IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
         ILoquiObject<IWeatherGetter>,
         IMapsToGetter<IWeatherGetter>
     {
         static new ILoquiRegistration StaticRegistration => Weather_Registration.Instance;
-        ReadOnlyMemorySlice<String?> CloudTextures { get; }
+        IReadOnlyList<IAssetLinkGetter<Fallout4TextureAssetType>?> CloudTextures { get; }
         ReadOnlyMemorySlice<Byte>? LNAM { get; }
         IFormLinkNullableGetter<IShaderParticleGeometryGetter> Precipitation { get; }
         IFormLinkGetter<IVisualEffectGetter> VisualEffect { get; }
@@ -4642,6 +4651,37 @@ namespace Mutagen.Bethesda.Fallout4
             obj.Magic?.RemapLinks(mapping);
         }
         
+        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IWeather obj, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CloudTextures.WhereNotNull())
+            {
+                yield return item;
+            }
+            if (obj.Aurora is {} AuroraItems)
+            {
+                foreach (var item in AuroraItems.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            yield break;
+        }
+        
+        public void RemapAssetLinks(
+            IWeather obj,
+            IReadOnlyDictionary<IAssetLinkGetter, string> mapping,
+            IAssetLinkCache? linkCache,
+            AssetLinkQuery queryCategories)
+        {
+            base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
+            obj.CloudTextures.ForEach(x => x?.Relink(mapping));
+            obj.Aurora?.RemapAssetLinks(mapping, queryCategories, linkCache);
+        }
+        
         #endregion
         
         #region Binary Translation
@@ -4707,10 +4747,9 @@ namespace Mutagen.Bethesda.Fallout4
             Weather.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.CloudTextures = EqualsMaskHelper.SpanEqualsHelper<String?>(
-                item.CloudTextures,
+            ret.CloudTextures = item.CloudTextures.CollectionEqualsHelper(
                 rhs.CloudTextures,
-                (l, r) => string.Equals(l, r),
+                (l, r) => object.Equals(l, r),
                 include);
             ret.LNAM = MemorySliceExt.SequenceEqual(item.LNAM, rhs.LNAM);
             ret.Precipitation = item.Precipitation.Equals(rhs.Precipitation);
@@ -5310,7 +5349,7 @@ namespace Mutagen.Bethesda.Fallout4
             if (!base.Equals((IFallout4MajorRecordGetter)lhs, (IFallout4MajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.CloudTextures) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual<String>(lhs.CloudTextures.Span!, rhs.CloudTextures.Span!)) return false;
+                if (!lhs.CloudTextures.SequenceEqual(rhs.CloudTextures, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.LNAM) ?? true))
             {
@@ -5635,7 +5674,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyStatics) ?? true))
             {
-                if (!lhs.SkyStatics.SequenceEqualNullable(rhs.SkyStatics)) return false;
+                if (!lhs.SkyStatics.SequenceEqual(rhs.SkyStatics, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.ImageSpaceSunrise) ?? true))
             {
@@ -5941,6 +5980,29 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IWeatherGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            if (queryCategories.HasFlag(AssetLinkQuery.Listed))
+            {
+                foreach (var item in obj.CloudTextures.WhereNotNull())
+                {
+                    yield return item;
+                }
+            }
+            if (obj.Aurora is {} AuroraItems)
+            {
+                foreach (var item in AuroraItems.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            yield break;
+        }
+        
         #region Duplicate
         public Weather Duplicate(
             IWeatherGetter item,
@@ -6036,7 +6098,7 @@ namespace Mutagen.Bethesda.Fallout4
                 deepCopy: deepCopy);
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.CloudTextures) ?? true))
             {
-                rhs.CloudTextures.Span.CopyTo(item.CloudTextures.AsSpan());
+                item.CloudTextures.SetTo(rhs.CloudTextures.Select(x => x?.AsSetter()));
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.LNAM) ?? true))
             {
@@ -6999,6 +7061,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Weather_Registration :
+        IBinaryFactory<Weather>,
+        IBinaryOverlayFactory<IWeatherGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToFallout4Release());
+        Weather IBinaryFactory<Weather>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Weather.CreateFromBinary(frame, translationParams);
+        IWeatherGetter IBinaryOverlayFactory<IWeatherGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherBinaryOverlay.WeatherFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -7988,6 +8070,7 @@ namespace Mutagen.Bethesda.Fallout4
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => WeatherCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => WeatherCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => WeatherBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -8215,52 +8298,52 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceDayNearHeightMid
         private int _FogDistanceDayNearHeightMidLocation => _FNAMLocation!.Value.Min + 0x20;
         private bool _FogDistanceDayNearHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
-        public Single FogDistanceDayNearHeightMid => _FogDistanceDayNearHeightMid_IsSet ? _recordData.Slice(_FogDistanceDayNearHeightMidLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayNearHeightMid => _FogDistanceDayNearHeightMid_IsSet ? _recordData.Slice(_FogDistanceDayNearHeightMidLocation, 4).Float() : Weather.FogDistanceDayNearHeightMidDefault;
         #endregion
         #region FogDistanceDayNearHeightRange
         private int _FogDistanceDayNearHeightRangeLocation => _FNAMLocation!.Value.Min + 0x24;
         private bool _FogDistanceDayNearHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
-        public Single FogDistanceDayNearHeightRange => _FogDistanceDayNearHeightRange_IsSet ? _recordData.Slice(_FogDistanceDayNearHeightRangeLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayNearHeightRange => _FogDistanceDayNearHeightRange_IsSet ? _recordData.Slice(_FogDistanceDayNearHeightRangeLocation, 4).Float() : Weather.FogDistanceDayNearHeightRangeDefault;
         #endregion
         #region FogDistanceNightNearHeightMid
         private int _FogDistanceNightNearHeightMidLocation => _FNAMLocation!.Value.Min + 0x28;
         private bool _FogDistanceNightNearHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
-        public Single FogDistanceNightNearHeightMid => _FogDistanceNightNearHeightMid_IsSet ? _recordData.Slice(_FogDistanceNightNearHeightMidLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightNearHeightMid => _FogDistanceNightNearHeightMid_IsSet ? _recordData.Slice(_FogDistanceNightNearHeightMidLocation, 4).Float() : Weather.FogDistanceNightNearHeightMidDefault;
         #endregion
         #region FogDistanceNightNearHeightRange
         private int _FogDistanceNightNearHeightRangeLocation => _FNAMLocation!.Value.Min + 0x2C;
         private bool _FogDistanceNightNearHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
-        public Single FogDistanceNightNearHeightRange => _FogDistanceNightNearHeightRange_IsSet ? _recordData.Slice(_FogDistanceNightNearHeightRangeLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightNearHeightRange => _FogDistanceNightNearHeightRange_IsSet ? _recordData.Slice(_FogDistanceNightNearHeightRangeLocation, 4).Float() : Weather.FogDistanceNightNearHeightRangeDefault;
         #endregion
         #region FogDistanceDayHighDensityScale
         private int _FogDistanceDayHighDensityScaleLocation => _FNAMLocation!.Value.Min + 0x30;
         private bool _FogDistanceDayHighDensityScale_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
-        public Single FogDistanceDayHighDensityScale => _FogDistanceDayHighDensityScale_IsSet ? _recordData.Slice(_FogDistanceDayHighDensityScaleLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayHighDensityScale => _FogDistanceDayHighDensityScale_IsSet ? _recordData.Slice(_FogDistanceDayHighDensityScaleLocation, 4).Float() : Weather.FogDistanceDayHighDensityScaleDefault;
         #endregion
         #region FogDistanceNightHighDensityScale
         private int _FogDistanceNightHighDensityScaleLocation => _FNAMLocation!.Value.Min + 0x34;
         private bool _FogDistanceNightHighDensityScale_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
-        public Single FogDistanceNightHighDensityScale => _FogDistanceNightHighDensityScale_IsSet ? _recordData.Slice(_FogDistanceNightHighDensityScaleLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightHighDensityScale => _FogDistanceNightHighDensityScale_IsSet ? _recordData.Slice(_FogDistanceNightHighDensityScaleLocation, 4).Float() : Weather.FogDistanceNightHighDensityScaleDefault;
         #endregion
         #region FogDistanceDayFarHeightMid
         private int _FogDistanceDayFarHeightMidLocation => _FNAMLocation!.Value.Min + 0x38;
         private bool _FogDistanceDayFarHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
-        public Single FogDistanceDayFarHeightMid => _FogDistanceDayFarHeightMid_IsSet ? _recordData.Slice(_FogDistanceDayFarHeightMidLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayFarHeightMid => _FogDistanceDayFarHeightMid_IsSet ? _recordData.Slice(_FogDistanceDayFarHeightMidLocation, 4).Float() : Weather.FogDistanceDayFarHeightMidDefault;
         #endregion
         #region FogDistanceDayFarHeightRange
         private int _FogDistanceDayFarHeightRangeLocation => _FNAMLocation!.Value.Min + 0x3C;
         private bool _FogDistanceDayFarHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
-        public Single FogDistanceDayFarHeightRange => _FogDistanceDayFarHeightRange_IsSet ? _recordData.Slice(_FogDistanceDayFarHeightRangeLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayFarHeightRange => _FogDistanceDayFarHeightRange_IsSet ? _recordData.Slice(_FogDistanceDayFarHeightRangeLocation, 4).Float() : Weather.FogDistanceDayFarHeightRangeDefault;
         #endregion
         #region FogDistanceNightFarHeightMid
         private int _FogDistanceNightFarHeightMidLocation => _FNAMLocation!.Value.Min + 0x40;
         private bool _FogDistanceNightFarHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
-        public Single FogDistanceNightFarHeightMid => _FogDistanceNightFarHeightMid_IsSet ? _recordData.Slice(_FogDistanceNightFarHeightMidLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightFarHeightMid => _FogDistanceNightFarHeightMid_IsSet ? _recordData.Slice(_FogDistanceNightFarHeightMidLocation, 4).Float() : Weather.FogDistanceNightFarHeightMidDefault;
         #endregion
         #region FogDistanceNightFarHeightRange
         private int _FogDistanceNightFarHeightRangeLocation => _FNAMLocation!.Value.Min + 0x44;
         private bool _FogDistanceNightFarHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
-        public Single FogDistanceNightFarHeightRange => _FogDistanceNightFarHeightRange_IsSet ? _recordData.Slice(_FogDistanceNightFarHeightRangeLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightFarHeightRange => _FogDistanceNightFarHeightRange_IsSet ? _recordData.Slice(_FogDistanceNightFarHeightRangeLocation, 4).Float() : Weather.FogDistanceNightFarHeightRangeDefault;
         #endregion
         private RangeInt32? _DATALocation;
         public Weather.DATADataType DATADataTypeState { get; private set; }
@@ -8317,7 +8400,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;
         private bool _Flags_IsSet => _DATALocation.HasValue;
-        public Weather.Flag Flags => _Flags_IsSet ? (Weather.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default;
+        public Weather.Flag Flags => _Flags_IsSet ? (Weather.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Weather.Flag);
         #endregion
         #region LightningColor
         private int _LightningColorLocation => _DATALocation!.Value.Min + 0xC;

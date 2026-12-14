@@ -1001,6 +1001,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FacialExpressionMorph_Registration :
+        IBinaryFactory<FacialExpressionMorph>,
+        IBinaryOverlayFactory<IFacialExpressionMorphGetter>
+    {
+        FacialExpressionMorph IBinaryFactory<FacialExpressionMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FacialExpressionMorph.CreateFromBinary(frame, translationParams);
+        IFacialExpressionMorphGetter IBinaryOverlayFactory<IFacialExpressionMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FacialExpressionMorphBinaryOverlay.FacialExpressionMorphFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1,7 +1,6 @@
 ﻿using Loqui;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
-using Noggog;
 
 namespace Mutagen.Bethesda.Plugins;
 
@@ -28,25 +27,14 @@ public static class Warmup
             
             List<IProtocolRegistration> protocols = new()
             {
-                new ProtocolDefinition_Bethesda()
+                new ProtocolDefinition_Bethesda(),
+                new ProtocolDefinition_Pex()
             };
 
-            foreach (var category in Enums<GameCategory>.Values)
+            foreach (var module in GameRuntime.Modules)
             {
-                try
-                {
-                    var assemblyName = $"Mutagen.Bethesda.{category}";
-                    var obj = Activator.CreateInstance(
-                        assemblyName,
-                        $"Loqui.ProtocolDefinition_{category}");
-                    var regis = obj?.Unwrap() as IProtocolRegistration;
-                    if (regis == null) continue;
-                    protocols.Add(regis);
-                    _registrations.Add(category);
-                }
-                catch
-                {
-                }
+                protocols.Add(module.Protocol);
+                _registrations.Add(module.Category);
             }
             
             Initialization.SpinUp(protocols.ToArray());

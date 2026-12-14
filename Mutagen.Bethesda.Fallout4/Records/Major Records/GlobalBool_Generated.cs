@@ -1365,6 +1365,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class GlobalBool_Registration :
+        IBinaryFactory<GlobalBool>,
+        IBinaryOverlayFactory<IGlobalBoolGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GlobalBool.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GlobalBool(formKey, release.ToFallout4Release());
+        GlobalBool IBinaryFactory<GlobalBool>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GlobalBool.CreateFromBinary(frame, translationParams);
+        IGlobalBoolGetter IBinaryOverlayFactory<IGlobalBoolGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GlobalBoolBinaryOverlay.GlobalBoolFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

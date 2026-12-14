@@ -896,6 +896,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MagicTargetFormComponent_Registration :
+        IBinaryFactory<MagicTargetFormComponent>,
+        IBinaryOverlayFactory<IMagicTargetFormComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        MagicTargetFormComponent IBinaryFactory<MagicTargetFormComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicTargetFormComponent.CreateFromBinary(frame, translationParams);
+        IMagicTargetFormComponentGetter IBinaryOverlayFactory<IMagicTargetFormComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MagicTargetFormComponentBinaryOverlay.MagicTargetFormComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

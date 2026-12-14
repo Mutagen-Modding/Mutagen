@@ -1047,6 +1047,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ObjectWindowFilterComponent_Registration :
+        IBinaryFactory<ObjectWindowFilterComponent>,
+        IBinaryOverlayFactory<IObjectWindowFilterComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ObjectWindowFilterComponent IBinaryFactory<ObjectWindowFilterComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectWindowFilterComponent.CreateFromBinary(frame, translationParams);
+        IObjectWindowFilterComponentGetter IBinaryOverlayFactory<IObjectWindowFilterComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectWindowFilterComponentBinaryOverlay.ObjectWindowFilterComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

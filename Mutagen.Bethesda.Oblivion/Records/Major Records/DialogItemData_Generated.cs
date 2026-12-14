@@ -1052,6 +1052,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class DialogItemData_Registration :
+        IBinaryFactory<DialogItemData>,
+        IBinaryOverlayFactory<IDialogItemDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DialogItemData IBinaryFactory<DialogItemData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogItemData.CreateFromBinary(frame, translationParams);
+        IDialogItemDataGetter IBinaryOverlayFactory<IDialogItemDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogItemDataBinaryOverlay.DialogItemDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {
@@ -1192,7 +1208,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public DialogItemData.VersioningBreaks Versioning { get; private set; }
         public DialogType DialogType => (DialogType)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
-        public DialogItem.Flag Flags => _structData.Span.Length <= 0x2 ? default : (DialogItem.Flag)_structData.Span.Slice(0x2, 0x1)[0];
+        public DialogItem.Flag Flags => _structData.Span.Length <= 0x2 ? default(DialogItem.Flag) : (DialogItem.Flag)_structData.Span.Slice(0x2, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -1169,6 +1169,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LocationCellStaticReference_Registration :
+        IBinaryFactory<LocationCellStaticReference>,
+        IBinaryOverlayFactory<ILocationCellStaticReferenceGetter>
+    {
+        LocationCellStaticReference IBinaryFactory<LocationCellStaticReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LocationCellStaticReference.CreateFromBinary(frame, translationParams);
+        ILocationCellStaticReferenceGetter IBinaryOverlayFactory<ILocationCellStaticReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LocationCellStaticReferenceBinaryOverlay.LocationCellStaticReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

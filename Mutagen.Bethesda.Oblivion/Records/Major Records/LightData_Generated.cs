@@ -1365,6 +1365,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class LightData_Registration :
+        IBinaryFactory<LightData>,
+        IBinaryOverlayFactory<ILightDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LightData IBinaryFactory<LightData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightData.CreateFromBinary(frame, translationParams);
+        ILightDataGetter IBinaryOverlayFactory<ILightDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightDataBinaryOverlay.LightDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {
@@ -1525,8 +1541,8 @@ namespace Mutagen.Bethesda.Oblivion
         public Light.LightFlag Flags => (Light.LightFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
         public Single FalloffExponent => _structData.Slice(0x10, 0x4).Float();
         public Single FOV => _structData.Slice(0x14, 0x4).Float();
-        public UInt32 Value => _structData.Length <= 0x18 ? default : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x18, 0x4));
-        public Single Weight => _structData.Length <= 0x1C ? default : _structData.Slice(0x1C, 0x4).Float();
+        public UInt32 Value => _structData.Length <= 0x18 ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x18, 0x4));
+        public Single Weight => _structData.Length <= 0x1C ? default(Single) : _structData.Slice(0x1C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

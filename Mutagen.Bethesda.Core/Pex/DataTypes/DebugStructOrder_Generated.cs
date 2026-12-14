@@ -870,7 +870,7 @@ namespace Mutagen.Bethesda.Pex
             }
             if ((equalsMask?.GetShouldTranslate((int)DebugStructOrder_FieldIndex.Names) ?? true))
             {
-                if (!lhs.Names.SequenceEqualNullable(rhs.Names)) return false;
+                if (!lhs.Names.SequenceEqual(rhs.Names, (l, r) => string.Equals(l, r))) return false;
             }
             return true;
         }

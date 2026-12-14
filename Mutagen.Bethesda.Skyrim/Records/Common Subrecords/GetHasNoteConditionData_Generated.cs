@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetHasNoteConditionData_Registration : IBinaryFactory<GetHasNoteConditionData>
+    {
+        GetHasNoteConditionData IBinaryFactory<GetHasNoteConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHasNoteConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

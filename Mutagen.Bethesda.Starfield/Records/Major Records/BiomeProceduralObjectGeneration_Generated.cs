@@ -1257,6 +1257,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeProceduralObjectGeneration_Registration :
+        IBinaryFactory<BiomeProceduralObjectGeneration>,
+        IBinaryOverlayFactory<IBiomeProceduralObjectGenerationGetter>
+    {
+        BiomeProceduralObjectGeneration IBinaryFactory<BiomeProceduralObjectGeneration>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeProceduralObjectGeneration.CreateFromBinary(frame, translationParams);
+        IBiomeProceduralObjectGenerationGetter IBinaryOverlayFactory<IBiomeProceduralObjectGenerationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeProceduralObjectGenerationBinaryOverlay.BiomeProceduralObjectGenerationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

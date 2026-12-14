@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class MusicTrackLoopData_Registration :
+        IBinaryFactory<MusicTrackLoopData>,
+        IBinaryOverlayFactory<IMusicTrackLoopDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        MusicTrackLoopData IBinaryFactory<MusicTrackLoopData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicTrackLoopData.CreateFromBinary(frame, translationParams);
+        IMusicTrackLoopDataGetter IBinaryOverlayFactory<IMusicTrackLoopDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MusicTrackLoopDataBinaryOverlay.MusicTrackLoopDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPlayerControlsDisabledConditionData_Registration : IBinaryFactory<GetPlayerControlsDisabledConditionData>
+    {
+        GetPlayerControlsDisabledConditionData IBinaryFactory<GetPlayerControlsDisabledConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerControlsDisabledConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

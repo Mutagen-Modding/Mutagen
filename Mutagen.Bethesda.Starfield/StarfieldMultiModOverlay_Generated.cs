@@ -783,8 +783,8 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     IBinaryModdedWriteBuilderTargetChoice IModGetter.BeginWrite =>
         new BinaryModdedWriteBuilderTargetChoice<IStarfieldModGetter>(this, StarfieldMod.StarfieldWriteBuilderInstantiator.Instance);
 
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
-        => StarfieldModCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => StarfieldModCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
 
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
         => StarfieldModCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
@@ -1159,12 +1159,12 @@ internal class MergedGroup<TGetter> : IStarfieldGroupGetter<TGetter>, IReadOnlyC
     public ILoquiRegistration ContainedRecordRegistration => _sourceGroups.First().ContainedRecordRegistration;
     public Type ContainedRecordType => typeof(TGetter);
 
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
     {
         foreach (var record in EnumerateMajorRecords())
         {
             if (record is not IAssetLinkContainerGetter assetContainer) continue;
-            foreach (var link in assetContainer.EnumerateAssetLinks(queryCategories, linkCache, assetType))
+            foreach (var link in assetContainer.EnumerateAssetLinks(queryCategories, linkCache, assetType, iterateNestedRecords))
             {
                 yield return link;
             }
@@ -1357,8 +1357,8 @@ internal class MergedListGroup : IStarfieldListGroupGetter<ICellBlockGetter>
     public object? CommonSetterInstance(Type type) => GenericCommonInstanceGetter.Get(StarfieldListGroupSetterCommon<ICellBlock>.Instance, typeof(ICellBlockGetter), type);
     public object CommonSetterTranslationInstance() => StarfieldListGroupSetterTranslationCommon.Instance;
 
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
-        => StarfieldListGroupCommon<ICellBlockGetter>.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => StarfieldListGroupCommon<ICellBlockGetter>.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
 
     object IBinaryItem.BinaryWriteTranslator => StarfieldListGroupBinaryWriteTranslation.Instance;
     void IBinaryItem.WriteToBinary(MutagenWriter writer, TypedWriteParams translationParams)
@@ -1390,7 +1390,33 @@ internal class MergedCellBlock : ICellBlockGetter
     {
         _blockNumber = blockNumber;
         _sourceBlocks = sourceBlocks;
-        _mergedSubBlocks = new Lazy<List<ICellSubBlockGetter>>(() => _sourceBlocks.SelectMany(b => b.SubBlocks).ToList());
+        _mergedSubBlocks = new Lazy<List<ICellSubBlockGetter>>(MergeSubBlocks);
+    }
+
+    private List<ICellSubBlockGetter> MergeSubBlocks()
+    {
+        var subBlocksByNumber = new Dictionary<int, List<ICellSubBlockGetter>>();
+        var order = new List<int>();
+        foreach (var block in _sourceBlocks)
+        {
+            foreach (var subBlock in block.SubBlocks)
+            {
+                if (!subBlocksByNumber.TryGetValue(subBlock.BlockNumber, out var list))
+                {
+                    list = new List<ICellSubBlockGetter>();
+                    subBlocksByNumber[subBlock.BlockNumber] = list;
+                    order.Add(subBlock.BlockNumber);
+                }
+                list.Add(subBlock);
+            }
+        }
+        var result = new List<ICellSubBlockGetter>(order.Count);
+        foreach (var number in order)
+        {
+            var subBlocks = subBlocksByNumber[number];
+            result.Add(subBlocks.Count == 1 ? subBlocks[0] : new MergedCellSubBlock(number, subBlocks));
+        }
+        return result;
     }
 
     public int BlockNumber => _blockNumber;
@@ -1411,8 +1437,8 @@ internal class MergedCellBlock : ICellBlockGetter
     void IBinaryItem.WriteToBinary(MutagenWriter writer, TypedWriteParams translationParams)
         => CellBlockBinaryWriteTranslation.Instance.Write(writer: writer, item: this, translationParams: translationParams);
 
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
-        => CellBlockCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => CellBlockCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
 
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
         => CellBlockCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
@@ -1425,6 +1451,81 @@ internal class MergedCellBlock : ICellBlockGetter
 
     public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords(Type type, bool throwIfUnknown = true)
         => CellBlockCommon.Instance.EnumerateMajorRecords(this, type, throwIfUnknown);
+}
+
+/// <summary>
+/// Merged cell sub-block that combines multiple sub-blocks with the same BlockNumber, deduplicating cells by FormKey.
+/// </summary>
+internal class MergedCellSubBlock : ICellSubBlockGetter
+{
+    private readonly int _blockNumber;
+    private readonly List<ICellSubBlockGetter> _sourceSubBlocks;
+    private readonly Lazy<IReadOnlyList<ICellGetter>> _mergedCells;
+
+    public MergedCellSubBlock(int blockNumber, List<ICellSubBlockGetter> sourceSubBlocks)
+    {
+        _blockNumber = blockNumber;
+        _sourceSubBlocks = sourceSubBlocks;
+        _mergedCells = new Lazy<IReadOnlyList<ICellGetter>>(MergeCells);
+    }
+
+    public int BlockNumber => _blockNumber;
+    public GroupTypeEnum GroupType => _sourceSubBlocks[^1].GroupType;
+    public int LastModified => _sourceSubBlocks.Max(sb => sb.LastModified);
+    public int Unknown => 0;
+
+    private IReadOnlyList<ICellGetter> MergeCells()
+    {
+        var cellsByFormKey = new Dictionary<FormKey, List<ICellGetter>>();
+        var order = new List<FormKey>();
+        foreach (var subBlock in _sourceSubBlocks)
+        {
+            foreach (var cell in subBlock.Cells)
+            {
+                if (!cellsByFormKey.TryGetValue(cell.FormKey, out var list))
+                {
+                    list = new List<ICellGetter>();
+                    cellsByFormKey[cell.FormKey] = list;
+                    order.Add(cell.FormKey);
+                }
+                list.Add(cell);
+            }
+        }
+        var result = new List<ICellGetter>(order.Count);
+        foreach (var formKey in order)
+        {
+            var cells = cellsByFormKey[formKey];
+            result.Add(cells.Count == 1 ? cells[0] : new MergedWorldspaceCell(cells));
+        }
+        return result;
+    }
+
+    public IReadOnlyList<ICellGetter> Cells => _mergedCells.Value;
+
+    ILoquiRegistration ILoquiObject.Registration => null!;
+    public void Print(StructuredStringBuilder sb, string? name) => CellSubBlockCommon.Instance.Print(this, sb, name);
+    public object CommonInstance() => CellSubBlockCommon.Instance;
+    public object? CommonSetterInstance() => null;
+    public object CommonSetterTranslationInstance() => CellSubBlockSetterTranslationCommon.Instance;
+
+    object IBinaryItem.BinaryWriteTranslator => CellSubBlockBinaryWriteTranslation.Instance;
+    void IBinaryItem.WriteToBinary(MutagenWriter writer, TypedWriteParams translationParams)
+        => CellSubBlockBinaryWriteTranslation.Instance.Write(writer: writer, item: this, translationParams: translationParams);
+
+    public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
+        => CellSubBlockCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => CellSubBlockCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
+
+    public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords()
+        => CellSubBlockCommon.Instance.EnumerateMajorRecords(this);
+
+    public IEnumerable<T> EnumerateMajorRecords<T>(bool throwIfUnknown = true) where T : class, IMajorRecordQueryableGetter
+        => CellSubBlockCommon.Instance.EnumerateMajorRecords(this, typeof(T), throwIfUnknown).Select(m => (T)m);
+
+    public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords(Type type, bool throwIfUnknown = true)
+        => CellSubBlockCommon.Instance.EnumerateMajorRecords(this, type, throwIfUnknown);
 }
 
 /// <summary>
@@ -1547,8 +1648,8 @@ internal class MergedWorldspace : IWorldspaceGetter
 
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
         => WorldspaceCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
-        => WorldspaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => WorldspaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
 
     public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords()
         => WorldspaceCommon.Instance.EnumerateMajorRecords(this);
@@ -1614,8 +1715,8 @@ internal class MergedWorldspaceBlock : IWorldspaceBlockGetter
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
         => WorldspaceBlockCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
 
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
-        => WorldspaceBlockCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => WorldspaceBlockCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
 
     public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords()
         => WorldspaceBlockCommon.Instance.EnumerateMajorRecords(this);
@@ -1680,8 +1781,8 @@ internal class MergedWorldspaceSubBlock : IWorldspaceSubBlockGetter
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
         => WorldspaceSubBlockCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
 
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
-        => WorldspaceSubBlockCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => WorldspaceSubBlockCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
 
     public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords()
         => WorldspaceSubBlockCommon.Instance.EnumerateMajorRecords(this);
@@ -1782,8 +1883,8 @@ internal class MergedWorldspaceCell : ICellGetter
 
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
         => CellCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null)
-        => CellCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType);
+    public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories = AssetLinkQuery.Listed, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true)
+        => CellCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
 
     public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords()
         => CellCommon.Instance.EnumerateMajorRecords(this);

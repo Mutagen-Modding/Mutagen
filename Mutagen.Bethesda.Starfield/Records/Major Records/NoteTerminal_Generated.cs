@@ -971,6 +971,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NoteTerminal_Registration :
+        IBinaryFactory<NoteTerminal>,
+        IBinaryOverlayFactory<INoteTerminalGetter>
+    {
+        NoteTerminal IBinaryFactory<NoteTerminal>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NoteTerminal.CreateFromBinary(frame, translationParams);
+        INoteTerminalGetter IBinaryOverlayFactory<INoteTerminalGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteTerminalBinaryOverlay.NoteTerminalFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1958,6 +1958,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Climate_Registration :
+        IBinaryFactory<Climate>,
+        IBinaryOverlayFactory<IClimateGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Climate.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Climate(formKey, release.ToStarfieldRelease());
+        Climate IBinaryFactory<Climate>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Climate.CreateFromBinary(frame, translationParams);
+        IClimateGetter IBinaryOverlayFactory<IClimateGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClimateBinaryOverlay.ClimateFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -2302,7 +2322,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Volatility
         private int _VolatilityLocation => _TNAMLocation!.Value.Min + 0x4;
         private bool _Volatility_IsSet => _TNAMLocation.HasValue;
-        public Byte Volatility => _Volatility_IsSet ? _recordData.Span[_VolatilityLocation] : default;
+        public Byte Volatility => _Volatility_IsSet ? _recordData.Span[_VolatilityLocation] : default(Byte);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

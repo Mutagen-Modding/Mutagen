@@ -1502,6 +1502,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class GrassData_Registration :
+        IBinaryFactory<GrassData>,
+        IBinaryOverlayFactory<IGrassDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        GrassData IBinaryFactory<GrassData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GrassData.CreateFromBinary(frame, translationParams);
+        IGrassDataGetter IBinaryOverlayFactory<IGrassDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GrassDataBinaryOverlay.GrassDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

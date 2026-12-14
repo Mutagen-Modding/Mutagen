@@ -1339,11 +1339,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)RaceData_FieldIndex.Height) ?? true))
             {
-                if (!Equals(lhs.Height, rhs.Height)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RaceData_FieldIndex.Weight) ?? true))
             {
-                if (!Equals(lhs.Weight, rhs.Weight)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Weight, rhs.Weight, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RaceData_FieldIndex.Flags) ?? true))
             {
@@ -1663,6 +1663,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class RaceData_Registration :
+        IBinaryFactory<RaceData>,
+        IBinaryOverlayFactory<IRaceDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RaceData IBinaryFactory<RaceData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RaceData.CreateFromBinary(frame, translationParams);
+        IRaceDataGetter IBinaryOverlayFactory<IRaceDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RaceDataBinaryOverlay.RaceDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

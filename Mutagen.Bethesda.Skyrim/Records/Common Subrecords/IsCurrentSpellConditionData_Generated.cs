@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsCurrentSpellConditionData_Registration : IBinaryFactory<IsCurrentSpellConditionData>
+    {
+        IsCurrentSpellConditionData IBinaryFactory<IsCurrentSpellConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCurrentSpellConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1028,6 +1028,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MovementDataOverride_Registration :
+        IBinaryFactory<MovementDataOverride>,
+        IBinaryOverlayFactory<IMovementDataOverrideGetter>
+    {
+        MovementDataOverride IBinaryFactory<MovementDataOverride>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MovementDataOverride.CreateFromBinary(frame, translationParams);
+        IMovementDataOverrideGetter IBinaryOverlayFactory<IMovementDataOverrideGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MovementDataOverrideBinaryOverlay.MovementDataOverrideFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

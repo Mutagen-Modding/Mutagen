@@ -1015,6 +1015,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class EquipmentSlot_Registration :
+        IBinaryFactory<EquipmentSlot>,
+        IBinaryOverlayFactory<IEquipmentSlotGetter>
+    {
+        EquipmentSlot IBinaryFactory<EquipmentSlot>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EquipmentSlot.CreateFromBinary(frame, translationParams);
+        IEquipmentSlotGetter IBinaryOverlayFactory<IEquipmentSlotGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EquipmentSlotBinaryOverlay.EquipmentSlotFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

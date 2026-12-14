@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class EffectWasDualCastConditionData_Registration : IBinaryFactory<EffectWasDualCastConditionData>
+    {
+        EffectWasDualCastConditionData IBinaryFactory<EffectWasDualCastConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EffectWasDualCastConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

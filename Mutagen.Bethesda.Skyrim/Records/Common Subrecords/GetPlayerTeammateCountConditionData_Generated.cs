@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPlayerTeammateCountConditionData_Registration : IBinaryFactory<GetPlayerTeammateCountConditionData>
+    {
+        GetPlayerTeammateCountConditionData IBinaryFactory<GetPlayerTeammateCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerTeammateCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WorldspaceReference_Registration :
+        IBinaryFactory<WorldspaceReference>,
+        IBinaryOverlayFactory<IWorldspaceReferenceGetter>
+    {
+        WorldspaceReference IBinaryFactory<WorldspaceReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceReference.CreateFromBinary(frame, translationParams);
+        IWorldspaceReferenceGetter IBinaryOverlayFactory<IWorldspaceReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceReferenceBinaryOverlay.WorldspaceReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

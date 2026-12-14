@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsRidingMountConditionData_Registration : IBinaryFactory<IsRidingMountConditionData>
+    {
+        IsRidingMountConditionData IBinaryFactory<IsRidingMountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsRidingMountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1009,6 +1009,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class AudioCategoryMultiplier_Registration :
+        IBinaryFactory<AudioCategoryMultiplier>,
+        IBinaryOverlayFactory<IAudioCategoryMultiplierGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        AudioCategoryMultiplier IBinaryFactory<AudioCategoryMultiplier>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AudioCategoryMultiplier.CreateFromBinary(frame, translationParams);
+        IAudioCategoryMultiplierGetter IBinaryOverlayFactory<IAudioCategoryMultiplierGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AudioCategoryMultiplierBinaryOverlay.AudioCategoryMultiplierFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetWorkshopObjectCountConditionData_Registration : IBinaryFactory<GetWorkshopObjectCountConditionData>
+    {
+        GetWorkshopObjectCountConditionData IBinaryFactory<GetWorkshopObjectCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWorkshopObjectCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

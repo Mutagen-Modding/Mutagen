@@ -4,6 +4,7 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Fallout4;
 
@@ -242,4 +243,9 @@ partial class ImageSpaceBinaryOverlay
         return ret;
     }
 
+}
+
+partial class ImageSpace_Registration : IBinaryOverlayFactory<IImageSpaceGetter>
+{
+    IImageSpaceGetter IBinaryOverlayFactory<IImageSpaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ImageSpaceBinaryOverlay.ImageSpaceFactory(stream, package, translationParams);
 }

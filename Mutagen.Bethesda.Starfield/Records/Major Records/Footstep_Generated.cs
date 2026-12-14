@@ -1459,6 +1459,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Footstep_Registration :
+        IBinaryFactory<Footstep>,
+        IBinaryOverlayFactory<IFootstepGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Footstep.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Footstep(formKey, release.ToStarfieldRelease());
+        Footstep IBinaryFactory<Footstep>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Footstep.CreateFromBinary(frame, translationParams);
+        IFootstepGetter IBinaryOverlayFactory<IFootstepGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FootstepBinaryOverlay.FootstepFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

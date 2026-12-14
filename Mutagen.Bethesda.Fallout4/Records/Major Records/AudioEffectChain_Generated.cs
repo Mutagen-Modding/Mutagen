@@ -1372,6 +1372,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class AudioEffectChain_Registration :
+        IBinaryFactory<AudioEffectChain>,
+        IBinaryOverlayFactory<IAudioEffectChainGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AudioEffectChain.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AudioEffectChain(formKey, release.ToFallout4Release());
+        AudioEffectChain IBinaryFactory<AudioEffectChain>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AudioEffectChain.CreateFromBinary(frame, translationParams);
+        IAudioEffectChainGetter IBinaryOverlayFactory<IAudioEffectChainGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AudioEffectChainBinaryOverlay.AudioEffectChainFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

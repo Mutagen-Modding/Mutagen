@@ -1849,7 +1849,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Resource_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Resource_FieldIndex.CraftingSound) ?? true))
             {
@@ -1869,7 +1869,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Resource_FieldIndex.NextRarities) ?? true))
             {
-                if (!lhs.NextRarities.SequenceEqualNullable(rhs.NextRarities)) return false;
+                if (!lhs.NextRarities.SequenceEqual(rhs.NextRarities, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Resource_FieldIndex.SurfaceColor) ?? true))
             {
@@ -2408,6 +2408,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Resource_Registration :
+        IBinaryFactory<Resource>,
+        IBinaryOverlayFactory<IResourceGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Resource.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Resource(formKey, release.ToStarfieldRelease());
+        Resource IBinaryFactory<Resource>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Resource.CreateFromBinary(frame, translationParams);
+        IResourceGetter IBinaryOverlayFactory<IResourceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ResourceBinaryOverlay.ResourceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

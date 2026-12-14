@@ -1287,6 +1287,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeBTPSItem_Registration :
+        IBinaryFactory<BiomeBTPSItem>,
+        IBinaryOverlayFactory<IBiomeBTPSItemGetter>
+    {
+        BiomeBTPSItem IBinaryFactory<BiomeBTPSItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeBTPSItem.CreateFromBinary(frame, translationParams);
+        IBiomeBTPSItemGetter IBinaryOverlayFactory<IBiomeBTPSItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeBTPSItemBinaryOverlay.BiomeBTPSItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

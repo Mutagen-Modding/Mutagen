@@ -1459,6 +1459,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class EchoMarker_Registration :
+        IBinaryFactory<EchoMarker>,
+        IBinaryOverlayFactory<IEchoMarkerGetter>
+    {
+        EchoMarker IBinaryFactory<EchoMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EchoMarker.CreateFromBinary(frame, translationParams);
+        IEchoMarkerGetter IBinaryOverlayFactory<IEchoMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EchoMarkerBinaryOverlay.EchoMarkerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

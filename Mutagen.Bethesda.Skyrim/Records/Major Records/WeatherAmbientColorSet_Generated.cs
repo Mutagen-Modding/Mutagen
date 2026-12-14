@@ -1211,6 +1211,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WeatherAmbientColorSet_Registration :
+        IBinaryFactory<WeatherAmbientColorSet>,
+        IBinaryOverlayFactory<IWeatherAmbientColorSetGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeatherAmbientColorSet IBinaryFactory<WeatherAmbientColorSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherAmbientColorSet.CreateFromBinary(frame, translationParams);
+        IWeatherAmbientColorSetGetter IBinaryOverlayFactory<IWeatherAmbientColorSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherAmbientColorSetBinaryOverlay.WeatherAmbientColorSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

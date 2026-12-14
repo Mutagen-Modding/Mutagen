@@ -1335,7 +1335,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.XNAMs) ?? true))
             {
-                if (!lhs.XNAMs.SequenceEqualNullable(rhs.XNAMs)) return false;
+                if (!lhs.XNAMs.SequenceEqual(rhs.XNAMs, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.VNAM2) ?? true))
             {
@@ -1717,6 +1717,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SceneCollection_Registration :
+        IBinaryFactory<SceneCollection>,
+        IBinaryOverlayFactory<ISceneCollectionGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SceneCollection.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SceneCollection(formKey, release.ToFallout4Release());
+        SceneCollection IBinaryFactory<SceneCollection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SceneCollection.CreateFromBinary(frame, translationParams);
+        ISceneCollectionGetter IBinaryOverlayFactory<ISceneCollectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneCollectionBinaryOverlay.SceneCollectionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

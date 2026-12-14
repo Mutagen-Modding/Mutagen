@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MenuModeConditionData_Registration : IBinaryFactory<MenuModeConditionData>
+    {
+        MenuModeConditionData IBinaryFactory<MenuModeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MenuModeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

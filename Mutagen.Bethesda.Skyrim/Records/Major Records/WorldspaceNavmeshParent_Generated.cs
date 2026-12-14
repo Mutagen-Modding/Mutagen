@@ -1026,6 +1026,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WorldspaceNavmeshParent_Registration :
+        IBinaryFactory<WorldspaceNavmeshParent>,
+        IBinaryOverlayFactory<IWorldspaceNavmeshParentGetter>
+    {
+        WorldspaceNavmeshParent IBinaryFactory<WorldspaceNavmeshParent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceNavmeshParent.CreateFromBinary(frame, translationParams);
+        IWorldspaceNavmeshParentGetter IBinaryOverlayFactory<IWorldspaceNavmeshParentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceNavmeshParentBinaryOverlay.WorldspaceNavmeshParentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

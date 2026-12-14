@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCrimeConditionData_Registration : IBinaryFactory<GetCrimeConditionData>
+    {
+        GetCrimeConditionData IBinaryFactory<GetCrimeConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCrimeConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

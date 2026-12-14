@@ -2034,6 +2034,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Recipe_Registration :
+        IBinaryFactory<Recipe>,
+        IBinaryOverlayFactory<IRecipeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Recipe.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Recipe(formKey, release.ToFallout3Release());
+        Recipe IBinaryFactory<Recipe>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Recipe.CreateFromBinary(frame, translationParams);
+        IRecipeGetter IBinaryOverlayFactory<IRecipeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RecipeBinaryOverlay.RecipeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -2211,6 +2231,15 @@ namespace Mutagen.Bethesda.Fallout3
                     return (int)Recipe_FieldIndex.SubCategory;
                 }
                 case RecordTypeInts.RCIL:
+                {
+                    item.Ingredients.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RecipeIngredient>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: RecipeIngredient_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: RecipeIngredient.TryCreateFromBinary));
+                    return (int)Recipe_FieldIndex.Ingredients;
+                }
                 case RecordTypeInts.RCQY:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
@@ -2345,7 +2374,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Skill
         private int _SkillLocation => _DATALocation!.Value.Min;
         private bool _Skill_IsSet => _DATALocation.HasValue;
-        public ActorValue Skill => _Skill_IsSet ? (ActorValue)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SkillLocation, 0x4)) : default;
+        public ActorValue Skill => _Skill_IsSet ? (ActorValue)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SkillLocation, 0x4)) : default(ActorValue);
         #endregion
         #region Level
         private int _LevelLocation => _DATALocation!.Value.Min + 0x4;
@@ -2459,6 +2488,14 @@ namespace Mutagen.Bethesda.Fallout3
                     return (int)Recipe_FieldIndex.SubCategory;
                 }
                 case RecordTypeInts.RCIL:
+                {
+                    this.Ingredients = this.ParseRepeatedTypelessSubrecord<IRecipeIngredientGetter>(
+                        stream: stream,
+                        translationParams: translationParams,
+                        trigger: RecipeIngredient_Registration.TriggerSpecs,
+                        factory: RecipeIngredientBinaryOverlay.RecipeIngredientFactory);
+                    return (int)Recipe_FieldIndex.Ingredients;
+                }
                 case RecordTypeInts.RCQY:
                 {
                     if (!lastParsed.ParsedIndex.HasValue

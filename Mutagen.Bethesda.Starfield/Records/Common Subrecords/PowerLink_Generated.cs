@@ -1066,6 +1066,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PowerLink_Registration :
+        IBinaryFactory<PowerLink>,
+        IBinaryOverlayFactory<IPowerLinkGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PowerLink IBinaryFactory<PowerLink>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PowerLink.CreateFromBinary(frame, translationParams);
+        IPowerLinkGetter IBinaryOverlayFactory<IPowerLinkGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PowerLinkBinaryOverlay.PowerLinkFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -1199,7 +1215,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public PowerLink.VersioningBreaks Versioning { get; private set; }
         public IFormLinkGetter<IPlacedSimpleGetter> Ref => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedSimpleGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public Int32 Unknown => _structData.Length <= 0x4 ? default : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public Int32 Unknown => _structData.Length <= 0x4 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

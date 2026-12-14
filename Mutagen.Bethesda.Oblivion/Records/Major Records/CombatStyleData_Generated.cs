@@ -2806,6 +2806,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class CombatStyleData_Registration :
+        IBinaryFactory<CombatStyleData>,
+        IBinaryOverlayFactory<ICombatStyleDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        CombatStyleData IBinaryFactory<CombatStyleData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CombatStyleData.CreateFromBinary(frame, translationParams);
+        ICombatStyleDataGetter IBinaryOverlayFactory<ICombatStyleDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CombatStyleDataBinaryOverlay.CombatStyleDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {
@@ -3151,15 +3167,15 @@ namespace Mutagen.Bethesda.Oblivion
         public CombatStyle.Flag Flags => GetFlagsCustom(location: 0x50);
         #endregion
         public Byte AcrobaticDodgePercentChance => _structData.Span[0x51];
-        public Single RangeMultOptimal => _structData.Length <= 0x54 ? default : _structData.Slice(0x54, 0x4).Float();
-        public Single RangeMultMax => _structData.Length <= 0x58 ? default : _structData.Slice(0x58, 0x4).Float();
-        public Single SwitchDistanceMelee => _structData.Length <= 0x5C ? default : _structData.Slice(0x5C, 0x4).Float();
-        public Single SwitchDistanceRanged => _structData.Length <= 0x60 ? default : _structData.Slice(0x60, 0x4).Float();
-        public Single BuffStandoffDistance => _structData.Length <= 0x64 ? default : _structData.Slice(0x64, 0x4).Float();
-        public Single RangedStandoffDistance => _structData.Length <= 0x68 ? default : _structData.Slice(0x68, 0x4).Float();
-        public Single GroupStandoffDistance => _structData.Length <= 0x6C ? default : _structData.Slice(0x6C, 0x4).Float();
-        public Byte RushingAttackPercentChance => _structData.Length <= 0x70 ? default : _structData.Span[0x70];
-        public Single RushingAttackDistanceMult => _structData.Length <= 0x74 ? default : _structData.Slice(0x74, 0x4).Float();
+        public Single RangeMultOptimal => _structData.Length <= 0x54 ? default(Single) : _structData.Slice(0x54, 0x4).Float();
+        public Single RangeMultMax => _structData.Length <= 0x58 ? default(Single) : _structData.Slice(0x58, 0x4).Float();
+        public Single SwitchDistanceMelee => _structData.Length <= 0x5C ? default(Single) : _structData.Slice(0x5C, 0x4).Float();
+        public Single SwitchDistanceRanged => _structData.Length <= 0x60 ? default(Single) : _structData.Slice(0x60, 0x4).Float();
+        public Single BuffStandoffDistance => _structData.Length <= 0x64 ? default(Single) : _structData.Slice(0x64, 0x4).Float();
+        public Single RangedStandoffDistance => _structData.Length <= 0x68 ? default(Single) : _structData.Slice(0x68, 0x4).Float();
+        public Single GroupStandoffDistance => _structData.Length <= 0x6C ? default(Single) : _structData.Slice(0x6C, 0x4).Float();
+        public Byte RushingAttackPercentChance => _structData.Length <= 0x70 ? default(Byte) : _structData.Span[0x70];
+        public Single RushingAttackDistanceMult => _structData.Length <= 0x74 ? default(Single) : _structData.Slice(0x74, 0x4).Float();
         #region SecondaryFlags
         partial void SecondaryFlagsCustomParse(
             OverlayStream stream,

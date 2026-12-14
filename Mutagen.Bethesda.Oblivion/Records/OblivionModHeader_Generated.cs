@@ -1553,6 +1553,24 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class OblivionModHeader_Registration :
+        IBinaryFactory<OblivionModHeader>,
+        IBinaryOverlayFactory<IOblivionModHeaderGetter>,
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => OblivionModHeader.GrupRecordType;
+        OblivionModHeader IBinaryFactory<OblivionModHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => OblivionModHeader.CreateFromBinary(frame, translationParams);
+        IOblivionModHeaderGetter IBinaryOverlayFactory<IOblivionModHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => OblivionModHeaderBinaryOverlay.OblivionModHeaderFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

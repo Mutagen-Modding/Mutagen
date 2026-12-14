@@ -1348,6 +1348,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class AmbientColors_Registration : IBinaryFactory<AmbientColors>
+    {
+        AmbientColors IBinaryFactory<AmbientColors>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AmbientColors.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1504,8 +1515,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Color DirectionalYMinus => _structData.Slice(0xC, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color DirectionalZPlus => _structData.Slice(0x10, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color DirectionalZMinus => _structData.Slice(0x14, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color Specular => _structData.Length <= 0x18 ? default : _structData.Slice(0x18, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Single Scale => _structData.Length <= 0x1C ? default : _structData.Slice(0x1C, 0x4).Float();
+        public Color Specular => _structData.Length <= 0x18 ? default(Color) : _structData.Slice(0x18, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Single Scale => _structData.Length <= 0x1C ? default(Single) : _structData.Slice(0x1C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -1032,6 +1032,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NeckFatAdjustmentsScale_Registration :
+        IBinaryFactory<NeckFatAdjustmentsScale>,
+        IBinaryOverlayFactory<INeckFatAdjustmentsScaleGetter>
+    {
+        NeckFatAdjustmentsScale IBinaryFactory<NeckFatAdjustmentsScale>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NeckFatAdjustmentsScale.CreateFromBinary(frame, translationParams);
+        INeckFatAdjustmentsScaleGetter IBinaryOverlayFactory<INeckFatAdjustmentsScaleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NeckFatAdjustmentsScaleBinaryOverlay.NeckFatAdjustmentsScaleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

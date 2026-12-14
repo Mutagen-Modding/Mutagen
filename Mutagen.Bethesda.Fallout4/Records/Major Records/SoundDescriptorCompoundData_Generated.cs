@@ -884,6 +884,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SoundDescriptorCompoundData_Registration :
+        IBinaryFactory<SoundDescriptorCompoundData>,
+        IBinaryOverlayFactory<ISoundDescriptorCompoundDataGetter>
+    {
+        SoundDescriptorCompoundData IBinaryFactory<SoundDescriptorCompoundData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundDescriptorCompoundData.CreateFromBinary(frame, translationParams);
+        ISoundDescriptorCompoundDataGetter IBinaryOverlayFactory<ISoundDescriptorCompoundDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundDescriptorCompoundDataBinaryOverlay.SoundDescriptorCompoundDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -947,6 +947,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ColorData_Registration :
+        IBinaryFactory<ColorData>,
+        IBinaryOverlayFactory<IColorDataGetter>
+    {
+        ColorData IBinaryFactory<ColorData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ColorData.CreateFromBinary(frame, translationParams);
+        IColorDataGetter IBinaryOverlayFactory<IColorDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ColorDataBinaryOverlay.ColorDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

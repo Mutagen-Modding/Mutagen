@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPlayerActionConditionData_Registration : IBinaryFactory<GetPlayerActionConditionData>
+    {
+        GetPlayerActionConditionData IBinaryFactory<GetPlayerActionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerActionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

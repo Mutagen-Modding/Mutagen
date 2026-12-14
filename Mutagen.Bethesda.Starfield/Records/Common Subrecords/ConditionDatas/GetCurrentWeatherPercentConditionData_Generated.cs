@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCurrentWeatherPercentConditionData_Registration : IBinaryFactory<GetCurrentWeatherPercentConditionData>
+    {
+        GetCurrentWeatherPercentConditionData IBinaryFactory<GetCurrentWeatherPercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCurrentWeatherPercentConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

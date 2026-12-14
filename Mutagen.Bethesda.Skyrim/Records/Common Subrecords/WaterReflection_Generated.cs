@@ -1066,6 +1066,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WaterReflection_Registration :
+        IBinaryFactory<WaterReflection>,
+        IBinaryOverlayFactory<IWaterReflectionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WaterReflection IBinaryFactory<WaterReflection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterReflection.CreateFromBinary(frame, translationParams);
+        IWaterReflectionGetter IBinaryOverlayFactory<IWaterReflectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterReflectionBinaryOverlay.WaterReflectionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
@@ -1204,7 +1220,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public WaterReflection.VersioningBreaks Versioning { get; private set; }
         public IFormLinkGetter<IPlacedObjectGetter> Water => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedObjectGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public WaterReflection.Flag Type => _structData.Span.Length <= 0x4 ? default : (WaterReflection.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public WaterReflection.Flag Type => _structData.Span.Length <= 0x4 ? default(WaterReflection.Flag) : (WaterReflection.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

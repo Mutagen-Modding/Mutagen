@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetIsEditorLocationExactConditionData_Registration : IBinaryFactory<GetIsEditorLocationExactConditionData>
+    {
+        GetIsEditorLocationExactConditionData IBinaryFactory<GetIsEditorLocationExactConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsEditorLocationExactConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

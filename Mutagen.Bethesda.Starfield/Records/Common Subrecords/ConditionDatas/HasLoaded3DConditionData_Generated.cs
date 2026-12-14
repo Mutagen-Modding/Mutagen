@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HasLoaded3DConditionData_Registration : IBinaryFactory<HasLoaded3DConditionData>
+    {
+        HasLoaded3DConditionData IBinaryFactory<HasLoaded3DConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasLoaded3DConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

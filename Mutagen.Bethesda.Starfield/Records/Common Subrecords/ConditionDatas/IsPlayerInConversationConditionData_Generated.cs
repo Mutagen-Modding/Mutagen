@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPlayerInConversationConditionData_Registration : IBinaryFactory<IsPlayerInConversationConditionData>
+    {
+        IsPlayerInConversationConditionData IBinaryFactory<IsPlayerInConversationConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerInConversationConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

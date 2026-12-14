@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetGoldConditionData_Registration : IBinaryFactory<GetGoldConditionData>
+    {
+        GetGoldConditionData IBinaryFactory<GetGoldConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetGoldConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

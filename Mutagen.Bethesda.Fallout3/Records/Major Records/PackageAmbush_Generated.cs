@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageAmbush_Registration :
+        IBinaryFactory<PackageAmbush>,
+        IBinaryOverlayFactory<IPackageAmbushGetter>
+    {
+        PackageAmbush IBinaryFactory<PackageAmbush>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageAmbush.CreateFromBinary(frame, translationParams);
+        IPackageAmbushGetter IBinaryOverlayFactory<IPackageAmbushGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageAmbushBinaryOverlay.PackageAmbushFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

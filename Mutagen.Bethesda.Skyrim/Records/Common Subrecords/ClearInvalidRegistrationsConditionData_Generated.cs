@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ClearInvalidRegistrationsConditionData_Registration : IBinaryFactory<ClearInvalidRegistrationsConditionData>
+    {
+        ClearInvalidRegistrationsConditionData IBinaryFactory<ClearInvalidRegistrationsConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ClearInvalidRegistrationsConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsSpaceshipEngineDestroyedConditionData_Registration : IBinaryFactory<IsSpaceshipEngineDestroyedConditionData>
+    {
+        IsSpaceshipEngineDestroyedConditionData IBinaryFactory<IsSpaceshipEngineDestroyedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSpaceshipEngineDestroyedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

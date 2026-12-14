@@ -962,6 +962,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class PackageTargetSelf_Registration :
+        IBinaryFactory<PackageTargetSelf>,
+        IBinaryOverlayFactory<IPackageTargetSelfGetter>
+    {
+        PackageTargetSelf IBinaryFactory<PackageTargetSelf>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageTargetSelf.CreateFromBinary(frame, translationParams);
+        IPackageTargetSelfGetter IBinaryOverlayFactory<IPackageTargetSelfGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageTargetSelfBinaryOverlay.PackageTargetSelfFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

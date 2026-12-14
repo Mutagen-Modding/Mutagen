@@ -971,6 +971,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MagicEffectCloakArchetype_Registration : IBinaryFactory<MagicEffectCloakArchetype>
+    {
+        MagicEffectCloakArchetype IBinaryFactory<MagicEffectCloakArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectCloakArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

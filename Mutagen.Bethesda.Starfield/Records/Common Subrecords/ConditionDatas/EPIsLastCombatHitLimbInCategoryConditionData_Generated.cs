@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class EPIsLastCombatHitLimbInCategoryConditionData_Registration : IBinaryFactory<EPIsLastCombatHitLimbInCategoryConditionData>
+    {
+        EPIsLastCombatHitLimbInCategoryConditionData IBinaryFactory<EPIsLastCombatHitLimbInCategoryConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPIsLastCombatHitLimbInCategoryConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

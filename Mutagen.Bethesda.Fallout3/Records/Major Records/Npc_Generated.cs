@@ -3818,7 +3818,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.ActorEffects) ?? true))
             {
-                if (!lhs.ActorEffects.SequenceEqualNullable(rhs.ActorEffects)) return false;
+                if (!lhs.ActorEffects.SequenceEqual(rhs.ActorEffects, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.UnarmedAttackEffect) ?? true))
             {
@@ -3854,11 +3854,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Packages) ?? true))
             {
-                if (!lhs.Packages.SequenceEqualNullable(rhs.Packages)) return false;
+                if (!lhs.Packages.SequenceEqual(rhs.Packages, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Animations) ?? true))
             {
-                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations)) return false;
+                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Class) ?? true))
             {
@@ -3922,7 +3922,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.HeadParts) ?? true))
             {
-                if (!lhs.HeadParts.SequenceEqualNullable(rhs.HeadParts)) return false;
+                if (!lhs.HeadParts.SequenceEqual(rhs.HeadParts, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Hair) ?? true))
             {
@@ -4851,6 +4851,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Npc_Registration :
+        IBinaryFactory<Npc>,
+        IBinaryOverlayFactory<INpcGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToFallout3Release());
+        Npc IBinaryFactory<Npc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Npc.CreateFromBinary(frame, translationParams);
+        INpcGetter IBinaryOverlayFactory<INpcGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcBinaryOverlay.NpcFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -5557,37 +5577,37 @@ namespace Mutagen.Bethesda.Fallout3
         #region Strength
         private int _StrengthLocation => _DATALocation!.Value.Min + 0x4;
         private bool _Strength_IsSet => _DATALocation.HasValue;
-        public Byte Strength => _Strength_IsSet ? _recordData.Span[_StrengthLocation] : default;
+        public Byte Strength => _Strength_IsSet ? _recordData.Span[_StrengthLocation] : default(Byte);
         #endregion
         #region Perception
         private int _PerceptionLocation => _DATALocation!.Value.Min + 0x5;
         private bool _Perception_IsSet => _DATALocation.HasValue;
-        public Byte Perception => _Perception_IsSet ? _recordData.Span[_PerceptionLocation] : default;
+        public Byte Perception => _Perception_IsSet ? _recordData.Span[_PerceptionLocation] : default(Byte);
         #endregion
         #region Endurance
         private int _EnduranceLocation => _DATALocation!.Value.Min + 0x6;
         private bool _Endurance_IsSet => _DATALocation.HasValue;
-        public Byte Endurance => _Endurance_IsSet ? _recordData.Span[_EnduranceLocation] : default;
+        public Byte Endurance => _Endurance_IsSet ? _recordData.Span[_EnduranceLocation] : default(Byte);
         #endregion
         #region Charisma
         private int _CharismaLocation => _DATALocation!.Value.Min + 0x7;
         private bool _Charisma_IsSet => _DATALocation.HasValue;
-        public Byte Charisma => _Charisma_IsSet ? _recordData.Span[_CharismaLocation] : default;
+        public Byte Charisma => _Charisma_IsSet ? _recordData.Span[_CharismaLocation] : default(Byte);
         #endregion
         #region Intelligence
         private int _IntelligenceLocation => _DATALocation!.Value.Min + 0x8;
         private bool _Intelligence_IsSet => _DATALocation.HasValue;
-        public Byte Intelligence => _Intelligence_IsSet ? _recordData.Span[_IntelligenceLocation] : default;
+        public Byte Intelligence => _Intelligence_IsSet ? _recordData.Span[_IntelligenceLocation] : default(Byte);
         #endregion
         #region Agility
         private int _AgilityLocation => _DATALocation!.Value.Min + 0x9;
         private bool _Agility_IsSet => _DATALocation.HasValue;
-        public Byte Agility => _Agility_IsSet ? _recordData.Span[_AgilityLocation] : default;
+        public Byte Agility => _Agility_IsSet ? _recordData.Span[_AgilityLocation] : default(Byte);
         #endregion
         #region Luck
         private int _LuckLocation => _DATALocation!.Value.Min + 0xA;
         private bool _Luck_IsSet => _DATALocation.HasValue;
-        public Byte Luck => _Luck_IsSet ? _recordData.Span[_LuckLocation] : default;
+        public Byte Luck => _Luck_IsSet ? _recordData.Span[_LuckLocation] : default(Byte);
         #endregion
         #region Unused1
         private int _Unused1Location => _DATALocation!.Value.Min + 0xB;

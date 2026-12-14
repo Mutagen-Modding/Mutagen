@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class HasFlamesConditionData_Registration : IBinaryFactory<HasFlamesConditionData>
+    {
+        HasFlamesConditionData IBinaryFactory<HasFlamesConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasFlamesConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

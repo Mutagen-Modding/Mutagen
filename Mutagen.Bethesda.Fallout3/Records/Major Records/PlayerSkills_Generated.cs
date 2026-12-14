@@ -1236,6 +1236,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PlayerSkills_Registration :
+        IBinaryFactory<PlayerSkills>,
+        IBinaryOverlayFactory<IPlayerSkillsGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlayerSkills IBinaryFactory<PlayerSkills>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlayerSkills.CreateFromBinary(frame, translationParams);
+        IPlayerSkillsGetter IBinaryOverlayFactory<IPlayerSkillsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlayerSkillsBinaryOverlay.PlayerSkillsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

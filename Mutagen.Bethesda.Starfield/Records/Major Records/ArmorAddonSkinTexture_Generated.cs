@@ -1021,6 +1021,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ArmorAddonSkinTexture_Registration :
+        IBinaryFactory<ArmorAddonSkinTexture>,
+        IBinaryOverlayFactory<IArmorAddonSkinTextureGetter>
+    {
+        ArmorAddonSkinTexture IBinaryFactory<ArmorAddonSkinTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddonSkinTexture.CreateFromBinary(frame, translationParams);
+        IArmorAddonSkinTextureGetter IBinaryOverlayFactory<IArmorAddonSkinTextureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonSkinTextureBinaryOverlay.ArmorAddonSkinTextureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class EPIsCalculatingBaseDamageConditionData_Registration : IBinaryFactory<EPIsCalculatingBaseDamageConditionData>
+    {
+        EPIsCalculatingBaseDamageConditionData IBinaryFactory<EPIsCalculatingBaseDamageConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EPIsCalculatingBaseDamageConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

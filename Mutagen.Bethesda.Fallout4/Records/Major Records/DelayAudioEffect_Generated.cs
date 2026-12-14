@@ -1059,6 +1059,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DelayAudioEffect_Registration :
+        IBinaryFactory<DelayAudioEffect>,
+        IBinaryOverlayFactory<IDelayAudioEffectGetter>
+    {
+        DelayAudioEffect IBinaryFactory<DelayAudioEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DelayAudioEffect.CreateFromBinary(frame, translationParams);
+        IDelayAudioEffectGetter IBinaryOverlayFactory<IDelayAudioEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DelayAudioEffectBinaryOverlay.DelayAudioEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

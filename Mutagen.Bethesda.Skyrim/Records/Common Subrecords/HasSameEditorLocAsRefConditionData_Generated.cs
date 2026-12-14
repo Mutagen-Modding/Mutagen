@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class HasSameEditorLocAsRefConditionData_Registration : IBinaryFactory<HasSameEditorLocAsRefConditionData>
+    {
+        HasSameEditorLocAsRefConditionData IBinaryFactory<HasSameEditorLocAsRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasSameEditorLocAsRefConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

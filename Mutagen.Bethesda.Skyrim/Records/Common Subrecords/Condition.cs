@@ -24,7 +24,7 @@ public partial class Condition
     internal const int ParametersUsePackData = 0x08;
 
     /// <summary>
-    /// ParametersUseAliases and ParametersUsePackData exist on ConditionData object instead </ br>
+    /// ParametersUseAliases and ParametersUsePackData exist on ConditionData object instead <br />
     /// UseGlobal is implicit depending on the class type used for the Condition
     /// </summary>
     [Flags]
@@ -763,6 +763,11 @@ public partial class Condition
         condition = CreateFromBinary(frame, translationParams);
         return true;
     }
+}
+
+partial class Condition_Registration : IBinaryFactory<Condition>
+{
+    Condition IBinaryFactory<Condition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Condition.CreateFromBinary(frame, translationParams);
 }
 
 public static class ParameterTypeMixIn
@@ -2755,4 +2760,9 @@ abstract partial class ConditionBinaryOverlay
             getter: (s, p) => ConditionBinaryOverlay.ConditionFactory(new OverlayStream(s, p), p),
             locs: recordLocs);
     }
+}
+
+partial class Condition_Registration : IBinaryOverlayFactory<IConditionGetter>
+{
+    IConditionGetter IBinaryOverlayFactory<IConditionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConditionBinaryOverlay.ConditionFactory(stream, package, translationParams);
 }

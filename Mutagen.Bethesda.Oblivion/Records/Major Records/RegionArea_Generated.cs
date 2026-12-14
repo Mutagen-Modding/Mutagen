@@ -937,7 +937,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionArea_FieldIndex.RegionPoints) ?? true))
             {
-                if (!lhs.RegionPoints.SequenceEqualNullable(rhs.RegionPoints)) return false;
+                if (!lhs.RegionPoints.SequenceEqualNullable(rhs.RegionPoints, (l, r) => l.Equals(r))) return false;
             }
             return true;
         }
@@ -1109,6 +1109,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class RegionArea_Registration :
+        IBinaryFactory<RegionArea>,
+        IBinaryOverlayFactory<IRegionAreaGetter>
+    {
+        RegionArea IBinaryFactory<RegionArea>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionArea.CreateFromBinary(frame, translationParams);
+        IRegionAreaGetter IBinaryOverlayFactory<IRegionAreaGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionAreaBinaryOverlay.RegionAreaFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetTotalPersuasionNumberConditionData_Registration : IBinaryFactory<GetTotalPersuasionNumberConditionData>
+    {
+        GetTotalPersuasionNumberConditionData IBinaryFactory<GetTotalPersuasionNumberConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetTotalPersuasionNumberConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

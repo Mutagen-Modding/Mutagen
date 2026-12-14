@@ -995,6 +995,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Placement_Registration :
+        IBinaryFactory<Placement>,
+        IBinaryOverlayFactory<IPlacementGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Placement IBinaryFactory<Placement>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Placement.CreateFromBinary(frame, translationParams);
+        IPlacementGetter IBinaryOverlayFactory<IPlacementGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacementBinaryOverlay.PlacementFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

@@ -1546,6 +1546,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AimAssistPose_Registration :
+        IBinaryFactory<AimAssistPose>,
+        IBinaryOverlayFactory<IAimAssistPoseGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AimAssistPose.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AimAssistPose(formKey, release.ToStarfieldRelease());
+        AimAssistPose IBinaryFactory<AimAssistPose>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AimAssistPose.CreateFromBinary(frame, translationParams);
+        IAimAssistPoseGetter IBinaryOverlayFactory<IAimAssistPoseGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AimAssistPoseBinaryOverlay.AimAssistPoseFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

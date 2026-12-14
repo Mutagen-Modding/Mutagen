@@ -1998,6 +1998,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Class_Registration :
+        IBinaryFactory<Class>,
+        IBinaryOverlayFactory<IClassGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Class.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Class(formKey, release.ToFallout3Release());
+        Class IBinaryFactory<Class>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Class.CreateFromBinary(frame, translationParams);
+        IClassGetter IBinaryOverlayFactory<IClassGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClassBinaryOverlay.ClassFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -2293,12 +2313,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x10;
         private bool _Flags_IsSet => _DATALocation.HasValue;
-        public Class.Flag Flags => _Flags_IsSet ? (Class.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default;
+        public Class.Flag Flags => _Flags_IsSet ? (Class.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Class.Flag);
         #endregion
         #region Services
         private int _ServicesLocation => _DATALocation!.Value.Min + 0x14;
         private bool _Services_IsSet => _DATALocation.HasValue;
-        public Class.ClassService Services => _Services_IsSet ? (Class.ClassService)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ServicesLocation, 0x4)) : default;
+        public Class.ClassService Services => _Services_IsSet ? (Class.ClassService)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ServicesLocation, 0x4)) : default(Class.ClassService);
         #endregion
         #region Teaches
         private int _TeachesLocation => _DATALocation!.Value.Min + 0x18;
@@ -2316,7 +2336,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region MaxTrainingLevel
         private int _MaxTrainingLevelLocation => _DATALocation!.Value.Min + 0x19;
         private bool _MaxTrainingLevel_IsSet => _DATALocation.HasValue;
-        public Byte MaxTrainingLevel => _MaxTrainingLevel_IsSet ? _recordData.Span[_MaxTrainingLevelLocation] : default;
+        public Byte MaxTrainingLevel => _MaxTrainingLevel_IsSet ? _recordData.Span[_MaxTrainingLevelLocation] : default(Byte);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0x1A;

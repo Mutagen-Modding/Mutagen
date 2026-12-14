@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetNoBleedoutRecoveryConditionData_Registration : IBinaryFactory<GetNoBleedoutRecoveryConditionData>
+    {
+        GetNoBleedoutRecoveryConditionData IBinaryFactory<GetNoBleedoutRecoveryConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetNoBleedoutRecoveryConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

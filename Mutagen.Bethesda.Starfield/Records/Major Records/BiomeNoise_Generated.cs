@@ -1196,6 +1196,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeNoise_Registration :
+        IBinaryFactory<BiomeNoise>,
+        IBinaryOverlayFactory<IBiomeNoiseGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        BiomeNoise IBinaryFactory<BiomeNoise>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeNoise.CreateFromBinary(frame, translationParams);
+        IBiomeNoiseGetter IBinaryOverlayFactory<IBiomeNoiseGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeNoiseBinaryOverlay.BiomeNoiseFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

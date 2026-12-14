@@ -2694,6 +2694,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavmeshGeometry_Registration :
+        IBinaryFactory<NavmeshGeometry>,
+        IBinaryOverlayFactory<INavmeshGeometryGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavmeshGeometry IBinaryFactory<NavmeshGeometry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshGeometry.CreateFromBinary(frame, translationParams);
+        INavmeshGeometryGetter IBinaryOverlayFactory<INavmeshGeometryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshGeometryBinaryOverlay.NavmeshGeometryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
@@ -3004,7 +3020,16 @@ namespace Mutagen.Bethesda.Starfield
         public IANavmeshParentGetter Parent => GetParentCustom(location: 0x8);
         #endregion
         #region Vertices
-        public IReadOnlyList<INavmeshVertexGetter> Vertices => BinaryOverlayList.FactoryByCountLength<INavmeshVertexGetter>(_structData.Slice(0x10), _package, 16, countLength: 4, (s, p) => NavmeshVertexBinaryOverlay.NavmeshVertexFactory(s, p));
+        private static int VerticesItemLength(BinaryOverlayFactoryPackage package)
+        {
+            var length = 12;
+            if (package.FormVersion!.FormVersion!.Value >= 493)
+            {
+                length += 4;
+            }
+            return length;
+        }
+        public IReadOnlyList<INavmeshVertexGetter> Vertices => BinaryOverlayList.FactoryByCountLength<INavmeshVertexGetter>(_structData.Slice(0x10), _package, VerticesItemLength(_package), countLength: 4, (s, p) => NavmeshVertexBinaryOverlay.NavmeshVertexFactory(s, p));
         protected int VerticesEndingPos;
         #endregion
         #region Triangles
@@ -3039,7 +3064,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<INavmeshGridArrayGetter> GridArrays => BinaryOverlayList.FactoryByLazyParse<INavmeshGridArrayGetter>(_structData.Slice(WaypointsEndingPos + 0x24), _package, (s, p) => NavmeshGridArrayBinaryOverlay.NavmeshGridArrayFactory(s, p));
         protected int GridArraysEndingPos;
         #endregion
-        public Int32 Unknown3 => _structData.Length <= GridArraysEndingPos + 0x0 ? default : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(GridArraysEndingPos + 0x0, 0x4));
+        public Int32 Unknown3 => _structData.Length <= GridArraysEndingPos + 0x0 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(GridArraysEndingPos + 0x0, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -3060,7 +3085,7 @@ namespace Mutagen.Bethesda.Starfield
             NavmeshGeometryBinaryOverlay ret,
             BinaryOverlayFactoryPackage package)
         {
-            ret.VerticesEndingPos = 0x10 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x10)) * 16 + 4;
+            ret.VerticesEndingPos = 0x10 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x10)) * VerticesItemLength(ret._package) + 4;
             ret.CustomTrianglesEndPos();
             ret.EdgeLinksEndingPos = ret.TrianglesEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.TrianglesEndingPos)) * 11 + 4;
             ret.DoorTrianglesEndingPos = ret.EdgeLinksEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.EdgeLinksEndingPos)) * 10 + 4;

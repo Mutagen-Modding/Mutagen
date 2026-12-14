@@ -1134,6 +1134,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LightRoundness_Registration :
+        IBinaryFactory<LightRoundness>,
+        IBinaryOverlayFactory<ILightRoundnessGetter>
+    {
+        LightRoundness IBinaryFactory<LightRoundness>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LightRoundness.CreateFromBinary(frame, translationParams);
+        ILightRoundnessGetter IBinaryOverlayFactory<ILightRoundnessGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LightRoundnessBinaryOverlay.LightRoundnessFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

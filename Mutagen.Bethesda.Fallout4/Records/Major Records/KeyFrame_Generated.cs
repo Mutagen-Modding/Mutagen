@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class KeyFrame_Registration :
+        IBinaryFactory<KeyFrame>,
+        IBinaryOverlayFactory<IKeyFrameGetter>
+    {
+        KeyFrame IBinaryFactory<KeyFrame>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => KeyFrame.CreateFromBinary(frame, translationParams);
+        IKeyFrameGetter IBinaryOverlayFactory<IKeyFrameGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => KeyFrameBinaryOverlay.KeyFrameFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

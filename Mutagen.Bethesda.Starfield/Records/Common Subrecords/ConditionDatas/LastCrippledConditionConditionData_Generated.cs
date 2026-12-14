@@ -1191,6 +1191,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LastCrippledConditionConditionData_Registration : IBinaryFactory<LastCrippledConditionConditionData>
+    {
+        LastCrippledConditionConditionData IBinaryFactory<LastCrippledConditionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LastCrippledConditionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

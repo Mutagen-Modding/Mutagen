@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeHasWeatherConditionData_Registration : IBinaryFactory<BiomeHasWeatherConditionData>
+    {
+        BiomeHasWeatherConditionData IBinaryFactory<BiomeHasWeatherConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeHasWeatherConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

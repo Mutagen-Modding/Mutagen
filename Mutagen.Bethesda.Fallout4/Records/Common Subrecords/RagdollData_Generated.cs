@@ -1094,6 +1094,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class RagdollData_Registration :
+        IBinaryFactory<RagdollData>,
+        IBinaryOverlayFactory<IRagdollDataGetter>
+    {
+        RagdollData IBinaryFactory<RagdollData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RagdollData.CreateFromBinary(frame, translationParams);
+        IRagdollDataGetter IBinaryOverlayFactory<IRagdollDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollDataBinaryOverlay.RagdollDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

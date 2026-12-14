@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPlayerLoiteringConditionData_Registration : IBinaryFactory<IsPlayerLoiteringConditionData>
+    {
+        IsPlayerLoiteringConditionData IBinaryFactory<IsPlayerLoiteringConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerLoiteringConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

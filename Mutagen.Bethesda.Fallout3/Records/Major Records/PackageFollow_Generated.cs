@@ -946,6 +946,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PackageFollow_Registration :
+        IBinaryFactory<PackageFollow>,
+        IBinaryOverlayFactory<IPackageFollowGetter>
+    {
+        PackageFollow IBinaryFactory<PackageFollow>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageFollow.CreateFromBinary(frame, translationParams);
+        IPackageFollowGetter IBinaryOverlayFactory<IPackageFollowGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageFollowBinaryOverlay.PackageFollowFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

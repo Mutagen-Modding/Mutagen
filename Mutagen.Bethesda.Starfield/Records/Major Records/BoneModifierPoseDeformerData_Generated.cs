@@ -1274,6 +1274,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BoneModifierPoseDeformerData_Registration :
+        IBinaryFactory<BoneModifierPoseDeformerData>,
+        IBinaryOverlayFactory<IBoneModifierPoseDeformerDataGetter>
+    {
+        BoneModifierPoseDeformerData IBinaryFactory<BoneModifierPoseDeformerData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BoneModifierPoseDeformerData.CreateFromBinary(frame, translationParams);
+        IBoneModifierPoseDeformerDataGetter IBinaryOverlayFactory<IBoneModifierPoseDeformerDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BoneModifierPoseDeformerDataBinaryOverlay.BoneModifierPoseDeformerDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

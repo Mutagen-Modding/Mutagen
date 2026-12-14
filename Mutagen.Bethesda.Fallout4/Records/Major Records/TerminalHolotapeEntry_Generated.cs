@@ -1009,6 +1009,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class TerminalHolotapeEntry_Registration :
+        IBinaryFactory<TerminalHolotapeEntry>,
+        IBinaryOverlayFactory<ITerminalHolotapeEntryGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TerminalHolotapeEntry IBinaryFactory<TerminalHolotapeEntry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalHolotapeEntry.CreateFromBinary(frame, translationParams);
+        ITerminalHolotapeEntryGetter IBinaryOverlayFactory<ITerminalHolotapeEntryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalHolotapeEntryBinaryOverlay.TerminalHolotapeEntryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

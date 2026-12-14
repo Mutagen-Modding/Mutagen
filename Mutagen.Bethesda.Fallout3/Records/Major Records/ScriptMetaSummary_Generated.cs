@@ -1190,6 +1190,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ScriptMetaSummary_Registration :
+        IBinaryFactory<ScriptMetaSummary>,
+        IBinaryOverlayFactory<IScriptMetaSummaryGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ScriptMetaSummary IBinaryFactory<ScriptMetaSummary>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ScriptMetaSummary.CreateFromBinary(frame, translationParams);
+        IScriptMetaSummaryGetter IBinaryOverlayFactory<IScriptMetaSummaryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ScriptMetaSummaryBinaryOverlay.ScriptMetaSummaryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

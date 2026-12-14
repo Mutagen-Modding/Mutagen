@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetActorAggroRadiusViolatedConditionData_Registration : IBinaryFactory<GetActorAggroRadiusViolatedConditionData>
+    {
+        GetActorAggroRadiusViolatedConditionData IBinaryFactory<GetActorAggroRadiusViolatedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorAggroRadiusViolatedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

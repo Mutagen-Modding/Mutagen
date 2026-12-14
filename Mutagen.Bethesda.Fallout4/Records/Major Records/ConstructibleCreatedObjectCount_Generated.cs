@@ -1041,6 +1041,17 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ConstructibleCreatedObjectCount_Registration : IBinaryFactory<ConstructibleCreatedObjectCount>
+    {
+        ConstructibleCreatedObjectCount IBinaryFactory<ConstructibleCreatedObjectCount>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConstructibleCreatedObjectCount.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1164,7 +1175,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public ConstructibleCreatedObjectCount.VersioningBreaks Versioning { get; private set; }
         public UInt16 Count => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x0, 0x2));
-        public UInt16 Priority => _structData.Length <= 0x2 ? default : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2, 0x2));
+        public UInt16 Priority => _structData.Length <= 0x2 ? default(UInt16) : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

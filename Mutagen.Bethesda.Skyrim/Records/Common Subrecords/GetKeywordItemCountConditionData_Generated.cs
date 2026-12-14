@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetKeywordItemCountConditionData_Registration : IBinaryFactory<GetKeywordItemCountConditionData>
+    {
+        GetKeywordItemCountConditionData IBinaryFactory<GetKeywordItemCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetKeywordItemCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

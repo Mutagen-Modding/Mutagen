@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetActorGunStateConditionData_Registration : IBinaryFactory<GetActorGunStateConditionData>
+    {
+        GetActorGunStateConditionData IBinaryFactory<GetActorGunStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetActorGunStateConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

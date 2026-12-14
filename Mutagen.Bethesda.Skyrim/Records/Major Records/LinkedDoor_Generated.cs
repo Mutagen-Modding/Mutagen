@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class LinkedDoor_Registration :
+        IBinaryFactory<LinkedDoor>,
+        IBinaryOverlayFactory<ILinkedDoorGetter>
+    {
+        LinkedDoor IBinaryFactory<LinkedDoor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LinkedDoor.CreateFromBinary(frame, translationParams);
+        ILinkedDoorGetter IBinaryOverlayFactory<ILinkedDoorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LinkedDoorBinaryOverlay.LinkedDoorFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

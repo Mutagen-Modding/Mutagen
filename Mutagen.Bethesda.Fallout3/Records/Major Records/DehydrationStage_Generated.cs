@@ -1317,6 +1317,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class DehydrationStage_Registration :
+        IBinaryFactory<DehydrationStage>,
+        IBinaryOverlayFactory<IDehydrationStageGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DehydrationStage.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DehydrationStage(formKey, release.ToFallout3Release());
+        DehydrationStage IBinaryFactory<DehydrationStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DehydrationStage.CreateFromBinary(frame, translationParams);
+        IDehydrationStageGetter IBinaryOverlayFactory<IDehydrationStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DehydrationStageBinaryOverlay.DehydrationStageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

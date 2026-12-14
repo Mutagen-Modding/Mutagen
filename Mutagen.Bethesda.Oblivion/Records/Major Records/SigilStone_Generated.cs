@@ -1788,6 +1788,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class SigilStone_Registration :
+        IBinaryFactory<SigilStone>,
+        IBinaryOverlayFactory<ISigilStoneGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SigilStone.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SigilStone(formKey, release.ToOblivionRelease());
+        SigilStone IBinaryFactory<SigilStone>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SigilStone.CreateFromBinary(frame, translationParams);
+        ISigilStoneGetter IBinaryOverlayFactory<ISigilStoneGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SigilStoneBinaryOverlay.SigilStoneFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

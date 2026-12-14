@@ -1198,6 +1198,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WornApparelHasKeywordCountConditionData_Registration : IBinaryFactory<WornApparelHasKeywordCountConditionData>
+    {
+        WornApparelHasKeywordCountConditionData IBinaryFactory<WornApparelHasKeywordCountConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WornApparelHasKeywordCountConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

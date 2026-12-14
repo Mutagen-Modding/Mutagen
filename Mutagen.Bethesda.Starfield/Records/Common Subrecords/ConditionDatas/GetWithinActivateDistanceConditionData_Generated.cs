@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetWithinActivateDistanceConditionData_Registration : IBinaryFactory<GetWithinActivateDistanceConditionData>
+    {
+        GetWithinActivateDistanceConditionData IBinaryFactory<GetWithinActivateDistanceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetWithinActivateDistanceConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

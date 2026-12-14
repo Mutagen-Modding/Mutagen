@@ -932,6 +932,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Morph_Registration :
+        IBinaryFactory<Morph>,
+        IBinaryOverlayFactory<IMorphGetter>
+    {
+        Morph IBinaryFactory<Morph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Morph.CreateFromBinary(frame, translationParams);
+        IMorphGetter IBinaryOverlayFactory<IMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MorphBinaryOverlay.MorphFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

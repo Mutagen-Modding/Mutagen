@@ -3137,6 +3137,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Phoneme_Registration :
+        IBinaryFactory<Phoneme>,
+        IBinaryOverlayFactory<IPhonemeGetter>
+    {
+        Phoneme IBinaryFactory<Phoneme>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Phoneme.CreateFromBinary(frame, translationParams);
+        IPhonemeGetter IBinaryOverlayFactory<IPhonemeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PhonemeBinaryOverlay.PhonemeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

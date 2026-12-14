@@ -1108,6 +1108,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FaceMorphItem_Registration :
+        IBinaryFactory<FaceMorphItem>,
+        IBinaryOverlayFactory<IFaceMorphItemGetter>
+    {
+        FaceMorphItem IBinaryFactory<FaceMorphItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FaceMorphItem.CreateFromBinary(frame, translationParams);
+        IFaceMorphItemGetter IBinaryOverlayFactory<IFaceMorphItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FaceMorphItemBinaryOverlay.FaceMorphItemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

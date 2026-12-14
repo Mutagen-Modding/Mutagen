@@ -1545,6 +1545,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PerkRank_Registration :
+        IBinaryFactory<PerkRank>,
+        IBinaryOverlayFactory<IPerkRankGetter>
+    {
+        PerkRank IBinaryFactory<PerkRank>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkRank.CreateFromBinary(frame, translationParams);
+        IPerkRankGetter IBinaryOverlayFactory<IPerkRankGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkRankBinaryOverlay.PerkRankFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

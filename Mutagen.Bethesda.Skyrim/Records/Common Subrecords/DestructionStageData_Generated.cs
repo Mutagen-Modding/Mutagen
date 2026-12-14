@@ -1324,6 +1324,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class DestructionStageData_Registration :
+        IBinaryFactory<DestructionStageData>,
+        IBinaryOverlayFactory<IDestructionStageDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DestructionStageData IBinaryFactory<DestructionStageData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructionStageData.CreateFromBinary(frame, translationParams);
+        IDestructionStageDataGetter IBinaryOverlayFactory<IDestructionStageDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructionStageDataBinaryOverlay.DestructionStageDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

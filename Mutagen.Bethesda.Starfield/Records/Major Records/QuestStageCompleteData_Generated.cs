@@ -1210,6 +1210,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class QuestStageCompleteData_Registration :
+        IBinaryFactory<QuestStageCompleteData>,
+        IBinaryOverlayFactory<IQuestStageCompleteDataGetter>
+    {
+        QuestStageCompleteData IBinaryFactory<QuestStageCompleteData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => QuestStageCompleteData.CreateFromBinary(frame, translationParams);
+        IQuestStageCompleteDataGetter IBinaryOverlayFactory<IQuestStageCompleteDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => QuestStageCompleteDataBinaryOverlay.QuestStageCompleteDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

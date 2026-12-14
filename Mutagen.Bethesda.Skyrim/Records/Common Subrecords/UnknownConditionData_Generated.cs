@@ -1199,6 +1199,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class UnknownConditionData_Registration : IBinaryFactory<UnknownConditionData>
+    {
+        UnknownConditionData IBinaryFactory<UnknownConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => UnknownConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

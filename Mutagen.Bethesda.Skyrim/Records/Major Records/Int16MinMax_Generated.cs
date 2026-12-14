@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class Int16MinMax_Registration :
+        IBinaryFactory<Int16MinMax>,
+        IBinaryOverlayFactory<IInt16MinMaxGetter>
+    {
+        Int16MinMax IBinaryFactory<Int16MinMax>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Int16MinMax.CreateFromBinary(frame, translationParams);
+        IInt16MinMaxGetter IBinaryOverlayFactory<IInt16MinMaxGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => Int16MinMaxBinaryOverlay.Int16MinMaxFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

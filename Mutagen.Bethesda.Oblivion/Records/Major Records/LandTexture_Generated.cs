@@ -1197,7 +1197,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)LandTexture_FieldIndex.PotentialGrass) ?? true))
             {
-                if (!lhs.PotentialGrass.SequenceEqualNullable(rhs.PotentialGrass)) return false;
+                if (!lhs.PotentialGrass.SequenceEqual(rhs.PotentialGrass, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1573,6 +1573,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class LandTexture_Registration :
+        IBinaryFactory<LandTexture>,
+        IBinaryOverlayFactory<ILandTextureGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => LandTexture.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new LandTexture(formKey, release.ToOblivionRelease());
+        LandTexture IBinaryFactory<LandTexture>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LandTexture.CreateFromBinary(frame, translationParams);
+        ILandTextureGetter IBinaryOverlayFactory<ILandTextureGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LandTextureBinaryOverlay.LandTextureFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -2057,7 +2057,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Vertices) ?? true))
             {
-                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices)) return false;
+                if (!lhs.Vertices.SequenceEqual(rhs.Vertices, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Triangles) ?? true))
             {
@@ -2501,6 +2501,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class NavmeshGeometry_Registration :
+        IBinaryFactory<NavmeshGeometry>,
+        IBinaryOverlayFactory<INavmeshGeometryGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavmeshGeometry IBinaryFactory<NavmeshGeometry>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshGeometry.CreateFromBinary(frame, translationParams);
+        INavmeshGeometryGetter IBinaryOverlayFactory<INavmeshGeometryGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshGeometryBinaryOverlay.NavmeshGeometryFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1468,6 +1468,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class WeaponExtraData_Registration :
+        IBinaryFactory<WeaponExtraData>,
+        IBinaryOverlayFactory<IWeaponExtraDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeaponExtraData IBinaryFactory<WeaponExtraData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeaponExtraData.CreateFromBinary(frame, translationParams);
+        IWeaponExtraDataGetter IBinaryOverlayFactory<IWeaponExtraDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeaponExtraDataBinaryOverlay.WeaponExtraDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

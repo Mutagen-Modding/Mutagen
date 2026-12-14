@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class LoadScreenZoom_Registration :
+        IBinaryFactory<LoadScreenZoom>,
+        IBinaryOverlayFactory<ILoadScreenZoomGetter>
+    {
+        LoadScreenZoom IBinaryFactory<LoadScreenZoom>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreenZoom.CreateFromBinary(frame, translationParams);
+        ILoadScreenZoomGetter IBinaryOverlayFactory<ILoadScreenZoomGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenZoomBinaryOverlay.LoadScreenZoomFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

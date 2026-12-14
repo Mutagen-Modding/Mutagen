@@ -1119,6 +1119,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class ArmorAnimationSound_Registration :
+        IBinaryFactory<ArmorAnimationSound>,
+        IBinaryOverlayFactory<IArmorAnimationSoundGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ArmorAnimationSound IBinaryFactory<ArmorAnimationSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAnimationSound.CreateFromBinary(frame, translationParams);
+        IArmorAnimationSoundGetter IBinaryOverlayFactory<IArmorAnimationSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAnimationSoundBinaryOverlay.ArmorAnimationSoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

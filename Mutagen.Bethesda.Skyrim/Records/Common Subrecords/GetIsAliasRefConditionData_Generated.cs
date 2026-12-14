@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetIsAliasRefConditionData_Registration : IBinaryFactory<GetIsAliasRefConditionData>
+    {
+        GetIsAliasRefConditionData IBinaryFactory<GetIsAliasRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsAliasRefConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -1186,6 +1186,20 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class WeatherColorSet_Registration :
+        IBinaryFactory<WeatherColorSet>,
+        IBinaryOverlayFactory<IWeatherColorSetGetter>
+    {
+        WeatherColorSet IBinaryFactory<WeatherColorSet>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherColorSet.CreateFromBinary(frame, translationParams);
+        IWeatherColorSetGetter IBinaryOverlayFactory<IWeatherColorSetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherColorSetBinaryOverlay.WeatherColorSetFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

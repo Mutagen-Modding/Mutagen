@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetUnconsciousConditionData_Registration : IBinaryFactory<GetUnconsciousConditionData>
+    {
+        GetUnconsciousConditionData IBinaryFactory<GetUnconsciousConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetUnconsciousConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

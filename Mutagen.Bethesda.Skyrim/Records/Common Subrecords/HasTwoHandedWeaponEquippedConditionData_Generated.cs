@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class HasTwoHandedWeaponEquippedConditionData_Registration : IBinaryFactory<HasTwoHandedWeaponEquippedConditionData>
+    {
+        HasTwoHandedWeaponEquippedConditionData IBinaryFactory<HasTwoHandedWeaponEquippedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HasTwoHandedWeaponEquippedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

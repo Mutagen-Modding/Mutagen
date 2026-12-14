@@ -1103,6 +1103,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class SoundRepeat_Registration :
+        IBinaryFactory<SoundRepeat>,
+        IBinaryOverlayFactory<ISoundRepeatGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SoundRepeat IBinaryFactory<SoundRepeat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundRepeat.CreateFromBinary(frame, translationParams);
+        ISoundRepeatGetter IBinaryOverlayFactory<ISoundRepeatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundRepeatBinaryOverlay.SoundRepeatFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1240,7 +1256,7 @@ namespace Mutagen.Bethesda.Fallout4
         public SoundRepeat.VersioningBreaks Versioning { get; private set; }
         public Single MinTime => _structData.Slice(0x0, 0x4).Float();
         public Single MaxTime => _structData.Slice(0x4, 0x4).Float();
-        public Boolean Stackable => _structData.Length <= 0x8 ? default : _structData.Slice(0x8, 0x1)[0] >= 1;
+        public Boolean Stackable => _structData.Length <= 0x8 ? default(Boolean) : _structData.Slice(0x8, 0x1)[0] >= 1;
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

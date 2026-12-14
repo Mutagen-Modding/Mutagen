@@ -1166,6 +1166,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GameplayOptionReward_Registration :
+        IBinaryFactory<GameplayOptionReward>,
+        IBinaryOverlayFactory<IGameplayOptionRewardGetter>
+    {
+        GameplayOptionReward IBinaryFactory<GameplayOptionReward>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GameplayOptionReward.CreateFromBinary(frame, translationParams);
+        IGameplayOptionRewardGetter IBinaryOverlayFactory<IGameplayOptionRewardGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GameplayOptionRewardBinaryOverlay.GameplayOptionRewardFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

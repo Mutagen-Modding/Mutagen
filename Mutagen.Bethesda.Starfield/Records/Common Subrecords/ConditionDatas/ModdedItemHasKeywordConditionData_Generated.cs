@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ModdedItemHasKeywordConditionData_Registration : IBinaryFactory<ModdedItemHasKeywordConditionData>
+    {
+        ModdedItemHasKeywordConditionData IBinaryFactory<ModdedItemHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ModdedItemHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

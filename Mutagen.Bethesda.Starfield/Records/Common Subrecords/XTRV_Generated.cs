@@ -1017,6 +1017,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class XTRV_Registration :
+        IBinaryFactory<XTRV>,
+        IBinaryOverlayFactory<IXTRVGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        XTRV IBinaryFactory<XTRV>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => XTRV.CreateFromBinary(frame, translationParams);
+        IXTRVGetter IBinaryOverlayFactory<IXTRVGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => XTRVBinaryOverlay.XTRVFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

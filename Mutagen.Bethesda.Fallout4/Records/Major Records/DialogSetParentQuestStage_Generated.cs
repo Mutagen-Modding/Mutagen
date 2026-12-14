@@ -992,6 +992,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class DialogSetParentQuestStage_Registration :
+        IBinaryFactory<DialogSetParentQuestStage>,
+        IBinaryOverlayFactory<IDialogSetParentQuestStageGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DialogSetParentQuestStage IBinaryFactory<DialogSetParentQuestStage>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogSetParentQuestStage.CreateFromBinary(frame, translationParams);
+        IDialogSetParentQuestStageGetter IBinaryOverlayFactory<IDialogSetParentQuestStageGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogSetParentQuestStageBinaryOverlay.DialogSetParentQuestStageFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -1263,6 +1263,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GroupedPackIn_Registration :
+        IBinaryFactory<GroupedPackIn>,
+        IBinaryOverlayFactory<IGroupedPackInGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        GroupedPackIn IBinaryFactory<GroupedPackIn>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GroupedPackIn.CreateFromBinary(frame, translationParams);
+        IGroupedPackInGetter IBinaryOverlayFactory<IGroupedPackInGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GroupedPackInBinaryOverlay.GroupedPackInFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

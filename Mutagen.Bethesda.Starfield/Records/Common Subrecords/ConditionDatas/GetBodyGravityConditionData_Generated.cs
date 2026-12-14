@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetBodyGravityConditionData_Registration : IBinaryFactory<GetBodyGravityConditionData>
+    {
+        GetBodyGravityConditionData IBinaryFactory<GetBodyGravityConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetBodyGravityConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

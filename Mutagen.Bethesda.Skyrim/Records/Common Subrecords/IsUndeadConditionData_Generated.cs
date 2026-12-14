@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsUndeadConditionData_Registration : IBinaryFactory<IsUndeadConditionData>
+    {
+        IsUndeadConditionData IBinaryFactory<IsUndeadConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsUndeadConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

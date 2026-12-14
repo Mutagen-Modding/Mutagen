@@ -1373,6 +1373,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class WordOfPower_Registration :
+        IBinaryFactory<WordOfPower>,
+        IBinaryOverlayFactory<IWordOfPowerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => WordOfPower.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new WordOfPower(formKey, release.ToSkyrimRelease());
+        WordOfPower IBinaryFactory<WordOfPower>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WordOfPower.CreateFromBinary(frame, translationParams);
+        IWordOfPowerGetter IBinaryOverlayFactory<IWordOfPowerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WordOfPowerBinaryOverlay.WordOfPowerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

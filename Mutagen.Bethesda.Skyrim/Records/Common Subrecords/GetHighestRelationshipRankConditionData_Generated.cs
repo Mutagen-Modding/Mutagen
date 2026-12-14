@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetHighestRelationshipRankConditionData_Registration : IBinaryFactory<GetHighestRelationshipRankConditionData>
+    {
+        GetHighestRelationshipRankConditionData IBinaryFactory<GetHighestRelationshipRankConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetHighestRelationshipRankConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

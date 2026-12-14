@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetXPForNextLevelConditionData_Registration : IBinaryFactory<GetXPForNextLevelConditionData>
+    {
+        GetXPForNextLevelConditionData IBinaryFactory<GetXPForNextLevelConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetXPForNextLevelConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

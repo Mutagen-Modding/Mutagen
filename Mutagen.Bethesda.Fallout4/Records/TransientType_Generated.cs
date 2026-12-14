@@ -945,7 +945,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)TransientType_FieldIndex.Links) ?? true))
             {
-                if (!lhs.Links.SequenceEqualNullable(rhs.Links)) return false;
+                if (!lhs.Links.SequenceEqual(rhs.Links, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1111,6 +1111,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class TransientType_Registration :
+        IBinaryFactory<TransientType>,
+        IBinaryOverlayFactory<ITransientTypeGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        TransientType IBinaryFactory<TransientType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TransientType.CreateFromBinary(frame, translationParams);
+        ITransientTypeGetter IBinaryOverlayFactory<ITransientTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TransientTypeBinaryOverlay.TransientTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

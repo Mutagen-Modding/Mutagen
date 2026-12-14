@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetOpenStateConditionData_Registration : IBinaryFactory<GetOpenStateConditionData>
+    {
+        GetOpenStateConditionData IBinaryFactory<GetOpenStateConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetOpenStateConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

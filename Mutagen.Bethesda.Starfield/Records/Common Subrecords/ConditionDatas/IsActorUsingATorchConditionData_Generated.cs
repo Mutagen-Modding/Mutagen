@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsActorUsingATorchConditionData_Registration : IBinaryFactory<IsActorUsingATorchConditionData>
+    {
+        IsActorUsingATorchConditionData IBinaryFactory<IsActorUsingATorchConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsActorUsingATorchConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

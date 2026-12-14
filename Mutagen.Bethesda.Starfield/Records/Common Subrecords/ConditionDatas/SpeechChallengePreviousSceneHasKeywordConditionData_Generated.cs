@@ -1195,6 +1195,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpeechChallengePreviousSceneHasKeywordConditionData_Registration : IBinaryFactory<SpeechChallengePreviousSceneHasKeywordConditionData>
+    {
+        SpeechChallengePreviousSceneHasKeywordConditionData IBinaryFactory<SpeechChallengePreviousSceneHasKeywordConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpeechChallengePreviousSceneHasKeywordConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

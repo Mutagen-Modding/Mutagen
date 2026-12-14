@@ -1205,6 +1205,22 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PerkData_Registration :
+        IBinaryFactory<PerkData>,
+        IBinaryOverlayFactory<IPerkDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PerkData IBinaryFactory<PerkData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PerkData.CreateFromBinary(frame, translationParams);
+        IPerkDataGetter IBinaryOverlayFactory<IPerkDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PerkDataBinaryOverlay.PerkDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {
@@ -1344,7 +1360,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte MinLevel => _structData.Span[0x1];
         public Byte NumRanks => _structData.Span[0x2];
         public Boolean IsPlayable => _structData.Slice(0x3, 0x1)[0] >= 1;
-        public Boolean IsHidden => _structData.Length <= 0x4 ? default : _structData.Slice(0x4, 0x1)[0] >= 1;
+        public Boolean IsHidden => _structData.Length <= 0x4 ? default(Boolean) : _structData.Slice(0x4, 0x1)[0] >= 1;
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

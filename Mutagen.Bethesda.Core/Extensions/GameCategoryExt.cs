@@ -1,4 +1,5 @@
 using Loqui;
+using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Noggog;
 
@@ -79,20 +80,6 @@ public static class GameCategoryExt
         }
     }
     
-    internal static (string TypeName, string AssemblyName) GetMultiFileOverlayTypeInfo(this GameCategory category)
-    {
-        return category switch
-        {
-            GameCategory.Oblivion => ("Mutagen.Bethesda.Oblivion.OblivionMultiModOverlay", "Mutagen.Bethesda.Oblivion"),
-            GameCategory.Skyrim => ("Mutagen.Bethesda.Skyrim.SkyrimMultiModOverlay", "Mutagen.Bethesda.Skyrim"),
-            GameCategory.Fallout3 => ("Mutagen.Bethesda.Fallout3.Fallout3MultiModOverlay", "Mutagen.Bethesda.Fallout3"),
-            GameCategory.Fallout4 => ("Mutagen.Bethesda.Fallout4.Fallout4MultiModOverlay", "Mutagen.Bethesda.Fallout4"),
-            GameCategory.Starfield => ("Mutagen.Bethesda.Starfield.StarfieldMultiModOverlay", "Mutagen.Bethesda.Starfield"),
-            _ => throw new NotImplementedException(
-                $"Multi-mod overlay is not yet implemented for {category}."),
-        };
-    }
-
     public static bool IncludesMasterReferenceDataSubrecords(this GameCategory release)
     {
         return release switch
@@ -127,19 +114,9 @@ internal static class ToModRegistrationHelper
 
     static ToModRegistrationHelper()
     {
-        foreach (var category in Enums<GameCategory>.Values)
+        foreach (var module in GameRuntime.Modules)
         {
-            var modType = Type.GetType(
-                $"Mutagen.Bethesda.{category}.{category}Mod, Mutagen.Bethesda.{category}");
-            if (modType == null) continue;
-            var regisProp = modType.GetProperty("StaticRegistration", 
-                System.Reflection.BindingFlags.Static
-                | System.Reflection.BindingFlags.NonPublic
-                | System.Reflection.BindingFlags.Public);
-            if (regisProp == null) continue;
-            var regis = regisProp.GetValue(null) as ILoquiRegistration;
-            if (regis == null) continue;
-            _registrations[category] = regis;
+            _registrations[module.Category] = module.ModRegistration;
         }
     }
 

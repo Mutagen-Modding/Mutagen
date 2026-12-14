@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SoundLoopAndRumble_Registration :
+        IBinaryFactory<SoundLoopAndRumble>,
+        IBinaryOverlayFactory<ISoundLoopAndRumbleGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        SoundLoopAndRumble IBinaryFactory<SoundLoopAndRumble>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoundLoopAndRumble.CreateFromBinary(frame, translationParams);
+        ISoundLoopAndRumbleGetter IBinaryOverlayFactory<ISoundLoopAndRumbleGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoundLoopAndRumbleBinaryOverlay.SoundLoopAndRumbleFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

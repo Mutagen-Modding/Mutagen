@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EnableParentReference_Registration :
+        IBinaryFactory<EnableParentReference>,
+        IBinaryOverlayFactory<IEnableParentReferenceGetter>
+    {
+        EnableParentReference IBinaryFactory<EnableParentReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EnableParentReference.CreateFromBinary(frame, translationParams);
+        IEnableParentReferenceGetter IBinaryOverlayFactory<IEnableParentReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EnableParentReferenceBinaryOverlay.EnableParentReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

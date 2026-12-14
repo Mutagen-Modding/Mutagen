@@ -1828,7 +1828,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Fallout4ModHeader_FieldIndex.OverriddenForms) ?? true))
             {
-                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms)) return false;
+                if (!lhs.OverriddenForms.SequenceEqualNullable(rhs.OverriddenForms, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Fallout4ModHeader_FieldIndex.Screenshot) ?? true))
             {
@@ -2202,6 +2202,24 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Fallout4ModHeader_Registration :
+        IBinaryFactory<Fallout4ModHeader>,
+        IBinaryOverlayFactory<IFallout4ModHeaderGetter>,
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Fallout4ModHeader.GrupRecordType;
+        Fallout4ModHeader IBinaryFactory<Fallout4ModHeader>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Fallout4ModHeader.CreateFromBinary(frame, translationParams);
+        IFallout4ModHeaderGetter IBinaryOverlayFactory<IFallout4ModHeaderGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => Fallout4ModHeaderBinaryOverlay.Fallout4ModHeaderFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

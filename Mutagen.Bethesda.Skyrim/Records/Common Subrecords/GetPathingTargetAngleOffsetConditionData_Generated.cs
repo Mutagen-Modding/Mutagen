@@ -1180,6 +1180,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetPathingTargetAngleOffsetConditionData_Registration : IBinaryFactory<GetPathingTargetAngleOffsetConditionData>
+    {
+        GetPathingTargetAngleOffsetConditionData IBinaryFactory<GetPathingTargetAngleOffsetConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPathingTargetAngleOffsetConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

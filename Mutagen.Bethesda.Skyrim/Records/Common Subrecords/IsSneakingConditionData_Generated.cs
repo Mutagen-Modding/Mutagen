@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IsSneakingConditionData_Registration : IBinaryFactory<IsSneakingConditionData>
+    {
+        IsSneakingConditionData IBinaryFactory<IsSneakingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSneakingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

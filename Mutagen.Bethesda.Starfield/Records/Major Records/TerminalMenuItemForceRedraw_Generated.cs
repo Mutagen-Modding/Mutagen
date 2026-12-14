@@ -884,6 +884,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TerminalMenuItemForceRedraw_Registration :
+        IBinaryFactory<TerminalMenuItemForceRedraw>,
+        IBinaryOverlayFactory<ITerminalMenuItemForceRedrawGetter>
+    {
+        TerminalMenuItemForceRedraw IBinaryFactory<TerminalMenuItemForceRedraw>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalMenuItemForceRedraw.CreateFromBinary(frame, translationParams);
+        ITerminalMenuItemForceRedrawGetter IBinaryOverlayFactory<ITerminalMenuItemForceRedrawGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalMenuItemForceRedrawBinaryOverlay.TerminalMenuItemForceRedrawFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

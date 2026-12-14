@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class EntryPoints_Registration :
+        IBinaryFactory<EntryPoints>,
+        IBinaryOverlayFactory<IEntryPointsGetter>
+    {
+        EntryPoints IBinaryFactory<EntryPoints>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => EntryPoints.CreateFromBinary(frame, translationParams);
+        IEntryPointsGetter IBinaryOverlayFactory<IEntryPointsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EntryPointsBinaryOverlay.EntryPointsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

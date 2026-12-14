@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <Description>A C# library for manipulating, creating, and analyzing Skyrim mods</Description>
     <EnableDefaultCompileItems>False</EnableDefaultCompileItems>
     <IsPackable>true</IsPackable>
@@ -148,6 +150,7 @@
       <BuildAction>Compile</BuildAction>
     </Compile>
     <Compile Include="InternalsPermissions.cs" />
+    <Compile Include="SkyrimGameModule.cs" />
     <Compile Include="Plugins\Cache\Internals\OverrideMaskRegistration.cs" />
     <Compile Include="Records\Assets\VoiceType\VoiceContainer.cs" />
     <Compile Include="Records\Assets\VoiceType\VoiceContainerExtension.cs" />
@@ -4757,6 +4760,7 @@
     <Compile Include="Records\Common Subrecords\ModelBodyTexture_Generated.cs">
       <DependentUpon>ModelBodyTexture.xml</DependentUpon>
     </Compile>
+    <Compile Include="SkyrimGameModule_Generated.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />

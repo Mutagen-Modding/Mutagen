@@ -995,6 +995,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class ClothingData_Registration :
+        IBinaryFactory<ClothingData>,
+        IBinaryOverlayFactory<IClothingDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ClothingData IBinaryFactory<ClothingData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ClothingData.CreateFromBinary(frame, translationParams);
+        IClothingDataGetter IBinaryOverlayFactory<IClothingDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ClothingDataBinaryOverlay.ClothingDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

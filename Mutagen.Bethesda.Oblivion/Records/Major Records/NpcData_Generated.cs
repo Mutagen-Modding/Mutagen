@@ -2420,6 +2420,22 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class NpcData_Registration :
+        IBinaryFactory<NpcData>,
+        IBinaryOverlayFactory<INpcDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NpcData IBinaryFactory<NpcData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcData.CreateFromBinary(frame, translationParams);
+        INpcDataGetter IBinaryOverlayFactory<INpcDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcDataBinaryOverlay.NpcDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

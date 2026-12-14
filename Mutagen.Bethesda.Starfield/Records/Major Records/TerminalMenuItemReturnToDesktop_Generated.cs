@@ -884,6 +884,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TerminalMenuItemReturnToDesktop_Registration :
+        IBinaryFactory<TerminalMenuItemReturnToDesktop>,
+        IBinaryOverlayFactory<ITerminalMenuItemReturnToDesktopGetter>
+    {
+        TerminalMenuItemReturnToDesktop IBinaryFactory<TerminalMenuItemReturnToDesktop>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TerminalMenuItemReturnToDesktop.CreateFromBinary(frame, translationParams);
+        ITerminalMenuItemReturnToDesktopGetter IBinaryOverlayFactory<ITerminalMenuItemReturnToDesktopGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TerminalMenuItemReturnToDesktopBinaryOverlay.TerminalMenuItemReturnToDesktopFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

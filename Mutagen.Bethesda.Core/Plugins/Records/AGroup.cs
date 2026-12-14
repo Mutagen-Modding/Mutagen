@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Plugins.Records;
 public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     where TMajor : class, IMajorRecordInternal
 {
-    private static readonly ILoquiRegistration _registration = LoquiRegistration.GetRegister(typeof(TMajor));
+    private static readonly ILoquiRegistration _registration = RegistrationCapability.Get<ILoquiRegistration, TMajor>();
         
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     protected abstract ICache<TMajor, FormKey> ProtectedCache { get; }
@@ -162,7 +162,7 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     public abstract IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true);
 
     /// <inheritdoc />
-    public abstract IEnumerable<IAssetLink> EnumerateListedAssetLinks();
+    public abstract IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true);
 
     /// <inheritdoc />
     public abstract void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping);
@@ -173,19 +173,13 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     public abstract IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(
         AssetLinkQuery queryCategories = AssetLinkQuery.Listed,
         IAssetLinkCache? linkCache = null,
-        Type? assetType = null);
+        Type? assetType = null,
+        bool iterateNestedRecords = true);
 }
 
 internal static class GroupRecordTypeGetter<T>
 {
-    public static readonly RecordType GRUP_RECORD_TYPE;
-
-    static GroupRecordTypeGetter()
-    {
-        var regis = LoquiRegistration.GetRegister(typeof(T));
-        if (regis == null) throw new ArgumentException();
-        GRUP_RECORD_TYPE = (RecordType)regis.ClassType.GetField(Constants.GrupRecordTypeMember)!.GetValue(null)!;
-    }
+    public static readonly RecordType GRUP_RECORD_TYPE = RegistrationCapability.Get<IGrupRecordRegistration, T>().GrupRecordType;
 }
 
 internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKey>
@@ -358,7 +352,7 @@ internal abstract class AGroupBinaryOverlay<TMajor> : PluginBinaryOverlay, IGrou
     where TMajor : class, IMajorRecordGetter
 {
     protected IReadOnlyCache<TMajor, FormKey> _recordCache = null!;
-    private static readonly ILoquiRegistration _registration = LoquiRegistration.GetRegister(typeof(TMajor));
+    private static readonly ILoquiRegistration _registration = RegistrationCapability.Get<ILoquiRegistration, TMajor>();
 
     public TMajor this[FormKey key] => _recordCache[key];
     IMajorRecordGetter IGroupGetter.this[FormKey key] => _recordCache[key];
@@ -379,7 +373,8 @@ internal abstract class AGroupBinaryOverlay<TMajor> : PluginBinaryOverlay, IGrou
     public abstract IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(
         AssetLinkQuery queryCategories = AssetLinkQuery.Listed,
         IAssetLinkCache? linkCache = null,
-        Type? assetType = null);
+        Type? assetType = null,
+        bool iterateNestedRecords = true);
 
     public bool ContainsKey(FormKey key)
     {

@@ -1548,6 +1548,26 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Enchantment_Registration :
+        IBinaryFactory<Enchantment>,
+        IBinaryOverlayFactory<IEnchantmentGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Enchantment.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Enchantment(formKey, release.ToOblivionRelease());
+        Enchantment IBinaryFactory<Enchantment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Enchantment.CreateFromBinary(frame, translationParams);
+        IEnchantmentGetter IBinaryOverlayFactory<IEnchantmentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => EnchantmentBinaryOverlay.EnchantmentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

@@ -1177,6 +1177,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetIsAliasRefConditionData_Registration : IBinaryFactory<GetIsAliasRefConditionData>
+    {
+        GetIsAliasRefConditionData IBinaryFactory<GetIsAliasRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsAliasRefConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

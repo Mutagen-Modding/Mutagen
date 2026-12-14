@@ -1213,6 +1213,22 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PlacedObjectSpline_Registration :
+        IBinaryFactory<PlacedObjectSpline>,
+        IBinaryOverlayFactory<IPlacedObjectSplineGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectSpline IBinaryFactory<PlacedObjectSpline>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectSpline.CreateFromBinary(frame, translationParams);
+        IPlacedObjectSplineGetter IBinaryOverlayFactory<IPlacedObjectSplineGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectSplineBinaryOverlay.PlacedObjectSplineFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -1359,7 +1375,7 @@ namespace Mutagen.Bethesda.Fallout4
         public Single Slack => _structData.Slice(0x0, 0x4).Float();
         public Single Thickness => _structData.Slice(0x4, 0x4).Float();
         public P3Float HalfExtents => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
-        public Boolean IsWindDetachedEnd => _structData.Length <= 0x14 ? default : _structData.Slice(0x14, 0x1)[0] >= 1;
+        public Boolean IsWindDetachedEnd => _structData.Length <= 0x14 ? default(Boolean) : _structData.Slice(0x14, 0x1)[0] >= 1;
         #region Unknown
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x15 ? [] : _structData.Span.Slice(0x15).ToArray();
         protected int UnknownEndingPos;

@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ObjectBoundsFloat_Registration :
+        IBinaryFactory<ObjectBoundsFloat>,
+        IBinaryOverlayFactory<IObjectBoundsFloatGetter>
+    {
+        ObjectBoundsFloat IBinaryFactory<ObjectBoundsFloat>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectBoundsFloat.CreateFromBinary(frame, translationParams);
+        IObjectBoundsFloatGetter IBinaryOverlayFactory<IObjectBoundsFloatGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectBoundsFloatBinaryOverlay.ObjectBoundsFloatFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

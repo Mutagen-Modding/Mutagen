@@ -1183,6 +1183,17 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class GetSecondsPassedConditionData_Registration : IBinaryFactory<GetSecondsPassedConditionData>
+    {
+        GetSecondsPassedConditionData IBinaryFactory<GetSecondsPassedConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetSecondsPassedConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {
