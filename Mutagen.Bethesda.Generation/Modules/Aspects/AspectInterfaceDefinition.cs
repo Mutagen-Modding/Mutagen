@@ -16,6 +16,11 @@ public abstract class AspectFieldInterfaceDefinition : AspectInterfaceDefinition
 
     public List<FieldAction> FieldActions = new();
 
+    /// <summary>
+    /// Names of the members the aspect interface exposes
+    /// </summary>
+    public virtual IEnumerable<string> MemberNames(ObjectGeneration o) => FieldActions.Select(x => x.Name(o)).Distinct();
+
     public virtual IEnumerable<TypeGeneration> IdentifyFields(ObjectGeneration o) =>
         from field in o.Fields
         join f in FieldActions.Select(x => x.Name(o)).Distinct()

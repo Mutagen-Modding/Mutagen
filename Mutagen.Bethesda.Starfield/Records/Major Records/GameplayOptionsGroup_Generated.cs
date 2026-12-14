@@ -505,7 +505,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GameplayOptionsGroup CreateFromBinary(
+        public static GameplayOptionsGroup CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -589,7 +589,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         IAGameplayOptionsNodeGetter Options { get; }
 

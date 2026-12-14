@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsMyDialogueTargetPlayerConditionData CreateFromBinary(
+        public static IsMyDialogueTargetPlayerConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

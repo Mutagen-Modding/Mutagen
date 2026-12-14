@@ -505,7 +505,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static StoryManagerEventNode CreateFromBinary(
+        public static StoryManagerEventNode CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -575,7 +575,7 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => StoryManagerEventNode_Registration.Instance;
         AStoryManagerNode.Flag? Flags { get; }
         UInt32? MaxConcurrentQuests { get; }
-        StoryManagerEventNode.Types? Type { get; }
+        new StoryManagerEventNode.Types? Type { get; }
 
     }
 

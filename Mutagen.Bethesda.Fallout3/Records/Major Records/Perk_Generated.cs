@@ -705,7 +705,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Perk_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PerkCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PerkSetterCommon.Instance.RemapLinks(this, mapping);
         public Perk(
@@ -770,6 +769,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Perk_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -785,7 +785,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Perk CreateFromBinary(
+        public static Perk CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -878,14 +878,14 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         String Description { get; }
         #region Icons
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter? Icons { get; }
+        new IIconsGetter? Icons { get; }
         #endregion
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IPerkDataGetter PerkData { get; }

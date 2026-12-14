@@ -658,7 +658,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MeleeAimAssistModel CreateFromBinary(
+        public static MeleeAimAssistModel CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

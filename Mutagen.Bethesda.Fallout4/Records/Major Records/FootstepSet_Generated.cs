@@ -952,7 +952,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static FootstepSet CreateFromBinary(
+        public static FootstepSet CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

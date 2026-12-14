@@ -6573,7 +6573,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Weapon CreateFromBinary(
+        public static Weapon CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -6859,13 +6859,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region ObjectBounds
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent DirtinessScale { get; }
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
@@ -6876,16 +6876,16 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
-        IFormLinkNullableGetter<IObjectEffectGetter> ObjectEffect { get; }
-        UInt16? EnchantmentAmount { get; }
+        new IFormLinkNullableGetter<IObjectEffectGetter> ObjectEffect { get; }
+        new UInt16? EnchantmentAmount { get; }
         IFormLinkNullableGetter<IEquipTypeGetter> EquipmentType { get; }
         IFormLinkNullableGetter<IImpactDataSetGetter> BlockBashImpactDataSet { get; }
         IFormLinkNullableGetter<IMaterialTypeGetter> AlternateBlockMaterial { get; }
@@ -6895,7 +6895,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         ITranslatedStringGetter? Description { get; }
         IFormLinkNullableGetter<IInstanceNamingRulesGetter> InstanceNaming { get; }

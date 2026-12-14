@@ -347,7 +347,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = GameSettingString_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = GameSettingString_Registration.TriggeringRecordType;
         public GameSettingString(
             FormKey formKey,
             StarfieldRelease gameRelease)

@@ -795,7 +795,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ActorValueModulation CreateFromBinary(
+        public static ActorValueModulation CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -872,7 +872,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => ActorValueModulation_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
-        ActorValueModulation.GroupType Type { get; }
+        new ActorValueModulation.GroupType Type { get; }
         String YNAM { get; }
         String TNAM { get; }
         IReadOnlyList<IActorValueModulationEntryGetter>? Entries { get; }

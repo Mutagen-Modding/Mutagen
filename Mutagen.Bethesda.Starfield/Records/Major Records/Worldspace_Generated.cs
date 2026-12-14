@@ -2265,7 +2265,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Worldspace CreateFromBinary(
+        public static Worldspace CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2396,7 +2396,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         IFormLinkNullableGetter<ILocationGetter> EncounterLocation { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }

@@ -1311,7 +1311,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static CameraShot CreateFromBinary(
+        public static CameraShot CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1422,19 +1422,19 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         String? ContextNotes { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }

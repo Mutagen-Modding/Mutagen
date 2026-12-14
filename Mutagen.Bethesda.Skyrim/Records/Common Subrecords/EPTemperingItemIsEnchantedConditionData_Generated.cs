@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EPTemperingItemIsEnchantedConditionData CreateFromBinary(
+        public static EPTemperingItemIsEnchantedConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

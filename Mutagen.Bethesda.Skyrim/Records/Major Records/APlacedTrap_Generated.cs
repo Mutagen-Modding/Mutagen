@@ -1509,7 +1509,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IFormLinkNullableGetter<IEncounterZoneGetter> EncounterZone { get; }
         IFormLinkNullableGetter<IOwnerGetter> Owner { get; }

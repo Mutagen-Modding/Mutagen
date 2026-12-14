@@ -3143,7 +3143,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Location CreateFromBinary(
+        public static Location CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -3274,7 +3274,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
         IReadOnlyList<ILocationReferenceGetter>? AddedPersistLocationReferences { get; }
@@ -3298,13 +3298,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IObjectPropertyGetter>? Properties2 { get; }
         ILocationOwnerDataGetter? Owner { get; }

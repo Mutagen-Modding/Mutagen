@@ -973,7 +973,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Worldspace_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => WorldspaceCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => WorldspaceSetterCommon.Instance.RemapLinks(this, mapping);
         public Worldspace(
@@ -1076,6 +1075,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Worldspace_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1091,7 +1091,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Worldspace CreateFromBinary(
+        public static Worldspace CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1190,7 +1190,7 @@ namespace Mutagen.Bethesda.Oblivion
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         IFormLinkNullableGetter<IWorldspaceGetter> Parent { get; }
         IFormLinkNullableGetter<IClimateGetter> Climate { get; }

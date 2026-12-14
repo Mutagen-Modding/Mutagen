@@ -422,7 +422,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DelayAudioEffect CreateFromBinary(
+        public static DelayAudioEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

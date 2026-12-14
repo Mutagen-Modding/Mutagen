@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsInFurnitureStateConditionData CreateFromBinary(
+        public static IsInFurnitureStateConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -1839,7 +1839,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LegendaryItem CreateFromBinary(
+        public static LegendaryItem CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1966,13 +1966,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region ObjectBounds
         /// <summary>
         /// Aspects: IObjectBoundedOptionalGetter
         /// </summary>
-        IObjectBoundsGetter? ObjectBounds { get; }
+        new IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         Percent DirtinessScale { get; }
         ReadOnlyMemorySlice<Byte>? FLLD { get; }
@@ -1980,7 +1980,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
         ITransformsGetter? Transforms { get; }
@@ -1990,7 +1990,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IFormLinkNullableGetter<ILeveledItemGetter> BaseObjectList { get; }
         IFormLinkNullableGetter<ILegendaryItemGetter> RankTemplate { get; }

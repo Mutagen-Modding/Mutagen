@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EPMagic_EffectIsDetrimentalConditionData CreateFromBinary(
+        public static EPMagic_EffectIsDetrimentalConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

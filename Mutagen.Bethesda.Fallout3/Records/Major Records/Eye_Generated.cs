@@ -295,7 +295,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Eye_Registration.TriggeringRecordType;
         public Eye(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -354,6 +353,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Eye_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -369,7 +369,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Eye CreateFromBinary(
+        public static Eye CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

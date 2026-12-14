@@ -388,7 +388,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PackageTargetFallback CreateFromBinary(
+        public static PackageTargetFallback CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

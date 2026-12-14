@@ -419,7 +419,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = DamageType_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = DamageType_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => DamageTypeCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => DamageTypeSetterCommon.Instance.RemapLinks(this, mapping);
         public DamageType(

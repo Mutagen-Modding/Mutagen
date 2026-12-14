@@ -595,7 +595,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         ScriptEntry.Flag Flags { get; }
         IReadOnlyList<IScriptPropertyGetter> Properties { get; }

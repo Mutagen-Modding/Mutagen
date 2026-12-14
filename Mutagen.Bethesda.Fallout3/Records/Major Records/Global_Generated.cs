@@ -298,7 +298,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Global_Registration.TriggeringRecordType;
         public Global(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -360,6 +359,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Global_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation

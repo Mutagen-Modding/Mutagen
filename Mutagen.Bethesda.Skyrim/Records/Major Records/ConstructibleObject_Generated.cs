@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ConstructibleObject CreateFromBinary(
+        public static ConstructibleObject CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

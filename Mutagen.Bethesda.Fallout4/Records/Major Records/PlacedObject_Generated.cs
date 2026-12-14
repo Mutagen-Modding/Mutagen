@@ -3945,7 +3945,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlacedObject CreateFromBinary(
+        public static PlacedObject CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -4110,7 +4110,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IFormLinkNullableGetter<IPlaceableObjectGetter> Base { get; }
         P3Float? BoundHalfExtents { get; }
@@ -4181,8 +4181,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<ICellGetter> CurrentZoneCell { get; }
         Single? Scale { get; }
         IReadOnlyList<Single>? DistantLodData { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         String? Comments { get; }
 
     }

@@ -807,7 +807,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
 
     }

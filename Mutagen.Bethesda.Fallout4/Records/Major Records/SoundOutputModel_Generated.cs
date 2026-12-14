@@ -645,7 +645,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SoundOutputModel CreateFromBinary(
+        public static SoundOutputModel CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -719,7 +719,7 @@ namespace Mutagen.Bethesda.Fallout4
     {
         static new ILoquiRegistration StaticRegistration => SoundOutputModel_Registration.Instance;
         ISoundOutputDataGetter? Data { get; }
-        SoundOutputModel.TypeEnum? Type { get; }
+        new SoundOutputModel.TypeEnum? Type { get; }
         Single? StaticAttenuation { get; }
         ISoundOutputChannelsGetter? OutputChannels { get; }
         IDynamicAttentuationValuesGetter? DynamicAttentuation { get; }

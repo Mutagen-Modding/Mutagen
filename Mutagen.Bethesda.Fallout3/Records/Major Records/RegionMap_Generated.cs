@@ -362,7 +362,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static RegionMap CreateFromBinary(
+        public static RegionMap CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

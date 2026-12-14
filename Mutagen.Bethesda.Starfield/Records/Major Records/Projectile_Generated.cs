@@ -2344,7 +2344,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Projectile CreateFromBinary(
+        public static Projectile CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2501,13 +2501,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region ObjectBounds
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent DirtinessScale { get; }
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
@@ -2517,23 +2517,23 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         #region Destructible
         /// <summary>
         /// Aspects: IHasDestructibleGetter
         /// </summary>
-        IDestructibleGetter? Destructible { get; }
+        new IDestructibleGetter? Destructible { get; }
         #endregion
         ReadOnlyMemorySlice<Byte>? Unused { get; }
         Projectile.Flag Flags { get; }
-        Projectile.TypeEnum Type { get; }
+        new Projectile.TypeEnum Type { get; }
         Single Gravity { get; }
         Single Speed { get; }
         Single Range { get; }

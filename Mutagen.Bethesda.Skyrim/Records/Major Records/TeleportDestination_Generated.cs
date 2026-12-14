@@ -550,8 +550,8 @@ namespace Mutagen.Bethesda.Skyrim
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => TeleportDestination_Registration.Instance;
         IFormLinkGetter<IPlacedObjectGetter> Door { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         TeleportDestination.Flag Flags { get; }
 
     }

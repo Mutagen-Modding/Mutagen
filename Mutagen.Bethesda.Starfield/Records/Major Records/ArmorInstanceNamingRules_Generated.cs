@@ -430,7 +430,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ArmorInstanceNamingRules CreateFromBinary(
+        public static ArmorInstanceNamingRules CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

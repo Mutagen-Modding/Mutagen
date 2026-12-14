@@ -455,7 +455,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static OverdriveAudioEffect CreateFromBinary(
+        public static OverdriveAudioEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

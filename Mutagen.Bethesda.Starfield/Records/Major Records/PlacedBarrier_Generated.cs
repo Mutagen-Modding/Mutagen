@@ -478,7 +478,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlacedBarrier CreateFromBinary(
+        public static PlacedBarrier CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -1375,7 +1375,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Spell CreateFromBinary(
+        public static Spell CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1503,26 +1503,26 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region ObjectBounds
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent DirtinessScale { get; }
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IFormLinkNullableGetter<IEquipTypeGetter> EquipmentType { get; }
         ISoundReferenceGetter? PickupSound { get; }
@@ -1530,7 +1530,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter Description { get; }
         UInt32 BaseCost { get; }
         Spell.Flag Flags { get; }
-        Spell.SpellType Type { get; }
+        new Spell.SpellType Type { get; }
         Single ChargeTime { get; }
         CastType CastType { get; }
         TargetType TargetType { get; }
@@ -1539,7 +1539,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IPerkGetter> CastingPerk { get; }
         Int32? MAGF { get; }
         Int32? MUID { get; }
-        IReadOnlyList<IEffectGetter> Effects { get; }
+        new IReadOnlyList<IEffectGetter> Effects { get; }
 
     }
 

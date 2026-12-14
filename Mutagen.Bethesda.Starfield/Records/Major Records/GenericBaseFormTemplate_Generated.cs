@@ -505,7 +505,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GenericBaseFormTemplate CreateFromBinary(
+        public static GenericBaseFormTemplate CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

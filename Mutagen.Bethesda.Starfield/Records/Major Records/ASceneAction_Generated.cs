@@ -645,7 +645,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         String? SceneNotes { get; }
         Int32? AliasID { get; }

@@ -643,7 +643,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         String? UnknownMPPM { get; }
         IFormLinkNullableGetter<ITextureSetGetter> Texture { get; }

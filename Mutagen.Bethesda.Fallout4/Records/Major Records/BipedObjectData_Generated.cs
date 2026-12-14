@@ -491,7 +491,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         IFormLinkGetter<IActorValueInformationGetter> Conditions { get; }
 

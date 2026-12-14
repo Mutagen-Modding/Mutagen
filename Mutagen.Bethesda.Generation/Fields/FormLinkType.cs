@@ -188,7 +188,7 @@ public class FormLinkType : ClassType
         if (getter)
         {
             if (!ApplicableInterfaceField(getter, internalInterface)) return;
-            sb.AppendLine($"{TypeName(getter: true, needsCovariance: true)} {this.Name} {{ get; }}");
+            sb.AppendLine($"{GetterInterfaceNew}{TypeName(getter: true, needsCovariance: true)} {this.Name} {{ get; }}");
         }
         else
         {

@@ -740,7 +740,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlanetContentManagerTree CreateFromBinary(
+        public static PlanetContentManagerTree CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

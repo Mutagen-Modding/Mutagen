@@ -1876,7 +1876,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IFormLinkNullableGetter<IEncounterZoneGetter> EncounterZone { get; }
         Single? HeadTrackingWeight { get; }
@@ -1902,8 +1902,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<ILocationGetter> LocationReference { get; }
         Single? Scale { get; }
         IReadOnlyList<Single>? DistantLodData { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         String? Comments { get; }
 
         #region Mutagen

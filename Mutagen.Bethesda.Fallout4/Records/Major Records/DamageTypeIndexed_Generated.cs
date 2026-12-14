@@ -420,7 +420,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = DamageTypeIndexed_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = DamageTypeIndexed_Registration.TriggeringRecordType;
         public DamageTypeIndexed(
             FormKey formKey,
             Fallout4Release gameRelease)

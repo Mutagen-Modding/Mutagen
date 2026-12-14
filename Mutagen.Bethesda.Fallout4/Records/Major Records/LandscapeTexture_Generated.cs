@@ -687,7 +687,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LandscapeTexture CreateFromBinary(
+        public static LandscapeTexture CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

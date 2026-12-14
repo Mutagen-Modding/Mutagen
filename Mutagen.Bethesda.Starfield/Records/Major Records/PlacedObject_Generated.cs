@@ -4657,7 +4657,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlacedObject CreateFromBinary(
+        public static PlacedObject CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -4838,7 +4838,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         UInt64? XALG { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
@@ -4921,8 +4921,8 @@ namespace Mutagen.Bethesda.Starfield
         Boolean IsActivationPoint { get; }
         Single? Scale { get; }
         Boolean OpenByDefault { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         String? Comments { get; }
 
     }

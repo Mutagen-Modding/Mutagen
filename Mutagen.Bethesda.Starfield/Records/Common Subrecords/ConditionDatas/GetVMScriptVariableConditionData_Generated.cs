@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetVMScriptVariableConditionData CreateFromBinary(
+        public static GetVMScriptVariableConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

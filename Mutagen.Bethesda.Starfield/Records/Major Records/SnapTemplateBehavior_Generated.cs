@@ -621,7 +621,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SnapTemplateBehavior CreateFromBinary(
+        public static SnapTemplateBehavior CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

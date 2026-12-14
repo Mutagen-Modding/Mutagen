@@ -120,7 +120,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ObjectModFormLinkFloatProperty<T> CreateFromBinary(
+        public static ObjectModFormLinkFloatProperty<T> CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

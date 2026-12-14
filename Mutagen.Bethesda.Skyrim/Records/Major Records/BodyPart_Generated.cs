@@ -1578,7 +1578,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: INamedRequiredGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter Name { get; }
+        new ITranslatedStringGetter Name { get; }
         #endregion
         String? PoseMatching { get; }
         String PartNode { get; }

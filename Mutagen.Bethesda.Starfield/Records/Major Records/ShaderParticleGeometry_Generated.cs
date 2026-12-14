@@ -1280,7 +1280,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ShaderParticleGeometry CreateFromBinary(
+        public static ShaderParticleGeometry CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1384,7 +1384,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         Single GravityVelocity { get; }
         Single Unknown1 { get; }
@@ -1404,7 +1404,7 @@ namespace Mutagen.Bethesda.Starfield
         Single Unknown8 { get; }
         Single NumSubtexturesY { get; }
         Single Unknown9 { get; }
-        ShaderParticleGeometry.ShaderParticleType Type { get; }
+        new ShaderParticleGeometry.ShaderParticleType Type { get; }
         Single Unknown10 { get; }
         UInt32 BoxSize { get; }
         Single Unknown11 { get; }

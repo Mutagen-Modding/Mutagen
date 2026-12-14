@@ -911,7 +911,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = LoadScreenType_Registration.TriggeringRecordType;
         public LoadScreenType(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -970,6 +969,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = LoadScreenType_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -985,7 +985,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LoadScreenType CreateFromBinary(
+        public static LoadScreenType CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1068,7 +1068,7 @@ namespace Mutagen.Bethesda.Fallout3
         IMapsToGetter<ILoadScreenTypeGetter>
     {
         static new ILoquiRegistration StaticRegistration => LoadScreenType_Registration.Instance;
-        LoadScreenType.LoadScreenTypeEnum Type { get; }
+        new LoadScreenType.LoadScreenTypeEnum Type { get; }
         UInt32 X { get; }
         UInt32 Y { get; }
         UInt32 Width { get; }

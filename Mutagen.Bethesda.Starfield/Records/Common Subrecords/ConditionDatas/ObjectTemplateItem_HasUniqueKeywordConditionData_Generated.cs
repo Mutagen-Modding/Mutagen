@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ObjectTemplateItem_HasUniqueKeywordConditionData CreateFromBinary(
+        public static ObjectTemplateItem_HasUniqueKeywordConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

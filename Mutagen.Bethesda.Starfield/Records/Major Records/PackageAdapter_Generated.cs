@@ -380,7 +380,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PackageAdapter CreateFromBinary(
+        public static PackageAdapter CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

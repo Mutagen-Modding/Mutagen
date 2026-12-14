@@ -107,7 +107,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ObjectModStringProperty<T> CreateFromBinary(
+        public static ObjectModStringProperty<T> CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

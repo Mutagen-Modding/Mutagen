@@ -1472,7 +1472,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IFormLinkNullableGetter<IEmittanceGetter> Emittance { get; }
         IReadOnlyList<IRagdollDataGetter>? RagdollData { get; }
@@ -1490,8 +1490,8 @@ namespace Mutagen.Bethesda.Starfield
         IEnableParentGetter? EnableParent { get; }
         Boolean ActivationPoint { get; }
         Single? Scale { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         String? Comments { get; }
 
         #region Mutagen

@@ -384,7 +384,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkEntryPointLegendaryMagicEffectEvent CreateFromBinary(
+        public static PerkEntryPointLegendaryMagicEffectEvent CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

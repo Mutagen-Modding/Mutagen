@@ -2248,7 +2248,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static QuestReferenceAlias CreateFromBinary(
+        public static QuestReferenceAlias CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2355,7 +2355,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         AQuestAlias.Flag? Flags { get; }
         UInt32? ALFG { get; }
@@ -2377,7 +2377,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IContainerEntryGetter>? Items { get; }
         IFormLinkNullableGetter<IFormListGetter> SpectatorOverridePackageList { get; }

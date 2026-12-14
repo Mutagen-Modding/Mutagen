@@ -1097,7 +1097,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Perk CreateFromBinary(
+        public static Perk CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1206,13 +1206,13 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        IPerkAdapterGetter? VirtualMachineAdapter { get; }
+        new IPerkAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         ITranslatedStringGetter Description { get; }
         AssetLinkGetter<Fallout4TextureAssetType>? Icon { get; }

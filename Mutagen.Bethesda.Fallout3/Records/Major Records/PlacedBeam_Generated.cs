@@ -1406,7 +1406,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = PlacedBeam_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PlacedBeamCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PlacedBeamSetterCommon.Instance.RemapLinks(this, mapping);
         public PlacedBeam(
@@ -1467,6 +1466,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = PlacedBeam_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1482,7 +1482,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlacedBeam CreateFromBinary(
+        public static PlacedBeam CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1597,8 +1597,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkNullableGetter<IPlacedObjectGetter> MultiboundReference { get; }
         Boolean IsIgnoredBySandbox { get; }
         Single? Scale { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
 
     }
 

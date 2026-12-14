@@ -904,7 +904,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MaterialObject CreateFromBinary(
+        public static MaterialObject CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -993,7 +993,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IReadOnlyList<ReadOnlyMemorySlice<Byte>> DNAMs { get; }
         Single FalloffScale { get; }

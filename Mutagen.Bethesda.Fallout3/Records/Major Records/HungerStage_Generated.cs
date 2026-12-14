@@ -383,7 +383,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = HungerStage_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => HungerStageCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => HungerStageSetterCommon.Instance.RemapLinks(this, mapping);
         public HungerStage(
@@ -444,6 +443,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = HungerStage_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static HungerStage CreateFromBinary(
+        public static HungerStage CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

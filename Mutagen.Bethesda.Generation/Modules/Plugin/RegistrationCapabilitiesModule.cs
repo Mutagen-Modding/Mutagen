@@ -63,7 +63,7 @@ public class RegistrationCapabilitiesModule : GenerationModule
                 nameof(ITriggeringRecordRegistration),
                 [$"{nameof(RecordType)} {nameof(ITriggeringRecordRegistration)}.{nameof(ITriggeringRecordRegistration.TriggeringRecordType)} => {Plugins.Internals.Constants.TriggeringRecordTypeMember};"]));
         }
-        if (await HasGrupRecordType(obj))
+        if (await TriggeringRecordModule.HasGrupRecordType(obj))
         {
             capabilities.Add(new(
                 nameof(IGrupRecordRegistration),
@@ -119,17 +119,5 @@ public class RegistrationCapabilitiesModule : GenerationModule
                && data.BinaryOverlay == BinaryGenerationType.Normal
                && data.BinaryOverlayGenerateCtor
                && !obj.IsVariableLengthStruct();
-    }
-
-    // Mirrors where TriggeringRecordModule puts the static GrupRecordType on the class.
-    private static async Task<bool> HasGrupRecordType(ObjectGeneration obj)
-    {
-        if (obj.GetObjectType() == ObjectType.Group)
-        {
-            return (await obj.GetGroupLoquiType()).GenericDef == null;
-        }
-        return obj.GetObjectType() != ObjectType.Mod
-               && obj.GetObjectType() != ObjectType.Subrecord
-               && await obj.IsSingleTriggerSource();
     }
 }

@@ -592,8 +592,8 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => BlueprintComponentItem_Registration.Instance;
         IFormLinkGetter<IGenericBaseFormGetter> BaseItem { get; }
         IFormLinkGetter<IConstructibleObjectGetter> ConstructionObject { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         UInt32 PartID { get; }
 
     }

@@ -507,7 +507,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EPIsResistanceActorValueConditionData CreateFromBinary(
+        public static EPIsResistanceActorValueConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -397,7 +397,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = CombatStyle_Registration.TriggeringRecordType;
         public CombatStyle(
             FormKey formKey,
             OblivionRelease gameRelease)
@@ -456,6 +455,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = CombatStyle_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -471,7 +471,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static CombatStyle CreateFromBinary(
+        public static CombatStyle CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

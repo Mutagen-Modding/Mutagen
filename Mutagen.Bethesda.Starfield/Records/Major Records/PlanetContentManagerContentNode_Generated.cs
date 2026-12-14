@@ -784,7 +784,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlanetContentManagerContentNode CreateFromBinary(
+        public static PlanetContentManagerContentNode CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -873,7 +873,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IFormLinkNullableGetter<IPlanetContentManagerBranchNodeGetter> ParentNode { get; }
         IFormLinkNullableGetter<IPlanetContentManagerContentNodeGetter> PreviousNode { get; }

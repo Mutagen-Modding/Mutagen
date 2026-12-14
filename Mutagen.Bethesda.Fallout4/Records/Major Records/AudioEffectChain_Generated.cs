@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static AudioEffectChain CreateFromBinary(
+        public static AudioEffectChain CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

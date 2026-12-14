@@ -636,7 +636,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LandscapeTexture CreateFromBinary(
+        public static LandscapeTexture CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -722,7 +722,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         AssetLinkGetter<StarfieldMaterialAssetType>? MaterialPath { get; }
         IFormLinkGetter<IMaterialTypeGetter> MaterialType { get; }

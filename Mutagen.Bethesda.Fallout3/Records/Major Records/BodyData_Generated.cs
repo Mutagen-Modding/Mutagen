@@ -586,7 +586,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IReadOnlyList<IBodyPartItemGetter> BodyParts { get; }
 

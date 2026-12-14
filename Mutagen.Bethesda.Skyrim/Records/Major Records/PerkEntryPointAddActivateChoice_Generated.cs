@@ -382,7 +382,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkEntryPointAddActivateChoice CreateFromBinary(
+        public static PerkEntryPointAddActivateChoice CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

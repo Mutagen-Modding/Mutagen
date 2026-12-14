@@ -494,7 +494,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlacedArrow CreateFromBinary(
+        public static PlacedArrow CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

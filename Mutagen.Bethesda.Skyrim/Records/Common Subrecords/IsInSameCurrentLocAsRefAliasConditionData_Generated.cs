@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsInSameCurrentLocAsRefAliasConditionData CreateFromBinary(
+        public static IsInSameCurrentLocAsRefAliasConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

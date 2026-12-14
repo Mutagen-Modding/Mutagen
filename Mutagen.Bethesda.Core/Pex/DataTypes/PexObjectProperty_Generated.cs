@@ -647,7 +647,7 @@ namespace Mutagen.Bethesda.Pex
         String? AutoVarName { get; }
         IPexObjectFunctionGetter? ReadHandler { get; }
         IPexObjectFunctionGetter? WriteHandler { get; }
-        UInt32 RawUserFlags { get; }
+        new UInt32 RawUserFlags { get; }
 
     }
 

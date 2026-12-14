@@ -451,7 +451,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHasDestructibleGetter
         /// </summary>
-        IDestructibleGetter? Destructible { get; }
+        new IDestructibleGetter? Destructible { get; }
         #endregion
 
     }

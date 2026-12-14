@@ -790,7 +790,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ReverbParameters CreateFromBinary(
+        public static ReverbParameters CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

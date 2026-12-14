@@ -360,7 +360,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = MenuIcon_Registration.TriggeringRecordType;
         public MenuIcon(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -423,6 +422,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = MenuIcon_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -438,7 +438,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MenuIcon CreateFromBinary(
+        public static MenuIcon CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -515,7 +515,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter Icons { get; }
+        new IIconsGetter Icons { get; }
         #endregion
 
     }

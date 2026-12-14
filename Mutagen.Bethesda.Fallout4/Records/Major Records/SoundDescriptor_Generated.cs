@@ -1091,7 +1091,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SoundDescriptor CreateFromBinary(
+        public static SoundDescriptor CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

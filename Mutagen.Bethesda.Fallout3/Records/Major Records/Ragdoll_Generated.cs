@@ -913,7 +913,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Ragdoll_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RagdollCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => RagdollSetterCommon.Instance.RemapLinks(this, mapping);
         public Ragdoll(
@@ -974,6 +973,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Ragdoll_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -989,7 +989,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Ragdoll CreateFromBinary(
+        public static Ragdoll CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

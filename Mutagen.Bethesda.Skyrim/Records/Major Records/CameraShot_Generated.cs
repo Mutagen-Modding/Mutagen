@@ -908,7 +908,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static CameraShot CreateFromBinary(
+        public static CameraShot CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1000,7 +1000,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         CameraShot.ActionType Action { get; }
         CameraShot.LocationType Location { get; }

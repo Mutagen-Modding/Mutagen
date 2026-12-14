@@ -978,7 +978,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ObjectEffect CreateFromBinary(
+        public static ObjectEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1088,13 +1088,13 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         UInt32 EnchantmentCost { get; }
         ObjectEffect.Flag Flags { get; }
@@ -1105,7 +1105,7 @@ namespace Mutagen.Bethesda.Skyrim
         Single ChargeTime { get; }
         IFormLinkGetter<IObjectEffectGetter> BaseEnchantment { get; }
         IFormLinkGetter<IFormListGetter> WornRestrictions { get; }
-        IReadOnlyList<IEffectGetter> Effects { get; }
+        new IReadOnlyList<IEffectGetter> Effects { get; }
         ObjectEffect.ENITDataType ENITDataTypeState { get; }
 
     }
