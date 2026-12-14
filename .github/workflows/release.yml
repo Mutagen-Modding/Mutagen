@@ -96,39 +96,23 @@ jobs:
       run: |
         dotnet clean ${{ matrix.sln }} -c Release && dotnet nuget locals all --clear
         dotnet restore ${{ matrix.sln }}
-    - name: Build
-      run: dotnet build ${{ matrix.sln }} -c Release --no-restore /p:GeneratePackageOnBuild=false ${{ runner.os == 'Linux' && '-m:2' || '' }}
-    - name: Test
-      run: dotnet test ${{ matrix.sln }} -c Release --no-build
-
-  pack:
-    needs: [validate, test]
-    runs-on: windows-latest
-    env:
-      VERSION: ${{ inputs.version }}
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        ref: ${{ needs.validate.outputs.sha }}
-        fetch-depth: 0
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: |
-          10.0.*
-          11.0.*
-    - name: Install dependencies
-      run: |
-        dotnet clean Mutagen.Records.sln -c Release && dotnet nuget locals all --clear
-        dotnet restore Mutagen.Records.sln
     # GitVersion derives a prerelease version on non-main branches even when HEAD is tagged,
     # so it's disabled here and the requested version is passed in directly.
+    # Inputs are safe to inline since validate already checked the version format.
     - name: Build
-      run: dotnet build Mutagen.Records.sln -c Release --no-restore /p:GeneratePackageOnBuild=false -p:DisableGitVersionTask=true -p:Version=$env:VERSION
+      run: dotnet build ${{ matrix.sln }} -c Release --no-restore /p:GeneratePackageOnBuild=false -p:DisableGitVersionTask=true -p:Version=${{ inputs.version }} ${{ runner.os == 'Linux' && '-m:2' || '' }}
+    - name: Test
+      run: dotnet test ${{ matrix.sln }} -c Release --no-build
+    # Packages come from the Windows leg's build so nothing is compiled twice.
+    # Publish still waits on every test leg before using them.
     - name: Pack
-      run: dotnet pack Mutagen.Records.sln -c Release --no-build --no-restore -o out --include-symbols -p:SymbolPackageFormat=snupkg -p:DisableGitVersionTask=true -p:Version=$env:VERSION
+      if: runner.os == 'Windows'
+      run: dotnet pack ${{ matrix.sln }} -c Release --no-build --no-restore -o out --include-symbols -p:SymbolPackageFormat=snupkg -p:DisableGitVersionTask=true -p:Version=${{ inputs.version }}
     - name: Verify package version
+      if: runner.os == 'Windows'
       shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
       run: |
         ls out
         if [[ ! -f "out/Mutagen.Bethesda.Core.$VERSION.nupkg" ]]; then
@@ -136,6 +120,7 @@ jobs:
           exit 1
         fi
     - uses: actions/upload-artifact@v4
+      if: runner.os == 'Windows'
       with:
         name: packages
         path: |
@@ -144,7 +129,7 @@ jobs:
         if-no-files-found: error
 
   publish:
-    needs: [validate, pack]
+    needs: [validate, test]
     runs-on: ubuntu-latest
     environment: nuget-release
     permissions:
