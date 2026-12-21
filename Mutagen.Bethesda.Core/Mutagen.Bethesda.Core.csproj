@@ -176,6 +176,10 @@
         </Compile>
         <Compile Include="Plugins\Analysis\RecordLocatorResults.cs" />
         <Compile Include="Plugins\Aspects\CustomAspectInterface.cs" />
+        <Compile Include="Plugins\Aspects\IHasDescription.cs" />
+        <Compile Include="Plugins\Aspects\IHasDescriptionRequired.cs" />
+        <Compile Include="Plugins\Aspects\ITranslatedDescription.cs" />
+        <Compile Include="Plugins\Aspects\ITranslatedDescriptionRequired.cs" />
         <Compile Include="Plugins\Assets\AssetLink.cs">
             <CodeLanguage>cs</CodeLanguage>
             <DefaultPackFolder>content</DefaultPackFolder>

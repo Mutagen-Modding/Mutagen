@@ -1579,6 +1579,28 @@ public class MultiModOverlayModule : GenerationModule
         }
         sb.AppendLine();
 
+        // Description aspect interface implementations
+        var descField = recordObj.IterateFields(includeBaseClass: true)
+            .OfType<Mutagen.Bethesda.Generation.Fields.StringType>()
+            .FirstOrDefault(f => f.Name == "Description");
+        if (descField != null)
+        {
+            if (descField.Translated.HasValue)
+            {
+                sb.AppendLine($"string IHasDescriptionRequiredGetter.Description => _primary.Description?.String ?? string.Empty;");
+                if (descField.Nullable)
+                {
+                    sb.AppendLine($"string? IHasDescriptionGetter.Description => _primary.Description?.String;");
+                    sb.AppendLine($"ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => _primary.Description ?? TranslatedString.Empty;");
+                }
+            }
+            else if (descField.Nullable)
+            {
+                sb.AppendLine($"string IHasDescriptionRequiredGetter.Description => _primary.Description ?? string.Empty;");
+            }
+        }
+        sb.AppendLine();
+
         // Common interface members
         sb.AppendLine($"ILoquiRegistration ILoquiObject.Registration => {recordTypeName}_Registration.Instance;");
         sb.AppendLine($"public object CommonInstance() => {recordTypeName}Common.Instance;");
@@ -1728,6 +1750,27 @@ public class MultiModOverlayModule : GenerationModule
             foreach (var f in modHeaderObj.IterateFields())
             {
                 WriteHeaderPropertyAccessor(sb, f, statsInterfaceName);
+            }
+            sb.AppendLine();
+
+            // Description aspect interface implementations
+            var headerDescField = modHeaderObj.IterateFields()
+                .OfType<Mutagen.Bethesda.Generation.Fields.StringType>()
+                .FirstOrDefault(f => f.Name == "Description");
+            if (headerDescField != null)
+            {
+                if (headerDescField.Translated.HasValue)
+                {
+                    sb.AppendLine($"string IHasDescriptionRequiredGetter.Description => _sources[0].Description?.String ?? string.Empty;");
+                    if (headerDescField.Nullable)
+                    {
+                        sb.AppendLine($"ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => _sources[0].Description ?? TranslatedString.Empty;");
+                    }
+                }
+                else if (headerDescField.Nullable)
+                {
+                    sb.AppendLine($"string IHasDescriptionRequiredGetter.Description => _sources[0].Description ?? string.Empty;");
+                }
             }
             sb.AppendLine();
 
