@@ -616,10 +616,14 @@ namespace Mutagen.Bethesda.Fallout4
     public partial interface IUnknownObjectModification :
         IAObjectModificationInternal,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IUnknownObjectModificationInternal>,
         IModeled,
         INamed,
         INamedRequired,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired,
         IUnknownObjectModificationGetter
@@ -640,11 +644,15 @@ namespace Mutagen.Bethesda.Fallout4
         IAObjectModificationGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IUnknownObjectModificationGetter>,
         IMapsToGetter<IUnknownObjectModificationGetter>,
         IModeledGetter,
         INamedGetter,
         INamedRequiredGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {

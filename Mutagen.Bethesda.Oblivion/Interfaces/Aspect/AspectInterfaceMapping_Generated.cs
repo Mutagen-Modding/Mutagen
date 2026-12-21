@@ -22,6 +22,40 @@ namespace Mutagen.Bethesda.Oblivion
         public OblivionAspectInterfaceMapping()
         {
             var dict = new Dictionary<Type, InterfaceMappingResult>();
+            dict[typeof(IHasDescription)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    Birthsign_Registration.Instance,
+                    Book_Registration.Instance,
+                    Class_Registration.Instance,
+                    LoadScreen_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    OblivionModHeader_Registration.Instance,
+                    Race_Registration.Instance,
+                    SkillRecord_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(IHasDescription),
+                    Getter: typeof(IHasDescriptionGetter)));
+            dict[typeof(IHasDescriptionGetter)] = dict[typeof(IHasDescription)] with { Setter = false };
+            dict[typeof(IHasDescriptionRequired)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    Birthsign_Registration.Instance,
+                    Book_Registration.Instance,
+                    Class_Registration.Instance,
+                    LoadScreen_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    OblivionModHeader_Registration.Instance,
+                    Race_Registration.Instance,
+                    SkillRecord_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(IHasDescriptionRequired),
+                    Getter: typeof(IHasDescriptionRequiredGetter)));
+            dict[typeof(IHasDescriptionRequiredGetter)] = dict[typeof(IHasDescriptionRequired)] with { Setter = false };
             dict[typeof(IHasEffects)] = new InterfaceMappingResult(
                 true,
                 new ILoquiRegistration[]

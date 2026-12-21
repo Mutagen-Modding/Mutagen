@@ -583,11 +583,15 @@ namespace Mutagen.Bethesda.Fallout4
     public partial interface INpcModification :
         IAObjectModificationInternal,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<INpcModificationInternal>,
         IModeled,
         INamed,
         INamedRequired,
         INpcModificationGetter,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -606,11 +610,15 @@ namespace Mutagen.Bethesda.Fallout4
         IAObjectModificationGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<INpcModificationGetter>,
         IMapsToGetter<INpcModificationGetter>,
         IModeledGetter,
         INamedGetter,
         INamedRequiredGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {

@@ -104,9 +104,40 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<IStaticGetter> IShoutGetter.MenuDisplayObject => this.MenuDisplayObject;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IShoutGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter? ITranslatedDescriptionGetter.Description => this.Description;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescription.Description
+        {
+            get => this.Description?.String;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region WordsOfPower
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -699,6 +730,8 @@ namespace Mutagen.Bethesda.Skyrim
     #region Interface
     public partial interface IShout :
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IShoutInternal>,
         INamed,
         INamedRequired,
@@ -706,6 +739,8 @@ namespace Mutagen.Bethesda.Skyrim
         IShoutGetter,
         ISkyrimMajorRecordInternal,
         ISpellRecord,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -714,6 +749,9 @@ namespace Mutagen.Bethesda.Skyrim
         /// </summary>
         new TranslatedString? Name { get; set; }
         new IFormLinkNullable<IStaticGetter> MenuDisplayObject { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString? Description { get; set; }
         new ExtendedList<ShoutWord> WordsOfPower { get; }
         #region Mutagen
@@ -734,12 +772,16 @@ namespace Mutagen.Bethesda.Skyrim
         ISkyrimMajorRecordGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IShoutGetter>,
         IMapsToGetter<IShoutGetter>,
         INamedGetter,
         INamedRequiredGetter,
         IObjectIdGetter,
         ISpellRecordGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {
@@ -751,7 +793,12 @@ namespace Mutagen.Bethesda.Skyrim
         ITranslatedStringGetter? Name { get; }
         #endregion
         IFormLinkNullableGetter<IStaticGetter> MenuDisplayObject { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter, ITranslatedDescriptionGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter? Description { get; }
+        #endregion
         IReadOnlyList<IShoutWordGetter> WordsOfPower { get; }
 
         #region Mutagen
@@ -1878,6 +1925,14 @@ namespace Mutagen.Bethesda.Skyrim
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter? Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IShoutWordGetter> WordsOfPower { get; private set; } = [];
         partial void CustomFactoryEnd(

@@ -145,8 +145,29 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IEquipTypeGetter> ISpellGetter.EquipmentType => this.EquipmentType;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter ISpellGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region BaseCost
         public UInt32 BaseCost { get; set; } = default(UInt32);
@@ -1174,6 +1195,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFallout4MajorRecordInternal,
         IFormLinkContainer,
         IFurnitureAssociation,
+        IHasDescriptionRequired,
         IHasEffects,
         IKeyworded<IKeywordGetter>,
         ILoquiObjectSetter<ISpellInternal>,
@@ -1185,6 +1207,7 @@ namespace Mutagen.Bethesda.Fallout4
         IReferenceableObject,
         ISpellGetter,
         ISpellRecord,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -1201,6 +1224,9 @@ namespace Mutagen.Bethesda.Fallout4
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new IFormLinkNullable<IEquipTypeGetter> EquipmentType { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new UInt32 BaseCost { get; set; }
         new SpellDataFlag Flags { get; set; }
@@ -1229,6 +1255,7 @@ namespace Mutagen.Bethesda.Fallout4
         IExplodeSpawnGetter,
         IFormLinkContainerGetter,
         IFurnitureAssociationGetter,
+        IHasDescriptionRequiredGetter,
         IHasEffectsGetter,
         IKeywordedGetter<IKeywordGetter>,
         ILoquiObject<ISpellGetter>,
@@ -1240,6 +1267,7 @@ namespace Mutagen.Bethesda.Fallout4
         IPlaceableObjectGetter,
         IReferenceableObjectGetter,
         ISpellRecordGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {
@@ -1263,7 +1291,12 @@ namespace Mutagen.Bethesda.Fallout4
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IFormLinkNullableGetter<IEquipTypeGetter> EquipmentType { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         UInt32 BaseCost { get; }
         SpellDataFlag Flags { get; }
         SpellType Type { get; }
@@ -2753,6 +2786,10 @@ namespace Mutagen.Bethesda.Fallout4
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         private RangeInt32? _SPITLocation;
         #region BaseCost

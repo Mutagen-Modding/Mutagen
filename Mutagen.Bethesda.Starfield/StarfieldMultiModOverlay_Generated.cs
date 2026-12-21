@@ -1066,6 +1066,8 @@ internal class MergedStarfieldModHeader : IStarfieldModHeaderGetter
     public Int32? InteriorCellCount => _sources[0].InteriorCellCount;
     public ReadOnlyMemorySlice<Byte>? CHGL => _sources[0].CHGL;
 
+    string IHasDescriptionRequiredGetter.Description => _sources[0].Description ?? string.Empty;
+
     public ILoquiRegistration Registration => IStarfieldModHeaderGetter.StaticRegistration;
     public object CommonInstance() => StarfieldModHeaderCommon.Instance;
     public object? CommonSetterInstance() => null;
@@ -1635,6 +1637,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     string? INamedGetter.Name => _primary.Name?.String;
     string INamedRequiredGetter.Name => _primary.Name?.String ?? string.Empty;
 
+
     ILoquiRegistration ILoquiObject.Registration => Worldspace_Registration.Instance;
     public object CommonInstance() => WorldspaceCommon.Instance;
     public object? CommonSetterInstance() => null;
@@ -1869,6 +1872,7 @@ internal class MergedWorldspaceCell : ICellGetter
     ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => _primary.Name ?? TranslatedString.Empty;
     string? INamedGetter.Name => _primary.Name?.String;
     string INamedRequiredGetter.Name => _primary.Name?.String ?? string.Empty;
+
 
     ILoquiRegistration ILoquiObject.Registration => Cell_Registration.Instance;
     public object CommonInstance() => CellCommon.Instance;

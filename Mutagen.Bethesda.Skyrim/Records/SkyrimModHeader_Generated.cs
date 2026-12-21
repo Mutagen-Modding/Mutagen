@@ -10,6 +10,7 @@ using Loqui.Interfaces;
 using Loqui.Internal;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -101,9 +102,22 @@ namespace Mutagen.Bethesda.Skyrim
         String? ISkyrimModHeaderGetter.Author => this.Author;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         public String? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ISkyrimModHeaderGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region MasterReferences
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1034,6 +1048,8 @@ namespace Mutagen.Bethesda.Skyrim
     #region Interface
     public partial interface ISkyrimModHeader :
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<ISkyrimModHeader>,
         ISkyrimModHeaderGetter
     {
@@ -1046,6 +1062,9 @@ namespace Mutagen.Bethesda.Skyrim
         new MemorySlice<Byte>? TypeOffsets { get; set; }
         new MemorySlice<Byte>? Deleted { get; set; }
         new String? Author { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         new String? Description { get; set; }
         new ExtendedList<MasterReference> MasterReferences { get; }
         new ExtendedList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? OverriddenForms { get; set; }
@@ -1057,6 +1076,8 @@ namespace Mutagen.Bethesda.Skyrim
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<ISkyrimModHeaderGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1075,7 +1096,12 @@ namespace Mutagen.Bethesda.Skyrim
         ReadOnlyMemorySlice<Byte>? TypeOffsets { get; }
         ReadOnlyMemorySlice<Byte>? Deleted { get; }
         String? Author { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter
+        /// </summary>
         String? Description { get; }
+        #endregion
         IReadOnlyList<IMasterReferenceGetter> MasterReferences { get; }
         IReadOnlyList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? OverriddenForms { get; }
         Int32? INTV { get; }
@@ -2287,6 +2313,10 @@ namespace Mutagen.Bethesda.Skyrim
         #region Description
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IMasterReferenceGetter> MasterReferences { get; private set; } = [];
         public IReadOnlyList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? OverriddenForms { get; private set; }

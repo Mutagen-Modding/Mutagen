@@ -77,6 +77,9 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         public String Description { get; set; } = string.Empty;
         #endregion
         #region Icons
@@ -833,6 +836,7 @@ namespace Mutagen.Bethesda.Fallout3
         IAssetLinkContainer,
         IFallout3MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         IHasIcons,
         ILoquiObjectSetter<IPerkInternal>,
         INamed,
@@ -843,6 +847,9 @@ namespace Mutagen.Bethesda.Fallout3
         /// Aspects: INamed, INamedRequired
         /// </summary>
         new String? Name { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         new String Description { get; set; }
         /// <summary>
         /// Aspects: IHasIcons
@@ -867,6 +874,7 @@ namespace Mutagen.Bethesda.Fallout3
         IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         IHasIconsGetter,
         ILoquiObject<IPerkGetter>,
         IMapsToGetter<IPerkGetter>,
@@ -880,7 +888,12 @@ namespace Mutagen.Bethesda.Fallout3
         /// </summary>
         String? Name { get; }
         #endregion
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter
+        /// </summary>
         String Description { get; }
+        #endregion
         #region Icons
         /// <summary>
         /// Aspects: IHasIconsGetter

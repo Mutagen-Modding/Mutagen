@@ -3,6 +3,20 @@ Aspect Interfaces expose common aspects of records.  For example, `INamed` are i
 
 Functions can then be written that take in `INamed`, allowing any record that has a name to be passed in.
 ## Interfaces to Concrete Classes
+### IHasDescription
+- ActorValueInformation
+- Book
+- Challenge
+- Class
+- Fallout3ModHeader
+- ItemMod
+- LoadScreen
+- MagicEffect
+- Message
+- Perk
+- QuestObjective
+- Race
+- Terminal
 ### IHasDestructible
 - Activator
 - Ammunition
@@ -224,6 +238,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 - IObjectBounded
 ### ActorValueInformation
+- IHasDescription
 - IHasIcons
 - INamed
 ### AddonNode
@@ -258,6 +273,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHasIcons
 - IModeled
 ### Book
+- IHasDescription
 - IHasDestructible
 - IHasIcons
 - IModeled
@@ -288,9 +304,11 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Cell
 - INamed
 ### Challenge
+- IHasDescription
 - IHasIcons
 - INamed
 ### Class
+- IHasDescription
 - INamed
 ### Climate
 - IModeled
@@ -327,6 +345,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 ### Faction
 - INamed
+### Fallout3ModHeader
+- IHasDescription
 ### Furniture
 - IHasDestructible
 - IModeled
@@ -364,6 +384,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 - IObjectBounded
 ### ItemMod
+- IHasDescription
 - IHasDestructible
 - IHasIcons
 - IModeled
@@ -392,9 +413,12 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 - IObjectBounded
 - IWeightValue
+### LoadScreen
+- IHasDescription
 ### LocalVariable
 - INamed
 ### MagicEffect
+- IHasDescription
 - IModeled
 - INamed
 ### MapMarker
@@ -406,6 +430,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### MenuIcon
 - IHasIcons
 ### Message
+- IHasDescription
 - INamed
 ### MiscItem
 - IHasDestructible
@@ -431,6 +456,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHasEffects
 - INamed
 ### Perk
+- IHasDescription
 - IHasIcons
 - INamed
 ### PlaceableWater
@@ -456,7 +482,10 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Quest
 - IHasIcons
 - INamed
+### QuestObjective
+- IHasDescription
 ### Race
+- IHasDescription
 - INamed
 ### RagdollData
 - IPositionRotation
@@ -490,6 +519,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### TeleportDestination
 - IPositionRotation
 ### Terminal
+- IHasDescription
 - IHasDestructible
 - IModeled
 - INamed

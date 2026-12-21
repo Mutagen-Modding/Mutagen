@@ -12,6 +12,7 @@ using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Fallout3;
 using Mutagen.Bethesda.Fallout3.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -64,6 +65,9 @@ namespace Mutagen.Bethesda.Fallout3
         String? ILoadScreenGetter.SmallIconFilename => this.SmallIconFilename;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         public String Description { get; set; } = string.Empty;
         #endregion
         #region Locations
@@ -687,11 +691,15 @@ namespace Mutagen.Bethesda.Fallout3
     public partial interface ILoadScreen :
         IFallout3MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         ILoadScreenGetter,
         ILoquiObjectSetter<ILoadScreenInternal>
     {
         new String LargeIconFilename { get; set; }
         new String? SmallIconFilename { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         new String Description { get; set; }
         new ExtendedList<LoadScreenLocation> Locations { get; }
         new IFormLinkNullable<ILoadScreenTypeGetter> LoadScreenType { get; set; }
@@ -713,13 +721,19 @@ namespace Mutagen.Bethesda.Fallout3
         IFallout3MajorRecordGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<ILoadScreenGetter>,
         IMapsToGetter<ILoadScreenGetter>
     {
         static new ILoquiRegistration StaticRegistration => LoadScreen_Registration.Instance;
         String LargeIconFilename { get; }
         String? SmallIconFilename { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter
+        /// </summary>
         String Description { get; }
+        #endregion
         IReadOnlyList<ILoadScreenLocationGetter> Locations { get; }
         IFormLinkNullableGetter<ILoadScreenTypeGetter> LoadScreenType { get; }
 

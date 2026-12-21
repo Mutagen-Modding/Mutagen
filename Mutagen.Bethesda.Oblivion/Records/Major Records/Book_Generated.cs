@@ -123,9 +123,22 @@ namespace Mutagen.Bethesda.Oblivion
         UInt16? IBookGetter.EnchantmentPoints => this.EnchantmentPoints;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         public String? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IBookGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Data
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -761,6 +774,8 @@ namespace Mutagen.Bethesda.Oblivion
     public partial interface IBook :
         IBookGetter,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         IItem,
         ILoquiObjectSetter<IBookInternal>,
         IModeled,
@@ -780,6 +795,9 @@ namespace Mutagen.Bethesda.Oblivion
         new IFormLinkNullable<IScriptGetter> Script { get; set; }
         new IFormLinkNullable<IEnchantmentGetter> Enchantment { get; set; }
         new UInt16? EnchantmentPoints { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         new String? Description { get; set; }
         new BookData? Data { get; set; }
     }
@@ -796,6 +814,8 @@ namespace Mutagen.Bethesda.Oblivion
         IOblivionMajorRecordGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         IItemGetter,
         ILoquiObject<IBookGetter>,
         IMapsToGetter<IBookGetter>,
@@ -820,7 +840,12 @@ namespace Mutagen.Bethesda.Oblivion
         IFormLinkNullableGetter<IScriptGetter> Script { get; }
         IFormLinkNullableGetter<IEnchantmentGetter> Enchantment { get; }
         UInt16? EnchantmentPoints { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter
+        /// </summary>
         String? Description { get; }
+        #endregion
         IBookDataGetter? Data { get; }
 
     }
@@ -2089,6 +2114,10 @@ namespace Mutagen.Bethesda.Oblivion
         #region Description
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        #endregion
         #endregion
         #region Data
         private RangeInt32? _DataLocation;

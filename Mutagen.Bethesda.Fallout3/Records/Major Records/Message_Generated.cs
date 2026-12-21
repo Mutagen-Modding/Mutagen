@@ -57,6 +57,9 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         public String Description { get; set; } = string.Empty;
         #endregion
         #region Name
@@ -1143,11 +1146,15 @@ namespace Mutagen.Bethesda.Fallout3
     public partial interface IMessage :
         IFallout3MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IMessageInternal>,
         IMessageGetter,
         INamed,
         INamedRequired
     {
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         new String Description { get; set; }
         /// <summary>
         /// Aspects: INamed, INamedRequired
@@ -1181,13 +1188,19 @@ namespace Mutagen.Bethesda.Fallout3
         IFallout3MajorRecordGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IMessageGetter>,
         IMapsToGetter<IMessageGetter>,
         INamedGetter,
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => Message_Registration.Instance;
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter
+        /// </summary>
         String Description { get; }
+        #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter

@@ -584,10 +584,14 @@ namespace Mutagen.Bethesda.Fallout4
         IAObjectModificationInternal,
         IArmorModificationGetter,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IArmorModificationInternal>,
         IModeled,
         INamed,
         INamedRequired,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -606,11 +610,15 @@ namespace Mutagen.Bethesda.Fallout4
         IAObjectModificationGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IArmorModificationGetter>,
         IMapsToGetter<IArmorModificationGetter>,
         IModeledGetter,
         INamedGetter,
         INamedRequiredGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {

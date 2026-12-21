@@ -12,6 +12,7 @@ using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Fallout3;
 using Mutagen.Bethesda.Fallout3.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -57,9 +58,22 @@ namespace Mutagen.Bethesda.Fallout3
         public Int32 Index { get; set; } = default(Int32);
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         public String? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IQuestObjectiveGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Targets
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -563,10 +577,15 @@ namespace Mutagen.Bethesda.Fallout3
     #region Interface
     public partial interface IQuestObjective :
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IQuestObjective>,
         IQuestObjectiveGetter
     {
         new Int32 Index { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         new String? Description { get; set; }
         new ExtendedList<QuestObjectiveTarget> Targets { get; }
     }
@@ -575,6 +594,8 @@ namespace Mutagen.Bethesda.Fallout3
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IQuestObjectiveGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -585,7 +606,12 @@ namespace Mutagen.Bethesda.Fallout3
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => QuestObjective_Registration.Instance;
         Int32 Index { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter
+        /// </summary>
         String? Description { get; }
+        #endregion
         IReadOnlyList<IQuestObjectiveTargetGetter> Targets { get; }
 
     }
@@ -1367,6 +1393,10 @@ namespace Mutagen.Bethesda.Fallout3
         #region Description
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IQuestObjectiveTargetGetter> Targets { get; private set; } = [];
         partial void CustomFactoryEnd(

@@ -59,8 +59,29 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter ICollisionLayerGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Index
         public UInt32 Index { get; set; } = default(UInt32);
@@ -727,9 +748,14 @@ namespace Mutagen.Bethesda.Fallout4
         ICollisionLayerGetter,
         IFallout4MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<ICollisionLayerInternal>,
-        INamedRequired
+        INamedRequired,
+        ITranslatedDescriptionRequired
     {
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new UInt32 Index { get; set; }
         new Color DebugColor { get; set; }
@@ -753,12 +779,19 @@ namespace Mutagen.Bethesda.Fallout4
         IFallout4MajorRecordGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<ICollisionLayerGetter>,
         IMapsToGetter<ICollisionLayerGetter>,
-        INamedRequiredGetter
+        INamedRequiredGetter,
+        ITranslatedDescriptionRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => CollisionLayer_Registration.Instance;
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         UInt32 Index { get; }
         Color DebugColor { get; }
         CollisionLayer.Flag Flags { get; }
@@ -1928,6 +1961,10 @@ namespace Mutagen.Bethesda.Fallout4
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         #region Index
         private int? _IndexLocation;

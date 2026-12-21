@@ -756,6 +756,8 @@ internal class MergedFallout3ModHeader : IFallout3ModHeaderGetter
         }
     }
 
+    string IHasDescriptionRequiredGetter.Description => _sources[0].Description ?? string.Empty;
+
     public ILoquiRegistration Registration => IFallout3ModHeaderGetter.StaticRegistration;
     public object CommonInstance() => Fallout3ModHeaderCommon.Instance;
     public object? CommonSetterInstance() => null;
@@ -1316,6 +1318,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     string? INamedGetter.Name => _primary.Name;
     string INamedRequiredGetter.Name => _primary.Name ?? string.Empty;
 
+
     ILoquiRegistration ILoquiObject.Registration => Worldspace_Registration.Instance;
     public object CommonInstance() => WorldspaceCommon.Instance;
     public object? CommonSetterInstance() => null;
@@ -1541,6 +1544,7 @@ internal class MergedWorldspaceCell : ICellGetter
 
     string? INamedGetter.Name => _primary.Name;
     string INamedRequiredGetter.Name => _primary.Name ?? string.Empty;
+
 
     ILoquiRegistration ILoquiObject.Registration => Cell_Registration.Instance;
     public object CommonInstance() => CellCommon.Instance;

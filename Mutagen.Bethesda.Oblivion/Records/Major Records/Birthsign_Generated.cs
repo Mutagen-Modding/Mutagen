@@ -80,9 +80,22 @@ namespace Mutagen.Bethesda.Oblivion
         String? IBirthsignGetter.Icon => this.Icon;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         public String? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IBirthsignGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Spells
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -658,6 +671,8 @@ namespace Mutagen.Bethesda.Oblivion
     public partial interface IBirthsign :
         IBirthsignGetter,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IBirthsignInternal>,
         INamed,
         INamedRequired,
@@ -668,6 +683,9 @@ namespace Mutagen.Bethesda.Oblivion
         /// </summary>
         new String? Name { get; set; }
         new String? Icon { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         new String? Description { get; set; }
         new ExtendedList<IFormLinkGetter<ISpellGetter>> Spells { get; }
     }
@@ -684,6 +702,8 @@ namespace Mutagen.Bethesda.Oblivion
         IOblivionMajorRecordGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IBirthsignGetter>,
         IMapsToGetter<IBirthsignGetter>,
         INamedGetter,
@@ -697,7 +717,12 @@ namespace Mutagen.Bethesda.Oblivion
         String? Name { get; }
         #endregion
         String? Icon { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter
+        /// </summary>
         String? Description { get; }
+        #endregion
         IReadOnlyList<IFormLinkGetter<ISpellGetter>> Spells { get; }
 
     }
@@ -1799,6 +1824,10 @@ namespace Mutagen.Bethesda.Oblivion
         #region Description
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IFormLinkGetter<ISpellGetter>> Spells { get; private set; } = [];
         partial void CustomFactoryEnd(
