@@ -5,6 +5,10 @@
       <CustomLogic name="BFCBString" recordType="BFCB" />
     </Fields>
   </Object>
+  <Object name="UnnamedComponent" objType="Subrecord" baseClass="AComponent">
+    <Fields>
+    </Fields>
+  </Object>
   <Object name="AnimationGraphComponent" objType="Subrecord" baseClass="AComponent">
     <Fields>
       <String name="ANAM" recordType="ANAM" nullable="true" />
