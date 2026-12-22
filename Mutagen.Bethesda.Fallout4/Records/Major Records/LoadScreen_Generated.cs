@@ -14,6 +14,7 @@ using Mutagen.Bethesda.Fallout4;
 using Mutagen.Bethesda.Fallout4.Assets;
 using Mutagen.Bethesda.Fallout4.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
@@ -60,8 +61,29 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter ILoadScreenGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -807,9 +829,14 @@ namespace Mutagen.Bethesda.Fallout4
         IAssetLinkContainer,
         IFallout4MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         ILoadScreenGetter,
-        ILoquiObjectSetter<ILoadScreenInternal>
+        ILoquiObjectSetter<ILoadScreenInternal>,
+        ITranslatedDescriptionRequired
     {
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new IFormLink<IStaticObjectGetter> LoadingScreenNif { get; set; }
@@ -836,11 +863,18 @@ namespace Mutagen.Bethesda.Fallout4
         IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<ILoadScreenGetter>,
-        IMapsToGetter<ILoadScreenGetter>
+        IMapsToGetter<ILoadScreenGetter>,
+        ITranslatedDescriptionRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => LoadScreen_Registration.Instance;
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IFormLinkGetter<IStaticObjectGetter> LoadingScreenNif { get; }
         IFormLinkNullableGetter<ITransformGetter> Transform { get; }
@@ -2152,6 +2186,10 @@ namespace Mutagen.Bethesda.Fallout4
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region LoadingScreenNif

@@ -393,9 +393,40 @@ namespace Mutagen.Bethesda.Skyrim
 
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IMagicEffectGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter? ITranslatedDescriptionGetter.Description => this.Description;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescription.Description
+        {
+            get => this.Description?.String;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -2397,6 +2428,8 @@ namespace Mutagen.Bethesda.Skyrim
     public partial interface IMagicEffect :
         IAssetLinkContainer,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         IHaveVirtualMachineAdapter,
         IKeyworded<IKeywordGetter>,
         IKnowable,
@@ -2406,6 +2439,8 @@ namespace Mutagen.Bethesda.Skyrim
         INamedRequired,
         IScripted,
         ISkyrimMajorRecordInternal,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -2460,6 +2495,9 @@ namespace Mutagen.Bethesda.Skyrim
         new Single ScriptEffectAIDelayTime { get; set; }
         new ExtendedList<IFormLinkGetter<IMagicEffectGetter>> CounterEffects { get; }
         new ExtendedList<MagicEffectSound>? Sounds { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString? Description { get; set; }
         new ExtendedList<Condition> Conditions { get; }
     }
@@ -2477,6 +2515,8 @@ namespace Mutagen.Bethesda.Skyrim
         IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         IHaveVirtualMachineAdapterGetter,
         IKeywordedGetter<IKeywordGetter>,
         IKnowableGetter,
@@ -2485,6 +2525,8 @@ namespace Mutagen.Bethesda.Skyrim
         INamedGetter,
         INamedRequiredGetter,
         IScriptedGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {
@@ -2546,7 +2588,12 @@ namespace Mutagen.Bethesda.Skyrim
         Single ScriptEffectAIDelayTime { get; }
         IReadOnlyList<IFormLinkGetter<IMagicEffectGetter>> CounterEffects { get; }
         IReadOnlyList<IMagicEffectSoundGetter>? Sounds { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter, ITranslatedDescriptionGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter? Description { get; }
+        #endregion
         IReadOnlyList<IConditionGetter> Conditions { get; }
 
     }
@@ -5160,6 +5207,14 @@ namespace Mutagen.Bethesda.Skyrim
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter? Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        #endregion
         #endregion
         #region Conditions
         partial void ConditionsCustomParse(

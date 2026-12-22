@@ -99,9 +99,40 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IAObjectModificationGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter? ITranslatedDescriptionGetter.Description => this.Description;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescription.Description
+        {
+            get => this.Description?.String;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Model
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1391,6 +1422,8 @@ namespace Mutagen.Bethesda.Fallout4
         IConstructibleObjectTarget,
         IFallout4MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IAObjectModificationInternal>,
         IModeled,
         INamed,
@@ -1398,6 +1431,8 @@ namespace Mutagen.Bethesda.Fallout4
         IObjectId,
         IPlaceableObject,
         IReferenceableObject,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -1405,6 +1440,9 @@ namespace Mutagen.Bethesda.Fallout4
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString? Description { get; set; }
         /// <summary>
         /// Aspects: IModeled
@@ -1444,6 +1482,8 @@ namespace Mutagen.Bethesda.Fallout4
         IBinaryItem,
         IConstructibleObjectTargetGetter,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IAObjectModificationGetter>,
         IModeledGetter,
         INamedGetter,
@@ -1451,6 +1491,8 @@ namespace Mutagen.Bethesda.Fallout4
         IObjectIdGetter,
         IPlaceableObjectGetter,
         IReferenceableObjectGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {
@@ -1461,7 +1503,12 @@ namespace Mutagen.Bethesda.Fallout4
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter, ITranslatedDescriptionGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter? Description { get; }
+        #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
@@ -3127,6 +3174,14 @@ namespace Mutagen.Bethesda.Fallout4
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter? Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        #endregion
         #endregion
         public IModelGetter? Model { get; private set; }
         #region DataParse

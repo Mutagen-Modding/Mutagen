@@ -620,12 +620,16 @@ namespace Mutagen.Bethesda.Starfield
     public partial interface IUnknownObjectModification :
         IAObjectModificationInternal,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         IHaveVirtualMachineAdapter,
         ILoquiObjectSetter<IUnknownObjectModificationInternal>,
         IModeled,
         INamed,
         INamedRequired,
         IScripted,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired,
         IUnknownObjectModificationGetter
@@ -646,6 +650,8 @@ namespace Mutagen.Bethesda.Starfield
         IAObjectModificationGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         IHaveVirtualMachineAdapterGetter,
         ILoquiObject<IUnknownObjectModificationGetter>,
         IMapsToGetter<IUnknownObjectModificationGetter>,
@@ -653,6 +659,8 @@ namespace Mutagen.Bethesda.Starfield
         INamedGetter,
         INamedRequiredGetter,
         IScriptedGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {

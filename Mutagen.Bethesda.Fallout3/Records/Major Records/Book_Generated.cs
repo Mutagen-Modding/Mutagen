@@ -143,6 +143,9 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkNullableGetter<IScriptGetter> IBookGetter.Script => this.Script;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         public String Description { get; set; } = string.Empty;
         #endregion
         #region Destructible
@@ -991,6 +994,7 @@ namespace Mutagen.Bethesda.Fallout3
         IExplodeSpawn,
         IFallout3MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         IHasDestructible,
         IHasIcons,
         IItem,
@@ -1021,6 +1025,9 @@ namespace Mutagen.Bethesda.Fallout3
         /// </summary>
         new Icons? Icons { get; set; }
         new IFormLinkNullable<IScriptGetter> Script { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         new String Description { get; set; }
         /// <summary>
         /// Aspects: IHasDestructible
@@ -1048,6 +1055,7 @@ namespace Mutagen.Bethesda.Fallout3
         IBinaryItem,
         IExplodeSpawnGetter,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         IHasDestructibleGetter,
         IHasIconsGetter,
         IItemGetter,
@@ -1088,7 +1096,12 @@ namespace Mutagen.Bethesda.Fallout3
         IIconsGetter? Icons { get; }
         #endregion
         IFormLinkNullableGetter<IScriptGetter> Script { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter
+        /// </summary>
         String Description { get; }
+        #endregion
         #region Destructible
         /// <summary>
         /// Aspects: IHasDestructibleGetter

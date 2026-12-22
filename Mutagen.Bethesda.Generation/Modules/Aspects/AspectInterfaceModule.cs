@@ -19,6 +19,7 @@ public class AspectInterfaceModule : GenerationModule
         Definitions.Add(new KeywordedAspect());
         Definitions.Add(new KeywordAspect());
         Definitions.Add(new NamedAspect());
+        Definitions.Add(new DescriptionAspect());
         Definitions.Add(new ObjectBoundedAspect());
         Definitions.Add(new VirtualMachineAdapterAspect());
         Definitions.Add(new RefAspect("IScripted", "VirtualMachineAdapter", "VirtualMachineAdapter"));

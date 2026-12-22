@@ -301,9 +301,40 @@ namespace Mutagen.Bethesda.Starfield
         public Book.DataSlateTypeEnum DataSlateType { get; set; } = default(Book.DataSlateTypeEnum);
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IBookGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter? ITranslatedDescriptionGetter.Description => this.Description;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescription.Description
+        {
+            get => this.Description?.String;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region DataSlateHeaderLeft
         public TranslatedString? DataSlateHeaderLeft { get; set; }
@@ -1712,6 +1743,8 @@ namespace Mutagen.Bethesda.Starfield
         IBookGetter,
         IConstructibleObjectTarget,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         IHasDestructible,
         IHaveVirtualMachineAdapter,
         IItem,
@@ -1725,6 +1758,8 @@ namespace Mutagen.Bethesda.Starfield
         IScripted,
         IStarfieldMajorRecordInternal,
         IStaticTarget,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired,
         IWeightValue
@@ -1769,6 +1804,9 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 TextOffsetX { get; set; }
         new UInt32 TextOffsetY { get; set; }
         new Book.DataSlateTypeEnum DataSlateType { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString? Description { get; set; }
         new TranslatedString? DataSlateHeaderLeft { get; set; }
         new TranslatedString? DataSlateHeaderRight { get; set; }
@@ -1791,6 +1829,8 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         IConstructibleObjectTargetGetter,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         IHasDestructibleGetter,
         IHaveVirtualMachineAdapterGetter,
         IItemGetter,
@@ -1804,6 +1844,8 @@ namespace Mutagen.Bethesda.Starfield
         IResearchResourceTargetGetter,
         IScriptedGetter,
         IStaticTargetGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter,
         IWeightValueGetter
@@ -1861,7 +1903,12 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 TextOffsetX { get; }
         UInt32 TextOffsetY { get; }
         Book.DataSlateTypeEnum DataSlateType { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter, ITranslatedDescriptionGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter? Description { get; }
+        #endregion
         ITranslatedStringGetter? DataSlateHeaderLeft { get; }
         ITranslatedStringGetter? DataSlateHeaderRight { get; }
         IFormLinkNullableGetter<IStaticGetter> InventoryArt { get; }
@@ -4244,6 +4291,14 @@ namespace Mutagen.Bethesda.Starfield
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter? Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        #endregion
         #endregion
         #region DataSlateHeaderLeft
         private int? _DataSlateHeaderLeftLocation;

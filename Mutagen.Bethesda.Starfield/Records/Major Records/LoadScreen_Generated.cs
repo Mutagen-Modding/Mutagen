@@ -78,8 +78,29 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter ILoadScreenGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -682,16 +703,21 @@ namespace Mutagen.Bethesda.Starfield
     #region Interface
     public partial interface ILoadScreen :
         IFormLinkContainer,
+        IHasDescriptionRequired,
         IHaveVirtualMachineAdapter,
         ILoadScreenGetter,
         ILoquiObjectSetter<ILoadScreenInternal>,
         IScripted,
-        IStarfieldMajorRecordInternal
+        IStarfieldMajorRecordInternal,
+        ITranslatedDescriptionRequired
     {
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new String? Loadscreen { get; set; }
@@ -713,10 +739,12 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldMajorRecordGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         IHaveVirtualMachineAdapterGetter,
         ILoquiObject<ILoadScreenGetter>,
         IMapsToGetter<ILoadScreenGetter>,
-        IScriptedGetter
+        IScriptedGetter,
+        ITranslatedDescriptionRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => LoadScreen_Registration.Instance;
         #region VirtualMachineAdapter
@@ -725,7 +753,12 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         IReadOnlyList<IConditionGetter> Conditions { get; }
         String? Loadscreen { get; }
 
@@ -1886,6 +1919,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region Loadscreen

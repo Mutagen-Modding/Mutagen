@@ -809,6 +809,8 @@ internal class MergedSkyrimModHeader : ISkyrimModHeaderGetter
     public Int32? INTV => _sources[0].INTV;
     public Int32? INCC => _sources[0].INCC;
 
+    string IHasDescriptionRequiredGetter.Description => _sources[0].Description ?? string.Empty;
+
     public ILoquiRegistration Registration => ISkyrimModHeaderGetter.StaticRegistration;
     public object CommonInstance() => SkyrimModHeaderCommon.Instance;
     public object? CommonSetterInstance() => null;
@@ -1376,6 +1378,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     string? INamedGetter.Name => _primary.Name?.String;
     string INamedRequiredGetter.Name => _primary.Name?.String ?? string.Empty;
 
+
     ILoquiRegistration ILoquiObject.Registration => Worldspace_Registration.Instance;
     public object CommonInstance() => WorldspaceCommon.Instance;
     public object? CommonSetterInstance() => null;
@@ -1605,6 +1608,7 @@ internal class MergedWorldspaceCell : ICellGetter
     ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => _primary.Name ?? TranslatedString.Empty;
     string? INamedGetter.Name => _primary.Name?.String;
     string INamedRequiredGetter.Name => _primary.Name?.String ?? string.Empty;
+
 
     ILoquiRegistration ILoquiObject.Registration => Cell_Registration.Instance;
     public object CommonInstance() => CellCommon.Instance;

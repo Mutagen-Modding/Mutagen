@@ -586,12 +586,16 @@ namespace Mutagen.Bethesda.Starfield
         IAObjectModificationInternal,
         IArmorModificationGetter,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         IHaveVirtualMachineAdapter,
         ILoquiObjectSetter<IArmorModificationInternal>,
         IModeled,
         INamed,
         INamedRequired,
         IScripted,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -610,6 +614,8 @@ namespace Mutagen.Bethesda.Starfield
         IAObjectModificationGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         IHaveVirtualMachineAdapterGetter,
         ILoquiObject<IArmorModificationGetter>,
         IMapsToGetter<IArmorModificationGetter>,
@@ -617,6 +623,8 @@ namespace Mutagen.Bethesda.Starfield
         INamedGetter,
         INamedRequiredGetter,
         IScriptedGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {

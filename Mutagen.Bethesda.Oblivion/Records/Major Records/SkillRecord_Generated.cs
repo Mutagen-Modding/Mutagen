@@ -12,6 +12,7 @@ using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Oblivion;
 using Mutagen.Bethesda.Oblivion.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -60,9 +61,22 @@ namespace Mutagen.Bethesda.Oblivion
         ActorValue? ISkillRecordGetter.Skill => this.Skill;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         public String? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ISkillRecordGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Icon
         public String? Icon { get; set; }
@@ -714,11 +728,16 @@ namespace Mutagen.Bethesda.Oblivion
 
     #region Interface
     public partial interface ISkillRecord :
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<ISkillRecordInternal>,
         IOblivionMajorRecordInternal,
         ISkillRecordGetter
     {
         new ActorValue? Skill { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         new String? Description { get; set; }
         new String? Icon { get; set; }
         new SkillData? Data { get; set; }
@@ -739,12 +758,19 @@ namespace Mutagen.Bethesda.Oblivion
     public partial interface ISkillRecordGetter :
         IOblivionMajorRecordGetter,
         IBinaryItem,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<ISkillRecordGetter>,
         IMapsToGetter<ISkillRecordGetter>
     {
         static new ILoquiRegistration StaticRegistration => SkillRecord_Registration.Instance;
         ActorValue? Skill { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter
+        /// </summary>
         String? Description { get; }
+        #endregion
         String? Icon { get; }
         ISkillDataGetter? Data { get; }
         String? ApprenticeText { get; }
@@ -1975,6 +2001,10 @@ namespace Mutagen.Bethesda.Oblivion
         #region Description
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        #endregion
         #endregion
         #region Icon
         private int? _IconLocation;

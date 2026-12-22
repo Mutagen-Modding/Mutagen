@@ -229,9 +229,40 @@ namespace Mutagen.Bethesda.Skyrim
 
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IQuestGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter? ITranslatedDescriptionGetter.Description => this.Description;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescription.Description
+        {
+            get => this.Description?.String;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
 
         #region To String
@@ -1532,12 +1563,16 @@ namespace Mutagen.Bethesda.Skyrim
     public partial interface IQuest :
         IAssetLinkContainer,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         IHaveVirtualMachineAdapter,
         ILoquiObjectSetter<IQuestInternal>,
         INamed,
         INamedRequired,
         IQuestGetter,
         ISkyrimMajorRecordInternal,
+        ITranslatedDescription,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -1563,6 +1598,9 @@ namespace Mutagen.Bethesda.Skyrim
         new ExtendedList<QuestObjective> Objectives { get; }
         new UInt32? NextAliasID { get; set; }
         new ExtendedList<QuestAlias> Aliases { get; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired, ITranslatedDescription, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString? Description { get; set; }
     }
 
@@ -1579,11 +1617,15 @@ namespace Mutagen.Bethesda.Skyrim
         IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         IHaveVirtualMachineAdapterGetter,
         ILoquiObject<IQuestGetter>,
         IMapsToGetter<IQuestGetter>,
         INamedGetter,
         INamedRequiredGetter,
+        ITranslatedDescriptionGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {
@@ -1614,7 +1656,12 @@ namespace Mutagen.Bethesda.Skyrim
         IReadOnlyList<IQuestObjectiveGetter> Objectives { get; }
         UInt32? NextAliasID { get; }
         IReadOnlyList<IQuestAliasGetter> Aliases { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter, ITranslatedDescriptionGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter? Description { get; }
+        #endregion
 
     }
 
@@ -3539,6 +3586,14 @@ namespace Mutagen.Bethesda.Skyrim
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter? Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? IHasDescriptionGetter.Description => this.Description?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        #endregion
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -155,8 +155,29 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<IEquipTypeGetter> ISpellGetter.EquipmentType => this.EquipmentType;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter ISpellGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region BaseCost
         public UInt32 BaseCost { get; set; } = default(UInt32);
@@ -1212,6 +1233,7 @@ namespace Mutagen.Bethesda.Skyrim
         IEffectRecord,
         IExplodeSpawn,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         IHasEffects,
         IKeyworded<IKeywordGetter>,
         ILoquiObjectSetter<ISpellInternal>,
@@ -1226,6 +1248,7 @@ namespace Mutagen.Bethesda.Skyrim
         ISpellGetter,
         ISpellOrList,
         ISpellRecord,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -1243,6 +1266,9 @@ namespace Mutagen.Bethesda.Skyrim
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new IFormLinkNullable<IStaticGetter> MenuDisplayObject { get; set; }
         new IFormLinkNullable<IEquipTypeGetter> EquipmentType { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new UInt32 BaseCost { get; set; }
         new SpellDataFlag Flags { get; set; }
@@ -1270,6 +1296,7 @@ namespace Mutagen.Bethesda.Skyrim
         IEffectRecordGetter,
         IExplodeSpawnGetter,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         IHasEffectsGetter,
         IKeywordedGetter<IKeywordGetter>,
         ILoquiObject<ISpellGetter>,
@@ -1283,6 +1310,7 @@ namespace Mutagen.Bethesda.Skyrim
         IReferenceableObjectGetter,
         ISpellOrListGetter,
         ISpellRecordGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {
@@ -1307,7 +1335,12 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         IFormLinkNullableGetter<IStaticGetter> MenuDisplayObject { get; }
         IFormLinkNullableGetter<IEquipTypeGetter> EquipmentType { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         UInt32 BaseCost { get; }
         SpellDataFlag Flags { get; }
         SpellType Type { get; }
@@ -2833,6 +2866,10 @@ namespace Mutagen.Bethesda.Skyrim
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         private RangeInt32? _SPITLocation;
         #region BaseCost

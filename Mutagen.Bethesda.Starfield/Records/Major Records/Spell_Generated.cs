@@ -190,8 +190,29 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? ISpellGetter.DropdownSound => this.DropdownSound;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter ISpellGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region BaseCost
         public UInt32 BaseCost { get; set; } = default(UInt32);
@@ -1422,6 +1443,7 @@ namespace Mutagen.Bethesda.Starfield
         IBaseObject,
         IEffectRecord,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         IHasEffects,
         IHaveVirtualMachineAdapter,
         IKeyworded<IKeywordGetter>,
@@ -1433,6 +1455,7 @@ namespace Mutagen.Bethesda.Starfield
         ISpellGetter,
         ISpellRecord,
         IStarfieldMajorRecordInternal,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -1456,6 +1479,9 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IEquipTypeGetter> EquipmentType { get; set; }
         new SoundReference? PickupSound { get; set; }
         new SoundReference? DropdownSound { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new UInt32 BaseCost { get; set; }
         new Spell.Flag Flags { get; set; }
@@ -1485,6 +1511,7 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         IEffectRecordGetter,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         IHasEffectsGetter,
         IHaveVirtualMachineAdapterGetter,
         IKeywordedGetter<IKeywordGetter>,
@@ -1495,6 +1522,7 @@ namespace Mutagen.Bethesda.Starfield
         IObjectBoundedGetter,
         IScriptedGetter,
         ISpellRecordGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {
@@ -1527,7 +1555,12 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IEquipTypeGetter> EquipmentType { get; }
         ISoundReferenceGetter? PickupSound { get; }
         ISoundReferenceGetter? DropdownSound { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         UInt32 BaseCost { get; }
         Spell.Flag Flags { get; }
         Spell.SpellType Type { get; }
@@ -3429,6 +3462,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         private RangeInt32? _SPITLocation;
         #region BaseCost

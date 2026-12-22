@@ -82,8 +82,29 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter IClassGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Icon
         public String? Icon { get; set; }
@@ -1047,15 +1068,20 @@ namespace Mutagen.Bethesda.Skyrim
     #region Interface
     public partial interface IClass :
         IClassGetter,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IClassInternal>,
         INamedRequired,
         ISkyrimMajorRecordInternal,
+        ITranslatedDescriptionRequired,
         ITranslatedNamedRequired
     {
         /// <summary>
         /// Aspects: INamedRequired, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString Name { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new String? Icon { get; set; }
         new Int32 Unknown { get; set; }
@@ -1081,9 +1107,11 @@ namespace Mutagen.Bethesda.Skyrim
     public partial interface IClassGetter :
         ISkyrimMajorRecordGetter,
         IBinaryItem,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IClassGetter>,
         IMapsToGetter<IClassGetter>,
         INamedRequiredGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => Class_Registration.Instance;
@@ -1093,7 +1121,12 @@ namespace Mutagen.Bethesda.Skyrim
         /// </summary>
         ITranslatedStringGetter Name { get; }
         #endregion
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         String? Icon { get; }
         Int32 Unknown { get; }
         Skill? Teaches { get; }
@@ -2346,6 +2379,10 @@ namespace Mutagen.Bethesda.Skyrim
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         #region Icon
         private int? _IconLocation;

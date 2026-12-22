@@ -44,6 +44,102 @@ namespace Mutagen.Bethesda.Skyrim
                     Setter: typeof(IHarvestable),
                     Getter: typeof(IHarvestableGetter)));
             dict[typeof(IHarvestableGetter)] = dict[typeof(IHarvestable)] with { Setter = false };
+            dict[typeof(IHasDescription)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    ActorValueInformation_Registration.Instance,
+                    AlchemicalApparatus_Registration.Instance,
+                    Ammunition_Registration.Instance,
+                    Armor_Registration.Instance,
+                    Book_Registration.Instance,
+                    Ingestible_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    Quest_Registration.Instance,
+                    Scroll_Registration.Instance,
+                    Shout_Registration.Instance,
+                    SkyrimModHeader_Registration.Instance,
+                    Weapon_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(IHasDescription),
+                    Getter: typeof(IHasDescriptionGetter)));
+            dict[typeof(IHasDescriptionGetter)] = dict[typeof(IHasDescription)] with { Setter = false };
+            dict[typeof(IHasDescriptionRequired)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    ActorValueInformation_Registration.Instance,
+                    AlchemicalApparatus_Registration.Instance,
+                    Ammunition_Registration.Instance,
+                    Armor_Registration.Instance,
+                    Book_Registration.Instance,
+                    Class_Registration.Instance,
+                    CollisionLayer_Registration.Instance,
+                    Ingestible_Registration.Instance,
+                    LoadScreen_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    Message_Registration.Instance,
+                    Perk_Registration.Instance,
+                    Quest_Registration.Instance,
+                    Race_Registration.Instance,
+                    Scroll_Registration.Instance,
+                    Shout_Registration.Instance,
+                    SkyrimModHeader_Registration.Instance,
+                    Spell_Registration.Instance,
+                    Weapon_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(IHasDescriptionRequired),
+                    Getter: typeof(IHasDescriptionRequiredGetter)));
+            dict[typeof(IHasDescriptionRequiredGetter)] = dict[typeof(IHasDescriptionRequired)] with { Setter = false };
+            dict[typeof(ITranslatedDescription)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    ActorValueInformation_Registration.Instance,
+                    AlchemicalApparatus_Registration.Instance,
+                    Ammunition_Registration.Instance,
+                    Armor_Registration.Instance,
+                    Book_Registration.Instance,
+                    Ingestible_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    Quest_Registration.Instance,
+                    Scroll_Registration.Instance,
+                    Shout_Registration.Instance,
+                    Weapon_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(ITranslatedDescription),
+                    Getter: typeof(ITranslatedDescriptionGetter)));
+            dict[typeof(ITranslatedDescriptionGetter)] = dict[typeof(ITranslatedDescription)] with { Setter = false };
+            dict[typeof(ITranslatedDescriptionRequired)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    ActorValueInformation_Registration.Instance,
+                    AlchemicalApparatus_Registration.Instance,
+                    Ammunition_Registration.Instance,
+                    Armor_Registration.Instance,
+                    Book_Registration.Instance,
+                    Class_Registration.Instance,
+                    CollisionLayer_Registration.Instance,
+                    Ingestible_Registration.Instance,
+                    LoadScreen_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    Message_Registration.Instance,
+                    Perk_Registration.Instance,
+                    Quest_Registration.Instance,
+                    Race_Registration.Instance,
+                    Scroll_Registration.Instance,
+                    Shout_Registration.Instance,
+                    Spell_Registration.Instance,
+                    Weapon_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(ITranslatedDescriptionRequired),
+                    Getter: typeof(ITranslatedDescriptionRequiredGetter)));
+            dict[typeof(ITranslatedDescriptionRequiredGetter)] = dict[typeof(ITranslatedDescriptionRequired)] with { Setter = false };
             dict[typeof(IHasDestructible)] = new InterfaceMappingResult(
                 true,
                 new ILoquiRegistration[]

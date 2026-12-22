@@ -139,6 +139,9 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         public String Description { get; set; } = string.Empty;
         #endregion
         #region LoopingSound
@@ -1088,6 +1091,7 @@ namespace Mutagen.Bethesda.Fallout3
         IExplodeSpawn,
         IFallout3MajorRecordInternal,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         IHasDestructible,
         ILoquiObjectSetter<ITerminalInternal>,
         IModeled,
@@ -1114,6 +1118,9 @@ namespace Mutagen.Bethesda.Fallout3
         /// Aspects: IHasDestructible
         /// </summary>
         new Destructible? Destructible { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired
+        /// </summary>
         new String Description { get; set; }
         new IFormLinkNullable<ISoundGetter> LoopingSound { get; set; }
         new IFormLinkNullable<INoteGetter> PasswordNote { get; set; }
@@ -1142,6 +1149,7 @@ namespace Mutagen.Bethesda.Fallout3
         IBinaryItem,
         IExplodeSpawnGetter,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         IHasDestructibleGetter,
         ILoquiObject<ITerminalGetter>,
         IMapsToGetter<ITerminalGetter>,
@@ -1177,7 +1185,12 @@ namespace Mutagen.Bethesda.Fallout3
         /// </summary>
         IDestructibleGetter? Destructible { get; }
         #endregion
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter
+        /// </summary>
         String Description { get; }
+        #endregion
         IFormLinkNullableGetter<ISoundGetter> LoopingSound { get; }
         IFormLinkNullableGetter<INoteGetter> PasswordNote { get; }
         Terminal.HackingDifficulty BaseHackingDifficulty { get; }

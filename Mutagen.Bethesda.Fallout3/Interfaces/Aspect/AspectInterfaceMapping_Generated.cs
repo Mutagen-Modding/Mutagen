@@ -22,6 +22,66 @@ namespace Mutagen.Bethesda.Fallout3
         public Fallout3AspectInterfaceMapping()
         {
             var dict = new Dictionary<Type, InterfaceMappingResult>();
+            dict[typeof(IHasDescription)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    Challenge_Registration.Instance,
+                    Fallout3ModHeader_Registration.Instance,
+                    ItemMod_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    QuestObjective_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(IHasDescription),
+                    Getter: typeof(IHasDescriptionGetter)));
+            dict[typeof(IHasDescriptionGetter)] = dict[typeof(IHasDescription)] with { Setter = false };
+            dict[typeof(IHasDescriptionRequired)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    ActorValueInformation_Registration.Instance,
+                    Book_Registration.Instance,
+                    Challenge_Registration.Instance,
+                    Class_Registration.Instance,
+                    Fallout3ModHeader_Registration.Instance,
+                    ItemMod_Registration.Instance,
+                    LoadScreen_Registration.Instance,
+                    MagicEffect_Registration.Instance,
+                    Message_Registration.Instance,
+                    Perk_Registration.Instance,
+                    QuestObjective_Registration.Instance,
+                    Race_Registration.Instance,
+                    Terminal_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(IHasDescriptionRequired),
+                    Getter: typeof(IHasDescriptionRequiredGetter)));
+            dict[typeof(IHasDescriptionRequiredGetter)] = dict[typeof(IHasDescriptionRequired)] with { Setter = false };
+            dict[typeof(ITranslatedDescription)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    Challenge_Registration.Instance,
+                    ItemMod_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(ITranslatedDescription),
+                    Getter: typeof(ITranslatedDescriptionGetter)));
+            dict[typeof(ITranslatedDescriptionGetter)] = dict[typeof(ITranslatedDescription)] with { Setter = false };
+            dict[typeof(ITranslatedDescriptionRequired)] = new InterfaceMappingResult(
+                true,
+                new ILoquiRegistration[]
+                {
+                    Challenge_Registration.Instance,
+                    Class_Registration.Instance,
+                    ItemMod_Registration.Instance,
+                    Race_Registration.Instance,
+                },
+                new InterfaceMappingTypes(
+                    Setter: typeof(ITranslatedDescriptionRequired),
+                    Getter: typeof(ITranslatedDescriptionRequiredGetter)));
+            dict[typeof(ITranslatedDescriptionRequiredGetter)] = dict[typeof(ITranslatedDescriptionRequired)] with { Setter = false };
             dict[typeof(IHasDestructible)] = new InterfaceMappingResult(
                 true,
                 new ILoquiRegistration[]

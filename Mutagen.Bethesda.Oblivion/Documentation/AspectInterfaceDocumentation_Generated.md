@@ -3,6 +3,15 @@ Aspect Interfaces expose common aspects of records.  For example, `INamed` are i
 
 Functions can then be written that take in `INamed`, allowing any record that has a name to be passed in.
 ## Interfaces to Concrete Classes
+### IHasDescription
+- Birthsign
+- Book
+- Class
+- LoadScreen
+- MagicEffect
+- OblivionModHeader
+- Race
+- SkillRecord
 ### IHasEffects
 - Enchantment
 - Ingredient
@@ -111,15 +120,18 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### ArmorData
 - IWeightValue
 ### Birthsign
+- IHasDescription
 - INamed
 ### BodyData
 - IModeled
 ### Book
+- IHasDescription
 - IModeled
 - INamed
 ### Cell
 - INamed
 ### Class
+- IHasDescription
 - INamed
 ### Climate
 - IModeled
@@ -174,11 +186,14 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 ### LightData
 - IWeightValue
+### LoadScreen
+- IHasDescription
 ### LocalVariable
 - INamed
 ### Location
 - IPositionRotation
 ### MagicEffect
+- IHasDescription
 - IModeled
 - INamed
 ### MapMarker
@@ -189,6 +204,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Npc
 - IModeled
 - INamed
+### OblivionModHeader
+- IHasDescription
 ### Potion
 - IHasEffects
 - IModeled
@@ -196,6 +213,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Quest
 - INamed
 ### Race
+- IHasDescription
 - INamed
 ### ScriptEffect
 - INamed
@@ -205,6 +223,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 ### SigilStoneData
 - IWeightValue
+### SkillRecord
+- IHasDescription
 ### SoulGem
 - IModeled
 - INamed

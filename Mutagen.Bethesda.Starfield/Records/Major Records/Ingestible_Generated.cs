@@ -280,8 +280,29 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? IIngestibleGetter.CraftingSound => this.CraftingSound;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter IIngestibleGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region Resources
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1915,6 +1936,7 @@ namespace Mutagen.Bethesda.Starfield
         IBaseObject,
         IConstructibleObjectTarget,
         IFormLinkContainer,
+        IHasDescriptionRequired,
         IHasDestructible,
         IHasEffects,
         IHaveVirtualMachineAdapter,
@@ -1930,6 +1952,7 @@ namespace Mutagen.Bethesda.Starfield
         IScripted,
         IStarfieldMajorRecordInternal,
         IStaticTarget,
+        ITranslatedDescriptionRequired,
         ITranslatedNamed,
         ITranslatedNamedRequired,
         IWeightValue
@@ -1967,6 +1990,9 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference? DropdownSound { get; set; }
         new IFormLinkNullable<IEquipTypeGetter> EquipmentType { get; set; }
         new SoundReference? CraftingSound { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new ExtendedList<ItemResource>? Resources { get; set; }
         new ExtendedList<Byte>? ComponentDisplayIndices { get; set; }
@@ -1999,6 +2025,7 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         IConstructibleObjectTargetGetter,
         IFormLinkContainerGetter,
+        IHasDescriptionRequiredGetter,
         IHasDestructibleGetter,
         IHasEffectsGetter,
         IHaveVirtualMachineAdapterGetter,
@@ -2013,6 +2040,7 @@ namespace Mutagen.Bethesda.Starfield
         IResearchResourceTargetGetter,
         IScriptedGetter,
         IStaticTargetGetter,
+        ITranslatedDescriptionRequiredGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter,
         IWeightValueGetter
@@ -2063,7 +2091,12 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? DropdownSound { get; }
         IFormLinkNullableGetter<IEquipTypeGetter> EquipmentType { get; }
         ISoundReferenceGetter? CraftingSound { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         IReadOnlyList<IItemResourceGetter>? Resources { get; }
         IReadOnlyList<Byte>? ComponentDisplayIndices { get; }
         Single Weight { get; }
@@ -4567,6 +4600,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IItemResourceGetter>? Resources { get; private set; }
         public IReadOnlyList<Byte>? ComponentDisplayIndices { get; private set; }

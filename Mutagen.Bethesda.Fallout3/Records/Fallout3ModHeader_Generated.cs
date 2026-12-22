@@ -12,6 +12,7 @@ using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Fallout3;
 using Mutagen.Bethesda.Fallout3.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -101,9 +102,22 @@ namespace Mutagen.Bethesda.Fallout3
         String? IFallout3ModHeaderGetter.Author => this.Author;
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         public String? Description { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IFallout3ModHeaderGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region MasterReferences
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1006,6 +1020,8 @@ namespace Mutagen.Bethesda.Fallout3
     public partial interface IFallout3ModHeader :
         IFallout3ModHeaderGetter,
         IFormLinkContainer,
+        IHasDescription,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IFallout3ModHeader>
     {
         new Fallout3ModHeader.HeaderFlag Flags { get; set; }
@@ -1017,6 +1033,9 @@ namespace Mutagen.Bethesda.Fallout3
         new MemorySlice<Byte>? TypeOffsets { get; set; }
         new MemorySlice<Byte>? Deleted { get; set; }
         new String? Author { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescription, IHasDescriptionRequired
+        /// </summary>
         new String? Description { get; set; }
         new ExtendedList<MasterReference> MasterReferences { get; }
         new MemorySlice<Byte>? Screenshot { get; set; }
@@ -1027,6 +1046,8 @@ namespace Mutagen.Bethesda.Fallout3
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
+        IHasDescriptionGetter,
+        IHasDescriptionRequiredGetter,
         ILoquiObject<IFallout3ModHeaderGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1045,7 +1066,12 @@ namespace Mutagen.Bethesda.Fallout3
         ReadOnlyMemorySlice<Byte>? TypeOffsets { get; }
         ReadOnlyMemorySlice<Byte>? Deleted { get; }
         String? Author { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionGetter, IHasDescriptionRequiredGetter
+        /// </summary>
         String? Description { get; }
+        #endregion
         IReadOnlyList<IMasterReferenceGetter> MasterReferences { get; }
         ReadOnlyMemorySlice<Byte>? Screenshot { get; }
         IReadOnlyList<IFormLinkGetter<IFallout3MajorRecordGetter>>? OverriddenForms { get; }
@@ -2232,6 +2258,10 @@ namespace Mutagen.Bethesda.Fallout3
         #region Description
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description ?? string.Empty;
+        #endregion
         #endregion
         public IReadOnlyList<IMasterReferenceGetter> MasterReferences { get; private set; } = [];
         #region Screenshot

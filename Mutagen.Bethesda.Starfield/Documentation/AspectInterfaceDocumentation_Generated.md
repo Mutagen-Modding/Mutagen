@@ -5,6 +5,38 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ## Interfaces to Concrete Classes
 ### IEnchantable
 - Weapon
+### IHasDescription
+- Activity
+- Ammunition
+- AObjectModification
+- Armor
+- ArmorModification
+- Attack
+- Book
+- Class
+- CollisionLayer
+- ConstructibleObject
+- ContainerModification
+- EchoMarker
+- FloraModification
+- GameplayOption
+- GameplayOptionReward
+- Ingestible
+- LoadScreen
+- MagicEffect
+- Message
+- NpcModification
+- ObjectModification
+- Perk
+- PerkRank
+- Race
+- ResearchProject
+- SoundEchoMarker
+- Spell
+- StarfieldModHeader
+- UnknownObjectModification
+- Weapon
+- WeaponModification
 ### IHasDestructible
 - Activator
 - Armor
@@ -555,6 +587,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### Activity
+- IHasDescription
 - INamed
 ### ActorValueInformation
 - IHaveVirtualMachineAdapter
@@ -568,6 +601,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### Ammunition
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IKeyworded
 - IModeled
@@ -585,6 +619,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - IScripted
 ### AObjectModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed
@@ -596,6 +631,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IPositionRotation
 - IScripted
 ### Armor
+- IHasDescription
 - IHasDestructible
 - IHaveVirtualMachineAdapter
 - IKeyworded
@@ -606,6 +642,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - IScripted
 ### ArmorModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed
@@ -618,6 +655,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### ASceneAction
 - INamed
+### Attack
+- IHasDescription
 ### AttractionRule
 - IHaveVirtualMachineAdapter
 - IScripted
@@ -651,6 +690,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### BodyPartData
 - IModeled
 ### Book
+- IHasDescription
 - IHasDestructible
 - IHaveVirtualMachineAdapter
 - IKeyworded
@@ -669,6 +709,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Cell
 - INamed
 ### Class
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - INamed
 - IScripted
@@ -676,6 +717,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - IScripted
 ### CollisionLayer
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - INamed
 - IScripted
@@ -683,6 +725,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - IScripted
 ### ConstructibleObject
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IScripted
 ### Container
@@ -694,6 +737,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### ContainerModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed
@@ -719,6 +763,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 - IObjectBounded
 - IScripted
+### EchoMarker
+- IHasDescription
 ### EffectShader
 - IModeled
 ### EquipType
@@ -749,6 +795,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### FloraModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed
@@ -776,9 +823,11 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### FxSceneAction
 - INamed
 ### GameplayOption
+- IHasDescription
 - IKeyworded
 - INamed
 ### GameplayOptionReward
+- IHasDescription
 - INamed
 ### GameplayOptionsGroup
 - INamed
@@ -817,6 +866,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Impact
 - IModeled
 ### Ingestible
+- IHasDescription
 - IHasDestructible
 - IHasEffects
 - IHaveVirtualMachineAdapter
@@ -894,6 +944,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### LoadScreen
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IScripted
 ### Location
@@ -905,6 +956,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - IScripted
 ### MagicEffect
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IKeyworded
 - INamed
@@ -913,6 +965,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IModeled
 - INamed
 ### Message
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - INamed
 - IScripted
@@ -968,6 +1021,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### NpcModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed
@@ -979,6 +1033,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### ObjectModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed
@@ -1019,8 +1074,11 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### Perk
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - INamed
+### PerkRank
+- IHasDescription
 ### PhotoModeFeature
 - INamed
 ### PlacedArrow
@@ -1100,6 +1158,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IKeyworded
 - INamed
 ### Race
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IKeyworded
 - INamed
@@ -1113,6 +1172,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - INamed
 - IScripted
 ### ResearchProject
+- IHasDescription
 - INamed
 ### Resource
 - IHaveVirtualMachineAdapter
@@ -1170,6 +1230,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### SoundEchoMarker
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IObjectBounded
 - IScripted
@@ -1185,6 +1246,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IKeyworded
 - IScripted
 ### Spell
+- IHasDescription
 - IHasEffects
 - IHaveVirtualMachineAdapter
 - IKeyworded
@@ -1194,6 +1256,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Star
 - IKeyworded
 - INamed
+### StarfieldModHeader
+- IHasDescription
 ### StartSceneAction
 - INamed
 ### Static
@@ -1235,6 +1299,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - IScripted
 ### UnknownObjectModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed
@@ -1248,6 +1313,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### Weapon
 - IEnchantable
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IKeyworded
 - IModeled
@@ -1255,6 +1321,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IObjectBounded
 - IScripted
 ### WeaponModification
+- IHasDescription
 - IHaveVirtualMachineAdapter
 - IModeled
 - INamed

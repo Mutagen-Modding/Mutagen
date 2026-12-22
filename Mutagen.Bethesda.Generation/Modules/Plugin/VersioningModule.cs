@@ -1,6 +1,7 @@
 using Loqui.Generation;
 using Mutagen.Bethesda.Generation.Modules.Binary;
 using Noggog;
+using System.Globalization;
 using System.Xml.Linq;
 using Mutagen.Bethesda.Generation.Fields;
 using Noggog.StructuredStrings;
@@ -108,7 +109,7 @@ public class VersioningModule : GenerationModule
                 vers.GetAttribute("recordType", throwException: true)!));
         }
         data.ModHeaderVersioning.AddRange(node.Elements(XName.Get("ModHeaderVersioning", LoquiGenerator.Namespace))
-            .Select(v => (Version: v.GetAttribute<float>("version", throwException: true),
+            .Select(v => (Version: float.Parse(v.GetAttribute<string>("version", throwException: true)!, CultureInfo.InvariantCulture),
                 Action: v.GetAttribute("action", VersionAction.Add)))
             .OrderBy(v => v.Version));
         if (data.ModHeaderVersioning.Count > 2)
@@ -175,7 +176,7 @@ public class VersioningModule : GenerationModule
         sb.AppendLine($"int {field.Name}VersioningOffset => {(lastVersionedField == null ? null : $"{lastVersionedField.Name}VersioningOffset + (")}{offsetStr}{(lastVersionedField == null ? null : ")")};");
     }
 
-    private static string FloatStr(float val) => $"{val}f";
+    private static string FloatStr(float val) => val.ToString("R", CultureInfo.InvariantCulture) + "f";
 
     public static string GetModHeaderVersionIfCheck(MutagenFieldData data, Accessor versionAccessor)
     {

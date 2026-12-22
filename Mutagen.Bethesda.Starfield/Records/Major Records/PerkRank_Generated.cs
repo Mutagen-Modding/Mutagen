@@ -10,6 +10,7 @@ using Loqui.Interfaces;
 using Loqui.Internal;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -97,8 +98,29 @@ namespace Mutagen.Bethesda.Starfield
 
         #endregion
         #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter IPerkRankGetter.Description => this.Description;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedDescriptionRequiredGetter.Description => this.Description ?? TranslatedString.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequired.Description
+        {
+            get => this.Description?.String ?? string.Empty;
+            set => this.Description = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedDescriptionRequired.Description
+        {
+            get => this.Description ?? string.Empty;
+            set => this.Description = value;
+        }
+        #endregion
         #endregion
         #region UnknownStatic
         private readonly IFormLinkNullable<IStaticGetter> _UnknownStatic = new FormLinkNullable<IStaticGetter>();
@@ -788,12 +810,17 @@ namespace Mutagen.Bethesda.Starfield
     #region Interface
     public partial interface IPerkRank :
         IFormLinkContainer,
+        IHasDescriptionRequired,
         ILoquiObjectSetter<IPerkRank>,
-        IPerkRankGetter
+        IPerkRankGetter,
+        ITranslatedDescriptionRequired
     {
         new ExtendedList<APerkEffect> Effects { get; }
         new ExtendedList<Condition> Conditions { get; }
         new ExtendedList<Activity>? Activities { get; set; }
+        /// <summary>
+        /// Aspects: IHasDescriptionRequired, ITranslatedDescriptionRequired
+        /// </summary>
         new TranslatedString Description { get; set; }
         new IFormLinkNullable<IStaticGetter> UnknownStatic { get; set; }
     }
@@ -802,7 +829,9 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
-        ILoquiObject<IPerkRankGetter>
+        IHasDescriptionRequiredGetter,
+        ILoquiObject<IPerkRankGetter>,
+        ITranslatedDescriptionRequiredGetter
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -814,7 +843,12 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IAPerkEffectGetter> Effects { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IReadOnlyList<IActivityGetter>? Activities { get; }
+        #region Description
+        /// <summary>
+        /// Aspects: IHasDescriptionRequiredGetter, ITranslatedDescriptionRequiredGetter
+        /// </summary>
         ITranslatedStringGetter Description { get; }
+        #endregion
         IFormLinkNullableGetter<IStaticGetter> UnknownStatic { get; }
 
     }
@@ -1803,6 +1837,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Description
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string IHasDescriptionRequiredGetter.Description => this.Description?.String ?? string.Empty;
+        #endregion
         #endregion
         #region UnknownStatic
         private int? _UnknownStaticLocation;
