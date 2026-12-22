@@ -79,6 +79,7 @@ public partial class AComponent
         BGSOverlayDesignatedPlacementInfo_Component,
         BGSAdaptiveTriggerData_Component,
         BGSQualityUpgrade_Component,
+        ObjectAttachmentFormComponent,
     }
 
     public static bool TryCreateFromBinary(
@@ -233,6 +234,8 @@ public partial class AComponent
                 return AdaptiveTriggerDataComponent.CreateFromBinary(frame, translationParams);
             case ComponentType.BGSQualityUpgrade_Component:
                 return QualityUpgradeComponent.CreateFromBinary(frame, translationParams);
+            case ComponentType.ObjectAttachmentFormComponent:
+                return ObjectAttachmentFormComponent.CreateFromBinary(frame, translationParams);
             default:
                 throw new NotImplementedException();
         }
@@ -347,6 +350,7 @@ partial class AComponentBinaryWriteTranslation
             IOverlayDesignatedPlacementInfoComponentGetter _ => AComponent.ComponentType.BGSOverlayDesignatedPlacementInfo_Component,
             IAdaptiveTriggerDataComponentGetter _ => AComponent.ComponentType.BGSAdaptiveTriggerData_Component,
             IQualityUpgradeComponentGetter _ => AComponent.ComponentType.BGSQualityUpgrade_Component,
+            IObjectAttachmentFormComponentGetter _ => AComponent.ComponentType.ObjectAttachmentFormComponent,
             _ => throw new NotImplementedException()
         };
 
@@ -499,6 +503,8 @@ partial class AComponentBinaryOverlay
                 return AdaptiveTriggerDataComponentBinaryOverlay.AdaptiveTriggerDataComponentFactory(stream, package);
             case AComponent.ComponentType.BGSQualityUpgrade_Component:
                 return QualityUpgradeComponentBinaryOverlay.QualityUpgradeComponentFactory(stream, package);
+            case AComponent.ComponentType.ObjectAttachmentFormComponent:
+                return ObjectAttachmentFormComponentBinaryOverlay.ObjectAttachmentFormComponentFactory(stream, package);
             default:
                 throw new NotImplementedException();
         }

@@ -1005,6 +1005,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             NpcSound_Registration.Instance,
             NpcTint_Registration.Instance,
             NpcWeight_Registration.Instance,
+            ObjectAttachmentFormComponent_Registration.Instance,
             ObjectBounds_Registration.Instance,
             ObjectBoundsFloat_Registration.Instance,
             ObjectEffect_Registration.Instance,
