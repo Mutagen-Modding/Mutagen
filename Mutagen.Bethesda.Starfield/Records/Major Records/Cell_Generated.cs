@@ -3680,6 +3680,9 @@ namespace Mutagen.Bethesda.Starfield
                 case "QualityUpgradeComponent":
                 case "IQualityUpgradeComponentGetter":
                 case "IQualityUpgradeComponent":
+                case "ObjectAttachmentFormComponent":
+                case "IObjectAttachmentFormComponentGetter":
+                case "IObjectAttachmentFormComponent":
                     break;
                 case "APlacedTrap":
                 case "IAPlacedTrapGetter":
