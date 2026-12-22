@@ -102,6 +102,17 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IPlayerDialogueSceneActionItemGetter.PAPN => this.PAPN;
         #endregion
+        #region PAQO
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _PAQO;
+        public MemorySlice<Byte>? PAQO
+        {
+            get => this._PAQO;
+            set => this._PAQO = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IPlayerDialogueSceneActionItemGetter.PAQO => this.PAQO;
+        #endregion
         #region NpcResponse
         private readonly IFormLink<IDialogTopicGetter> _NpcResponse = new FormLink<IDialogTopicGetter>();
         public IFormLink<IDialogTopicGetter> NpcResponse
@@ -157,6 +168,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.StartScene = initialValue;
                 this.PhaseIndex = initialValue;
                 this.PAPN = initialValue;
+                this.PAQO = initialValue;
                 this.NpcResponse = initialValue;
             }
 
@@ -167,6 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StartScene,
                 TItem PhaseIndex,
                 TItem PAPN,
+                TItem PAQO,
                 TItem NpcResponse)
             {
                 this.PlayerChoice = PlayerChoice;
@@ -175,6 +188,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.StartScene = StartScene;
                 this.PhaseIndex = PhaseIndex;
                 this.PAPN = PAPN;
+                this.PAQO = PAQO;
                 this.NpcResponse = NpcResponse;
             }
 
@@ -193,6 +207,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem StartScene;
             public TItem PhaseIndex;
             public TItem PAPN;
+            public TItem PAQO;
             public TItem NpcResponse;
             #endregion
 
@@ -212,6 +227,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.StartScene, rhs.StartScene)) return false;
                 if (!object.Equals(this.PhaseIndex, rhs.PhaseIndex)) return false;
                 if (!object.Equals(this.PAPN, rhs.PAPN)) return false;
+                if (!object.Equals(this.PAQO, rhs.PAQO)) return false;
                 if (!object.Equals(this.NpcResponse, rhs.NpcResponse)) return false;
                 return true;
             }
@@ -224,6 +240,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.StartScene);
                 hash.Add(this.PhaseIndex);
                 hash.Add(this.PAPN);
+                hash.Add(this.PAQO);
                 hash.Add(this.NpcResponse);
                 return hash.ToHashCode();
             }
@@ -239,6 +256,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.StartScene)) return false;
                 if (!eval(this.PhaseIndex)) return false;
                 if (!eval(this.PAPN)) return false;
+                if (!eval(this.PAQO)) return false;
                 if (!eval(this.NpcResponse)) return false;
                 return true;
             }
@@ -253,6 +271,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.StartScene)) return true;
                 if (eval(this.PhaseIndex)) return true;
                 if (eval(this.PAPN)) return true;
+                if (eval(this.PAQO)) return true;
                 if (eval(this.NpcResponse)) return true;
                 return false;
             }
@@ -274,6 +293,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.StartScene = eval(this.StartScene);
                 obj.PhaseIndex = eval(this.PhaseIndex);
                 obj.PAPN = eval(this.PAPN);
+                obj.PAQO = eval(this.PAQO);
                 obj.NpcResponse = eval(this.NpcResponse);
             }
             #endregion
@@ -317,6 +337,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PAPN, "PAPN");
                     }
+                    if (printMask?.PAQO ?? true)
+                    {
+                        sb.AppendItem(PAQO, "PAQO");
+                    }
                     if (printMask?.NpcResponse ?? true)
                     {
                         sb.AppendItem(NpcResponse, "NpcResponse");
@@ -351,6 +375,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? StartScene;
             public Exception? PhaseIndex;
             public Exception? PAPN;
+            public Exception? PAQO;
             public Exception? NpcResponse;
             #endregion
 
@@ -372,6 +397,8 @@ namespace Mutagen.Bethesda.Starfield
                         return PhaseIndex;
                     case PlayerDialogueSceneActionItem_FieldIndex.PAPN:
                         return PAPN;
+                    case PlayerDialogueSceneActionItem_FieldIndex.PAQO:
+                        return PAQO;
                     case PlayerDialogueSceneActionItem_FieldIndex.NpcResponse:
                         return NpcResponse;
                     default:
@@ -401,6 +428,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case PlayerDialogueSceneActionItem_FieldIndex.PAPN:
                         this.PAPN = ex;
+                        break;
+                    case PlayerDialogueSceneActionItem_FieldIndex.PAQO:
+                        this.PAQO = ex;
                         break;
                     case PlayerDialogueSceneActionItem_FieldIndex.NpcResponse:
                         this.NpcResponse = ex;
@@ -433,6 +463,9 @@ namespace Mutagen.Bethesda.Starfield
                     case PlayerDialogueSceneActionItem_FieldIndex.PAPN:
                         this.PAPN = (Exception?)obj;
                         break;
+                    case PlayerDialogueSceneActionItem_FieldIndex.PAQO:
+                        this.PAQO = (Exception?)obj;
+                        break;
                     case PlayerDialogueSceneActionItem_FieldIndex.NpcResponse:
                         this.NpcResponse = (Exception?)obj;
                         break;
@@ -450,6 +483,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (StartScene != null) return true;
                 if (PhaseIndex != null) return true;
                 if (PAPN != null) return true;
+                if (PAQO != null) return true;
                 if (NpcResponse != null) return true;
                 return false;
             }
@@ -495,6 +529,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(PAPN, "PAPN");
                 }
                 {
+                    sb.AppendItem(PAQO, "PAQO");
+                }
+                {
                     sb.AppendItem(NpcResponse, "NpcResponse");
                 }
             }
@@ -511,6 +548,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.StartScene = this.StartScene.Combine(rhs.StartScene);
                 ret.PhaseIndex = this.PhaseIndex.Combine(rhs.PhaseIndex);
                 ret.PAPN = this.PAPN.Combine(rhs.PAPN);
+                ret.PAQO = this.PAQO.Combine(rhs.PAQO);
                 ret.NpcResponse = this.NpcResponse.Combine(rhs.NpcResponse);
                 return ret;
             }
@@ -541,6 +579,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool StartScene;
             public bool PhaseIndex;
             public bool PAPN;
+            public bool PAQO;
             public bool NpcResponse;
             #endregion
 
@@ -557,6 +596,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.StartScene = defaultOn;
                 this.PhaseIndex = defaultOn;
                 this.PAPN = defaultOn;
+                this.PAQO = defaultOn;
                 this.NpcResponse = defaultOn;
             }
 
@@ -579,6 +619,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((StartScene, null));
                 ret.Add((PhaseIndex, null));
                 ret.Add((PAPN, null));
+                ret.Add((PAQO, null));
                 ret.Add((NpcResponse, null));
             }
 
@@ -664,6 +705,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<ISceneGetter> StartScene { get; set; }
         new UInt32? PhaseIndex { get; set; }
         new String? PAPN { get; set; }
+        new MemorySlice<Byte>? PAQO { get; set; }
         new IFormLink<IDialogTopicGetter> NpcResponse { get; set; }
     }
 
@@ -686,6 +728,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ISceneGetter> StartScene { get; }
         UInt32? PhaseIndex { get; }
         String? PAPN { get; }
+        ReadOnlyMemorySlice<Byte>? PAQO { get; }
         IFormLinkGetter<IDialogTopicGetter> NpcResponse { get; }
 
     }
@@ -862,7 +905,8 @@ namespace Mutagen.Bethesda.Starfield
         StartScene = 3,
         PhaseIndex = 4,
         PAPN = 5,
-        NpcResponse = 6,
+        PAQO = 6,
+        NpcResponse = 7,
     }
     #endregion
 
@@ -873,9 +917,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 7;
+        public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 7;
+        public const ushort FieldCount = 8;
 
         public static readonly Type MaskType = typeof(PlayerDialogueSceneActionItem.Mask<>);
 
@@ -911,6 +955,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.PASP,
                 RecordTypes.PAPI,
                 RecordTypes.PAPN,
+                RecordTypes.PAQO,
                 RecordTypes.ESCS);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
@@ -960,6 +1005,7 @@ namespace Mutagen.Bethesda.Starfield
             item.StartScene.Clear();
             item.PhaseIndex = default;
             item.PAPN = default;
+            item.PAQO = default;
             item.NpcResponse.Clear();
         }
         
@@ -1021,6 +1067,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.StartScene = item.StartScene.Equals(rhs.StartScene);
             ret.PhaseIndex = item.PhaseIndex == rhs.PhaseIndex;
             ret.PAPN = string.Equals(item.PAPN, rhs.PAPN);
+            ret.PAQO = MemorySliceExt.SequenceEqual(item.PAQO, rhs.PAQO);
             ret.NpcResponse = item.NpcResponse.Equals(rhs.NpcResponse);
         }
         
@@ -1092,6 +1139,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(PAPNItem, "PAPN");
             }
+            if ((printMask?.PAQO ?? true)
+                && item.PAQO is {} PAQOItem)
+            {
+                sb.AppendLine($"PAQO => {SpanExt.ToHexString(PAQOItem)}");
+            }
             if (printMask?.NpcResponse ?? true)
             {
                 sb.AppendItem(item.NpcResponse.FormKey, "NpcResponse");
@@ -1129,6 +1181,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.PAPN, rhs.PAPN)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneActionItem_FieldIndex.PAQO) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.PAQO, rhs.PAQO)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneActionItem_FieldIndex.NpcResponse) ?? true))
             {
                 if (!lhs.NpcResponse.Equals(rhs.NpcResponse)) return false;
@@ -1150,6 +1206,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.PAPN is {} PAPNitem)
             {
                 hash.Add(PAPNitem);
+            }
+            if (item.PAQO is {} PAQOItem)
+            {
+                hash.Add(PAQOItem);
             }
             hash.Add(item.NpcResponse);
             return hash.ToHashCode();
@@ -1224,6 +1284,17 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneActionItem_FieldIndex.PAPN) ?? true))
             {
                 item.PAPN = rhs.PAPN;
+            }
+            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneActionItem_FieldIndex.PAQO) ?? true))
+            {
+                if(rhs.PAQO is {} PAQOrhs)
+                {
+                    item.PAQO = PAQOrhs.ToArray();
+                }
+                else
+                {
+                    item.PAQO = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneActionItem_FieldIndex.NpcResponse) ?? true))
             {
@@ -1377,6 +1448,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.PAPN,
                 header: translationParams.ConvertToCustom(RecordTypes.PAPN),
                 binaryType: StringBinaryType.NullTerminate);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.PAQO,
+                header: translationParams.ConvertToCustom(RecordTypes.PAQO));
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.NpcResponse,
@@ -1467,6 +1542,13 @@ namespace Mutagen.Bethesda.Starfield
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     return (int)PlayerDialogueSceneActionItem_FieldIndex.PAPN;
+                }
+                case RecordTypeInts.PAQO:
+                {
+                    if (lastParsed.ShortCircuit((int)PlayerDialogueSceneActionItem_FieldIndex.PAQO, translationParams)) return ParseResult.Stop;
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.PAQO = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    return (int)PlayerDialogueSceneActionItem_FieldIndex.PAQO;
                 }
                 case RecordTypeInts.ESCS:
                 {
@@ -1567,6 +1649,10 @@ namespace Mutagen.Bethesda.Starfield
         #region PAPN
         private int? _PAPNLocation;
         public String? PAPN => _PAPNLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _PAPNLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region PAQO
+        private int? _PAQOLocation;
+        public ReadOnlyMemorySlice<Byte>? PAQO => _PAQOLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PAQOLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region NpcResponse
         private int? _NpcResponseLocation;
@@ -1670,6 +1756,12 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)PlayerDialogueSceneActionItem_FieldIndex.PAPN, translationParams)) return ParseResult.Stop;
                     _PAPNLocation = (stream.Position - offset);
                     return (int)PlayerDialogueSceneActionItem_FieldIndex.PAPN;
+                }
+                case RecordTypeInts.PAQO:
+                {
+                    if (lastParsed.ShortCircuit((int)PlayerDialogueSceneActionItem_FieldIndex.PAQO, translationParams)) return ParseResult.Stop;
+                    _PAQOLocation = (stream.Position - offset);
+                    return (int)PlayerDialogueSceneActionItem_FieldIndex.PAQO;
                 }
                 case RecordTypeInts.ESCS:
                 {
