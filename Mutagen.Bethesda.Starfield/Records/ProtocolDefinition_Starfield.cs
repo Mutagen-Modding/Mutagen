@@ -1184,6 +1184,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             RegionSounds_Registration.Instance,
             RegionWeather_Registration.Instance,
             Relation_Registration.Instance,
+            Relationship_Registration.Instance,
             ResearchProject_Registration.Instance,
             ResearchProjectRequiredItem_Registration.Instance,
             ResearchProjectRequiredPerk_Registration.Instance,

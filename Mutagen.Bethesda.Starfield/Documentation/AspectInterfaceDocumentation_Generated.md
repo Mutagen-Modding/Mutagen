@@ -118,6 +118,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Quest
 - Race
 - ReferenceGroup
+- Relationship
 - Resource
 - ReverbParameters
 - Scene
@@ -513,6 +514,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Projectile
 - Race
 - ReferenceGroup
+- Relationship
 - Resource
 - ReverbParameters
 - ShaderParticleGeometry
@@ -1111,6 +1113,9 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### ReferenceGroup
 - IHaveVirtualMachineAdapter
 - INamed
+- IScripted
+### Relationship
+- IHaveVirtualMachineAdapter
 - IScripted
 ### ResearchProject
 - INamed

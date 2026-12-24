@@ -109,6 +109,7 @@
       <Group name="StoryManagerEventNodes" refName="StoryManagerEventNode" />
       <Group name="MusicTracks" refName="MusicTrack" />
       <Group name="EquipTypes" refName="EquipType" />
+      <Group name="Relationships" refName="Relationship" />
       <Group name="Outfits" refName="Outfit" />
       <Group name="ArtObjects" refName="ArtObject" />
       <Group name="MovementTypes" refName="MovementType" />
