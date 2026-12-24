@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static RegionMap CreateFromBinary(
+        public static RegionMap CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

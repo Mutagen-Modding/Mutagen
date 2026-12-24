@@ -511,7 +511,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static HasMagicEffectKeywordConditionData CreateFromBinary(
+        public static HasMagicEffectKeywordConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

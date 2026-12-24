@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetCurrentDeliveryTypeConditionData CreateFromBinary(
+        public static GetCurrentDeliveryTypeConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -384,7 +384,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkEntryPointSelectSpell CreateFromBinary(
+        public static PerkEntryPointSelectSpell CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

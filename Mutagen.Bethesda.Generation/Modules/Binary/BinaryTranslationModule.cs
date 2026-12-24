@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
 using Loqui.Generation;
 using Mutagen.Bethesda.Generation.Fields;
 using Noggog;
@@ -272,6 +274,30 @@ public abstract class BinaryTranslationModule : TranslationModule<BinaryTranslat
     {
         var data = obj.GetObjectData();
         return !data.CustomBinary && obj.GetObjectType() != ObjectType.Mod;
+    }
+
+    protected override bool HasCreate(ObjectGeneration obj)
+    {
+        return base.HasCreate(obj) || HasHandWrittenCreate(obj);
+    }
+
+    private static readonly ConcurrentDictionary<DirectoryPath, string[]> HandWrittenSources = new();
+
+    /// <summary>
+    /// Some abstract classes, like GameSetting, have a hand-written CreateFromBinary that
+    /// reads ahead and hands off to the right subclass. <br />
+    /// Only one taking the same parameters as the generated version is hidden by it.
+    /// </summary>
+    private bool HasHandWrittenCreate(ObjectGeneration obj)
+    {
+        var sources = HandWrittenSources.GetOrAdd(obj.TargetDir, dir =>
+            Directory.EnumerateFiles(dir.Path, "*.cs")
+                .Where(f => !f.EndsWith("_Generated.cs"))
+                .Select(File.ReadAllText)
+                .ToArray());
+        var create = new Regex(
+            $@"\bstatic\s+{Regex.Escape(obj.Name)}\s+{CreateFromPrefix}{TranslationTerm}\s*\(\s*{nameof(MutagenFrame)}\s+\w+\s*,\s*{nameof(TypedParseParams)}\s+\w+[^,)]*\)");
+        return sources.Any(create.IsMatch);
     }
 
     protected override async Task GenerateNewSnippet(ObjectGeneration obj, StructuredStringBuilder sb)

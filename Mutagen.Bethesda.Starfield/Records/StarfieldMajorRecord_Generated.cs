@@ -582,7 +582,7 @@ namespace Mutagen.Bethesda.Starfield
         IMajorRecordGetterEnumerable
     {
         static new ILoquiRegistration StaticRegistration => StarfieldMajorRecord_Registration.Instance;
-        UInt16 FormVersion { get; }
+        new UInt16 FormVersion { get; }
         UInt16 Version2 { get; }
         StarfieldMajorRecord.StarfieldMajorRecordFlag StarfieldMajorRecordFlags { get; }
 

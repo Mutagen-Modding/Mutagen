@@ -655,7 +655,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SurfacePatternConfig CreateFromBinary(
+        public static SurfacePatternConfig CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

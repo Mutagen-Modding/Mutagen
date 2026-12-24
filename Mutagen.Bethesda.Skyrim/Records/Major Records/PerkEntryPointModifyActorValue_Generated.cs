@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkEntryPointModifyActorValue CreateFromBinary(
+        public static PerkEntryPointModifyActorValue CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

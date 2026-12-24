@@ -340,7 +340,7 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = GlobalShort_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = GlobalShort_Registration.TriggeringRecordType;
         public GlobalShort(
             FormKey formKey,
             OblivionRelease gameRelease)

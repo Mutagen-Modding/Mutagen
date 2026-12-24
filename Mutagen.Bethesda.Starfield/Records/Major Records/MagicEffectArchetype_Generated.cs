@@ -401,7 +401,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MagicEffectArchetype CreateFromBinary(
+        public static MagicEffectArchetype CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

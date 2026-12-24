@@ -603,7 +603,8 @@ namespace Mutagen.Bethesda.Plugins.Records
         IBinaryItem,
         IFormLinkContainerGetter,
         ILoquiObject<IMajorRecordGetter>,
-        IMajorRecordGetterEnumerable
+        IMajorRecordGetterEnumerable,
+        IMajorRecordIdentifierGetter
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -614,7 +615,7 @@ namespace Mutagen.Bethesda.Plugins.Records
         static ILoquiRegistration StaticRegistration => MajorRecord_Registration.Instance;
         Int32 MajorRecordFlagsRaw { get; }
         UInt32 VersionControl { get; }
-        String? EditorID { get; }
+        new String? EditorID { get; }
 
     }
 

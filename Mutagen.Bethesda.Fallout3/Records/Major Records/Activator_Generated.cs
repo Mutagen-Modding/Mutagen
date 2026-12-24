@@ -793,7 +793,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Activator_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ActivatorCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ActivatorSetterCommon.Instance.RemapLinks(this, mapping);
         public Activator(
@@ -859,6 +858,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Activator_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -874,7 +874,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Activator CreateFromBinary(
+        public static Activator CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -990,26 +990,26 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IObjectBoundedOptionalGetter
         /// </summary>
-        IObjectBoundsGetter? ObjectBounds { get; }
+        new IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IFormLinkNullableGetter<IScriptGetter> Script { get; }
         #region Destructible
         /// <summary>
         /// Aspects: IHasDestructibleGetter
         /// </summary>
-        IDestructibleGetter? Destructible { get; }
+        new IDestructibleGetter? Destructible { get; }
         #endregion
         IFormLinkNullableGetter<ISoundGetter> LoopingSound { get; }
         IFormLinkNullableGetter<ISoundGetter> ActivationSound { get; }

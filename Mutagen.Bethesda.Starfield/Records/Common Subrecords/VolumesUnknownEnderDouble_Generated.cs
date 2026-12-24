@@ -388,7 +388,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static VolumesUnknownEnderDouble CreateFromBinary(
+        public static VolumesUnknownEnderDouble CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

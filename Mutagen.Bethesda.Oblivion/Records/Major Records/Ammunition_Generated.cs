@@ -564,7 +564,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Ammunition_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => AmmunitionCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => AmmunitionSetterCommon.Instance.RemapLinks(this, mapping);
         public Ammunition(
@@ -625,6 +624,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Ammunition_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -640,7 +640,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Ammunition CreateFromBinary(
+        public static Ammunition CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -731,13 +731,13 @@ namespace Mutagen.Bethesda.Oblivion
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         String? Icon { get; }
         IFormLinkNullableGetter<IEnchantmentGetter> Enchantment { get; }

@@ -535,9 +535,9 @@ namespace Mutagen.Bethesda.Oblivion
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ArmorData_Registration.Instance;
         Single ArmorValue { get; }
-        UInt32 Value { get; }
+        new UInt32 Value { get; }
         UInt32 Health { get; }
-        Single Weight { get; }
+        new Single Weight { get; }
 
     }
 

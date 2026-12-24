@@ -477,7 +477,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Hair_Registration.TriggeringRecordType;
         public Hair(
             FormKey formKey,
             OblivionRelease gameRelease)
@@ -536,6 +535,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Hair_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -551,7 +551,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Hair CreateFromBinary(
+        public static Hair CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -636,13 +636,13 @@ namespace Mutagen.Bethesda.Oblivion
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         String? Icon { get; }
         Hair.HairFlag? Flags { get; }

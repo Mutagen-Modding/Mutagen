@@ -369,7 +369,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetVATSValueExplodePartConditionData CreateFromBinary(
+        public static GetVATSValueExplodePartConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

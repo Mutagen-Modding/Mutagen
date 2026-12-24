@@ -377,7 +377,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = GlobalUnknown_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = GlobalUnknown_Registration.TriggeringRecordType;
         public GlobalUnknown(
             FormKey formKey,
             SkyrimRelease gameRelease)

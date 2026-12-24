@@ -1026,7 +1026,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SoundDescriptor CreateFromBinary(
+        public static SoundDescriptor CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1110,7 +1110,7 @@ namespace Mutagen.Bethesda.Skyrim
         ISoundGetter
     {
         static new ILoquiRegistration StaticRegistration => SoundDescriptor_Registration.Instance;
-        SoundDescriptor.DescriptorType? Type { get; }
+        new SoundDescriptor.DescriptorType? Type { get; }
         IFormLinkNullableGetter<ISoundCategoryGetter> Category { get; }
         IFormLinkNullableGetter<ISoundDescriptorGetter> AlternateSoundFor { get; }
         IReadOnlyList<IAssetLinkGetter<SkyrimSoundAssetType>> SoundFiles { get; }

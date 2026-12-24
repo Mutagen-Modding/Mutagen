@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsPackageRequestingBlockedIdlesConditionData CreateFromBinary(
+        public static IsPackageRequestingBlockedIdlesConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -1534,7 +1534,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         String PartNode { get; }
         String VatsTarget { get; }

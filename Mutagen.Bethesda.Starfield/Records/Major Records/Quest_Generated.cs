@@ -2599,7 +2599,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Quest CreateFromBinary(
+        public static Quest CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2730,13 +2730,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        IQuestAdapterGetter? VirtualMachineAdapter { get; }
+        new IQuestAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
         IQuestDataGetter? Data { get; }
@@ -2764,7 +2764,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         String? ScriptComment { get; }
         Int32 Timestamp { get; }

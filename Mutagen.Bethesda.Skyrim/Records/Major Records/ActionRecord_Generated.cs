@@ -430,7 +430,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ActionRecord CreateFromBinary(
+        public static ActionRecord CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

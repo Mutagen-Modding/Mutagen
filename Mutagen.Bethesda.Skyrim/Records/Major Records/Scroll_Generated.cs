@@ -1424,7 +1424,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Scroll CreateFromBinary(
+        public static Scroll CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1570,19 +1570,19 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IFormLinkNullableGetter<IStaticGetter> MenuDisplayObject { get; }
         IFormLinkNullableGetter<IEquipTypeGetter> EquipmentType { get; }
@@ -1591,28 +1591,28 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         #region Destructible
         /// <summary>
         /// Aspects: IHasDestructibleGetter
         /// </summary>
-        IDestructibleGetter? Destructible { get; }
+        new IDestructibleGetter? Destructible { get; }
         #endregion
         IFormLinkNullableGetter<ISoundDescriptorGetter> PickUpSound { get; }
         IFormLinkNullableGetter<ISoundDescriptorGetter> PutDownSound { get; }
-        UInt32 Value { get; }
-        Single Weight { get; }
+        new UInt32 Value { get; }
+        new Single Weight { get; }
         UInt32 BaseCost { get; }
         SpellDataFlag Flags { get; }
-        SpellType Type { get; }
+        new SpellType Type { get; }
         Single ChargeTime { get; }
         CastType CastType { get; }
         TargetType TargetType { get; }
         Single CastDuration { get; }
         Single Range { get; }
         IFormLinkGetter<IPerkGetter> HalfCostPerk { get; }
-        IReadOnlyList<IEffectGetter> Effects { get; }
+        new IReadOnlyList<IEffectGetter> Effects { get; }
 
     }
 

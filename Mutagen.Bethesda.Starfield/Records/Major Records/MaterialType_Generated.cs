@@ -767,7 +767,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MaterialType CreateFromBinary(
+        public static MaterialType CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -862,7 +862,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         Color? HavokDisplayColor { get; }
         Single? Buoyancy { get; }
@@ -872,7 +872,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         String? BreakableFX { get; }
         ReadOnlyMemorySlice<Byte>? ModelData { get; }

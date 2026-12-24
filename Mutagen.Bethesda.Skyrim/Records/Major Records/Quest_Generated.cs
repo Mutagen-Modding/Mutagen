@@ -1486,7 +1486,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Quest CreateFromBinary(
+        public static Quest CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1592,19 +1592,19 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        IQuestAdapterGetter? VirtualMachineAdapter { get; }
+        new IQuestAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         Quest.Flag Flags { get; }
         Byte Priority { get; }
         Byte QuestFormVersion { get; }
         Int32 Unknown { get; }
-        Quest.TypeEnum Type { get; }
+        new Quest.TypeEnum Type { get; }
         RecordType? Event { get; }
         IReadOnlyList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; }
         String? Filter { get; }

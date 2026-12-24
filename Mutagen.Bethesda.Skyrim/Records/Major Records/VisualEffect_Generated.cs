@@ -510,7 +510,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static VisualEffect CreateFromBinary(
+        public static VisualEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

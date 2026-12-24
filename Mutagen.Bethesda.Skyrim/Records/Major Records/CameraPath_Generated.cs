@@ -794,7 +794,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static CameraPath CreateFromBinary(
+        public static CameraPath CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

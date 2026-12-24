@@ -16,6 +16,8 @@ public class FieldsAspect : AspectFieldInterfaceDefinition
         Fields.All((x) => allFields.TryGetValue(x.FieldName, out var field)
                           && field.TypeName(getter: true) == x.TypeName);
 
+    public override IEnumerable<string> MemberNames(ObjectGeneration o) => Fields.Select(x => x.FieldName);
+
     public override IEnumerable<TypeGeneration> IdentifyFields(ObjectGeneration o) =>
         from f in Fields
         join field in o.IterateFields(includeBaseClass: true)

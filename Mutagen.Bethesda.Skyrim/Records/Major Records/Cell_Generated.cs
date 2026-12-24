@@ -2121,7 +2121,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Cell CreateFromBinary(
+        public static Cell CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2248,7 +2248,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         Cell.Flag Flags { get; }
         ICellGridGetter? Grid { get; }

@@ -519,7 +519,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static WeatherSetting CreateFromBinary(
+        public static WeatherSetting CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

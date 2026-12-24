@@ -466,8 +466,8 @@ namespace Mutagen.Bethesda.Oblivion
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => KeyData_Registration.Instance;
-        UInt32 Value { get; }
-        Single Weight { get; }
+        new UInt32 Value { get; }
+        new Single Weight { get; }
 
     }
 

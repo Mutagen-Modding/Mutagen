@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="MajorRecord" objType="Record" abstract="true" generateEquals="false">
+    <Interface type="IGetter">IMajorRecordIdentifierGetter</Interface>
     <Fields>
       <Int32 name="MajorRecordFlagsRaw" nullable="False" />
       <FormKey name="FormKey" setPermission="Protected" nullable="False" internalSetInterface="true" copy="DeepCopyOnly" alwaysCopy="true" generateInterfaceMembers="false" />

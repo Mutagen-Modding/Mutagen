@@ -348,7 +348,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ColorRemappingIndex CreateFromBinary(
+        public static ColorRemappingIndex CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

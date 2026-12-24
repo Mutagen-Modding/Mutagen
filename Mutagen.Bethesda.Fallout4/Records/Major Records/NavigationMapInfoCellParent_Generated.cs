@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static NavigationMapInfoCellParent CreateFromBinary(
+        public static NavigationMapInfoCellParent CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

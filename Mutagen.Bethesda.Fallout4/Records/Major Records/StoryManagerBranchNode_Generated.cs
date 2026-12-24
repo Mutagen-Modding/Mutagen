@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static StoryManagerBranchNode CreateFromBinary(
+        public static StoryManagerBranchNode CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

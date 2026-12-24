@@ -452,7 +452,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = WeaponModification_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = WeaponModification_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => WeaponModificationCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => WeaponModificationSetterCommon.Instance.RemapLinks(this, mapping);
         public WeaponModification(

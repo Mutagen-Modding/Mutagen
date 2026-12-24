@@ -741,7 +741,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DialogView CreateFromBinary(
+        public static DialogView CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

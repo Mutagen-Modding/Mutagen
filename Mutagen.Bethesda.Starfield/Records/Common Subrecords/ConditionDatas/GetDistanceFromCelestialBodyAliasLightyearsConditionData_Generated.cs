@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetDistanceFromCelestialBodyAliasLightyearsConditionData CreateFromBinary(
+        public static GetDistanceFromCelestialBodyAliasLightyearsConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

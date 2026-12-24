@@ -637,7 +637,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ActorValueInformation CreateFromBinary(
+        public static ActorValueInformation CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -723,13 +723,13 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         ITranslatedStringGetter? Description { get; }
         ITranslatedStringGetter? Abbreviation { get; }
         Single? DefaultValue { get; }
         ActorValueInformation.Flag? Flags { get; }
-        ActorValueInformation.Types? Type { get; }
+        new ActorValueInformation.Types? Type { get; }
 
     }
 

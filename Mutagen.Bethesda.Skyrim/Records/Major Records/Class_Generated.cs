@@ -1002,7 +1002,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Class CreateFromBinary(
+        public static Class CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1091,7 +1091,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: INamedRequiredGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter Name { get; }
+        new ITranslatedStringGetter Name { get; }
         #endregion
         ITranslatedStringGetter Description { get; }
         String? Icon { get; }

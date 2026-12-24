@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetVATSBackLeftTargetVisibleConditionData CreateFromBinary(
+        public static GetVATSBackLeftTargetVisibleConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

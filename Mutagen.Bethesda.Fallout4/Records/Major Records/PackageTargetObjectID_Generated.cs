@@ -369,7 +369,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PackageTargetObjectID CreateFromBinary(
+        public static PackageTargetObjectID CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

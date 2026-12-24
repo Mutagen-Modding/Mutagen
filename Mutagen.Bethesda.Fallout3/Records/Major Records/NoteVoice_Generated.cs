@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static NoteVoice CreateFromBinary(
+        public static NoteVoice CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

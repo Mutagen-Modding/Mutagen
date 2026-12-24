@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ParticleSystemDefineCollision CreateFromBinary(
+        public static ParticleSystemDefineCollision CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

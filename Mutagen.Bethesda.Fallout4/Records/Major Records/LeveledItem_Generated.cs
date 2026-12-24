@@ -888,7 +888,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LeveledItem CreateFromBinary(
+        public static LeveledItem CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -987,7 +987,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent ChanceNone { get; }
         Byte? MaxCount { get; }

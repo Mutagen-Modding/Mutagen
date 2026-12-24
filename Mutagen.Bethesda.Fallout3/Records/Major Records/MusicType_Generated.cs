@@ -379,7 +379,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = MusicType_Registration.TriggeringRecordType;
         public MusicType(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -438,6 +437,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = MusicType_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -453,7 +453,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MusicType CreateFromBinary(
+        public static MusicType CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

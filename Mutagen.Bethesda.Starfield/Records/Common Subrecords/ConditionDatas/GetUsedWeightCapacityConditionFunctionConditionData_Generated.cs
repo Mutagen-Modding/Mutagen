@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetUsedWeightCapacityConditionFunctionConditionData CreateFromBinary(
+        public static GetUsedWeightCapacityConditionFunctionConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

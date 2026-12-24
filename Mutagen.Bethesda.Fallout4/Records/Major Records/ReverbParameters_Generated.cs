@@ -823,7 +823,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ReverbParameters CreateFromBinary(
+        public static ReverbParameters CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

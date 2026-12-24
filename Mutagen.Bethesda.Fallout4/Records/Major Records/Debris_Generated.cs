@@ -510,7 +510,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Debris CreateFromBinary(
+        public static Debris CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

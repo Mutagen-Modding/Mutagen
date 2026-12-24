@@ -450,7 +450,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = NpcModification_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = NpcModification_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NpcModificationCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NpcModificationSetterCommon.Instance.RemapLinks(this, mapping);
         public NpcModification(

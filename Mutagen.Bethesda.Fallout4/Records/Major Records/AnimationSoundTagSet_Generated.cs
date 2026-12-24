@@ -506,7 +506,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static AnimationSoundTagSet CreateFromBinary(
+        public static AnimationSoundTagSet CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

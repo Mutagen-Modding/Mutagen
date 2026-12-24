@@ -562,7 +562,7 @@ namespace Mutagen.Bethesda.Pex
         IPexObjectVariableDataGetter? Value { get; }
         Boolean IsConst { get; }
         String? DocString { get; }
-        UInt32 RawUserFlags { get; }
+        new UInt32 RawUserFlags { get; }
 
     }
 

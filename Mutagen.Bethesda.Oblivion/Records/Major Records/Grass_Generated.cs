@@ -405,7 +405,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Grass_Registration.TriggeringRecordType;
         public Grass(
             FormKey formKey,
             OblivionRelease gameRelease)
@@ -464,6 +463,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Grass_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Grass CreateFromBinary(
+        public static Grass CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -555,7 +555,7 @@ namespace Mutagen.Bethesda.Oblivion
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IGrassDataGetter? Data { get; }
 

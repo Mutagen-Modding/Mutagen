@@ -738,7 +738,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static BendableSpline CreateFromBinary(
+        public static BendableSpline CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -829,7 +829,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IObjectBoundedOptionalGetter
         /// </summary>
-        IObjectBoundsGetter? ObjectBounds { get; }
+        new IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         Single DefaultNumberOfTiles { get; }
         UInt16 DefaultNumberOfSlices { get; }

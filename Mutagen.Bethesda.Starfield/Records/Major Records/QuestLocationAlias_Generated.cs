@@ -1021,7 +1021,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static QuestLocationAlias CreateFromBinary(
+        public static QuestLocationAlias CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1105,7 +1105,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         AQuestAlias.Flag? Flags { get; }
         Int32? ALFG { get; }

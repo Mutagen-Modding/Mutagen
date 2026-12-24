@@ -427,7 +427,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static VoiceType CreateFromBinary(
+        public static VoiceType CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
