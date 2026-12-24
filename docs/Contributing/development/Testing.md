@@ -222,19 +222,26 @@ var header = new byte[GameConstants.Fallout4.MajorConstants.HeaderLength];
 ## Bug Fixes
 Every fix to a logic bug should come with a test that fails without the fix.  If a bug applies to several games, cover each one, typically by passing a different `GameRelease` to the AutoData attribute.
 
-This includes bugs found by a [passthrough](Passthrough-Tests.md).  The passthrough only covers what's in the games' plugins, and isn't run in CI, so a unit test keeps the fix from regressing.
+This includes logic bugs found by a [passthrough](Passthrough-Tests.md).  The passthrough only covers what's in the games' plugins, and isn't run in CI, so a unit test keeps the fix from regressing.
 
-The exception is a fix that only corrects a fact, covered next.
+The exception is a fix that only corrects a fact, such as adding a field that was missing from a record's definition.  This is covered next.
 
 ## Logic vs Knowledge
 Tests are for logic: code that can be wrong in ways that aren't obvious from reading it, or that a later change could break by accident.
 
 Some code has no logic to it, and just writes down a fact about the games or their file formats.  Some examples:
 
+- Which fields a record has, and their types and order
 - Which fields get skipped when copying a record as an override
 - The name or value of an enum entry
 - Which record types a FormLink can point to
 
 A test for one of these just states the same fact a second time.  If the two disagree, nothing says which one is right, and whoever got the fact wrong in the code would have written the test wrong too.  It passing only shows that the two match.
 
-So a fix that only corrects a fact doesn't need a test.  Say in the PR how you know the new value is right instead, such as what [xEdit](https://github.com/TES5Edit/TES5Edit) defines, what the Creation Kit shows, or a record from one of the games' plugins.
+### Record Fields
+Adding, removing, or correcting a field in a record's XML typically doesn't need a test, even if the mistake was causing an exception like `Unexpected header type`.  The code that reads and writes the field is [generated](Code-Generation.md), so a test would only be checking that the generator works as intended, and repeating that for every field would add a lot of tests for little value.
+
+Custom logic is different.  If a field needs handwritten code, such as custom binary parsing, consider testing that code.
+
+### Backing Up a Fact
+A fix that only corrects a fact doesn't need a test.  Say in the PR how you know the new value is right instead, such as what [xEdit](https://github.com/TES5Edit/TES5Edit) defines, what the Creation Kit shows, or a record from one of the games' plugins.
