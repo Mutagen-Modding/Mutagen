@@ -3184,6 +3184,9 @@ namespace Mutagen.Bethesda.Starfield
                 case "AComponent":
                 case "IAComponentGetter":
                 case "IAComponent":
+                case "UnnamedComponent":
+                case "IUnnamedComponentGetter":
+                case "IUnnamedComponent":
                 case "AnimationGraphComponent":
                 case "IAnimationGraphComponentGetter":
                 case "IAnimationGraphComponent":
