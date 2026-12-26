@@ -70,7 +70,7 @@ public static class PercentBinaryTranslation
                 writer.Write((byte)(item.Value * byte.MaxValue));
                 return;
             case FloatIntegerType.ByteHundred:
-                writer.Write((byte)(item.Value * 100));
+                writer.Write((byte)Math.Round(item.Value * 100));
                 return;
             default:
                 throw new NotImplementedException();
