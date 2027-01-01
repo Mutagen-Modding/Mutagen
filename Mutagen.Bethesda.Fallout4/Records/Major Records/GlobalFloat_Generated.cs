@@ -377,7 +377,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = GlobalFloat_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = GlobalFloat_Registration.TriggeringRecordType;
         public GlobalFloat(
             FormKey formKey,
             Fallout4Release gameRelease)

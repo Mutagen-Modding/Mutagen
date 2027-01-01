@@ -418,7 +418,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Debris_Registration.TriggeringRecordType;
         public Debris(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -477,6 +476,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Debris_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Debris CreateFromBinary(
+        public static Debris CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -1120,7 +1120,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static AimAssistModel CreateFromBinary(
+        public static AimAssistModel CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

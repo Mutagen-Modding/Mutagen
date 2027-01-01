@@ -576,7 +576,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         MapMarker.MarkerType? Type { get; }
         IFormLinkNullableGetter<IReputationGetter> Reputation { get; }

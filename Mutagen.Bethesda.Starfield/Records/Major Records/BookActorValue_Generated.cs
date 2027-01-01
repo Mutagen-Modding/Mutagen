@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static BookActorValue CreateFromBinary(
+        public static BookActorValue CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

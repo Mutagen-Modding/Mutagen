@@ -2536,7 +2536,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Npc_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NpcCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NpcSetterCommon.Instance.RemapLinks(this, mapping);
         public Npc(
@@ -2607,6 +2606,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Npc_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -2622,7 +2622,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Npc CreateFromBinary(
+        public static Npc CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2775,19 +2775,19 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         INpcConfigurationGetter Configuration { get; }
         IReadOnlyList<IRankPlacementGetter> Factions { get; }
@@ -2802,7 +2802,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IHasDestructibleGetter
         /// </summary>
-        IDestructibleGetter? Destructible { get; }
+        new IDestructibleGetter? Destructible { get; }
         #endregion
         IFormLinkNullableGetter<IScriptGetter> Script { get; }
         IReadOnlyList<IContainerEntryGetter> Items { get; }

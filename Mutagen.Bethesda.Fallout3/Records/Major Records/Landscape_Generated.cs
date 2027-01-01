@@ -835,7 +835,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Landscape_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LandscapeCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LandscapeSetterCommon.Instance.RemapLinks(this, mapping);
         public Landscape(
@@ -896,6 +895,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Landscape_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -911,7 +911,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Landscape CreateFromBinary(
+        public static Landscape CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -668,7 +668,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LeveledItem CreateFromBinary(
+        public static LeveledItem CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -759,7 +759,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent ChanceNone { get; }
         LeveledItem.Flag Flags { get; }

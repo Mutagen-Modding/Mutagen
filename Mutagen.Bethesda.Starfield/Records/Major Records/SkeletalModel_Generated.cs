@@ -585,7 +585,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         AssetLinkGetter<StarfieldRigAssetType>? Rig { get; }
         AssetLinkGetter<StarfieldAnimationTextAssetType>? AnimationRoot { get; }

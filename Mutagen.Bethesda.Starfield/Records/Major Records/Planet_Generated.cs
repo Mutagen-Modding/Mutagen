@@ -1510,7 +1510,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Planet CreateFromBinary(
+        public static Planet CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1615,7 +1615,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         String? EnvironmentMap { get; }
         Planet.BodyTypeEnum BodyType { get; }

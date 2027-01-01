@@ -582,7 +582,7 @@ namespace Mutagen.Bethesda.Fallout4
         IMajorRecordGetterEnumerable
     {
         static new ILoquiRegistration StaticRegistration => Fallout4MajorRecord_Registration.Instance;
-        UInt16 FormVersion { get; }
+        new UInt16 FormVersion { get; }
         UInt16 Version2 { get; }
         Fallout4MajorRecord.Fallout4MajorRecordFlag Fallout4MajorRecordFlags { get; }
 

@@ -501,8 +501,8 @@ namespace Mutagen.Bethesda.Fallout3
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => RagdollData_Registration.Instance;
         Int32 BoneId { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
 
     }
 

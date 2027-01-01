@@ -876,7 +876,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static TerminalMenu CreateFromBinary(
+        public static TerminalMenu CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -971,13 +971,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        IVirtualMachineAdapterIndexedGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterIndexedGetter? VirtualMachineAdapter { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         TerminalMenu.ShowBodyTextOption? ShowBodyText { get; }
         TerminalMenu.MenuButtonStyleOption? MenuButtonStyle { get; }

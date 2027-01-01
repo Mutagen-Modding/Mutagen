@@ -873,7 +873,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Region_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RegionCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => RegionSetterCommon.Instance.RemapLinks(this, mapping);
         public Region(
@@ -943,6 +942,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Region_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -958,7 +958,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Region CreateFromBinary(
+        public static Region CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1053,7 +1053,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter? Icons { get; }
+        new IIconsGetter? Icons { get; }
         #endregion
         Color? MapColor { get; }
         IFormLinkNullableGetter<IWorldspaceGetter> Worldspace { get; }

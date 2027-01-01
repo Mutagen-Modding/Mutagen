@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static BookSpell CreateFromBinary(
+        public static BookSpell CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

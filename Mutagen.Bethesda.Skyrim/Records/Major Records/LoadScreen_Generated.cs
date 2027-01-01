@@ -833,7 +833,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LoadScreen CreateFromBinary(
+        public static LoadScreen CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -924,7 +924,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter? Icons { get; }
+        new IIconsGetter? Icons { get; }
         #endregion
         ITranslatedStringGetter Description { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }

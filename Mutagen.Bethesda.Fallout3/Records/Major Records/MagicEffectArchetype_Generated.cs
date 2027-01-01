@@ -394,7 +394,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MagicEffectArchetype CreateFromBinary(
+        public static MagicEffectArchetype CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MagicEffectGuideArchetype CreateFromBinary(
+        public static MagicEffectGuideArchetype CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

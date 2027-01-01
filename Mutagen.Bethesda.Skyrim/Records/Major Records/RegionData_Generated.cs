@@ -529,7 +529,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter? Icons { get; }
+        new IIconsGetter? Icons { get; }
         #endregion
 
     }

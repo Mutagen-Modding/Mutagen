@@ -356,7 +356,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PackageTargetUnknown CreateFromBinary(
+        public static PackageTargetUnknown CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

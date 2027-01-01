@@ -658,7 +658,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = TextureSet_Registration.TriggeringRecordType;
         public TextureSet(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -721,6 +720,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = TextureSet_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -736,7 +736,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static TextureSet CreateFromBinary(
+        public static TextureSet CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -825,7 +825,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IObjectBoundedOptionalGetter
         /// </summary>
-        IObjectBoundsGetter? ObjectBounds { get; }
+        new IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         AssetLinkGetter<Fallout3TextureAssetType>? BaseImage { get; }
         AssetLinkGetter<Fallout3TextureAssetType>? NormalMap { get; }

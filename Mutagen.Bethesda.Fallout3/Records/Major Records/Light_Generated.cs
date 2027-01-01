@@ -951,7 +951,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Light_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LightCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LightSetterCommon.Instance.RemapLinks(this, mapping);
         public Light(
@@ -1021,6 +1020,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Light_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1036,7 +1036,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Light CreateFromBinary(
+        public static Light CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1172,32 +1172,32 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IObjectBoundedOptionalGetter
         /// </summary>
-        IObjectBoundsGetter? ObjectBounds { get; }
+        new IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IFormLinkNullableGetter<IScriptGetter> Script { get; }
         #region Destructible
         /// <summary>
         /// Aspects: IHasDestructibleGetter
         /// </summary>
-        IDestructibleGetter? Destructible { get; }
+        new IDestructibleGetter? Destructible { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         #region Icons
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter? Icons { get; }
+        new IIconsGetter? Icons { get; }
         #endregion
         Int32 Time { get; }
         UInt32 Radius { get; }
@@ -1205,8 +1205,8 @@ namespace Mutagen.Bethesda.Fallout3
         Light.LightFlag Flags { get; }
         Single FalloffExponent { get; }
         Single FOV { get; }
-        UInt32 Value { get; }
-        Single Weight { get; }
+        new UInt32 Value { get; }
+        new Single Weight { get; }
         Single FadeValue { get; }
         IFormLinkNullableGetter<ISoundGetter> Sound { get; }
 

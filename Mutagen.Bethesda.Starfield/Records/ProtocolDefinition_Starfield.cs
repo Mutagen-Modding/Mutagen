@@ -1334,6 +1334,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             UniquePatternPlacementInfoComponent_Registration.Instance,
             UnknownConditionData_Registration.Instance,
             UnknownObjectModification_Registration.Instance,
+            UnnamedComponent_Registration.Instance,
             UntypedOwner_Registration.Instance,
             UseLeftSideCameraConditionData_Registration.Instance,
             VehicleAudioRule_Registration.Instance,

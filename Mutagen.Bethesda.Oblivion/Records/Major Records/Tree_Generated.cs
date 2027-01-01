@@ -597,7 +597,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Tree_Registration.TriggeringRecordType;
         public Tree(
             FormKey formKey,
             OblivionRelease gameRelease)
@@ -656,6 +655,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Tree_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -671,7 +671,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Tree CreateFromBinary(
+        public static Tree CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -750,7 +750,7 @@ namespace Mutagen.Bethesda.Oblivion
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         String? Icon { get; }
         IReadOnlyList<UInt32>? SpeedTreeSeeds { get; }

@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static UntypedOwner CreateFromBinary(
+        public static UntypedOwner CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

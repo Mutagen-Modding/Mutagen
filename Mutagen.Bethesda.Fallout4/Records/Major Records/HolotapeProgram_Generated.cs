@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static HolotapeProgram CreateFromBinary(
+        public static HolotapeProgram CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

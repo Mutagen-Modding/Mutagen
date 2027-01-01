@@ -525,7 +525,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         IFormLinkGetter<ITextureSetGetter> NewTexture { get; }
         Int32 Index { get; }

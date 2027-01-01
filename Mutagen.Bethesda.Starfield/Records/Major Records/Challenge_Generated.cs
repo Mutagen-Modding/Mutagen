@@ -512,7 +512,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Challenge CreateFromBinary(
+        public static Challenge CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

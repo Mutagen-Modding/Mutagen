@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Curve3D CreateFromBinary(
+        public static Curve3D CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

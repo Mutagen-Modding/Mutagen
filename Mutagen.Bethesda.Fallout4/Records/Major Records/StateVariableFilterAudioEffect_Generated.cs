@@ -422,7 +422,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static StateVariableFilterAudioEffect CreateFromBinary(
+        public static StateVariableFilterAudioEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

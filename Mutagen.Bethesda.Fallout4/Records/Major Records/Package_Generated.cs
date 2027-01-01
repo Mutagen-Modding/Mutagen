@@ -1661,7 +1661,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Package CreateFromBinary(
+        public static Package CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1765,10 +1765,10 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        IPackageAdapterGetter? VirtualMachineAdapter { get; }
+        new IPackageAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         Package.Flag Flags { get; }
-        Package.Types Type { get; }
+        new Package.Types Type { get; }
         Package.Interrupt InterruptOverride { get; }
         Package.Speed PreferredSpeed { get; }
         Byte Unknown { get; }

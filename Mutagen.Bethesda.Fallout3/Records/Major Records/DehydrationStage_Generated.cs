@@ -383,7 +383,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = DehydrationStage_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => DehydrationStageCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => DehydrationStageSetterCommon.Instance.RemapLinks(this, mapping);
         public DehydrationStage(
@@ -444,6 +443,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = DehydrationStage_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DehydrationStage CreateFromBinary(
+        public static DehydrationStage CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

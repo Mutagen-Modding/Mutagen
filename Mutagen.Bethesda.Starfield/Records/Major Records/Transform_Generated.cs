@@ -647,7 +647,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Transform CreateFromBinary(
+        public static Transform CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -725,8 +725,8 @@ namespace Mutagen.Bethesda.Starfield
         IPositionRotationGetter
     {
         static new ILoquiRegistration StaticRegistration => Transform_Registration.Instance;
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         Single Scale { get; }
         Single ZoomMin { get; }
         Single ZoomMax { get; }

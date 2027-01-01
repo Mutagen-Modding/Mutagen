@@ -566,7 +566,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PackIn CreateFromBinary(
+        public static PackIn CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -650,7 +650,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IObjectBoundedOptionalGetter
         /// </summary>
-        IObjectBoundsGetter? ObjectBounds { get; }
+        new IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         String? Filter { get; }
         IFormLinkNullableGetter<ICellGetter> Cell { get; }

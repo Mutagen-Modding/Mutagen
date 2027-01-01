@@ -1008,7 +1008,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static FootstepSet CreateFromBinary(
+        public static FootstepSet CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1092,7 +1092,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IReadOnlyList<IFormLinkGetter<IFootstepGetter>> WalkFootsteps { get; }
         IReadOnlyList<IFormLinkGetter<IFootstepGetter>> RunFootsteps { get; }

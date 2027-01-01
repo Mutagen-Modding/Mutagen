@@ -988,7 +988,7 @@ namespace Mutagen.Bethesda.Pex
         String? ParentClassName { get; }
         String? DocString { get; }
         Boolean IsConst { get; }
-        UInt32 RawUserFlags { get; }
+        new UInt32 RawUserFlags { get; }
         String AutoStateName { get; }
         IReadOnlyList<IPexObjectStructInfoGetter> StructInfos { get; }
         IReadOnlyList<IPexObjectVariableGetter> Variables { get; }

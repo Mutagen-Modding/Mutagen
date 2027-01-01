@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkQuestEffect CreateFromBinary(
+        public static PerkQuestEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

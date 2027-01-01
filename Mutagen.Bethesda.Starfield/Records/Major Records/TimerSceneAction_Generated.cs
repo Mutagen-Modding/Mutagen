@@ -510,7 +510,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static TimerSceneAction CreateFromBinary(
+        public static TimerSceneAction CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

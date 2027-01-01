@@ -686,7 +686,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DualCastData CreateFromBinary(
+        public static DualCastData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -771,7 +771,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         IFormLinkGetter<IProjectileGetter> Projectile { get; }
         IFormLinkGetter<IExplosionGetter> Explosion { get; }

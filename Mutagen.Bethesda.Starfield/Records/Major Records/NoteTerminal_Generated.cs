@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static NoteTerminal CreateFromBinary(
+        public static NoteTerminal CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

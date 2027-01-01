@@ -559,7 +559,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static BoneModifierPoseDeformerData CreateFromBinary(
+        public static BoneModifierPoseDeformerData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

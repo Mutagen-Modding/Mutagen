@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Xml.Linq;
 using Loqui.Generation;
 using Noggog;
@@ -13,6 +14,17 @@ public class AspectInterfaceModule : GenerationModule
 {
     public List<AspectInterfaceDefinition> Definitions = new();
     public static readonly Dictionary<ProtocolKey, Dictionary<AspectInterfaceDefinition, Dictionary<IAspectSubInterfaceDefinition, List<ObjectGeneration>>>> ObjectMappings = new();
+
+    /// <summary>
+    /// Getter aspect interface name -> names of the fields it exposes.
+    /// Filled during PostLoad, so it is complete before any generation starts.
+    /// </summary>
+    private static readonly ConcurrentDictionary<string, ConcurrentDictionary<string, byte>> GetterAspectMembers = new();
+
+    public static IEnumerable<string> GetGetterAspectMembers(string getterInterface) =>
+        GetterAspectMembers.TryGetValue(getterInterface, out var members)
+            ? members.Keys
+            : [];
 
     public AspectInterfaceModule()
     {
@@ -92,6 +104,14 @@ public class AspectInterfaceModule : GenerationModule
                     foreach (var f in fieldDef.IdentifyFields(obj))
                     {
                         RecordAspects((fieldsToAspects ??= new()).GetOrAdd(f.Name, () => new(f, new())).aspects, interfaces);
+                    }
+                    foreach (var getterInterface in interfaces.Where(x => x.Type == LoquiInterfaceDefinitionType.IGetter))
+                    {
+                        var members = GetterAspectMembers.GetOrAdd(getterInterface.Interface, _ => new());
+                        foreach (var memberName in fieldDef.MemberNames(obj))
+                        {
+                            members.TryAdd(memberName, default);
+                        }
                     }
                 }
                 else

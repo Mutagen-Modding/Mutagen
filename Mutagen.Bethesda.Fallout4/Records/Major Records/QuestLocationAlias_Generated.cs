@@ -802,7 +802,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static QuestLocationAlias CreateFromBinary(
+        public static QuestLocationAlias CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -882,7 +882,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         AQuestAlias.Flag? Flags { get; }
         Int32? AliasIDToForceIntoWhenFilled { get; }
