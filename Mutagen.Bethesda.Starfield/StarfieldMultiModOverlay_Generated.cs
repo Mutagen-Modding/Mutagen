@@ -133,6 +133,7 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     private MergedGroup<IStoryManagerEventNodeGetter>? _storyManagerEventNodes;
     private MergedGroup<IMusicTrackGetter>? _musicTracks;
     private MergedGroup<IEquipTypeGetter>? _equipTypes;
+    private MergedGroup<IRelationshipGetter>? _relationships;
     private MergedGroup<IOutfitGetter>? _outfits;
     private MergedGroup<IArtObjectGetter>? _artObjects;
     private MergedGroup<IMovementTypeGetter>? _movementTypes;
@@ -551,6 +552,9 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     public IStarfieldGroupGetter<IEquipTypeGetter> EquipTypes =>
         _equipTypes ??= new MergedGroup<IEquipTypeGetter>(
             _sourceMods.Select(m => m.EquipTypes));
+    public IStarfieldGroupGetter<IRelationshipGetter> Relationships =>
+        _relationships ??= new MergedGroup<IRelationshipGetter>(
+            _sourceMods.Select(m => m.Relationships));
     public IStarfieldGroupGetter<IOutfitGetter> Outfits =>
         _outfits ??= new MergedGroup<IOutfitGetter>(
             _sourceMods.Select(m => m.Outfits));

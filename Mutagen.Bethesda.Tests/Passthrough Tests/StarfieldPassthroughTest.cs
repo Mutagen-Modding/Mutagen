@@ -84,7 +84,7 @@ public class StarfieldPassthroughTest : PassthroughTest
             RecordTypes.ARMA, RecordTypes.LCTN, RecordTypes.MESG, RecordTypes.DOBJ,
             RecordTypes.DFOB, RecordTypes.LGTM, RecordTypes.MUSC, RecordTypes.FSTP,
             RecordTypes.FSTS, RecordTypes.SMBN, RecordTypes.SMQN, RecordTypes.SMEN,
-            RecordTypes.MUST, RecordTypes.EQUP, RecordTypes.OTFT, RecordTypes.ARTO,
+            RecordTypes.MUST, RecordTypes.EQUP, RecordTypes.RELA, RecordTypes.OTFT, RecordTypes.ARTO,
             RecordTypes.MOVT, RecordTypes.COLL, RecordTypes.CLFM, RecordTypes.REVB,
             RecordTypes.RFGP, RecordTypes.AMDL, RecordTypes.AAMD, RecordTypes.MAAM,
             RecordTypes.LAYR, RecordTypes.COBJ, RecordTypes.OMOD, RecordTypes.ZOOM,
