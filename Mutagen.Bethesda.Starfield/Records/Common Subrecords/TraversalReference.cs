@@ -11,9 +11,13 @@ namespace Mutagen.Bethesda.Starfield;
 
 public partial class TraversalReference
 {
+    // The int32 before the optional traversal FormID. 0x4 = no FormID follows. 0x1 and 0x2 occur with a FormID
+    // (Starfield.esm: 39 and 123 entries, e.g. REFR 0024C1CB and 0004C200); meaning unknown, kept as read.
     [Flags]
     public enum Flag
     {
+        Unknown1 = 0x1,
+        Unknown2 = 0x2,
         NoTraversalFormID = 0x4
     }
 }
@@ -40,7 +44,8 @@ partial class TraversalReferenceBinaryCreateTranslation
         ITraversalReference item)
     {
         var flags = frame.ReadInt32();
-        if (flags != HasNoTraversal)
+        item.Flags = (TraversalReference.Flag)flags;
+        if ((flags & HasNoTraversal) == 0)
         {
             item.Traversal.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
         }
@@ -91,14 +96,16 @@ partial class TraversalReferenceBinaryWriteTranslation
         MutagenWriter writer,
         ITraversalReferenceGetter item)
     {
+        // Keep the other flag bits as read; bit 0x4 always follows whether a FormID is written.
         var trav = item.Traversal;
+        var flags = (int)item.Flags;
         if (trav.IsNull)
         {
-            writer.Write(TraversalReferenceBinaryCreateTranslation.HasNoTraversal);
+            writer.Write(flags | TraversalReferenceBinaryCreateTranslation.HasNoTraversal);
         }
         else
         {
-            writer.Write(0);
+            writer.Write(flags & ~TraversalReferenceBinaryCreateTranslation.HasNoTraversal);
             FormKeyBinaryTranslation.Instance.Write(writer, trav);
         }
         writer.Write(item.Unknown);
@@ -161,6 +168,8 @@ partial class TraversalReferenceBinaryOverlay
     }
 
     public ReadOnlyMemorySlice<byte> Unknown => _structData.Slice(HasFormKey ? 0x30 : 0x2C, 8);
+
+    public TraversalReference.Flag Flags => (TraversalReference.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x28));
 
     public static IReadOnlyList<ITraversalReferenceGetter> Factory(
         OverlayStream stream, BinaryOverlayFactoryPackage package,
