@@ -511,7 +511,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetKeywordItemCountConditionData CreateFromBinary(
+        public static GetKeywordItemCountConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

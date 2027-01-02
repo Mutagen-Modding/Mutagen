@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetTotalPersuasionNumberConditionData CreateFromBinary(
+        public static GetTotalPersuasionNumberConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

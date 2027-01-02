@@ -1923,7 +1923,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static QuestReferenceAlias CreateFromBinary(
+        public static QuestReferenceAlias CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2025,7 +2025,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         AQuestAlias.Flag? Flags { get; }
         Int32? AliasIDToForceIntoWhenFilled { get; }
@@ -2042,7 +2042,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IContainerEntryGetter>? Items { get; }
         IFormLinkNullableGetter<IFormListGetter> SpectatorOverridePackageList { get; }

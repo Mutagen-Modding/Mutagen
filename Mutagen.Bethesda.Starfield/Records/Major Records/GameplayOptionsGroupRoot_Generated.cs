@@ -432,7 +432,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GameplayOptionsGroupRoot CreateFromBinary(
+        public static GameplayOptionsGroupRoot CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

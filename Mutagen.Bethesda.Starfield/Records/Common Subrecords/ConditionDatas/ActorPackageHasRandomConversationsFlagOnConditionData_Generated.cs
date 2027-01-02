@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ActorPackageHasRandomConversationsFlagOnConditionData CreateFromBinary(
+        public static ActorPackageHasRandomConversationsFlagOnConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

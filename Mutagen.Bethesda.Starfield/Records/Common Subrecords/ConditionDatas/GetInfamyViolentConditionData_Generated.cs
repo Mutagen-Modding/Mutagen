@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetInfamyViolentConditionData CreateFromBinary(
+        public static GetInfamyViolentConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

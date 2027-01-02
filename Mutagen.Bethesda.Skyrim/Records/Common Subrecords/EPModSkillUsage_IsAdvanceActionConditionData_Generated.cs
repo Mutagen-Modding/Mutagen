@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EPModSkillUsage_IsAdvanceActionConditionData CreateFromBinary(
+        public static EPModSkillUsage_IsAdvanceActionConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

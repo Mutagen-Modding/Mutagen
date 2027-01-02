@@ -864,7 +864,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DialogTopic CreateFromBinary(
+        public static DialogTopic CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -959,7 +959,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         Single Priority { get; }
         IFormLinkNullableGetter<IDialogBranchGetter> Branch { get; }

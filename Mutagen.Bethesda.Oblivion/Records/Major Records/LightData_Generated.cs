@@ -723,8 +723,8 @@ namespace Mutagen.Bethesda.Oblivion
         Light.LightFlag Flags { get; }
         Single FalloffExponent { get; }
         Single FOV { get; }
-        UInt32 Value { get; }
-        Single Weight { get; }
+        new UInt32 Value { get; }
+        new Single Weight { get; }
 
     }
 

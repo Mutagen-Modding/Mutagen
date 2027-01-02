@@ -344,7 +344,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = GameSettingFloat_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = GameSettingFloat_Registration.TriggeringRecordType;
         public GameSettingFloat(
             FormKey formKey,
             SkyrimRelease gameRelease)

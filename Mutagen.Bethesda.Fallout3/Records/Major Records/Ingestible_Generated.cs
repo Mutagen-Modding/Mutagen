@@ -1057,7 +1057,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Ingestible_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => IngestibleCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => IngestibleSetterCommon.Instance.RemapLinks(this, mapping);
         public Ingestible(
@@ -1127,6 +1126,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Ingestible_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1142,7 +1142,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Ingestible CreateFromBinary(
+        public static Ingestible CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1276,32 +1276,32 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedRequiredGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter Name { get; }
+        new ITranslatedStringGetter Name { get; }
         #endregion
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         #region Icons
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter? Icons { get; }
+        new IIconsGetter? Icons { get; }
         #endregion
         IFormLinkNullableGetter<IScriptGetter> Script { get; }
         #region Destructible
         /// <summary>
         /// Aspects: IHasDestructibleGetter
         /// </summary>
-        IDestructibleGetter? Destructible { get; }
+        new IDestructibleGetter? Destructible { get; }
         #endregion
         IFormLinkNullableGetter<ISoundGetter> PickUpSound { get; }
         IFormLinkNullableGetter<ISoundGetter> DropSound { get; }
@@ -1312,7 +1312,7 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<ISpellGetter> WithdrawalEffect { get; }
         Single AddictionChance { get; }
         IFormLinkGetter<ISoundGetter> ConsumeSound { get; }
-        IReadOnlyList<IEffectGetter> Effects { get; }
+        new IReadOnlyList<IEffectGetter> Effects { get; }
 
         #region Mutagen
         Ingestible.MajorFlag MajorFlags { get; }

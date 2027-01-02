@@ -1136,7 +1136,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Scene CreateFromBinary(
+        public static Scene CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1225,7 +1225,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        ISceneAdapterGetter? VirtualMachineAdapter { get; }
+        new ISceneAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         Scene.Flag? Flags { get; }
         IReadOnlyList<IScenePhaseGetter> Phases { get; }

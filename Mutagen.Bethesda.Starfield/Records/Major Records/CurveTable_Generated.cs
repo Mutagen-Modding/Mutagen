@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static CurveTable CreateFromBinary(
+        public static CurveTable CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -675,7 +675,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedRequiredGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter Name { get; }
+        new ITranslatedStringGetter Name { get; }
         #endregion
         SByte Type { get; }
         Byte Unknown { get; }

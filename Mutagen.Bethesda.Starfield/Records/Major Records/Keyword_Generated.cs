@@ -865,7 +865,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Keyword CreateFromBinary(
+        public static Keyword CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -979,12 +979,12 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
         Color? Color { get; }
         String? Notes { get; }
-        Keyword.TypeEnum? Type { get; }
+        new Keyword.TypeEnum? Type { get; }
         ReadOnlyMemorySlice<Byte>? FNAM { get; }
         String? FlashLinkageName { get; }
         IFormLinkNullableGetter<IAttractionRuleGetter> AttractionRule { get; }
@@ -992,7 +992,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
 
         #region Mutagen

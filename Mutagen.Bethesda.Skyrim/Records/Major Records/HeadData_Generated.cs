@@ -1127,7 +1127,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
 
     }

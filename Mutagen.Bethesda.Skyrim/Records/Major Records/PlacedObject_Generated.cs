@@ -3210,7 +3210,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlacedObject CreateFromBinary(
+        public static PlacedObject CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -3357,7 +3357,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IFormLinkNullableGetter<IPlaceableObjectGetter> Base { get; }
         P3Float? BoundHalfExtents { get; }

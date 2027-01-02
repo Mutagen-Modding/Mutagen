@@ -579,7 +579,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = LeveledItem_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LeveledItemCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LeveledItemSetterCommon.Instance.RemapLinks(this, mapping);
         public LeveledItem(
@@ -640,6 +639,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = LeveledItem_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -655,7 +655,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LeveledItem CreateFromBinary(
+        public static LeveledItem CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -738,7 +738,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: IObjectBoundedOptionalGetter
         /// </summary>
-        IObjectBoundsGetter? ObjectBounds { get; }
+        new IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         Percent ChanceNone { get; }
         LeveledFlag Flags { get; }

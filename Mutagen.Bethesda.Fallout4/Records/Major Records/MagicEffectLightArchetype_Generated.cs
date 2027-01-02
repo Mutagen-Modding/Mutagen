@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MagicEffectLightArchetype CreateFromBinary(
+        public static MagicEffectLightArchetype CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

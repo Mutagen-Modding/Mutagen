@@ -687,7 +687,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EncounterZone CreateFromBinary(
+        public static EncounterZone CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

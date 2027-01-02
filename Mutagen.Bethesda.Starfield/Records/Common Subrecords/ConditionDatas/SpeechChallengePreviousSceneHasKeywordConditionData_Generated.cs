@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SpeechChallengePreviousSceneHasKeywordConditionData CreateFromBinary(
+        public static SpeechChallengePreviousSceneHasKeywordConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

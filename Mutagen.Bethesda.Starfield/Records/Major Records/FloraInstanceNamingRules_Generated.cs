@@ -430,7 +430,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static FloraInstanceNamingRules CreateFromBinary(
+        public static FloraInstanceNamingRules CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -414,7 +414,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Road_Registration.TriggeringRecordType;
         public Road(
             FormKey formKey,
             OblivionRelease gameRelease)
@@ -473,6 +472,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Road_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -488,7 +488,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Road CreateFromBinary(
+        public static Road CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

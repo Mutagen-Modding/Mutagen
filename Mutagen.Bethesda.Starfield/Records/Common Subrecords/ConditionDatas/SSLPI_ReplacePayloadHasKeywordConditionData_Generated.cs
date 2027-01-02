@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SSLPI_ReplacePayloadHasKeywordConditionData CreateFromBinary(
+        public static SSLPI_ReplacePayloadHasKeywordConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

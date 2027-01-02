@@ -609,7 +609,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EncounterZone CreateFromBinary(
+        public static EncounterZone CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

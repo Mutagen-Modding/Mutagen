@@ -507,7 +507,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LastCrippledConditionConditionData CreateFromBinary(
+        public static LastCrippledConditionConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

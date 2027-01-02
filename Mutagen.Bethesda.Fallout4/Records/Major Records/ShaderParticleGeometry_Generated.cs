@@ -1229,7 +1229,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ShaderParticleGeometry CreateFromBinary(
+        public static ShaderParticleGeometry CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1339,7 +1339,7 @@ namespace Mutagen.Bethesda.Fallout4
         Single Unknown8 { get; }
         Single NumSubtexturesY { get; }
         Single Unknown9 { get; }
-        ShaderParticleGeometry.ShaderParticleType Type { get; }
+        new ShaderParticleGeometry.ShaderParticleType Type { get; }
         Single Unknown10 { get; }
         UInt32 BoxSize { get; }
         Single Unknown11 { get; }

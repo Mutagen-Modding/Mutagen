@@ -986,7 +986,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = NavigationMesh_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavigationMeshCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NavigationMeshSetterCommon.Instance.RemapLinks(this, mapping);
         public NavigationMesh(
@@ -1052,6 +1051,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = NavigationMesh_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1067,7 +1067,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static NavigationMesh CreateFromBinary(
+        public static NavigationMesh CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

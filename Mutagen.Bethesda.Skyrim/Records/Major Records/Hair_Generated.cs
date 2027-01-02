@@ -380,7 +380,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Hair CreateFromBinary(
+        public static Hair CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

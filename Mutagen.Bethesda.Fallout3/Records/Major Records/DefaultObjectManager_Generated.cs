@@ -1670,7 +1670,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = DefaultObjectManager_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => DefaultObjectManagerCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => DefaultObjectManagerSetterCommon.Instance.RemapLinks(this, mapping);
         public DefaultObjectManager(
@@ -1731,6 +1730,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = DefaultObjectManager_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1746,7 +1746,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DefaultObjectManager CreateFromBinary(
+        public static DefaultObjectManager CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

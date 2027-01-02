@@ -2265,7 +2265,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Worldspace CreateFromBinary(
+        public static Worldspace CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2396,7 +2396,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         IFormLinkNullableGetter<ILocationGetter> EncounterLocation { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
@@ -3184,6 +3184,9 @@ namespace Mutagen.Bethesda.Starfield
                 case "AComponent":
                 case "IAComponentGetter":
                 case "IAComponent":
+                case "UnnamedComponent":
+                case "IUnnamedComponentGetter":
+                case "IUnnamedComponent":
                 case "AnimationGraphComponent":
                 case "IAnimationGraphComponentGetter":
                 case "IAnimationGraphComponent":
@@ -3382,6 +3385,9 @@ namespace Mutagen.Bethesda.Starfield
                 case "QualityUpgradeComponent":
                 case "IQualityUpgradeComponentGetter":
                 case "IQualityUpgradeComponent":
+                case "ObjectAttachmentFormComponent":
+                case "IObjectAttachmentFormComponentGetter":
+                case "IObjectAttachmentFormComponent":
                     break;
                 case "APlacedTrap":
                 case "IAPlacedTrapGetter":

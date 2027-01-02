@@ -667,7 +667,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static RegionSounds CreateFromBinary(
+        public static RegionSounds CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

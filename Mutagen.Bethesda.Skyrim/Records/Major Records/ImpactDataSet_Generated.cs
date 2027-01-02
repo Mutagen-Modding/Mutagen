@@ -506,7 +506,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ImpactDataSet CreateFromBinary(
+        public static ImpactDataSet CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

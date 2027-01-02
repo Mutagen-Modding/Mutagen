@@ -785,7 +785,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SoundKeywordMapping CreateFromBinary(
+        public static SoundKeywordMapping CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -871,7 +871,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
         #endregion
         IReadOnlyList<IMappingSoundGetter> Sounds { get; }
 

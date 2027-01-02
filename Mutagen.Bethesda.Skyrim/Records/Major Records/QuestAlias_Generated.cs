@@ -1891,7 +1891,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         QuestAlias.Flag? Flags { get; }
         Int32? AliasIDToForceIntoWhenFilled { get; }
@@ -1908,7 +1908,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IContainerEntryGetter>? Items { get; }
         IFormLinkNullableGetter<IFormListGetter> SpectatorOverridePackageList { get; }

@@ -596,7 +596,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = SkillRecord_Registration.TriggeringRecordType;
         public SkillRecord(
             FormKey formKey,
             OblivionRelease gameRelease)
@@ -655,6 +654,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = SkillRecord_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -670,7 +670,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SkillRecord CreateFromBinary(
+        public static SkillRecord CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

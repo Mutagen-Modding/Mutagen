@@ -544,8 +544,8 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => RagdollData_Registration.Instance;
         Byte BoneId { get; }
         ReadOnlyMemorySlice<Byte> Unused { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
 
     }
 

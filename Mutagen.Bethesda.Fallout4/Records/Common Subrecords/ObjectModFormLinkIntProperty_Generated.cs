@@ -120,7 +120,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ObjectModFormLinkIntProperty<T> CreateFromBinary(
+        public static ObjectModFormLinkIntProperty<T> CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

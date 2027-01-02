@@ -79,6 +79,11 @@ public partial class AComponent
         BGSOverlayDesignatedPlacementInfo_Component,
         BGSAdaptiveTriggerData_Component,
         BGSQualityUpgrade_Component,
+        ObjectAttachmentFormComponent,
+        /// <summary>
+        /// A component whose BFCB name is empty
+        /// </summary>
+        Unnamed,
     }
 
     public static bool TryCreateFromBinary(
@@ -101,6 +106,8 @@ public partial class AComponent
         var componentType = GetComponentType(bfcb);
         switch (componentType)
         {
+            case ComponentType.Unnamed:
+                return UnnamedComponent.CreateFromBinary(frame, translationParams);
             case ComponentType.BGSAnimationGraph_Component:
                 return AnimationGraphComponent.CreateFromBinary(frame, translationParams);
             case ComponentType.BGSAttachParentArray_Component:
@@ -233,6 +240,8 @@ public partial class AComponent
                 return AdaptiveTriggerDataComponent.CreateFromBinary(frame, translationParams);
             case ComponentType.BGSQualityUpgrade_Component:
                 return QualityUpgradeComponent.CreateFromBinary(frame, translationParams);
+            case ComponentType.ObjectAttachmentFormComponent:
+                return ObjectAttachmentFormComponent.CreateFromBinary(frame, translationParams);
             default:
                 throw new NotImplementedException();
         }
@@ -240,7 +249,8 @@ public partial class AComponent
 
     public static ComponentType GetComponentType(SubrecordFrame bfcb)
     {
-        return Enum.Parse<ComponentType>(bfcb.AsString(MutagenEncoding._1252));
+        var name = bfcb.AsString(MutagenEncoding._1252);
+        return name.Length == 0 ? ComponentType.Unnamed : Enum.Parse<ComponentType>(name);
     }
 }
 
@@ -281,6 +291,7 @@ partial class AComponentBinaryWriteTranslation
     {
         AComponent.ComponentType type = item switch
         {
+            IUnnamedComponentGetter _ => AComponent.ComponentType.Unnamed,
             IAnimationGraphComponentGetter _ => AComponent.ComponentType.BGSAnimationGraph_Component,
             IAttachParentArrayComponentGetter _ => AComponent.ComponentType.BGSAttachParentArray_Component,
             IActivityTrackerComponentGetter _ => AComponent.ComponentType.BGSActivityTracker,
@@ -347,12 +358,14 @@ partial class AComponentBinaryWriteTranslation
             IOverlayDesignatedPlacementInfoComponentGetter _ => AComponent.ComponentType.BGSOverlayDesignatedPlacementInfo_Component,
             IAdaptiveTriggerDataComponentGetter _ => AComponent.ComponentType.BGSAdaptiveTriggerData_Component,
             IQualityUpgradeComponentGetter _ => AComponent.ComponentType.BGSQualityUpgrade_Component,
+            IObjectAttachmentFormComponentGetter _ => AComponent.ComponentType.ObjectAttachmentFormComponent,
             _ => throw new NotImplementedException()
         };
 
         using (HeaderExport.Subrecord(writer, RecordTypes.BFCB))
         {
-            writer.Write(type.ToStringFast(), StringBinaryType.NullTerminate, MutagenEncoding._1252);
+            var name = type == AComponent.ComponentType.Unnamed ? string.Empty : type.ToStringFast();
+            writer.Write(name, StringBinaryType.NullTerminate, MutagenEncoding._1252);
         }
     }
 }
@@ -367,6 +380,8 @@ partial class AComponentBinaryOverlay
         var componentType = AComponent.GetComponentType(stream.GetSubrecord(RecordTypes.BFCB));
         switch (componentType)
         {
+            case AComponent.ComponentType.Unnamed:
+                return UnnamedComponentBinaryOverlay.UnnamedComponentFactory(stream, package);
             case AComponent.ComponentType.BGSAnimationGraph_Component:
                 return AnimationGraphComponentBinaryOverlay.AnimationGraphComponentFactory(stream, package);
             case AComponent.ComponentType.BGSAttachParentArray_Component:
@@ -499,6 +514,8 @@ partial class AComponentBinaryOverlay
                 return AdaptiveTriggerDataComponentBinaryOverlay.AdaptiveTriggerDataComponentFactory(stream, package);
             case AComponent.ComponentType.BGSQualityUpgrade_Component:
                 return QualityUpgradeComponentBinaryOverlay.QualityUpgradeComponentFactory(stream, package);
+            case AComponent.ComponentType.ObjectAttachmentFormComponent:
+                return ObjectAttachmentFormComponentBinaryOverlay.ObjectAttachmentFormComponentFactory(stream, package);
             default:
                 throw new NotImplementedException();
         }

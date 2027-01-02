@@ -810,7 +810,7 @@ namespace Mutagen.Bethesda.Pex
         IReadOnlyList<IPexObjectFunctionVariableGetter> Parameters { get; }
         IReadOnlyList<IPexObjectFunctionVariableGetter> Locals { get; }
         IReadOnlyList<IPexObjectFunctionInstructionGetter> Instructions { get; }
-        UInt32 RawUserFlags { get; }
+        new UInt32 RawUserFlags { get; }
 
     }
 

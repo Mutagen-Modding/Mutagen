@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static FogVolume CreateFromBinary(
+        public static FogVolume CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

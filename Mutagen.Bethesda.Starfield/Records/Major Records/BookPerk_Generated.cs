@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static BookPerk CreateFromBinary(
+        public static BookPerk CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

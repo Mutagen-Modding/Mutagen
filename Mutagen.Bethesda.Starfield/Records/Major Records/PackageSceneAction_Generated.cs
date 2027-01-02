@@ -454,7 +454,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PackageSceneAction CreateFromBinary(
+        public static PackageSceneAction CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
