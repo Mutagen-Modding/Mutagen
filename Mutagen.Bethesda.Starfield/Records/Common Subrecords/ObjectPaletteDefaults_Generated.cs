@@ -2002,8 +2002,8 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.FrequencyPercent,
-                divisor: null,
-                multiplier: 100f);
+                divisor: 100f,
+                multiplier: null);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.SlopeLimit,
@@ -2095,8 +2095,8 @@ namespace Mutagen.Bethesda.Starfield
             item.Density = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             item.FrequencyPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                multiplier: null,
-                divisor: 100f);
+                multiplier: 100f,
+                divisor: null);
             item.SlopeLimit = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 multiplier: 57.295799255371094f,
@@ -2184,7 +2184,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single SlopePercent => _structData.Slice(0x34, 0x4).Float();
         public Single SlopePercentVariance => _structData.Slice(0x38, 0x4).Float();
         public Single Density => _structData.Slice(0x3C, 0x4).Float();
-        public Single FrequencyPercent => _structData.Slice(0x40, 0x4).Float() / 100f;
+        public Single FrequencyPercent => _structData.Slice(0x40, 0x4).Float() * 100f;
         public Single SlopeLimit => _structData.Slice(0x44, 0x4).Float() * 57.2958f;
         public Single DistanceBelowWater => _structData.Slice(0x48, 0x4).Float();
         public Single DistanceAboveWater => _structData.Slice(0x4C, 0x4).Float();

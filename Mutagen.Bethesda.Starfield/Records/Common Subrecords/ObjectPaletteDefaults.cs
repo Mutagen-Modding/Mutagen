@@ -18,6 +18,6 @@ public partial class ObjectPaletteDefaults
         Large,
         Medium,
         Small,
-        None
+        None = 5
     } 
 }

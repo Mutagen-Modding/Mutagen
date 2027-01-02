@@ -18,7 +18,7 @@
       <Float name="SlopePercent" />
       <Float name="SlopePercentVariance" />
       <Float name="Density" />
-      <Float name="FrequencyPercent" divisor="100" />
+      <Float name="FrequencyPercent" multiplier="100" />
       <Float name="SlopeLimit" isRotation="true" />
       <Float name="DistanceBelowWater" />
       <Float name="DistanceAboveWater" />
