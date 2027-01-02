@@ -543,7 +543,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EquipType CreateFromBinary(
+        public static EquipType CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

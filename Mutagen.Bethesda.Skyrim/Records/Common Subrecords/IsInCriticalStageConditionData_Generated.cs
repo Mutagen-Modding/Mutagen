@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsInCriticalStageConditionData CreateFromBinary(
+        public static IsInCriticalStageConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

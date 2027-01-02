@@ -2212,7 +2212,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Biome CreateFromBinary(
+        public static Biome CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2331,13 +2331,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         String? FilterString { get; }
         IReadOnlyList<IFormLinkGetter<IFloraGetter>>? Flora { get; }
@@ -2359,7 +2359,7 @@ namespace Mutagen.Bethesda.Starfield
         Color SurfaceColor1 { get; }
         Color SurfaceColor2 { get; }
         Color RockTint { get; }
-        Biome.TypeEnum Type { get; }
+        new Biome.TypeEnum Type { get; }
         IReadOnlyList<IBiomeMarkerTypeGetter> MarkerObjectKeywords { get; }
         IReadOnlyList<IBiomeTerrainGetter> Terrain { get; }
         String? GroundLayerNormal { get; }

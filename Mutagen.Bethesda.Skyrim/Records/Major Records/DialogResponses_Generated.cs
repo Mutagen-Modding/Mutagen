@@ -1298,7 +1298,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DialogResponses CreateFromBinary(
+        public static DialogResponses CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1395,7 +1395,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        IDialogResponsesAdapterGetter? VirtualMachineAdapter { get; }
+        new IDialogResponsesAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         ReadOnlyMemorySlice<Byte>? DATA { get; }
         IDialogResponseFlagsGetter? Flags { get; }

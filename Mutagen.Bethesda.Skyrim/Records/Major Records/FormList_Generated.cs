@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static FormList CreateFromBinary(
+        public static FormList CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -526,7 +526,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Footstep CreateFromBinary(
+        public static Footstep CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -607,7 +607,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet { get; }
         String Tag { get; }

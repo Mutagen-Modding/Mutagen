@@ -674,7 +674,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = PathGrid_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PathGridCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PathGridSetterCommon.Instance.RemapLinks(this, mapping);
         public PathGrid(
@@ -735,6 +734,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = PathGrid_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -750,7 +750,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PathGrid CreateFromBinary(
+        public static PathGrid CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

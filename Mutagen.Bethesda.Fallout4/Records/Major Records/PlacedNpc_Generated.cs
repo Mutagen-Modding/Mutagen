@@ -1988,7 +1988,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PlacedNpc CreateFromBinary(
+        public static PlacedNpc CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -2112,7 +2112,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IFormLinkNullableGetter<INpcGetter> Base { get; }
         IFormLinkNullableGetter<IEncounterZoneGetter> EncounterZone { get; }
@@ -2144,8 +2144,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IPlacedGetter> MultiBoundReference { get; }
         Boolean IsIgnoredBySandbox2 { get; }
         Single? Scale { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         String? Comments { get; }
 
         #region Mutagen

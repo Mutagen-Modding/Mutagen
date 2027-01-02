@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static AnimAction_EffectHasKeywordConditionData CreateFromBinary(
+        public static AnimAction_EffectHasKeywordConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -2861,7 +2861,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Water CreateFromBinary(
+        public static Water CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -3013,7 +3013,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         IReadOnlyList<String> UnusedNoisemaps { get; }
         Byte Opacity { get; }

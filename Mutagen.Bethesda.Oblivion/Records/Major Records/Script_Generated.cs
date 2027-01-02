@@ -348,7 +348,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = Script_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ScriptCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ScriptSetterCommon.Instance.RemapLinks(this, mapping);
         public Script(
@@ -409,6 +408,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = Script_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -424,7 +424,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Script CreateFromBinary(
+        public static Script CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

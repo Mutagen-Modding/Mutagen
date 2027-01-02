@@ -18,6 +18,7 @@
         <FormLink refName="NavigationMesh" />
       </List>
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />
+      <RefList name="Traversals" refName="NavigationMapTraversal" counterLength="4" />
       <ByteArray name="Unknown" />
     </Fields>
   </Object>
@@ -25,6 +26,23 @@
     <Fields>
       <UInt32 name="Type" />
       <FormLink name="Door" refName="PlacedObject" />
+    </Fields>
+  </Object>
+  <Object name="NavigationMapTraversal" objType="Subrecord">
+    <Fields>
+      <UInt32 name="Type" />
+      <FormLink name="CellOrObject">
+        <Interface>ICellOrObject</Interface>
+      </FormLink>
+      <FormLink name="Traversal">
+        <Interface>ITraversalTarget</Interface>
+      </FormLink>
+      <P3Float name="From" />
+      <P3Float name="To" />
+      <P3Float name="UnknownVector" />
+      <UInt32 name="Flags" />
+      <FormLink name="FromNavigationMesh" refName="NavigationMesh" />
+      <FormLink name="ToNavigationMesh" refName="NavigationMesh" />
     </Fields>
   </Object>
   <Object name="PreferredPathing" objType="Subrecord" recordType="NVPP">

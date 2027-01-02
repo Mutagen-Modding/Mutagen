@@ -316,7 +316,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         Int16 AddonIndex { get; }
         Byte LevelMin { get; }
@@ -326,7 +326,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
         #endregion
         Byte MinLevelForRanks { get; }
         Byte AltLevelsPerTier { get; }

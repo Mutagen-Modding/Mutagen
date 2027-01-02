@@ -553,7 +553,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LayeredMaterialSwap CreateFromBinary(
+        public static LayeredMaterialSwap CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

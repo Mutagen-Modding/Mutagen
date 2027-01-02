@@ -1637,7 +1637,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = ImageSpace_Registration.TriggeringRecordType;
         public ImageSpace(
             FormKey formKey,
             Fallout3Release gameRelease)
@@ -1702,6 +1701,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = ImageSpace_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1717,7 +1717,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ImageSpace CreateFromBinary(
+        public static ImageSpace CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

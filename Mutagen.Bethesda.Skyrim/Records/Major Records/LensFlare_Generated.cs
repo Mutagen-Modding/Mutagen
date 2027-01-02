@@ -580,7 +580,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LensFlare CreateFromBinary(
+        public static LensFlare CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

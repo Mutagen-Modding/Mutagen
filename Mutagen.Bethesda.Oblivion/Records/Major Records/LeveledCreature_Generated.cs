@@ -565,7 +565,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = LeveledCreature_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LeveledCreatureCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LeveledCreatureSetterCommon.Instance.RemapLinks(this, mapping);
         public LeveledCreature(
@@ -626,6 +625,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = LeveledCreature_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -641,7 +641,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LeveledCreature CreateFromBinary(
+        public static LeveledCreature CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

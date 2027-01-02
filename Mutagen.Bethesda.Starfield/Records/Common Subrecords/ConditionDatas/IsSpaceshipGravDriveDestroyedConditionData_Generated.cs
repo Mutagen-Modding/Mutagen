@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsSpaceshipGravDriveDestroyedConditionData CreateFromBinary(
+        public static IsSpaceshipGravDriveDestroyedConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

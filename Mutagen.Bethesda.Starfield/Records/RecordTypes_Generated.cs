@@ -751,6 +751,7 @@ public partial class RecordTypes
     public static readonly RecordType PAFU = new(0x55464150);
     public static readonly RecordType PAPI = new(0x49504150);
     public static readonly RecordType PAPN = new(0x4E504150);
+    public static readonly RecordType PAQO = new(0x4F514150);
     public static readonly RecordType PARW = new(0x57524150);
     public static readonly RecordType PASP = new(0x50534150);
     public static readonly RecordType PATR = new(0x52544150);

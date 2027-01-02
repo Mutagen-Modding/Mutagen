@@ -922,7 +922,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Landscape CreateFromBinary(
+        public static Landscape CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

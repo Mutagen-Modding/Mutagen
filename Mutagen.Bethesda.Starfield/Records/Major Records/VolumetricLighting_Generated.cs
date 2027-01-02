@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static VolumetricLighting CreateFromBinary(
+        public static VolumetricLighting CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

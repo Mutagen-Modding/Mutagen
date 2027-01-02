@@ -487,7 +487,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = UnknownObjectModification_Registration.TriggeringRecordType;
+        public new static readonly RecordType GrupRecordType = UnknownObjectModification_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => UnknownObjectModificationCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => UnknownObjectModificationSetterCommon.Instance.RemapLinks(this, mapping);
         public UnknownObjectModification(

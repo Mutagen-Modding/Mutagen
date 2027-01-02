@@ -891,7 +891,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ShaderParticleGeometry CreateFromBinary(
+        public static ShaderParticleGeometry CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -981,7 +981,7 @@ namespace Mutagen.Bethesda.Skyrim
         Single InitialRotationRange { get; }
         UInt32 NumSubtexturesX { get; }
         UInt32 NumSubtexturesY { get; }
-        ShaderParticleGeometry.TypeEnum Type { get; }
+        new ShaderParticleGeometry.TypeEnum Type { get; }
         UInt32 BoxSize { get; }
         Single ParticleDensity { get; }
         AssetLinkGetter<SkyrimTextureAssetType>? ParticleTexture { get; }

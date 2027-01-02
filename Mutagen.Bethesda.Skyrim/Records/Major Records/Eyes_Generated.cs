@@ -531,7 +531,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Eyes CreateFromBinary(
+        public static Eyes CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -616,7 +616,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: INamedRequiredGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter Name { get; }
+        new ITranslatedStringGetter Name { get; }
         #endregion
         AssetLinkGetter<SkyrimTextureAssetType> Icon { get; }
         Eyes.Flag Flags { get; }

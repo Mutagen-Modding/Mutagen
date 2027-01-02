@@ -760,7 +760,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LoadScreen CreateFromBinary(
+        public static LoadScreen CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

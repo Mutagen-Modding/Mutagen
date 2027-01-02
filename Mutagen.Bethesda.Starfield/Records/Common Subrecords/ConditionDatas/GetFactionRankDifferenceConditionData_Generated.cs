@@ -516,7 +516,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetFactionRankDifferenceConditionData CreateFromBinary(
+        public static GetFactionRankDifferenceConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

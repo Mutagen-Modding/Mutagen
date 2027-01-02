@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetRelativeAngleConditionData CreateFromBinary(
+        public static GetRelativeAngleConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -675,7 +675,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static BodyPartData CreateFromBinary(
+        public static BodyPartData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -757,7 +757,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IReadOnlyList<IBodyPartGetter> Parts { get; }
 

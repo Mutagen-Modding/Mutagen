@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static NpcOwner CreateFromBinary(
+        public static NpcOwner CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

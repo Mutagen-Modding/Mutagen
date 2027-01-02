@@ -5,6 +5,10 @@
       <CustomLogic name="BFCBString" recordType="BFCB" />
     </Fields>
   </Object>
+  <Object name="UnnamedComponent" objType="Subrecord" baseClass="AComponent">
+    <Fields>
+    </Fields>
+  </Object>
   <Object name="AnimationGraphComponent" objType="Subrecord" baseClass="AComponent">
     <Fields>
       <String name="ANAM" recordType="ANAM" nullable="true" />
@@ -601,6 +605,11 @@
       <List name="QualityMods" recordType="QUPA">
         <FormLink refName="ObjectModification" />
       </List>
+    </Fields>
+  </Object>
+  <Object name="ObjectAttachmentFormComponent" objType="Subrecord" baseClass="AComponent">
+    <Fields>
+      <ByteArray name="REFL" recordType="REFL" unknown="true" />
     </Fields>
   </Object>
 </Loqui>

@@ -12,6 +12,7 @@ public class PexGenerationConstructor : IGenerationConstructor
         {
             NullableDefault = false,
             ToStringDefault = false,
+            InterfaceMemberLookup = GetterInterfaceMembers.Lookup,
         };
         gen.AddTypicalTypeAssociations();
         gen.Add(gen.MaskModule);

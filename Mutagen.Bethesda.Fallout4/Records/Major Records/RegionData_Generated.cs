@@ -529,7 +529,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
-        IIconsGetter? Icons { get; }
+        new IIconsGetter? Icons { get; }
         #endregion
 
     }

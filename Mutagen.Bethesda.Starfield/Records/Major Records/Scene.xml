@@ -144,6 +144,7 @@
       <FormLink name="StartScene" refName="Scene" recordType="PASP" />
       <UInt32 name="PhaseIndex" recordType="PAPI" />
       <String name="PAPN" recordType="PAPN" unknown="true" />
+      <ByteArray name="PAQO" recordType="PAQO" unknown="true" />
       <FormLink name="NpcResponse" refName="DialogTopic" recordType="ESCS" nullable="False" />
     </Fields>
   </Object>

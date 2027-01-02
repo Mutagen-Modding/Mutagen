@@ -570,7 +570,7 @@ namespace Mutagen.Bethesda.Oblivion
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         IReadOnlyList<IBodyPartItemGetter> BodyParts { get; }
 

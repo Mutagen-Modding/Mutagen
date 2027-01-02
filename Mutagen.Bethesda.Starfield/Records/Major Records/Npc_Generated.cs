@@ -5407,7 +5407,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Npc CreateFromBinary(
+        public static Npc CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -5621,13 +5621,13 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region ObjectBounds
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent DirtinessScale { get; }
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
@@ -5644,7 +5644,7 @@ namespace Mutagen.Bethesda.Starfield
         Npc.TemplateActorType UseTemplateActors { get; }
         IReadOnlyList<IRankPlacementGetter> Factions { get; }
         IFormLinkNullableGetter<ILeveledItemGetter> DeathItem { get; }
-        IFormLinkNullableGetter<IVoiceTypeGetter> Voice { get; }
+        new IFormLinkNullableGetter<IVoiceTypeGetter> Voice { get; }
         IFormLinkNullableGetter<INpcTemplateTargetGetter> DefaultTemplate { get; }
         IFormLinkNullableGetter<INpcTemplateTargetGetter> LegendaryTemplate { get; }
         IFormLinkNullableGetter<IGlobalGetter> LegendaryChance { get; }
@@ -5681,7 +5681,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
         /// </summary>
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
+        new IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
         IReadOnlyList<IObjectTemplateGetter<Npc.Property>>? ObjectTemplates { get; }
@@ -5690,7 +5690,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         ITranslatedStringGetter? ShortName { get; }
         ITranslatedStringGetter? LongName { get; }

@@ -34,6 +34,7 @@ public class RecordGeneratorProvider : IGenerationConstructor
         {
             NullableDefault = true,
             ToStringDefault = false,
+            InterfaceMemberLookup = GetterInterfaceMembers.Lookup,
         };
         gen.AddTypicalTypeAssociations();
         gen.Add(gen.MaskModule);

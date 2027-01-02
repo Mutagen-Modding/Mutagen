@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EPAlchemyGetMakingPoisonConditionData CreateFromBinary(
+        public static EPAlchemyGetMakingPoisonConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

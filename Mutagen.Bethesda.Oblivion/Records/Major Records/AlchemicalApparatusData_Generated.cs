@@ -536,8 +536,8 @@ namespace Mutagen.Bethesda.Oblivion
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => AlchemicalApparatusData_Registration.Instance;
         AlchemicalApparatus.ApparatusType Type { get; }
-        UInt32 Value { get; }
-        Single Weight { get; }
+        new UInt32 Value { get; }
+        new Single Weight { get; }
         Single Quality { get; }
 
     }

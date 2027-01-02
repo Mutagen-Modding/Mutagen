@@ -701,7 +701,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Zoom CreateFromBinary(
+        public static Zoom CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

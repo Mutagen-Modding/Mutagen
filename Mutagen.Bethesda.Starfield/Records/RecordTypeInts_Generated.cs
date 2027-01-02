@@ -749,6 +749,7 @@ public partial class RecordTypeInts
     public const int PAFU = 0x55464150;
     public const int PAPI = 0x49504150;
     public const int PAPN = 0x4E504150;
+    public const int PAQO = 0x4F514150;
     public const int PARW = 0x57524150;
     public const int PASP = 0x50534150;
     public const int PATR = 0x52544150;

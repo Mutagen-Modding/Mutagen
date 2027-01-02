@@ -954,7 +954,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MusicTrack CreateFromBinary(
+        public static MusicTrack CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1032,7 +1032,7 @@ namespace Mutagen.Bethesda.Skyrim
         IMapsToGetter<IMusicTrackGetter>
     {
         static new ILoquiRegistration StaticRegistration => MusicTrack_Registration.Instance;
-        MusicTrack.TypeEnum Type { get; }
+        new MusicTrack.TypeEnum Type { get; }
         Single? Duration { get; }
         Single? FadeOut { get; }
         AssetLinkGetter<SkyrimMusicAssetType>? TrackFilename { get; }

@@ -380,7 +380,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static VirtualMachineAdapterIndexed CreateFromBinary(
+        public static VirtualMachineAdapterIndexed CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

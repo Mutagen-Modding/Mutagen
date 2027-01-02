@@ -348,7 +348,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static NpcLevel CreateFromBinary(
+        public static NpcLevel CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

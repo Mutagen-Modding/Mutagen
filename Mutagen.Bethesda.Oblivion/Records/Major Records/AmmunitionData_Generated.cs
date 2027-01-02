@@ -570,8 +570,8 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => AmmunitionData_Registration.Instance;
         Single Speed { get; }
         AmmunitionData.Flag Flags { get; }
-        UInt32 Value { get; }
-        Single Weight { get; }
+        new UInt32 Value { get; }
+        new Single Weight { get; }
         UInt16 Damage { get; }
 
     }

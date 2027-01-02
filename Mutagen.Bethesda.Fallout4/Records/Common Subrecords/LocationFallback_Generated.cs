@@ -388,7 +388,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LocationFallback CreateFromBinary(
+        public static LocationFallback CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

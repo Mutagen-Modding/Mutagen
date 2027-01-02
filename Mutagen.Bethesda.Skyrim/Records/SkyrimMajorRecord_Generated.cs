@@ -582,7 +582,7 @@ namespace Mutagen.Bethesda.Skyrim
         IMajorRecordGetterEnumerable
     {
         static new ILoquiRegistration StaticRegistration => SkyrimMajorRecord_Registration.Instance;
-        UInt16 FormVersion { get; }
+        new UInt16 FormVersion { get; }
         UInt16 Version2 { get; }
         SkyrimMajorRecord.SkyrimMajorRecordFlag SkyrimMajorRecordFlags { get; }
 

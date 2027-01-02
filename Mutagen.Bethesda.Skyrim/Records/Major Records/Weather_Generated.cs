@@ -2991,7 +2991,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Weather CreateFromBinary(
+        public static Weather CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -875,13 +875,34 @@ public class TriggeringRecordModule : GenerationModule
                 sb.AppendLine($"public static readonly {nameof(RecordType)} {Plugins.Internals.Constants.GrupRecordTypeMember} = (RecordType){grupLoqui.TargetObjectGeneration.Name}.{Plugins.Internals.Constants.GrupRecordTypeMember};");
             }
         }
-        else if (await obj.IsSingleTriggerSource() 
-            && (obj.GetObjectType() != ObjectType.Mod && obj.GetObjectType() != ObjectType.Subrecord))
+        else if (await HasGrupRecordType(obj))
         {
-            await obj.IsSingleTriggerSource();
-            sb.AppendLine($"public{obj.NewOverride(b => !b.Abstract)}static readonly {nameof(RecordType)} {Plugins.Internals.Constants.GrupRecordTypeMember} = {obj.RegistrationName}.{Plugins.Internals.Constants.TriggeringRecordTypeMember};");
+            var baseHasGrupRecordType = false;
+            foreach (var baseClass in obj.BaseClassTrail())
+            {
+                if (await HasGrupRecordType(baseClass))
+                {
+                    baseHasGrupRecordType = true;
+                    break;
+                }
+            }
+            sb.AppendLine($"public{obj.NewOverride(doIt: baseHasGrupRecordType)}static readonly {nameof(RecordType)} {Plugins.Internals.Constants.GrupRecordTypeMember} = {obj.RegistrationName}.{Plugins.Internals.Constants.TriggeringRecordTypeMember};");
         }
         await base.GenerateInClass(obj, sb);
+    }
+
+    /// <summary>
+    /// Whether the class gets its own static GrupRecordType
+    /// </summary>
+    public static async Task<bool> HasGrupRecordType(ObjectGeneration obj)
+    {
+        if (obj.GetObjectType() == ObjectType.Group)
+        {
+            return (await obj.GetGroupLoquiType()).GenericDef == null;
+        }
+        return obj.GetObjectType() != ObjectType.Mod
+               && obj.GetObjectType() != ObjectType.Subrecord
+               && await obj.IsSingleTriggerSource();
     }
 
     public override async Task FinalizeGeneration(ProtocolGeneration proto)

@@ -674,9 +674,9 @@ namespace Mutagen.Bethesda.Oblivion
         Single Speed { get; }
         Single Reach { get; }
         Weapon.WeaponFlag Flags { get; }
-        UInt32 Value { get; }
+        new UInt32 Value { get; }
         UInt32 Health { get; }
-        Single Weight { get; }
+        new Single Weight { get; }
         UInt16 Damage { get; }
 
     }

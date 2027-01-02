@@ -6699,7 +6699,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = ImageSpaceAdapter_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ImageSpaceAdapterCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ImageSpaceAdapterSetterCommon.Instance.RemapLinks(this, mapping);
         public ImageSpaceAdapter(
@@ -6767,6 +6766,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = ImageSpaceAdapter_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -6782,7 +6782,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ImageSpaceAdapter CreateFromBinary(
+        public static ImageSpaceAdapter CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
