@@ -3511,11 +3511,9 @@ namespace Mutagen.Bethesda.Starfield
             PackageBinaryWriteTranslation.WriteBinaryPackageTemplate(
                 writer: writer,
                 item: item);
-            EnumBinaryTranslation<Package.Group, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.PackageGroup,
-                length: 1,
-                header: translationParams.ConvertToCustom(RecordTypes.XNAM));
+            PackageBinaryWriteTranslation.WriteBinaryPackageGroup(
+                writer: writer,
+                item: item);
             PackageBinaryWriteTranslation.WriteBinaryProcedureTree(
                 writer: writer,
                 item: item);
@@ -3554,6 +3552,19 @@ namespace Mutagen.Bethesda.Starfield
             IPackageGetter item)
         {
             WriteBinaryPackageTemplateCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryPackageGroupCustom(
+            MutagenWriter writer,
+            IPackageGetter item);
+
+        public static void WriteBinaryPackageGroup(
+            MutagenWriter writer,
+            IPackageGetter item)
+        {
+            WriteBinaryPackageGroupCustom(
                 writer: writer,
                 item: item);
         }
@@ -3749,10 +3760,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XNAM:
                 {
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PackageGroup = EnumBinaryTranslation<Package.Group, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    PackageBinaryCreateTranslation.FillBinaryPackageGroupCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     return (int)Package_FieldIndex.PackageGroup;
                 }
                 case RecordTypeInts.ANAM:
@@ -3805,6 +3816,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static partial void FillBinaryPackageTemplateCustom(
+            MutagenFrame frame,
+            IPackageInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryPackageGroupCustom(
             MutagenFrame frame,
             IPackageInternal item,
             PreviousParse lastParsed);
@@ -3962,8 +3978,12 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IPackageGetter> PackageTemplate => GetPackageTemplateCustom();
         #endregion
         #region PackageGroup
-        private int? _PackageGroupLocation;
-        public Package.Group PackageGroup => EnumBinaryTranslation<Package.Group, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_PackageGroupLocation, _recordData, _package, 1);
+        partial void PackageGroupCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial Package.Group GetPackageGroupCustom();
+        public Package.Group PackageGroup => GetPackageGroupCustom();
         #endregion
         #region ProcedureTree
         partial void ProcedureTreeCustomParse(
@@ -4113,7 +4133,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XNAM:
                 {
-                    _PackageGroupLocation = (stream.Position - offset);
+                    PackageGroupCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)Package_FieldIndex.PackageGroup;
                 }
                 case RecordTypeInts.ANAM:

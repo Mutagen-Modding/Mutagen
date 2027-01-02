@@ -394,6 +394,13 @@ partial class PackageBinaryCreateTranslation
         stream.Position = end;
     }
 
+    public static partial void FillBinaryPackageGroupCustom(MutagenFrame frame, IPackageInternal item, PreviousParse lastParsed)
+    {
+        item.PackageGroup = (Package.Group)frame.ReadSubrecord(RecordTypes.XNAM).Content[0];
+        // A package without a procedure tree has its data input names directly after XNAM
+        AbsorbPackageData(frame.Reader, item.Data);
+    }
+
     public static partial void FillBinaryProcedureTreeCustom(MutagenFrame frame, IPackageInternal item, PreviousParse lastParsed)
     {
         item.ProcedureTree.SetTo(
@@ -555,6 +562,14 @@ partial class PackageBinaryWriteTranslation
         }
     }
 
+    public static partial void WriteBinaryPackageGroupCustom(MutagenWriter writer, IPackageGetter item)
+    {
+        using (HeaderExport.Subrecord(writer, RecordTypes.XNAM))
+        {
+            writer.Write((byte)item.PackageGroup);
+        }
+    }
+
     public static partial void WriteBinaryProcedureTreeCustom(MutagenWriter writer, IPackageGetter item)
     {
         foreach (var branch in item.ProcedureTree)
@@ -614,6 +629,22 @@ partial class PackageBinaryOverlay
 
         PackageBinaryCreateTranslation.FillPackageData(
             new MutagenInterfaceReadStream(stream, _package.MetaData), count, _packageData);
+    }
+
+    private int? _packageGroupLocation;
+    public partial Package.Group GetPackageGroupCustom() => _packageGroupLocation is { } location
+        ? (Package.Group)HeaderTranslation.ExtractSubrecordMemory(_recordData, location, _package.MetaData)[0]
+        : default;
+
+    partial void PackageGroupCustomParse(
+        OverlayStream stream,
+        int finalPos,
+        int offset)
+    {
+        _packageGroupLocation = stream.Position - offset;
+        stream.ReadSubrecord();
+        PackageBinaryCreateTranslation.AbsorbPackageData(
+            new MutagenInterfaceReadStream(stream, _package.MetaData), _packageData);
     }
 
     partial void ProcedureTreeCustomParse(
