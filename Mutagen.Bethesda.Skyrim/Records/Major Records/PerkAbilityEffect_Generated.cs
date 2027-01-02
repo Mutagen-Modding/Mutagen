@@ -378,7 +378,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkAbilityEffect CreateFromBinary(
+        public static PerkAbilityEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

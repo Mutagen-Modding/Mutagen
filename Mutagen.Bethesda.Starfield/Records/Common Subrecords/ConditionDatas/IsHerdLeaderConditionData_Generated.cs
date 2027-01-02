@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsHerdLeaderConditionData CreateFromBinary(
+        public static IsHerdLeaderConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

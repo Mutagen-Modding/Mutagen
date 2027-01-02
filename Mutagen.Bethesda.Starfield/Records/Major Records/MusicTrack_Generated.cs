@@ -974,7 +974,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static MusicTrack CreateFromBinary(
+        public static MusicTrack CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1061,9 +1061,9 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
-        MusicTrack.TypeEnum Type { get; }
+        new MusicTrack.TypeEnum Type { get; }
         Single? Duration { get; }
         Single? FadeOut { get; }
         ISoundReferenceGetter? MTSH { get; }

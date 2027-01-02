@@ -511,7 +511,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsTalkingActivatorActorConditionData CreateFromBinary(
+        public static IsTalkingActivatorActorConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

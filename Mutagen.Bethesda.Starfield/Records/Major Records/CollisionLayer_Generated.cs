@@ -772,7 +772,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static CollisionLayer CreateFromBinary(
+        public static CollisionLayer CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -863,7 +863,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         String? Description { get; }
         String? ContextNotes { get; }
@@ -874,7 +874,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         IReadOnlyList<IFormLinkGetter<ICollisionLayerGetter>>? CollidesWith { get; }
 

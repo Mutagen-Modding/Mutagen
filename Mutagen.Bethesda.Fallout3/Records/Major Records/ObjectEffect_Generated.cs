@@ -600,7 +600,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = ObjectEffect_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ObjectEffectCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ObjectEffectSetterCommon.Instance.RemapLinks(this, mapping);
         public ObjectEffect(
@@ -661,6 +660,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = ObjectEffect_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -676,7 +676,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ObjectEffect CreateFromBinary(
+        public static ObjectEffect CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -764,13 +764,13 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
-        ObjectEffect.EnchantmentType Type { get; }
+        new ObjectEffect.EnchantmentType Type { get; }
         UInt32 Unused1 { get; }
         UInt32 Unused2 { get; }
         ObjectEffect.Flag Flags { get; }
-        IReadOnlyList<IEffectGetter> Effects { get; }
+        new IReadOnlyList<IEffectGetter> Effects { get; }
 
     }
 

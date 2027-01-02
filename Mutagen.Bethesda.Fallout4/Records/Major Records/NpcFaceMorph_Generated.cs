@@ -579,8 +579,8 @@ namespace Mutagen.Bethesda.Fallout4
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcFaceMorph_Registration.Instance;
         UInt32? Index { get; }
-        P3Float Position { get; }
-        P3Float Rotation { get; }
+        new P3Float Position { get; }
+        new P3Float Rotation { get; }
         Single Scale { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 

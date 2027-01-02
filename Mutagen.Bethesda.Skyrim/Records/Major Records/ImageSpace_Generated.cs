@@ -619,7 +619,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ImageSpace CreateFromBinary(
+        public static ImageSpace CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ScriptObjectReference CreateFromBinary(
+        public static ScriptObjectReference CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

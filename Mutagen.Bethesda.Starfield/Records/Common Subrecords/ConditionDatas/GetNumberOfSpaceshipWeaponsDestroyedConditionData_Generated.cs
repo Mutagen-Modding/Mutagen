@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetNumberOfSpaceshipWeaponsDestroyedConditionData CreateFromBinary(
+        public static GetNumberOfSpaceshipWeaponsDestroyedConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

@@ -491,7 +491,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedRequiredGetter
         /// </summary>
-        String Name { get; }
+        new String Name { get; }
         #endregion
         IFormLinkGetter<IActorValueInformationGetter> Conditions { get; }
 

@@ -553,7 +553,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static AudioOcclusionPrimitive CreateFromBinary(
+        public static AudioOcclusionPrimitive CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -633,7 +633,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent DirtinessScale { get; }
         Single? Obstruction { get; }

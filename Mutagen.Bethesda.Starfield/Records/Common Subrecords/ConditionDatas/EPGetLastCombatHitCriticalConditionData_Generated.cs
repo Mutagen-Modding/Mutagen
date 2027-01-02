@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EPGetLastCombatHitCriticalConditionData CreateFromBinary(
+        public static EPGetLastCombatHitCriticalConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

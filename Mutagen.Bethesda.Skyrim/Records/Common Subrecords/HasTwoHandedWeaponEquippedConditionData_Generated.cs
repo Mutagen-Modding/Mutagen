@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static HasTwoHandedWeaponEquippedConditionData CreateFromBinary(
+        public static HasTwoHandedWeaponEquippedConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

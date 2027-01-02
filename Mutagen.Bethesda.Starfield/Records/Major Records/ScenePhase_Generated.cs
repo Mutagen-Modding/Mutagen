@@ -846,7 +846,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         IReadOnlyList<IConditionGetter> StartConditions { get; }
         IReadOnlyList<IConditionGetter> CompletionConditions { get; }

@@ -400,7 +400,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkEntryPointModifyValue CreateFromBinary(
+        public static PerkEntryPointModifyValue CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

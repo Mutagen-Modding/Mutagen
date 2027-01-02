@@ -727,7 +727,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LeveledNpc CreateFromBinary(
+        public static LeveledNpc CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -820,7 +820,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IObjectBoundedGetter
         /// </summary>
-        IObjectBoundsGetter ObjectBounds { get; }
+        new IObjectBoundsGetter ObjectBounds { get; }
         #endregion
         Percent ChanceNone { get; }
         LeveledNpc.Flag Flags { get; }
@@ -830,7 +830,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
 
     }

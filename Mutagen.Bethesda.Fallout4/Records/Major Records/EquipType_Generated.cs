@@ -583,7 +583,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EquipType CreateFromBinary(
+        public static EquipType CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

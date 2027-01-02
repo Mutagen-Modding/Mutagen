@@ -765,7 +765,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ActorValueInformation CreateFromBinary(
+        public static ActorValueInformation CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -863,19 +863,19 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
-        IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
+        new IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
-        ITranslatedStringGetter? Name { get; }
+        new ITranslatedStringGetter? Name { get; }
         #endregion
         String? ContextNotes { get; }
         ITranslatedStringGetter? Abbreviation { get; }
         Single? DefaultValue { get; }
         ActorValueInformation.Flag? Flags { get; }
-        ActorValueInformation.Types? Type { get; }
+        new ActorValueInformation.Types? Type { get; }
         Single? Min { get; }
         Single? Max { get; }
 

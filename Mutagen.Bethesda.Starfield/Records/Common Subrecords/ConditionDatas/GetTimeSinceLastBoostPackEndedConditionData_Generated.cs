@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static GetTimeSinceLastBoostPackEndedConditionData CreateFromBinary(
+        public static GetTimeSinceLastBoostPackEndedConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

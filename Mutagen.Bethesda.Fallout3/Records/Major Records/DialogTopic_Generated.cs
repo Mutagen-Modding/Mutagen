@@ -1155,7 +1155,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = DialogTopic_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => DialogTopicCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => DialogTopicSetterCommon.Instance.RemapLinks(this, mapping);
         public DialogTopic(
@@ -1259,6 +1258,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = DialogTopic_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -1274,7 +1274,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DialogTopic CreateFromBinary(
+        public static DialogTopic CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1369,11 +1369,11 @@ namespace Mutagen.Bethesda.Fallout3
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
         /// </summary>
-        String? Name { get; }
+        new String? Name { get; }
         #endregion
         Single? Priority { get; }
         String? DumbResponse { get; }
-        DialogTopic.TopicType Type { get; }
+        new DialogTopic.TopicType Type { get; }
         DialogTopic.TopicFlag Flags { get; }
         IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? InfoOrderMastersOnly { get; }
         IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? InfoOrderAllPreviousModules { get; }

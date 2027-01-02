@@ -373,7 +373,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PerkEntryPointSetText CreateFromBinary(
+        public static PerkEntryPointSetText CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

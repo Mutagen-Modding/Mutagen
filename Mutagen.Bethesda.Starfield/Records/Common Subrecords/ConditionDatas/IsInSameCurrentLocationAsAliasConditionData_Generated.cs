@@ -508,7 +508,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static IsInSameCurrentLocationAsAliasConditionData CreateFromBinary(
+        public static IsInSameCurrentLocationAsAliasConditionData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

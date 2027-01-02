@@ -869,7 +869,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static Climate CreateFromBinary(
+        public static Climate CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -961,7 +961,7 @@ namespace Mutagen.Bethesda.Skyrim
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
-        IModelGetter? Model { get; }
+        new IModelGetter? Model { get; }
         #endregion
         TimeOnly SunriseBegin { get; }
         TimeOnly SunriseEnd { get; }

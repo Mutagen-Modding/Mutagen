@@ -489,7 +489,7 @@ namespace Mutagen.Bethesda.Pex
         static ILoquiRegistration StaticRegistration => PexObjectVariable_Registration.Instance;
         String? Name { get; }
         String? TypeName { get; }
-        UInt32 RawUserFlags { get; }
+        new UInt32 RawUserFlags { get; }
         IPexObjectVariableDataGetter? VariableData { get; }
 
     }

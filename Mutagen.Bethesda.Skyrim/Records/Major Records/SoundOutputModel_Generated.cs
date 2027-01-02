@@ -690,7 +690,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static SoundOutputModel CreateFromBinary(
+        public static SoundOutputModel CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -764,7 +764,7 @@ namespace Mutagen.Bethesda.Skyrim
         static new ILoquiRegistration StaticRegistration => SoundOutputModel_Registration.Instance;
         ISoundOutputDataGetter? Data { get; }
         ReadOnlyMemorySlice<Byte>? FNAM { get; }
-        SoundOutputModel.TypeEnum? Type { get; }
+        new SoundOutputModel.TypeEnum? Type { get; }
         ReadOnlyMemorySlice<Byte>? CNAM { get; }
         ReadOnlyMemorySlice<Byte>? SNAM { get; }
         ISoundOutputChannelsGetter? OutputChannels { get; }

@@ -35,8 +35,7 @@ public partial interface IMajorRecordInternal
 }
 
 public partial interface IMajorRecordGetter : 
-    IFormVersionGetter, 
-    IMajorRecordIdentifierGetter,
+    IFormVersionGetter,
     IFormLinkContainerGetter,
     IAssetLinkContainerGetter,
     IFormLinkIdentifier,

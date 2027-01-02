@@ -86,3 +86,8 @@ Another option is the [Mutagen Bootcamp](https://github.com/Mutagen-Modding/Muta
 Mutagen can be added to your C# project via NuGet, under the package name `Mutagen.Bethesda`.  Search for it in Visual Studio, or find it [here](https://www.nuget.org/packages/Mutagen.Bethesda/).
 
 If you're unfamiliar with setting up C# projects in general, a good place to start might be creating a simple [Synthesis patcher](https://mutagen-modding.github.io/Synthesis/devs/Create-a-Patcher/), and be sure to ask questions on our [Discord](https://discord.gg/53KMEsW).
+
+## Crediting Mutagen
+If you're feeling inspired to point users this way from your own project, feel free to use [these images](https://github.com/Mutagen-Modding/Mutagen/tree/dev/branding) to link back to the mutagen repo or docs!
+
+![Powered by Mutagen](https://raw.githubusercontent.com/Mutagen-Modding/Mutagen/dev/branding/powered-by-mutagen-200.png)

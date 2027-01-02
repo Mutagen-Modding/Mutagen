@@ -485,7 +485,6 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = LeveledSpell_Registration.TriggeringRecordType;
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LeveledSpellCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LeveledSpellSetterCommon.Instance.RemapLinks(this, mapping);
         public LeveledSpell(
@@ -546,6 +545,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         #endregion
 
+        public static readonly RecordType GrupRecordType = LeveledSpell_Registration.TriggeringRecordType;
         #endregion
 
         #region Binary Translation
@@ -561,7 +561,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static LeveledSpell CreateFromBinary(
+        public static LeveledSpell CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {

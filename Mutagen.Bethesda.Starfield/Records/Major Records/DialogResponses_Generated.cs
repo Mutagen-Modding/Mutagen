@@ -1466,7 +1466,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static DialogResponses CreateFromBinary(
+        public static DialogResponses CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
@@ -1569,7 +1569,7 @@ namespace Mutagen.Bethesda.Starfield
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapterGetter
         /// </summary>
-        IDialogResponsesAdapterGetter? VirtualMachineAdapter { get; }
+        new IDialogResponsesAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
         IDialogResponseFlagsGetter? Flags { get; }

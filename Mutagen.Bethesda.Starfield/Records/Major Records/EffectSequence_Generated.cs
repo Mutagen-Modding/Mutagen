@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static EffectSequence CreateFromBinary(
+        public static EffectSequence CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
