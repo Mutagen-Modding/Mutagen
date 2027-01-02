@@ -34,7 +34,7 @@ public partial class Package
         WeaponsUnequipped = 0x0020_0000,
         WeaponDrawn = 0x0080_0000,
         NoCombatAlert = 0x0800_0000,
-        WearSleepOutfit = 2000_0000
+        WearSleepOutfit = 0x2000_0000
     }
 
     public enum Interrupt
