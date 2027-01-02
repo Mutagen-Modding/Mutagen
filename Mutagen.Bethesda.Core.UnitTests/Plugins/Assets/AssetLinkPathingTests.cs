@@ -1,7 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 using Shouldly;
 using Mutagen.Bethesda.Plugins.Assets;
-using Mutagen.Bethesda.Plugins.Exceptions;
 using Xunit;
 namespace Mutagen.Bethesda.UnitTests.Plugins.Assets; 
 
@@ -24,10 +23,9 @@ public class AssetLinkPathingTests
     public void AbsolutePathWithoutDataDirectory()
     {
         var path = @$"{absPrefix}{Path.Combine("MyMod", "Meshes", "Clutter", "MyMesh.nif")}";
-        Assert.Throws<AssetPathMisalignedException>(() =>
-        {
-            new AssetLink<TestAssetType>(path);
-        });
+        var link = new AssetLink<TestAssetType>(path);
+        link.DataRelativePath.ShouldBe(DataPath);
+        link.GivenPath.ShouldBe(path);
     }
 
     [Fact]
@@ -61,10 +59,9 @@ public class AssetLinkPathingTests
     public void FirstLevelChildRelativePath()
     {
         var path = $"{Path.DirectorySeparatorChar}{Path.Combine("Data",  "Clutter", "MyMesh.nif")}";
-        Assert.Throws<AssetPathMisalignedException>(() =>
-        {
-            new AssetLink<TestAssetType>(path);
-        });
+        var link = new AssetLink<TestAssetType>(path);
+        link.DataRelativePath.ShouldBe(Path.Combine("Clutter", "MyMesh.nif"));
+        link.GivenPath.ShouldBe(path);
     }
 
     [Fact]

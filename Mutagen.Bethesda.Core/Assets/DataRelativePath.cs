@@ -13,7 +13,7 @@ public readonly struct DataRelativePath : IEquatable<DataRelativePath>, ICompara
     private static readonly string DataInfixAlt = System.IO.Path.AltDirectorySeparatorChar + DataDirectory + System.IO.Path.AltDirectorySeparatorChar;
     private static readonly int DataPrefixLength = DataDirectory.Length + 1;
 
-    public string Path { get; }
+    public string Path { get; private init; }
 
     /// <summary>
     /// Extension of the asset
@@ -31,7 +31,35 @@ public readonly struct DataRelativePath : IEquatable<DataRelativePath>, ICompara
         Path = ConvertToDataRelativePath(rawPath);
     }
 
-    internal static bool HasDataDirectory(string filePath)
+    /// <summary>
+    /// Converts a path as found in a record, which may be any string an author's tools left there.
+    /// Never throws, unlike the constructor.
+    /// </summary>
+    /// <param name="recordPath">Path in Windows format, whatever the current platform</param>
+    /// <param name="baseFolder">Folder the game adds to paths that do not name the Data folder</param>
+    internal static DataRelativePath FromRecordPath(string recordPath, string baseFolder)
+    {
+        var separator = System.IO.Path.DirectorySeparatorChar;
+        var path = IFileSystemExt.CleanDirectorySeparators(recordPath);
+        var hasDrive = path.Length > 1 && path[1] == ':' && char.IsAsciiLetter(path[0]);
+        var relative = (hasDrive ? path[2..] : path).TrimStart(separator);
+
+        var underData = ConvertToDataRelativePath(relative);
+        var hasDataFolder = underData.Length != relative.Length;
+        underData = underData.TrimStart(separator);
+        if (underData.StartsWith(baseFolder, PathComparison)) return new() { Path = underData };
+        if (relative.StartsWith(baseFolder, PathComparison)) return new() { Path = relative };
+
+        if (hasDrive || System.IO.Path.IsPathFullyQualified(path))
+        {
+            var index = relative.IndexOf($"{separator}{baseFolder}{separator}", PathComparison);
+            if (index != -1) return new() { Path = relative[(index + 1)..] };
+        }
+
+        return new() { Path = hasDataFolder ? underData : System.IO.Path.Join(baseFolder, relative) };
+    }
+
+    private static bool HasDataDirectory(string filePath)
     {
         var dir = System.IO.Path.GetDirectoryName(filePath);
         while (dir != null)
@@ -127,17 +155,10 @@ public readonly struct DataRelativePath : IEquatable<DataRelativePath>, ICompara
             }
         }
         
-        if (index < path.Length - 1)
-        {
-            var charAfter = path[index + DataDirectory.Length];
-            if (charAfter != System.IO.Path.DirectorySeparatorChar
-                && charAfter != System.IO.Path.AltDirectorySeparatorChar)
-            {
-                return false;
-            }
-        }
-
-        return true;
+        var indexAfter = index + DataDirectory.Length;
+        return indexAfter < path.Length
+            && (path[indexAfter] == System.IO.Path.DirectorySeparatorChar
+                || path[indexAfter] == System.IO.Path.AltDirectorySeparatorChar);
     }
 
     public override string ToString()
