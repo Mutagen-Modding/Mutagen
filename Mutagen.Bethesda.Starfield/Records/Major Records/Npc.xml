@@ -42,7 +42,13 @@
       <FormLink name="AttackRace" refName="Race" recordType="ATKR" />
       <RefList name="Attacks" refName="Attack" />
       <FormLink name="SpectatorOverridePackageList" refName="FormList" recordType="SPOR" />
+      <FormLink name="ObserveDeadBodyOverridePackageList" refName="FormList" recordType="OCOR" />
+      <FormLink name="GuardWarnOverridePackageList" refName="FormList" recordType="GWOR" />
       <FormLink name="CombatOverridePackageList" refName="FormList" recordType="ECOR" />
+      <FormLink name="FollowerCommandPackageList" refName="FormList" recordType="FCPL" />
+      <FormLink name="FollowerElevatorPackageList" refName="FormList" recordType="RCLR" />
+      <FormLink name="SoundDetectionPackageList" refName="FormList" recordType="RPLD" />
+      <FormLink name="SightDetectionPackageList" refName="FormList" recordType="RPLI" />
       <RefList name="Perks" counterRecType="PRKZ" refName="PerkPlacement" />
       <RefList name="Properties" refName="ObjectProperty" recordType="PRPS" />
       <List name="ForcedLocations" recordType="FTYP" >
