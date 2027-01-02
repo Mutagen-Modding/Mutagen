@@ -964,6 +964,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             MusicTypeData_Registration.Instance,
             NavigationDoorLink_Registration.Instance,
             NavigationMapInfo_Registration.Instance,
+            NavigationMapTraversal_Registration.Instance,
             NavigationMesh_Registration.Instance,
             NavigationMeshInfoMap_Registration.Instance,
             NavigationMeshObstacleCoverManager_Registration.Instance,

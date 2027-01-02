@@ -1,2 +1,3 @@
 RecordType,LastAuditedDate,XEditSha,Notes
 MGEF,2026-07-02,fd1e36020b2b5b6217e553dc0038983146a2e2dd,
+NAVI,2026-12-22,b0e67b16a73974902b0fef4128ae5f84715ae596,"NVMI data after the navmesh, and everything after the traversals (island data, pathing cell), is kept raw"
